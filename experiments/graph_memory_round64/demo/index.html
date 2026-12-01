@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph memory for file retrieval</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#172720;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+main,nav{max-width:1180px;margin:auto;padding:0 24px}nav{display:flex;align-items:center;gap:22px;border-bottom:1px solid #becac3;min-height:54px}
+nav strong{font-size:.94rem}a{color:#185941;text-underline-offset:3px}h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.15;letter-spacing:-.03em;margin:28px 0 7px}p{margin:.45rem 0 1rem}h2{font-size:1.18rem;line-height:1.25;margin:1.3rem 0 .45rem}
+.toolbar{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin:20px 0 12px}.toolbar label{font-weight:600;min-width:0}select{font:inherit;width:100%;margin-top:4px;padding:8px;border:1px solid #82958b;border-radius:4px;color:inherit;background:white}
+.layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px;align-items:start}
+section,aside{min-width:0}aside{background:white;border:1px solid #cfdbd3;border-radius:6px;padding:0 16px 16px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:6px 5px;border-bottom:1px solid #d5dfd9}
+th{font-size:.78rem}td:first-child{width:3ch}tr.cut td{border-bottom:2px solid #679079}tr.gold{background:#deefe0}
+code,li,p,label,summary{overflow-wrap:anywhere;word-break:normal}code{font: .85em/1.5 "Consolas",monospace}
+.event{padding:10px 0;border-bottom:1px solid #d3ded5}.event label{display:block;font-weight:600}.event small{display:block}
+small{color:#40584b}ul{margin:4px 0;padding-left:1.15rem}button{font:inherit;color:#13482c;border:1px solid #8da597;background:#fff;border-radius:4px;padding:4px 10px}
+#evaluate{display:inline-flex;align-items:center;gap:8px}#summary{font-variant-numeric:tabular-nums}#loading{color:#7a2c28}
+@media(max-width:740px){main,nav{padding:0 12px}.layout,.toolbar{grid-template-columns:minmax(0,1fr);gap:8px}.layout aside{order:-1}nav{gap:15px}th,td{padding:4px 3px}}
+</style>
+<nav aria-label="Workloads"><strong>File retrieval</strong><a href="/age">SQLite updates →</a></nav>
+<main><h1>Evidence behind a file ranking</h1>
+<p>Inspect CodeNib’s top twenty candidates. Switch the ranking rule or retract a stored Git change to see which files enter the reading budget.</p>
+<div class="toolbar"><label>Benchmark query<select id="query"></select></label><label>Ranking rule<select id="mode">
+<option value="native">Original CodeNib</option><option value="path">Paths</option><option value="history">Co-change counts</option>
+<option value="path_history" selected>Paths and co-change counts</option><option value="guard">Preserve the history top ten</option></select></label></div>
+<p id="source"></p><p id="anchors"></p><p id="loading" role="status"></p>
+<div class="layout"><section><label id="evaluate"><input id="gold" type="checkbox"> Reveal benchmark relevance</label><p id="summary" aria-live="polite"></p>
+<table><thead><tr><th>Rank</th><th>File at this revision</th><th>Original rank</th><th id="goldHead" hidden>Relevant</th></tr></thead><tbody id="rank"></tbody></table>
+<p><small>Lines mark the fifth and tenth places. The candidate set and supplied anchor positions stay fixed.</small></p></section>
+<aside><h2>Stored evidence</h2><p><small>Clear a check box to retract that commit from every input anchor for this query.</small></p><div id="events"></div></aside></div>
+</main><script>
+"use strict";
+const id=k=>document.getElementById(k);
+const el=(tag,val)=>{const e=document.createElement(tag);if(val!==undefined)e.textContent=val;return e};
+function gitlink(label,repo,rev){const a=el("a",label);a.href="https://github.com/"+repo+"/commit/"+rev;a.rel="noreferrer";a.target="_blank";return a}
+let generation=0,removed=new Set();
+function rank(x){
+ const list=id("rank");list.replaceChildren();id("goldHead").hidden=!x.evaluation;
+ for (const [k,i] of x.order.entries()){
+  const tr=el("tr");if(k===4||k===9)tr.classList.add("cut");
+  const path=el("td");path.append(el("code",x.paths[i]));tr.append(el("td",String(k+1)),path,el("td",String(i+1)));
+  if(x.evaluation){const positive=x.evaluation.gold.includes(i);if(positive)tr.classList.add("gold");tr.append(el("td",positive?"Yes":"—"))}list.append(tr)
+ }
+ id("summary").textContent=x.evaluation?"Relevant files retrieved: "+x.evaluation.hits5+"/"+x.evaluation.n+" at five, "+x.evaluation.hits10+"/"+x.evaluation.n+" at ten.":"";
+}
+function evidence(x){
+ const box=id("events");box.replaceChildren();
+ const shas=[...new Set(x.events.map(e=>e.sha))];
+ if(!shas.length){box.append(el("p","No eligible historical event for this query."));return}
+ for(const sha of shas){
+  const entries=x.events.filter(e=>e.sha===sha), div=el("div");div.className="event";
+  const label=el("label"),check=el("input");check.type="checkbox";check.checked=!removed.has(sha);check.value=sha;
+  check.onchange=()=>{check.checked?removed.delete(sha):removed.add(sha);refresh()};
+  label.append(check,document.createTextNode(" Use "+sha.slice(0,10)));div.append(label);
+  div.append(el("small",entries[0].size+" changed files · "+entries.length+" matching anchor"+(entries.length===1?"":"s")));
+  const details=el("details"), summary=el("summary","Inspect participating files"),ul=el("ul");
+  for(const item of entries){
+   ul.append(el("li","Anchor: "+item.anchor));
+   for(const c of item.candidates)ul.append(el("li",x.paths[c]));
+   if(!item.candidates.length)ul.append(el("li","No other candidate in this shortlist."))
+  }
+  details.append(summary,ul,gitlink("Open commit",x.repo,sha));div.append(details);box.append(div);
+ }
+}
+async function refresh(){
+ const ticket=++generation,p=new URLSearchParams({case:id("query").value,mode:id("mode").value});
+ if(id("gold").checked)p.set("gold","1");for(const s of removed)p.append("revoke",s);
+ try{
+  const response=await fetch("/state?"+p);if(!response.ok)throw Error("Query failed");const x=await response.json();if(ticket!==generation)return;
+  id("source").replaceChildren("Base revision: ",gitlink(x.repo+" @ "+x.base.slice(0,10),x.repo,x.base));
+  id("anchors").textContent="Input anchors: "+(x.anchors.join(", ")||"none provided by the benchmark");
+  evidence(x);rank(x);id("loading").textContent="";document.body.dataset.loaded=x.id;
+ }catch(error){if(ticket===generation)id("loading").textContent=String(error)}
+}
+id("query").onchange=()=>{removed.clear();id("gold").checked=false;refresh()};
+id("mode").onchange=refresh;id("gold").onchange=refresh;
+(async()=>{try{const rows=await(await fetch("/cases")).json();for(const x of rows)id("query").add(new Option(x.repo+" · "+x.kind+" · "+x.id.slice(0,8),x.id));
+ const requested=new URLSearchParams(location.search).get("case");id("query").value=rows.some(x=>x.id===requested)?requested:"405caf34d52dc85b3655ad2f";await refresh()
+ }catch(err){id("loading").textContent=String(err)}})();
+</script></html>
