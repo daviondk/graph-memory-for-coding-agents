@@ -50,7 +50,7 @@ def read_names(task):
     return (issue,actor),{i:p for p,i in lookup.items()}
 
 
-def build(cache):
+def build(cache, retain=False):
     rep=ROUND/"navigation/replication"
     roster=read(TRANSFER/"cohort.json")["tasks"]
     data=read(TRANSFER/"events.json.gz")
@@ -91,7 +91,8 @@ def build(cache):
                     recent.append(event[1])
             elif event[0] in ("open","window") and event[1]!=last:
                 current_step,last=i,event[1]
-                recent.clear()
+                if not retain:
+                    recent.clear()
     assert covered==set(states)
     return forecasts
 
@@ -100,9 +101,10 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--cache",type=Path,default=Path("D:/CodexResearch/x20-r65-navigation/replication"))
     cli.add_argument("--verify",action="store_true")
+    cli.add_argument("--retain",action="store_true")
     args=cli.parse_args()
-    rows=build(args.cache)
-    file=HERE/"external-predictions.json.gz"
+    rows=build(args.cache,args.retain)
+    file=HERE/("external-stale.json.gz" if args.retain else "external-predictions.json.gz")
     if args.verify:
         assert read(file)==rows
     else:

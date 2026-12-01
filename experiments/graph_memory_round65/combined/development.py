@@ -15,7 +15,7 @@ sys.path.insert(0,str(ROUND/"transfer"))
 from predict import read, save
 
 
-def build(cache,data,mapping):
+def build(cache,data,mapping, retain=False):
     import pyarrow.parquet as pq
     lookup={r["instance_id"]:r["base_commit"] for r in pq.read_table(data,columns=["instance_id","base_commit"]).to_pylist()}
     sessions={sha256(("trace-v1/"+r["trace_key"]).encode()).hexdigest()[:16]:lookup[r["instance_id"]]
@@ -41,7 +41,7 @@ def build(cache,data,mapping):
             if q["anchor"]<len(names):
                 assert ids[search["current"]]==q["anchor"]
             assert search["repo"]==q["repo"]
-            ordered=search_order([e["paths"] for e in search["events"] if e["fresh"]])
+            ordered=search_order([e["paths"] for e in search["events"] if retain or e["fresh"]])
             row=forecast(features(q),[ids[p] for p in ordered if p in ids])
             rows[key]=dict(repo=q["repo"],**row)
     assert rows.keys()==s.keys() and len(rows)==528
@@ -54,9 +54,10 @@ if __name__=="__main__":
     cli.add_argument("--data",type=Path,default=Path("D:/CodexResearch/x20-swe-context/SWEContextBench_Lite_Experience.parquet"))
     cli.add_argument("--mapping",type=Path,default=Path("D:/CodexResearch/x20-bench-workspace/work/sota_round/swe_context/evaluation_library.csv"))
     cli.add_argument("--verify",action="store_true")
+    cli.add_argument("--retain",action="store_true")
     args=cli.parse_args()
-    rows=build(args.cache,args.data,args.mapping)
-    output=HERE/"development-predictions.json.gz"
+    rows=build(args.cache,args.data,args.mapping,args.retain)
+    output=HERE/("development-stale.json.gz" if args.retain else "development-predictions.json.gz")
     if args.verify:
         assert read(output)==rows
     else:

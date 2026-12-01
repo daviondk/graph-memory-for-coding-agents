@@ -1,0 +1,663 @@
+{
+  "corpus": {
+    "arm_packs": 435,
+    "changed_exposure": {
+      "1": 55,
+      "2": 9,
+      "3": 4,
+      "4": 14,
+      "5": 5
+    },
+    "common_issue_tokens": {
+      "max": 480.0,
+      "median": 190.0,
+      "min": 8.0
+    },
+    "common_source_tokens": {
+      "max": 256.0,
+      "median": 256.0,
+      "min": 0.0
+    },
+    "duration_s": 126.539288,
+    "elapsed_decode_ms": 5130.796,
+    "elapsed_prompt_ms": 118772.94,
+    "excerpts": {
+      "extension": 17,
+      "ok": 68,
+      "zero_bm25": 2
+    },
+    "first_file_relevant": 8,
+    "generated_tokens": 332,
+    "label_sha256": "592175b3dc77567499fbc237410c0932dd26504a893019253d29b7b4bd5b1980",
+    "n": 87,
+    "per_call_duration": {
+      "max": 1.195473,
+      "median": 0.710845,
+      "min": 0.348567
+    },
+    "projects": 10,
+    "remaining_cases": 81,
+    "reuse": 269,
+    "timeouts_or_transport": 0,
+    "total_input_tokens": 98439,
+    "unique_input_tokens": {
+      "max": 915.0,
+      "median": 556.5,
+      "min": 175.0
+    },
+    "unique_physical": 166,
+    "valid_choices": 166,
+    "valid_uncached": 166
+  },
+  "metrics": {
+    "direct": {
+      "eligible": 81,
+      "hit1": {
+        "mean": 0.21839080459770116,
+        "n": 87
+      },
+      "hit_if_available": {
+        "mean": 0.9047619047619048,
+        "n": 21
+      },
+      "hits": 19,
+      "hits_if_eligible": 19,
+      "joint_hit": {
+        "mean": 0.3103448275862069,
+        "n": 87
+      },
+      "joint_recall": {
+        "mean": 0.26915708812260536,
+        "n": 87
+      },
+      "mean_added_recall": {
+        "mean": 0.18869731800766282,
+        "n": 87
+      },
+      "mechanical_first": 4,
+      "misses_with_available": 2,
+      "missing_from_pack": 66,
+      "n": 87,
+      "oracle_hits": 21,
+      "random_uniform_mean": {
+        "mean": 0.05057471264367817,
+        "n": 87
+      },
+      "selected_position_counts": {
+        "1": 18,
+        "2": 8,
+        "3": 17,
+        "4": 24,
+        "5": 20
+      }
+    },
+    "direct_history": {
+      "eligible": 81,
+      "hit1": {
+        "mean": 0.22988505747126436,
+        "n": 87
+      },
+      "hit_if_available": {
+        "mean": 0.8,
+        "n": 25
+      },
+      "hits": 20,
+      "hits_if_eligible": 20,
+      "joint_hit": {
+        "mean": 0.3218390804597701,
+        "n": 87
+      },
+      "joint_recall": {
+        "mean": 0.28065134099616856,
+        "n": 87
+      },
+      "mean_added_recall": {
+        "mean": 0.20019157088122602,
+        "n": 87
+      },
+      "mechanical_first": 8,
+      "misses_with_available": 5,
+      "missing_from_pack": 62,
+      "n": 87,
+      "oracle_hits": 25,
+      "random_uniform_mean": {
+        "mean": 0.05977011494252875,
+        "n": 87
+      },
+      "selected_position_counts": {
+        "1": 14,
+        "2": 9,
+        "3": 20,
+        "4": 25,
+        "5": 19
+      }
+    },
+    "fixed_direct": {
+      "eligible": 81,
+      "hit1": {
+        "mean": 0.2413793103448276,
+        "n": 87
+      },
+      "hit_if_available": {
+        "mean": 0.9130434782608695,
+        "n": 23
+      },
+      "hits": 21,
+      "hits_if_eligible": 21,
+      "joint_hit": {
+        "mean": 0.3333333333333333,
+        "n": 87
+      },
+      "joint_recall": {
+        "mean": 0.29214559386973177,
+        "n": 87
+      },
+      "mean_added_recall": {
+        "mean": 0.21168582375478925,
+        "n": 87
+      },
+      "mechanical_first": 8,
+      "misses_with_available": 2,
+      "missing_from_pack": 64,
+      "n": 87,
+      "oracle_hits": 23,
+      "random_uniform_mean": {
+        "mean": 0.055172413793103454,
+        "n": 87
+      },
+      "selected_position_counts": {
+        "1": 17,
+        "2": 15,
+        "3": 14,
+        "4": 24,
+        "5": 17
+      }
+    },
+    "fixed_direct_history": {
+      "eligible": 81,
+      "hit1": {
+        "mean": 0.2413793103448276,
+        "n": 87
+      },
+      "hit_if_available": {
+        "mean": 0.875,
+        "n": 24
+      },
+      "hits": 21,
+      "hits_if_eligible": 21,
+      "joint_hit": {
+        "mean": 0.3333333333333333,
+        "n": 87
+      },
+      "joint_recall": {
+        "mean": 0.29214559386973177,
+        "n": 87
+      },
+      "mean_added_recall": {
+        "mean": 0.21168582375478925,
+        "n": 87
+      },
+      "mechanical_first": 10,
+      "misses_with_available": 3,
+      "missing_from_pack": 63,
+      "n": 87,
+      "oracle_hits": 24,
+      "random_uniform_mean": {
+        "mean": 0.05747126436781609,
+        "n": 87
+      },
+      "selected_position_counts": {
+        "1": 17,
+        "2": 11,
+        "3": 15,
+        "4": 25,
+        "5": 19
+      }
+    },
+    "native": {
+      "eligible": 81,
+      "hit1": {
+        "mean": 0.2413793103448276,
+        "n": 87
+      },
+      "hit_if_available": {
+        "mean": 0.9545454545454546,
+        "n": 22
+      },
+      "hits": 21,
+      "hits_if_eligible": 21,
+      "joint_hit": {
+        "mean": 0.3333333333333333,
+        "n": 87
+      },
+      "joint_recall": {
+        "mean": 0.29214559386973177,
+        "n": 87
+      },
+      "mean_added_recall": {
+        "mean": 0.21168582375478925,
+        "n": 87
+      },
+      "mechanical_first": 7,
+      "misses_with_available": 1,
+      "missing_from_pack": 65,
+      "n": 87,
+      "oracle_hits": 22,
+      "random_uniform_mean": {
+        "mean": 0.05287356321839081,
+        "n": 87
+      },
+      "selected_position_counts": {
+        "1": 18,
+        "2": 15,
+        "3": 14,
+        "4": 23,
+        "5": 17
+      }
+    }
+  },
+  "paired": {
+    "direct-fixed_direct": {
+      "counts": {
+        "choice_changed": 15,
+        "losses": 4,
+        "oracle_gains": 2,
+        "oracle_losses": 4,
+        "pack_changed": 28,
+        "ties": 81,
+        "wins": 2
+      },
+      "equal_project": {
+        "ci95": [
+          -0.03413461538461539,
+          0.0
+        ],
+        "point": -0.013942307692307693
+      },
+      "micro": {
+        "ci95": [
+          -0.047058823529411764,
+          0.0
+        ],
+        "point": -0.022988505747126436
+      },
+      "projects": {
+        "Bower": {
+          "delta": 0,
+          "n": 3
+        },
+        "Eslint": {
+          "delta": 0,
+          "n": 18
+        },
+        "Express": {
+          "delta": -1,
+          "n": 13
+        },
+        "Hessian.js": {
+          "delta": 0,
+          "n": 3
+        },
+        "Hexo": {
+          "delta": 0,
+          "n": 10
+        },
+        "Karma": {
+          "delta": -1,
+          "n": 16
+        },
+        "Mongoose": {
+          "delta": 0,
+          "n": 11
+        },
+        "Node-redis": {
+          "delta": 0,
+          "n": 6
+        },
+        "Pencilblue": {
+          "delta": 0,
+          "n": 3
+        },
+        "Shields": {
+          "delta": 0,
+          "n": 4
+        }
+      }
+    },
+    "direct_history-direct": {
+      "counts": {
+        "choice_changed": 17,
+        "losses": 3,
+        "oracle_gains": 4,
+        "oracle_losses": 0,
+        "pack_changed": 23,
+        "ties": 80,
+        "wins": 4
+      },
+      "equal_project": {
+        "ci95": [
+          -0.02102272727272727,
+          0.05625
+        ],
+        "point": 0.013825757575757575
+      },
+      "micro": {
+        "ci95": [
+          -0.0272758405977584,
+          0.05405405405405406
+        ],
+        "point": 0.011494252873563218
+      },
+      "projects": {
+        "Bower": {
+          "delta": 0,
+          "n": 3
+        },
+        "Eslint": {
+          "delta": 0,
+          "n": 18
+        },
+        "Express": {
+          "delta": 0,
+          "n": 13
+        },
+        "Hessian.js": {
+          "delta": 0,
+          "n": 3
+        },
+        "Hexo": {
+          "delta": 0,
+          "n": 10
+        },
+        "Karma": {
+          "delta": 1,
+          "n": 16
+        },
+        "Mongoose": {
+          "delta": -1,
+          "n": 11
+        },
+        "Node-redis": {
+          "delta": 1,
+          "n": 6
+        },
+        "Pencilblue": {
+          "delta": 0,
+          "n": 3
+        },
+        "Shields": {
+          "delta": 0,
+          "n": 4
+        }
+      }
+    },
+    "direct_history-fixed_direct": {
+      "counts": {
+        "choice_changed": 20,
+        "losses": 5,
+        "oracle_gains": 5,
+        "oracle_losses": 3,
+        "pack_changed": 29,
+        "ties": 78,
+        "wins": 4
+      },
+      "equal_project": {
+        "ci95": [
+          -0.03496503496503497,
+          0.04230769230769231
+        ],
+        "point": -0.00011655011655011815
+      },
+      "micro": {
+        "ci95": [
+          -0.047619047619047616,
+          0.03333333333333333
+        ],
+        "point": -0.011494252873563218
+      },
+      "projects": {
+        "Bower": {
+          "delta": 0,
+          "n": 3
+        },
+        "Eslint": {
+          "delta": 0,
+          "n": 18
+        },
+        "Express": {
+          "delta": -1,
+          "n": 13
+        },
+        "Hessian.js": {
+          "delta": 0,
+          "n": 3
+        },
+        "Hexo": {
+          "delta": 0,
+          "n": 10
+        },
+        "Karma": {
+          "delta": 0,
+          "n": 16
+        },
+        "Mongoose": {
+          "delta": -1,
+          "n": 11
+        },
+        "Node-redis": {
+          "delta": 1,
+          "n": 6
+        },
+        "Pencilblue": {
+          "delta": 0,
+          "n": 3
+        },
+        "Shields": {
+          "delta": 0,
+          "n": 4
+        }
+      }
+    },
+    "direct_history-fixed_direct_history": {
+      "counts": {
+        "choice_changed": 18,
+        "losses": 4,
+        "oracle_gains": 4,
+        "oracle_losses": 3,
+        "pack_changed": 29,
+        "ties": 80,
+        "wins": 3
+      },
+      "equal_project": {
+        "ci95": [
+          -0.03496503496503497,
+          0.04230769230769231
+        ],
+        "point": -0.00011655011655011815
+      },
+      "micro": {
+        "ci95": [
+          -0.047619047619047616,
+          0.03333333333333333
+        ],
+        "point": -0.011494252873563218
+      },
+      "projects": {
+        "Bower": {
+          "delta": 0,
+          "n": 3
+        },
+        "Eslint": {
+          "delta": 0,
+          "n": 18
+        },
+        "Express": {
+          "delta": -1,
+          "n": 13
+        },
+        "Hessian.js": {
+          "delta": 0,
+          "n": 3
+        },
+        "Hexo": {
+          "delta": 0,
+          "n": 10
+        },
+        "Karma": {
+          "delta": 0,
+          "n": 16
+        },
+        "Mongoose": {
+          "delta": -1,
+          "n": 11
+        },
+        "Node-redis": {
+          "delta": 1,
+          "n": 6
+        },
+        "Pencilblue": {
+          "delta": 0,
+          "n": 3
+        },
+        "Shields": {
+          "delta": 0,
+          "n": 4
+        }
+      }
+    },
+    "direct_history-native": {
+      "counts": {
+        "choice_changed": 22,
+        "losses": 5,
+        "oracle_gains": 6,
+        "oracle_losses": 3,
+        "pack_changed": 32,
+        "ties": 78,
+        "wins": 4
+      },
+      "equal_project": {
+        "ci95": [
+          -0.03496503496503497,
+          0.04230769230769231
+        ],
+        "point": -0.00011655011655011815
+      },
+      "micro": {
+        "ci95": [
+          -0.047619047619047616,
+          0.03333333333333333
+        ],
+        "point": -0.011494252873563218
+      },
+      "projects": {
+        "Bower": {
+          "delta": 0,
+          "n": 3
+        },
+        "Eslint": {
+          "delta": 0,
+          "n": 18
+        },
+        "Express": {
+          "delta": -1,
+          "n": 13
+        },
+        "Hessian.js": {
+          "delta": 0,
+          "n": 3
+        },
+        "Hexo": {
+          "delta": 0,
+          "n": 10
+        },
+        "Karma": {
+          "delta": 0,
+          "n": 16
+        },
+        "Mongoose": {
+          "delta": -1,
+          "n": 11
+        },
+        "Node-redis": {
+          "delta": 1,
+          "n": 6
+        },
+        "Pencilblue": {
+          "delta": 0,
+          "n": 3
+        },
+        "Shields": {
+          "delta": 0,
+          "n": 4
+        }
+      }
+    },
+    "fixed_direct_history-fixed_direct": {
+      "counts": {
+        "choice_changed": 5,
+        "losses": 1,
+        "oracle_gains": 1,
+        "oracle_losses": 0,
+        "pack_changed": 18,
+        "ties": 85,
+        "wins": 1
+      },
+      "equal_project": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "point": 0.0
+      },
+      "micro": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "point": 0.0
+      },
+      "projects": {
+        "Bower": {
+          "delta": 0,
+          "n": 3
+        },
+        "Eslint": {
+          "delta": 0,
+          "n": 18
+        },
+        "Express": {
+          "delta": 0,
+          "n": 13
+        },
+        "Hessian.js": {
+          "delta": 0,
+          "n": 3
+        },
+        "Hexo": {
+          "delta": 0,
+          "n": 10
+        },
+        "Karma": {
+          "delta": 0,
+          "n": 16
+        },
+        "Mongoose": {
+          "delta": 0,
+          "n": 11
+        },
+        "Node-redis": {
+          "delta": 0,
+          "n": 6
+        },
+        "Pencilblue": {
+          "delta": 0,
+          "n": 3
+        },
+        "Shields": {
+          "delta": 0,
+          "n": 4
+        }
+      }
+    }
+  }
+}
