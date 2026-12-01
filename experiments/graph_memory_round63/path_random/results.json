@@ -1,0 +1,776 @@
+{
+  "changed_query_set_fraction": 0.21631387485046022,
+  "draw_changed_sets_minmax": [
+    50,
+    72
+  ],
+  "effective_blocks": {
+    "n_effective_block_instances": 120,
+    "n_effective_block_keys": 116,
+    "n_instances_of_synchronized_keys": 7,
+    "n_partially_overlapping_key_pairs": 162,
+    "n_queries_with_variable_assignments": 84,
+    "n_synchronized_keys": 3
+  },
+  "equal_project": {
+    "mc_p_right": 0.001,
+    "n_ge": 0,
+    "null_95": [
+      0.2763756784295517,
+      0.32801645223907544
+    ],
+    "null_max": 0.35185186890574216,
+    "null_mean": 0.29806749146995626,
+    "null_median": 0.2961732974771707,
+    "null_min": 0.2744947260485993,
+    "observed": 0.3562881532786462,
+    "observed_minus_null": 0.058220661808689955
+  },
+  "leave_one_project_out": {
+    "HypothesisWorks/hypothesis": {
+      "mc_p_right": 0.001,
+      "n_ge": 0,
+      "null_95": [
+        0.33811188811188814,
+        0.3591200466200466
+      ],
+      "null_max": 0.36724941724941723,
+      "null_mean": 0.3483598983598984,
+      "null_median": 0.348018648018648,
+      "null_min": 0.3351981351981352,
+      "observed": 0.368997668997669,
+      "observed_minus_null": 0.020637770637770614
+    },
+    "astral-sh/ruff": {
+      "mc_p_right": 0.001,
+      "n_ge": 0,
+      "null_95": [
+        0.33701067615658364,
+        0.3583926453143535
+      ],
+      "null_max": 0.36666666666666664,
+      "null_mean": 0.3474410353413912,
+      "null_median": 0.34709371293001184,
+      "null_min": 0.33404507710557535,
+      "observed": 0.3684460260972717,
+      "observed_minus_null": 0.02100499075588047
+    },
+    "caddyserver/caddy": {
+      "mc_p_right": 0.001,
+      "n_ge": 0,
+      "null_95": [
+        0.3417857142857143,
+        0.3632440476190476
+      ],
+      "null_max": 0.37154761904761907,
+      "null_mean": 0.3522533247533247,
+      "null_median": 0.3519047619047619,
+      "null_min": 0.3388095238095238,
+      "observed": 0.37333333333333335,
+      "observed_minus_null": 0.021080008580008636
+    },
+    "clap-rs/clap": {
+      "mc_p_right": 0.001,
+      "n_ge": 0,
+      "null_95": [
+        0.3304964539007092,
+        0.3518026004728132
+      ],
+      "null_max": 0.3600472813238771,
+      "null_mean": 0.340889825996209,
+      "null_median": 0.3405437352245863,
+      "null_min": 0.32754137115839244,
+      "observed": 0.36182033096926713,
+      "observed_minus_null": 0.02093050497305815
+    },
+    "eslint/eslint": {
+      "mc_p_right": 0.001,
+      "n_ge": 0,
+      "null_95": [
+        0.33811188811188814,
+        0.3591200466200466
+      ],
+      "null_max": 0.36724941724941723,
+      "null_mean": 0.3483598983598984,
+      "null_median": 0.348018648018648,
+      "null_min": 0.3351981351981352,
+      "observed": 0.368997668997669,
+      "observed_minus_null": 0.020637770637770614
+    },
+    "etcd-io/etcd": {
+      "mc_p_right": 0.001,
+      "n_ge": 0,
+      "null_95": [
+        0.33664021164021163,
+        0.35912698412698413
+      ],
+      "null_max": 0.3683862433862434,
+      "null_mean": 0.34740626870256497,
+      "null_median": 0.3472222222222222,
+      "null_min": 0.33465608465608465,
+      "observed": 0.373015873015873,
+      "observed_minus_null": 0.025609604313308054
+    },
+    "fastapi/fastapi": {
+      "mc_p_right": 0.001,
+      "n_ge": 0,
+      "null_95": [
+        0.34049295774647886,
+        0.3616490610328638
+      ],
+      "null_max": 0.36983568075117373,
+      "null_mean": 0.35081313708074274,
+      "null_median": 0.3504694835680751,
+      "null_min": 0.33755868544600937,
+      "observed": 0.3715962441314554,
+      "observed_minus_null": 0.02078310705071268
+    },
+    "gin-gonic/gin": {
+      "mc_p_right": 0.005,
+      "n_ge": 4,
+      "null_95": [
+        0.33503086419753086,
+        0.36280864197530865
+      ],
+      "null_max": 0.3736111111111111,
+      "null_mean": 0.34786777518259,
+      "null_median": 0.34814814814814815,
+      "null_min": 0.3311728395061728,
+      "observed": 0.36666666666666664,
+      "observed_minus_null": 0.018798891484076652
+    },
+    "huggingface/diffusers": {
+      "mc_p_right": 0.001,
+      "n_ge": 0,
+      "null_95": [
+        0.34448529411764706,
+        0.36657475490196073
+      ],
+      "null_max": 0.37512254901960784,
+      "null_mean": 0.3552607754813637,
+      "null_median": 0.35490196078431374,
+      "null_min": 0.341421568627451,
+      "observed": 0.3769607843137255,
+      "observed_minus_null": 0.021700008832361783
+    },
+    "huggingface/transformers": {
+      "mc_p_right": 0.001,
+      "n_ge": 0,
+      "null_95": [
+        0.32123552123552124,
+        0.34375804375804375
+      ],
+      "null_max": 0.3521235521235521,
+      "null_mean": 0.33170351819000465,
+      "null_median": 0.33153153153153153,
+      "null_min": 0.31866151866151865,
+      "observed": 0.355984555984556,
+      "observed_minus_null": 0.02428103779455132
+    },
+    "ipython/ipython": {
+      "mc_p_right": 0.003,
+      "n_ge": 2,
+      "null_95": [
+        0.33868421052631575,
+        0.3591812865497076
+      ],
+      "null_max": 0.36444444444444446,
+      "null_mean": 0.34824052122297733,
+      "null_median": 0.3480701754385965,
+      "null_min": 0.3352046783625731,
+      "observed": 0.3632748538011696,
+      "observed_minus_null": 0.015034332578192255
+    },
+    "microsoft/playwright": {
+      "mc_p_right": 0.002,
+      "n_ge": 1,
+      "null_95": [
+        0.3405182567726737,
+        0.35936395759717316
+      ],
+      "null_max": 0.364075382803298,
+      "null_mean": 0.349212463346739,
+      "null_median": 0.34935217903415783,
+      "null_min": 0.3375736160188457,
+      "observed": 0.364075382803298,
+      "observed_minus_null": 0.014862919456558987
+    },
+    "mockito/mockito": {
+      "mc_p_right": 0.001,
+      "n_ge": 0,
+      "null_95": [
+        0.33811188811188814,
+        0.3591200466200466
+      ],
+      "null_max": 0.36724941724941723,
+      "null_mean": 0.3483598983598984,
+      "null_median": 0.348018648018648,
+      "null_min": 0.3351981351981352,
+      "observed": 0.368997668997669,
+      "observed_minus_null": 0.020637770637770614
+    },
+    "numpy/numpy": {
+      "mc_p_right": 0.001,
+      "n_ge": 0,
+      "null_95": [
+        0.33636363636363636,
+        0.3573717948717949
+      ],
+      "null_max": 0.3655011655011655,
+      "null_mean": 0.34661164661164656,
+      "null_median": 0.3462703962703963,
+      "null_min": 0.33344988344988347,
+      "observed": 0.36724941724941723,
+      "observed_minus_null": 0.02063777063777067
+    },
+    "pallets/click": {
+      "mc_p_right": 0.001,
+      "n_ge": 0,
+      "null_95": [
+        0.340485312899106,
+        0.3635057471264368
+      ],
+      "null_max": 0.3724137931034483,
+      "null_mean": 0.35171493332412873,
+      "null_median": 0.3513409961685824,
+      "null_min": 0.33729246487867176,
+      "observed": 0.3743295019157088,
+      "observed_minus_null": 0.022614568591580064
+    },
+    "pydantic/pydantic": {
+      "mc_p_right": 0.001,
+      "n_ge": 0,
+      "null_95": [
+        0.33811188811188814,
+        0.3591200466200466
+      ],
+      "null_max": 0.36724941724941723,
+      "null_mean": 0.3483598983598984,
+      "null_median": 0.348018648018648,
+      "null_min": 0.3351981351981352,
+      "observed": 0.368997668997669,
+      "observed_minus_null": 0.020637770637770614
+    },
+    "pypa/pip": {
+      "mc_p_right": 0.001,
+      "n_ge": 0,
+      "null_95": [
+        0.3375886524822695,
+        0.3588947990543735
+      ],
+      "null_max": 0.3671394799054373,
+      "null_mean": 0.3479820245777692,
+      "null_median": 0.34763593380614655,
+      "null_min": 0.33463356973995273,
+      "observed": 0.36891252955082743,
+      "observed_minus_null": 0.020930504973058206
+    },
+    "pytest-dev/pytest": {
+      "mc_p_right": 0.001,
+      "n_ge": 0,
+      "null_95": [
+        0.33997627520759194,
+        0.36073546856465005
+      ],
+      "null_max": 0.37022538552787665,
+      "null_mean": 0.34963361938450904,
+      "null_median": 0.3494661921708185,
+      "null_min": 0.33701067615658364,
+      "observed": 0.3720047449584816,
+      "observed_minus_null": 0.022371125573972583
+    },
+    "python/mypy": {
+      "mc_p_right": 0.001,
+      "n_ge": 0,
+      "null_95": [
+        0.3346153846153846,
+        0.3556235431235431
+      ],
+      "null_max": 0.36375291375291374,
+      "null_mean": 0.34486339486339485,
+      "null_median": 0.3445221445221445,
+      "null_min": 0.3317016317016317,
+      "observed": 0.3655011655011655,
+      "observed_minus_null": 0.02063777063777067
+    },
+    "scrapy/scrapy": {
+      "mc_p_right": 0.002,
+      "n_ge": 1,
+      "null_95": [
+        0.34049295774647886,
+        0.3616197183098592
+      ],
+      "null_max": 0.36983568075117373,
+      "null_mean": 0.3506580524186158,
+      "null_median": 0.3504694835680751,
+      "null_min": 0.33755868544600937,
+      "observed": 0.36983568075117373,
+      "observed_minus_null": 0.019177628332557928
+    },
+    "spring-projects/spring-boot": {
+      "mc_p_right": 0.001,
+      "n_ge": 0,
+      "null_95": [
+        0.33286052009456263,
+        0.35416666666666663
+      ],
+      "null_max": 0.3624113475177305,
+      "null_mean": 0.3432538921900624,
+      "null_median": 0.34290780141843974,
+      "null_min": 0.32990543735224587,
+      "observed": 0.36418439716312057,
+      "observed_minus_null": 0.02093050497305815
+    },
+    "tokio-rs/tokio": {
+      "mc_p_right": 0.002,
+      "n_ge": 1,
+      "null_95": [
+        0.32758169934640524,
+        0.34980392156862744
+      ],
+      "null_max": 0.35764705882352943,
+      "null_mean": 0.3380326731960719,
+      "null_median": 0.3380392156862745,
+      "null_min": 0.3243137254901961,
+      "observed": 0.3569934640522876,
+      "observed_minus_null": 0.018960790856215715
+    },
+    "tox-dev/tox": {
+      "mc_p_right": 0.001,
+      "n_ge": 0,
+      "null_95": [
+        0.3357894736842105,
+        0.35687134502923973
+      ],
+      "null_max": 0.36502923976608187,
+      "null_mean": 0.34607344186291555,
+      "null_median": 0.3457309941520468,
+      "null_min": 0.33286549707602336,
+      "observed": 0.36678362573099416,
+      "observed_minus_null": 0.020710183868078602
+    },
+    "vitejs/vite": {
+      "mc_p_right": 0.001,
+      "n_ge": 0,
+      "null_95": [
+        0.3359550561797753,
+        0.3571785268414482
+      ],
+      "null_max": 0.36466916354556805,
+      "null_mean": 0.34585571839005047,
+      "null_median": 0.34594257178526844,
+      "null_min": 0.33220973782771535,
+      "observed": 0.368414481897628,
+      "observed_minus_null": 0.022558763507577517
+    },
+    "vuejs/core": {
+      "mc_p_right": 0.001,
+      "n_ge": 0,
+      "null_95": [
+        0.33819691577698696,
+        0.3589561091340451
+      ],
+      "null_max": 0.366073546856465,
+      "null_mean": 0.3480305928704505,
+      "null_median": 0.3476868327402135,
+      "null_min": 0.334638196915777,
+      "observed": 0.36666666666666664,
+      "observed_minus_null": 0.018636073796216124
+    }
+  },
+  "n": 287,
+  "n_draws_changing_at_least_one_top5": 999,
+  "n_queries_changed_at_least_once": 83,
+  "projects": 25,
+  "projects_detail": {
+    "HypothesisWorks/hypothesis": {
+      "mc_p_right": 1.0,
+      "n": 1,
+      "n_ge": 999,
+      "null_95": [
+        0.0,
+        0.0
+      ],
+      "null_max": 0.0,
+      "null_mean": 0.0,
+      "null_median": 0.0,
+      "null_min": 0.0,
+      "observed": 0.0,
+      "observed_minus_null": 0.0
+    },
+    "astral-sh/ruff": {
+      "mc_p_right": 1.0,
+      "n": 6,
+      "n_ge": 999,
+      "null_95": [
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "null_max": 0.3333333333333333,
+      "null_mean": 0.3333333333333333,
+      "null_median": 0.3333333333333333,
+      "null_min": 0.3333333333333333,
+      "observed": 0.3333333333333333,
+      "observed_minus_null": 0.0
+    },
+    "caddyserver/caddy": {
+      "mc_p_right": 1.0,
+      "n": 7,
+      "n_ge": 999,
+      "null_95": [
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "null_max": 0.14285714285714285,
+      "null_mean": 0.14285714285714285,
+      "null_median": 0.14285714285714285,
+      "null_min": 0.14285714285714285,
+      "observed": 0.14285714285714285,
+      "observed_minus_null": 0.0
+    },
+    "clap-rs/clap": {
+      "mc_p_right": 1.0,
+      "n": 5,
+      "n_ge": 999,
+      "null_95": [
+        0.7,
+        0.7
+      ],
+      "null_max": 0.7,
+      "null_mean": 0.7,
+      "null_median": 0.7,
+      "null_min": 0.7,
+      "observed": 0.7,
+      "observed_minus_null": 0.0
+    },
+    "eslint/eslint": {
+      "mc_p_right": 1.0,
+      "n": 1,
+      "n_ge": 999,
+      "null_95": [
+        0.0,
+        0.0
+      ],
+      "null_max": 0.0,
+      "null_mean": 0.0,
+      "null_median": 0.0,
+      "null_min": 0.0,
+      "observed": 0.0,
+      "observed_minus_null": 0.0
+    },
+    "etcd-io/etcd": {
+      "mc_p_right": 0.97,
+      "n": 35,
+      "n_ge": 969,
+      "null_95": [
+        0.32,
+        0.37238095238095237
+      ],
+      "null_max": 0.3819047619047619,
+      "null_mean": 0.34527289193955857,
+      "null_median": 0.3438095238095238,
+      "null_min": 0.32,
+      "observed": 0.3295238095238095,
+      "observed_minus_null": -0.01574908241574907
+    },
+    "fastapi/fastapi": {
+      "mc_p_right": 1.0,
+      "n": 3,
+      "n_ge": 999,
+      "null_95": [
+        0.0,
+        0.0
+      ],
+      "null_max": 0.0,
+      "null_mean": 0.0,
+      "null_median": 0.0,
+      "null_min": 0.0,
+      "observed": 0.0,
+      "observed_minus_null": 0.0
+    },
+    "gin-gonic/gin": {
+      "mc_p_right": 0.005,
+      "n": 71,
+      "n_ge": 4,
+      "null_95": [
+        0.3427230046948357,
+        0.3568075117370892
+      ],
+      "null_max": 0.37089201877934275,
+      "null_mean": 0.3449505843872041,
+      "null_median": 0.3427230046948357,
+      "null_min": 0.3427230046948357,
+      "observed": 0.37089201877934275,
+      "observed_minus_null": 0.02594143439213864
+    },
+    "huggingface/diffusers": {
+      "mc_p_right": 1.0,
+      "n": 15,
+      "n_ge": 999,
+      "null_95": [
+        0.2,
+        0.2
+      ],
+      "null_max": 0.2,
+      "null_mean": 0.2,
+      "null_median": 0.2,
+      "null_min": 0.2,
+      "observed": 0.2,
+      "observed_minus_null": 0.0
+    },
+    "huggingface/transformers": {
+      "mc_p_right": 1.0,
+      "n": 28,
+      "n_ge": 999,
+      "null_95": [
+        0.47619047619047616,
+        0.5119047619047619
+      ],
+      "null_max": 0.5476190476190477,
+      "null_mean": 0.48998998998998994,
+      "null_median": 0.47619047619047616,
+      "null_min": 0.47619047619047616,
+      "observed": 0.47619047619047616,
+      "observed_minus_null": -0.013799513799513774
+    },
+    "ipython/ipython": {
+      "mc_p_right": 0.037,
+      "n": 2,
+      "n_ge": 36,
+      "null_95": [
+        0.0,
+        1.0
+      ],
+      "null_max": 1.0,
+      "null_mean": 0.19119119119119118,
+      "null_median": 0.0,
+      "null_min": 0.0,
+      "observed": 1.0,
+      "observed_minus_null": 0.8088088088088088
+    },
+    "microsoft/playwright": {
+      "mc_p_right": 0.031,
+      "n": 4,
+      "n_ge": 30,
+      "null_95": [
+        0.0,
+        0.625
+      ],
+      "null_max": 0.75,
+      "null_mean": 0.20095095095095095,
+      "null_median": 0.125,
+      "null_min": 0.0,
+      "observed": 0.625,
+      "observed_minus_null": 0.42404904904904905
+    },
+    "mockito/mockito": {
+      "mc_p_right": 1.0,
+      "n": 1,
+      "n_ge": 999,
+      "null_95": [
+        0.0,
+        0.0
+      ],
+      "null_max": 0.0,
+      "null_mean": 0.0,
+      "null_median": 0.0,
+      "null_min": 0.0,
+      "observed": 0.0,
+      "observed_minus_null": 0.0
+    },
+    "numpy/numpy": {
+      "mc_p_right": 1.0,
+      "n": 1,
+      "n_ge": 999,
+      "null_95": [
+        0.5,
+        0.5
+      ],
+      "null_max": 0.5,
+      "null_mean": 0.5,
+      "null_median": 0.5,
+      "null_min": 0.5,
+      "observed": 0.5,
+      "observed_minus_null": 0.0
+    },
+    "pallets/click": {
+      "mc_p_right": 1.0,
+      "n": 26,
+      "n_ge": 999,
+      "null_95": [
+        0.30128205128205127,
+        0.30128205128205127
+      ],
+      "null_max": 0.30128205128205127,
+      "null_mean": 0.30128205128205127,
+      "null_median": 0.30128205128205127,
+      "null_min": 0.30128205128205127,
+      "observed": 0.30128205128205127,
+      "observed_minus_null": 0.0
+    },
+    "pydantic/pydantic": {
+      "mc_p_right": 1.0,
+      "n": 1,
+      "n_ge": 999,
+      "null_95": [
+        0.0,
+        0.0
+      ],
+      "null_max": 0.0,
+      "null_mean": 0.0,
+      "null_median": 0.0,
+      "null_min": 0.0,
+      "observed": 0.0,
+      "observed_minus_null": 0.0
+    },
+    "pypa/pip": {
+      "mc_p_right": 1.0,
+      "n": 5,
+      "n_ge": 999,
+      "null_95": [
+        0.3,
+        0.3
+      ],
+      "null_max": 0.3,
+      "null_mean": 0.3,
+      "null_median": 0.3,
+      "null_min": 0.3,
+      "observed": 0.3,
+      "observed_minus_null": 0.0
+    },
+    "pytest-dev/pytest": {
+      "mc_p_right": 1.0,
+      "n": 6,
+      "n_ge": 999,
+      "null_95": [
+        0.16666666666666666,
+        0.4166666666666667
+      ],
+      "null_max": 0.5833333333333334,
+      "null_mean": 0.2306473139806473,
+      "null_median": 0.16666666666666666,
+      "null_min": 0.16666666666666666,
+      "observed": 0.16666666666666666,
+      "observed_minus_null": -0.06398064731398065
+    },
+    "python/mypy": {
+      "mc_p_right": 1.0,
+      "n": 1,
+      "n_ge": 999,
+      "null_95": [
+        1.0,
+        1.0
+      ],
+      "null_max": 1.0,
+      "null_mean": 1.0,
+      "null_median": 1.0,
+      "null_min": 1.0,
+      "observed": 1.0,
+      "observed_minus_null": 0.0
+    },
+    "scrapy/scrapy": {
+      "mc_p_right": 0.089,
+      "n": 3,
+      "n_ge": 88,
+      "null_95": [
+        0.0,
+        0.16666666666666666
+      ],
+      "null_max": 0.16666666666666666,
+      "null_mean": 0.014681348014681347,
+      "null_median": 0.0,
+      "null_min": 0.0,
+      "observed": 0.16666666666666666,
+      "observed_minus_null": 0.1519853186519853
+    },
+    "spring-projects/spring-boot": {
+      "mc_p_right": 1.0,
+      "n": 5,
+      "n_ge": 999,
+      "null_95": [
+        0.5666666666666667,
+        0.5666666666666667
+      ],
+      "null_max": 0.5666666666666667,
+      "null_mean": 0.5666666666666667,
+      "null_median": 0.5666666666666667,
+      "null_min": 0.5666666666666667,
+      "observed": 0.5666666666666667,
+      "observed_minus_null": 0.0
+    },
+    "tokio-rs/tokio": {
+      "mc_p_right": 0.058,
+      "n": 32,
+      "n_ge": 57,
+      "null_95": [
+        0.4010416666666667,
+        0.4583333333333333
+      ],
+      "null_max": 0.46875,
+      "null_mean": 0.4197687270603937,
+      "null_median": 0.4114583333333333,
+      "null_min": 0.4010416666666667,
+      "observed": 0.453125,
+      "observed_minus_null": 0.0333562729396063
+    },
+    "tox-dev/tox": {
+      "mc_p_right": 1.0,
+      "n": 2,
+      "n_ge": 999,
+      "null_95": [
+        0.5,
+        0.5
+      ],
+      "null_max": 0.5,
+      "null_mean": 0.5,
+      "null_median": 0.5,
+      "null_min": 0.5,
+      "observed": 0.5,
+      "observed_minus_null": 0.0
+    },
+    "vitejs/vite": {
+      "mc_p_right": 0.77,
+      "n": 20,
+      "n_ge": 769,
+      "null_95": [
+        0.3416666666666667,
+        0.4083333333333333
+      ],
+      "null_max": 0.4083333333333333,
+      "null_mean": 0.3643727060393727,
+      "null_median": 0.35833333333333334,
+      "null_min": 0.3416666666666667,
+      "observed": 0.35833333333333334,
+      "observed_minus_null": -0.006039372706039381
+    },
+    "vuejs/core": {
+      "mc_p_right": 0.335,
+      "n": 6,
+      "n_ge": 334,
+      "null_95": [
+        0.25,
+        0.4166666666666667
+      ],
+      "null_max": 0.4166666666666667,
+      "null_mean": 0.3057223890557224,
+      "null_median": 0.25,
+      "null_min": 0.25,
+      "observed": 0.4166666666666667,
+      "observed_minus_null": 0.11094427761094428
+    }
+  },
+  "query_weighted": {
+    "mc_p_right": 0.001,
+    "n_ge": 0,
+    "null_95": [
+      0.33693379790940764,
+      0.35786875725900114
+    ],
+    "null_max": 0.3659698025551684,
+    "null_mean": 0.34714610080463737,
+    "null_median": 0.3468060394889663,
+    "null_min": 0.3340301974448316,
+    "observed": 0.36771196283391405,
+    "observed_minus_null": 0.020565862029276682
+  }
+}
