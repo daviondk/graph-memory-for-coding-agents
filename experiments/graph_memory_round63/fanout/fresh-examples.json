@@ -1,0 +1,103 @@
+{
+  "gain": {
+    "anchor": "tinycss2/nth.py",
+    "changes": {
+      "tests/test_tinycss2.py": {
+        "count_score": 2,
+        "direction": "added",
+        "gold": true,
+        "historical_event_sizes": [
+          15,
+          5
+        ],
+        "size_score": "9/28"
+      },
+      "tinycss2/__init__.py": {
+        "count_score": 2,
+        "direction": "removed",
+        "gold": false,
+        "historical_event_sizes": [
+          13,
+          15
+        ],
+        "size_score": "13/84"
+      }
+    },
+    "commit": "b5d95b774e93a2737fdfcd0ffbcf062b7cf6e2cd",
+    "recall_delta": "1",
+    "repo": "Kozea/tinycss2",
+    "step": 207,
+    "targets": [
+      "tests/test_tinycss2.py"
+    ]
+  },
+  "loss": {
+    "anchor": "dirty_equals/_base.py",
+    "changes": {
+      "dirty_equals/__init__.py": {
+        "count_score": 2,
+        "direction": "removed",
+        "gold": false,
+        "historical_event_sizes": [
+          5,
+          7
+        ],
+        "size_score": "5/12"
+      },
+      "dirty_equals/_sequence.py": {
+        "count_score": 2,
+        "direction": "removed",
+        "gold": false,
+        "historical_event_sizes": [
+          5,
+          9
+        ],
+        "size_score": "3/8"
+      },
+      "tests/mypy_checks.py": {
+        "count_score": 1,
+        "direction": "added",
+        "gold": false,
+        "historical_event_sizes": [
+          3
+        ],
+        "size_score": "1/2"
+      },
+      "tests/test_base.py": {
+        "count_score": 2,
+        "direction": "removed",
+        "gold": true,
+        "historical_event_sizes": [
+          5,
+          7
+        ],
+        "size_score": "5/12"
+      },
+      "tests/test_dict.py": {
+        "count_score": 1,
+        "direction": "added",
+        "gold": false,
+        "historical_event_sizes": [
+          3
+        ],
+        "size_score": "1/2"
+      },
+      "tests/test_other.py": {
+        "count_score": 1,
+        "direction": "added",
+        "gold": false,
+        "historical_event_sizes": [
+          3
+        ],
+        "size_score": "1/2"
+      }
+    },
+    "commit": "2ce5fabe62eb82cfe70865f9c033642f335c64a6",
+    "recall_delta": "-1",
+    "repo": "samuelcolvin/dirty-equals",
+    "step": 119,
+    "targets": [
+      "tests/test_base.py"
+    ]
+  }
+}

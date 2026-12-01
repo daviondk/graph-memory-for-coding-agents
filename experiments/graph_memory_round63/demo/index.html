@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight changes of graph memory</title>
+<style>
+:root{color-scheme:light;--text:#172823;--muted:#51655c;--paper:#f6f7f2;--line:#cbd6c8;--brand:#145e4c;--alt:#87461d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--text);font:16px/1.45 Inter,"Segoe UI",sans-serif}main{max-width:1180px;padding:24px clamp(14px,4vw,54px) 40px;margin:auto}h1{font-size:clamp(2rem,4vw,3.8rem);line-height:1.04;letter-spacing:-.05em;margin:.4em 0 .22em;max-width:19em}h2{font-size:1.32rem;margin:0 0 .5rem;line-height:1.25}h3{font-size:1rem;margin:0}.lede{max-width:65ch;color:var(--muted);margin:0 0 1.65rem}a{color:var(--brand)}code,.mono{font: .85rem/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}label{display:block;font-weight:650;margin-bottom:.3rem}.controls{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:18px;border-block:1px solid var(--line);padding:16px 0}.controls select{width:100%;font:inherit;background:white;color:var(--text);border:1px solid #7d9185;border-radius:4px;padding:.42rem}.controls input{width:100%;accent-color:var(--brand)}#status{min-height:1.4em;font-size:.95rem;color:var(--brand)}#anchor{background:#e8ede4;border-radius:4px;padding:3px 6px}.location{margin:14px 0 10px}.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}.card{background:white;border:1px solid var(--line);border-radius:8px;padding:clamp(12px,2vw,22px);min-width:0}.muted{color:var(--muted);font-size:.9rem}.card>p{margin:.5rem 0 1rem}.panel{margin-top:14px}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{text-align:left;vertical-align:top;padding:6px;border-bottom:1px solid #e6e9e2}th{font-weight:600;color:var(--muted)}td.path{overflow-wrap:anywhere}.bits{color:var(--brand);white-space:nowrap}th:first-child,td:first-child{padding-left:0}details{margin-top:10px}summary{cursor:pointer;color:var(--brand)}.observed{color:var(--brand)}.modeled{color:var(--alt)}.event{display:grid;grid-template-columns:2.8em minmax(0,1fr);gap:4px;padding:6px 0;border-top:1px solid #e6e9e2}.event details{margin:0}.event li{overflow-wrap:anywhere}#payload{word-break:break-all}output{font-variant-numeric:tabular-nums}footer{margin-top:1rem;color:var(--muted);font-size:.88rem}@media(max-width:780px){.grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.controls{gap:10px}main{padding-top:10px}td,th{padding:5px}}
+</style>
+</head>
+<body><main>
+<h1>Eight changes of graph memory</h1>
+<p class="lede">Choose a file in a real Git history. Advance its local clock with single-file edits and see which co-changes still influence its next-file ranking.</p>
+<div class="controls">
+<div><label for="case">Observed project</label><select id="case"></select></div>
+<div><label for="advance">Simulated single-file edits · <output id="value" for="advance">0</output></label><input id="advance" type="range" min="0" max="8" value="0"></div>
+<div><label for="method">Ranking score</label><select id="method"><option value="count">Co-change count</option><option value="half">Exponential · half-life 1 change</option></select></div>
+</div>
+<p class="location">Anchor <code id="anchor"></code> · Observed prefix ends before <a id="commit" target="_blank" rel="noopener"></a></p>
+<p id="status" role="status" aria-live="polite"></p>
+<div class="grid">
+<section class="card"><h2>Files ranked for this anchor</h2><p id="scoreDetail" class="muted"></p>
+<div class="tablewrap"><table><thead><tr><th>Rank</th><th>Path</th><th>Score</th><th>Last 8</th></tr></thead><tbody id="rankings"></tbody></table></div>
+<details id="naiveDetails"><summary id="naiveLabel">If simulated edits are ignored</summary><p class="muted">This alternative freezes the observed co-change evidence. Both rankings use the updated recent-file prior to break ties.</p>
+<div class="tablewrap"><table><thead><tr><th>Rank</th><th>Path</th><th>Score</th></tr></thead><tbody id="naive"></tbody></table></div></details>
+</section>
+<section class="card"><h2>Bytes returned by SQLite</h2><p class="muted">Identical request and ranking. At the source boundary the event query also returns an integer weight per row. Both implementations can return one packed positive map.</p>
+<div class="tablewrap"><table><thead><tr><th>Interface</th><th>Event join</th><th>Edge masks</th></tr></thead><tbody id="costs"></tbody></table></div>
+<p id="ref" class="muted"></p>
+<details><summary>Inspect the packed positive map</summary><p class="muted">Each positive neighbor contributes a gap-coded file ID and an 8-bit mask.</p><code id="payload"></code></details>
+</section>
+</div>
+<section class="card panel"><h2>Eight most recent changes to the anchor</h2><p class="muted">Age 0 is newest. Expand a row to inspect the Python paths changed in that event.</p><div id="history"></div></section>
+<footer>These three examples illustrate the mechanism. Source bytes measure application-visible SQLite BLOB payloads. Storage, write traffic and query latency require separate measurements.</footer>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+let current, ticket = 0;
+function element(type, value, cls) {
+  const node = document.createElement(type);
+  if (value !== undefined) node.textContent = value;
+  if (cls) node.className = cls;
+  return node;
+}
+function row(values) {
+  const tr = element("tr");
+  for (const [value, cls] of values) tr.append(element("td", value, cls));
+  return tr;
+}
+function render(data) {
+  const method = el("method").value, scores = data.ranks[method];
+  el("value").textContent = data.advance;
+  el("anchor").textContent = data.anchor;
+  el("commit").textContent = data.repo + "@" + data.query_sha.slice(0,8);
+  el("commit").href = "https://github.com/" + data.repo + "/commit/" + data.query_sha;
+  el("status").className = data.advance ? "modeled" : "observed";
+  el("status").textContent = (data.advance ? "Modeled intervention · " + data.advance + " added" : "Observed state · no edits added") + " · Both SQLite representations agree on every displayed ID and score.";
+  el("scoreDetail").textContent = method === "count" ? "Score counts joint changes. Each bit marks one joint event, newest on the left. Ties use file frequency in the last 32 commits, then file ID." : "Exact scores are shown in units of 1/128. Bits carry weights 128, 64, 32, 16, 8, 4, 2 and 1 from newest to oldest; divide the score by 128 for the normalized sum.";
+  el("rankings").replaceChildren(...scores.ranks.map((v,i) => row([[i+1],[v.path,"path mono"],[v.score],[v.mask.toString(2).padStart(8,"0"),"mono bits"]])));
+  el("naive").replaceChildren(...scores.naive.map((v,i) => row([[i+1],[v.path,"path mono"],[v.score]])));
+  el("naiveLabel").textContent = "If simulated edits are ignored · " + scores.divergent + " of " + scores.ranks.length + " rank/score pairs differ";
+  const s = data.source, p = data.positive;
+  el("costs").replaceChildren(row([["Source · BLOB bytes"],[s.join_blob + " B"],[s.mask_blob + " B"]]),row([["Source · rows"],[s.join_rows],[s.mask_rows]]),row([["Source · integer fields"],[s.join_integers],[0]]),row([["Positive map · BLOB bytes"],[p.join_blob + " B"],[p.mask_blob + " B"]]));
+  el("ref").textContent = "Event join decoded " + s.ref_input + " posting BLOB bytes inside SQL. The edge-mask query reads a precomputed map.";
+  el("payload").textContent = p.bytes_hex || "(empty)";
+  el("history").replaceChildren(...data.incident.map(v => {
+    const div = element("div",undefined,"event"), observed = v.sha !== "modeled";
+    div.append(element("span",v.age,"mono"));
+    const menu = element("details");
+    const count = v.paths.length, suffix = count === 1 ? "single file" : count + " files";
+    menu.append(element("summary", (observed ? "Observed · " + v.sha.slice(0,8) : "Simulated · single-file edit") + " · " + suffix, observed ? "observed" : "modeled"));
+    const entries = element("ul"); for (const path of v.paths) entries.append(element("li",path,"mono"));
+    menu.append(entries); div.append(menu); return div;
+  }));
+}
+async function request() {
+  const id = ++ticket, params = new URLSearchParams({case:el("case").value,advance:el("advance").value});
+  el("value").textContent = el("advance").value;
+  try {
+    const res = await fetch("/api/state?" + params);
+    if (!res.ok) throw Error("The requested state could not be loaded.");
+    const data = await res.json();
+    if (id === ticket) { current = data; render(data); }
+  } catch (error) {if (id === ticket) el("status").textContent = error.message;}
+}
+async function start() {
+  const res = await fetch("/api/cases");
+  if (!res.ok) throw Error("The bundled examples could not be loaded.");
+  for (const c of await res.json()) el("case").add(new Option(c.project,c.id));
+  el("case").value = "w3lib";
+  el("case").onchange = () => { el("advance").value = 0; request(); };
+  el("advance").oninput = request;
+  el("method").onchange = () => { if (current) render(current); };
+  await request();
+}
+start().catch(e => {el("status").textContent=e.message;});
+</script></body></html>
