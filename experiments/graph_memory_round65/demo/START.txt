@@ -1,0 +1,19 @@
+FIRST-READ MEMORY | BugsJS
+Requires Python 3.10+ and a browser. Everything else is included.
+
+1. Extract the entire ZIP into one directory.
+2. Open a terminal there and run:
+
+   python -B serve.py
+
+3. Open http://127.0.0.1:8766/ in a browser. To select a different local port,
+   run python -B serve.py --port 8767. Ctrl+C stops the server.
+
+Choose "Target outside top 20", enable "Reveal target files", and look for
+lib/query.js at rank 5. Uncheck the identically named import in the left panel.
+The file drops to position 812. Restore all to recover rank 5. The native
+BM25 ranking placed it at 810. The direct-import policy places it at 3.
+
+Each change is computed locally from the SQLite relations for the selected
+issue. The database is read-only. Source file contents and issue descriptions
+are not needed at runtime.
