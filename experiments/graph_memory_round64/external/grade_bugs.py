@@ -48,14 +48,14 @@ def compare(ids,qrows,ranks,grades,scope,condition,a,b,with_intervals):
     return stats
 
 
-def evaluate():
+def evaluate(prefix=""):
     registry=read("inventory.json.gz")["selected"]
-    source=read("source.json.gz")["rows"]
-    fixed=read("labels.json.gz")
-    ranks=read("ranks.json.gz"); actors=read("actor-inputs.json.gz")
-    seal=read("seal.json")
+    source=read(prefix+"source.json.gz")["rows"]
+    fixed=read(prefix+"labels.json.gz")
+    ranks=read(prefix+"ranks.json.gz"); actors=read(prefix+"actor-inputs.json.gz")
+    seal=read(prefix+"seal.json")
     for field,name in (("source","source.json.gz"),("ranks","ranks.json.gz"),("projection","actor-inputs.json.gz")):
-        assert digest((HERE/name).read_bytes())==seal[field]
+        assert digest((HERE/(prefix+name)).read_bytes())==seal[field]
     ids=sorted(fixed["rows"])
     per={};qrows={}
     for q in ids:
@@ -98,9 +98,11 @@ def evaluate():
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--verify",action="store_true")
+    cli.add_argument("--article",action="store_true")
     args=cli.parse_args()
-    summary,per=evaluate()
-    write("results.json.gz",summary,args.verify); write("graded.json.gz",per,args.verify)
+    prefix="article-" if args.article else ""
+    summary,per=evaluate(prefix)
+    write(prefix+"results.json.gz",summary,args.verify); write(prefix+"graded.json.gz",per,args.verify)
     for k in ("all_gold/explicit/all","all_gold/with_inferred/all"):
         row=summary["groups"][k]
         print(k,row["n"],{m:round(v["Recall@5"]*100,2) for m,v in row["metrics"].items()},row["contrasts"]["path_history-path"])

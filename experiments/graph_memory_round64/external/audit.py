@@ -102,10 +102,12 @@ def perm(q,paths,anchors,events):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify",action="store_true")
+    parser.add_argument("--article",action="store_true")
     args=parser.parse_args()
-    selected=read("inventory.json.gz")["selected"]; source=read("source.json.gz")["rows"]
-    projected=read("actor-inputs.json.gz"); ranks=read("ranks.json.gz")
-    labels=read("labels.json.gz")["rows"]; grades=read("graded.json.gz")
+    prefix="article-" if args.article else ""
+    selected=read("inventory.json.gz")["selected"]; source=read(prefix+"source.json.gz")["rows"]
+    projected=read(prefix+"actor-inputs.json.gz"); ranks=read(prefix+"ranks.json.gz")
+    labels=read(prefix+"labels.json.gz")["rows"]; grades=read(prefix+"graded.json.gz")
     counts=Counter()
     for q,r in source.items():
         paths,scored=candidates(r["tree"],selected[q]["terms"])
@@ -131,7 +133,7 @@ def main():
                     first=next((i+1 for i,p in enumerate(ranked) if p in rawgold),None)
                     assert gold["MRR@20"]==(1/first if first else 0)
                     counts["metric_cells"]+=6
-    write("audit.json",dict(counts),args.verify)
+    write(prefix+"audit.json",dict(counts),args.verify)
     print(dict(counts))
 
 
