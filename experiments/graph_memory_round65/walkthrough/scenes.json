@@ -1,0 +1,52 @@
+[
+  [
+    "intro",
+    "First-read memory",
+    "This BugsJS replay shows which file an assistant might read after its first inspection. Follow one observed import in the Mongoose repository."
+  ],
+  [
+    "native",
+    "Original ranking · 810",
+    "The recorded target is lib/query.js. Keyword search initially puts it at position 810, far outside the first five files."
+  ],
+  [
+    "direct",
+    "Direct imports · 3",
+    "The first file imports lib/query.js. Including its observed dependencies moves the target to third place."
+  ],
+  [
+    "history",
+    "Imports and history · 5",
+    "Add files that changed together with those dependencies. The target now ranks fifth. On this issue, direct imports alone gave it a higher rank."
+  ],
+  [
+    "withdraw",
+    "Retracting an observation · 812",
+    "Uncheck lib/query.js. Its direct signal and the history attached to that import are withdrawn. The target falls to position 812."
+  ],
+  [
+    "combined",
+    "Two signals · 99 of 179",
+    "A second workload replays 179 observed SWE-agent file transitions. With search results and imports, the next file appears among the top three in 99 cases."
+  ],
+  [
+    "search",
+    "Search only · 94 of 179",
+    "Turn off imports. Keeping search results alongside the baseline produces 94 top-three hits."
+  ],
+  [
+    "baseline",
+    "Baseline · 72 of 179",
+    "Turn off search as well. The baseline uses earlier file visits and path similarity. It finds the next file 72 times."
+  ],
+  [
+    "imports",
+    "Imports only · 78 of 179",
+    "Enable imports alone. The total rises to 78. Both controls use information available before the next file was opened."
+  ],
+  [
+    "observed",
+    "Reveal the observed next file",
+    "Restore both signals and reveal the next file for this transition. The highlighted path comes from the recorded agent trajectory."
+  ]
+]

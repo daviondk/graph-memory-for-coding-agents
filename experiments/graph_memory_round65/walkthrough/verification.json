@@ -1,0 +1,347 @@
+{
+  "file_sha256": "4b9364a745b07e0792cdff4220dbaa42d0be224a6954d73af1408dd16a1a32cb",
+  "captions_sha256": "8e82ef75df39f87b267b9371c776e2a38f99778a40e941822f5fb095de6aacb0",
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 816,
+        "pix_fmt": "yuv420p",
+        "nb_frames": "2592"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "22050",
+        "channels": 1,
+        "nb_frames": "2234"
+      }
+    ],
+    "format": {
+      "duration": "103.680000",
+      "size": "3026159"
+    }
+  },
+  "decoded_full_file": true,
+  "verified_scenes": [
+    {
+      "id": "intro",
+      "rgb_mean_absolute_error": 1.814,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3174.9
+    },
+    {
+      "id": "native",
+      "rgb_mean_absolute_error": 1.758,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3038.8
+    },
+    {
+      "id": "direct",
+      "rgb_mean_absolute_error": 1.764,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 2960.9
+    },
+    {
+      "id": "history",
+      "rgb_mean_absolute_error": 1.777,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 2905.5
+    },
+    {
+      "id": "withdraw",
+      "rgb_mean_absolute_error": 1.715,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 2907.2
+    },
+    {
+      "id": "combined",
+      "rgb_mean_absolute_error": 2.205,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3342.2
+    },
+    {
+      "id": "search",
+      "rgb_mean_absolute_error": 2.221,
+      "decoded_to_speech_pcm_correlation": 0.99997,
+      "decoded_audio_rms_s16": 3093.7
+    },
+    {
+      "id": "baseline",
+      "rgb_mean_absolute_error": 2.218,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3184.4
+    },
+    {
+      "id": "imports",
+      "rgb_mean_absolute_error": 2.207,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3216.9
+    },
+    {
+      "id": "observed",
+      "rgb_mean_absolute_error": 2.382,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3047.9
+    }
+  ],
+  "ui": {
+    "states": {
+      "native": {
+        "rank": 810,
+        "native": 810,
+        "path": "lib/query.js",
+        "first": "test/model.findAndUpdateOne.test.js",
+        "seen_bytes": 4096,
+        "imports": [
+          [
+            "test/common.js",
+            true
+          ],
+          [
+            "lib/utils.js",
+            true
+          ],
+          [
+            "lib/query.js",
+            true
+          ]
+        ],
+        "in_first_five": 0,
+        "policy": "native",
+        "revoked": 0
+      },
+      "direct": {
+        "rank": 3,
+        "native": 810,
+        "path": "lib/query.js",
+        "first": "test/model.findAndUpdateOne.test.js",
+        "seen_bytes": 4096,
+        "imports": [
+          [
+            "test/common.js",
+            true
+          ],
+          [
+            "lib/utils.js",
+            true
+          ],
+          [
+            "lib/query.js",
+            true
+          ]
+        ],
+        "in_first_five": 1,
+        "policy": "direct",
+        "revoked": 0
+      },
+      "history": {
+        "rank": 5,
+        "native": 810,
+        "path": "lib/query.js",
+        "first": "test/model.findAndUpdateOne.test.js",
+        "seen_bytes": 4096,
+        "imports": [
+          [
+            "test/common.js",
+            true
+          ],
+          [
+            "lib/utils.js",
+            true
+          ],
+          [
+            "lib/query.js",
+            true
+          ]
+        ],
+        "in_first_five": 1,
+        "policy": "direct_history",
+        "revoked": 0
+      },
+      "withdraw": {
+        "rank": 812,
+        "native": 810,
+        "path": "lib/query.js",
+        "first": "test/model.findAndUpdateOne.test.js",
+        "seen_bytes": 4096,
+        "imports": [
+          [
+            "test/common.js",
+            true
+          ],
+          [
+            "lib/utils.js",
+            true
+          ],
+          [
+            "lib/query.js",
+            false
+          ]
+        ],
+        "in_first_five": 0,
+        "policy": "direct_history",
+        "revoked": 1
+      },
+      "combined": {
+        "search": true,
+        "imports": true,
+        "top_three": 99,
+        "n": 179,
+        "selected": "django__django-14434/20240620_sweagent_claude3.5sonnet/6",
+        "next_source": "django/db/backends/ddl_references.py",
+        "next_rank": 2
+      },
+      "search": {
+        "search": true,
+        "imports": false,
+        "top_three": 94,
+        "n": 179,
+        "selected": "django__django-14434/20240620_sweagent_claude3.5sonnet/6",
+        "next_source": "django/db/backends/ddl_references.py",
+        "next_rank": 14
+      },
+      "baseline": {
+        "search": false,
+        "imports": false,
+        "top_three": 72,
+        "n": 179,
+        "selected": "django__django-14434/20240620_sweagent_claude3.5sonnet/6",
+        "next_source": "django/db/backends/ddl_references.py",
+        "next_rank": 14
+      },
+      "imports": {
+        "search": false,
+        "imports": true,
+        "top_three": 78,
+        "n": 179,
+        "selected": "django__django-14434/20240620_sweagent_claude3.5sonnet/6",
+        "next_source": "django/db/backends/ddl_references.py",
+        "next_rank": 2
+      },
+      "observed": {
+        "search": true,
+        "imports": true,
+        "top_three": 99,
+        "n": 179,
+        "selected": "django__django-14434/20240620_sweagent_claude3.5sonnet/6",
+        "next_source": "django/db/backends/ddl_references.py",
+        "next_rank": 2
+      }
+    },
+    "browser": "158.0.4370.45",
+    "archive_sha256": "2a74636059a451239e4cd0a0687ca703fb477217eff79938d014535736c9e0cc",
+    "request_paths": [
+      "/",
+      "/api/issues",
+      "/api/replay",
+      "/navigation"
+    ],
+    "external_requests": 0,
+    "page_errors": []
+  },
+  "inputs": {
+    "graph_memory_round65/walkthrough/record_demo.py": "2888472ee2f3542fc281c9514bcf7b17f2d8432fcbafb8f6baeb604f2e913d5a",
+    "graph_memory_round65/walkthrough/scenes.json": "71cc8e0c88678df6bf7d8b6d3376fb00c45351f184b1c5dce707e517fe2ff7a2",
+    "graph_memory_round55/demo_video/record.py": "256eab83eb03db1a0488f8dd498b0e19a83cd7b58ef3447781b76c1a17971db7",
+    "graph_memory_round55/demo_video/capture.py": "5272571c3f57cb832cd3bf5280a93a66af74a46c1868a15b8782bc314b22419e",
+    "graph_memory_round55/demo_video/speak.ps1": "f910ffff395359605b1f122951d2372d430111396f024f42a488c974fb0f1349"
+  },
+  "voice": "Microsoft Zira Desktop",
+  "timeline": [
+    {
+      "id": "intro",
+      "chapter": "First-read memory",
+      "text": "This BugsJS replay shows which file an assistant might read after its first inspection. Follow one observed import in the Mongoose repository.",
+      "start_frame": 0,
+      "frames": 253,
+      "steady_frames": 253,
+      "render_sha256": "6443a2cd6041357f6c026825bc588b305a1041fb5027645f57ea09ab04fede4a"
+    },
+    {
+      "id": "native",
+      "chapter": "Original ranking · 810",
+      "text": "The recorded target is lib/query.js. Keyword search initially puts it at position 810, far outside the first five files.",
+      "start_frame": 253,
+      "frames": 275,
+      "steady_frames": 275,
+      "render_sha256": "26acc279a0f604f110ed247eef7a6cb40615e1fdd8357d52c74cff248f89efe9"
+    },
+    {
+      "id": "direct",
+      "chapter": "Direct imports · 3",
+      "text": "The first file imports lib/query.js. Including its observed dependencies moves the target to third place.",
+      "start_frame": 528,
+      "frames": 226,
+      "steady_frames": 226,
+      "render_sha256": "4348f8149d0a38503ccc93af5e9b7cbe445a4353bd68f8808d1964b5b3d5e68c"
+    },
+    {
+      "id": "history",
+      "chapter": "Imports and history · 5",
+      "text": "Add files that changed together with those dependencies. The target now ranks fifth. On this issue, direct imports alone gave it a higher rank.",
+      "start_frame": 754,
+      "frames": 279,
+      "steady_frames": 279,
+      "render_sha256": "d468fbf2f66e2acd690386659f390decfc01998833eb5e4406158ce05002869e"
+    },
+    {
+      "id": "withdraw",
+      "chapter": "Retracting an observation · 812",
+      "text": "Uncheck lib/query.js. Its direct signal and the history attached to that import are withdrawn. The target falls to position 812.",
+      "start_frame": 1033,
+      "frames": 291,
+      "steady_frames": 288,
+      "render_sha256": "4c5e6787621730c6ae54fca42bd2e3dd56bf7252e92c19e4b0b6ae4e8482c663"
+    },
+    {
+      "id": "combined",
+      "chapter": "Two signals · 99 of 179",
+      "text": "A second workload replays 179 observed SWE-agent file transitions. With search results and imports, the next file appears among the top three in 99 cases.",
+      "start_frame": 1324,
+      "frames": 328,
+      "steady_frames": 328,
+      "render_sha256": "16f1189ca69937982fd55af7bd7d7ae93f3a4220a098a44fcf8f866b0c819eb9"
+    },
+    {
+      "id": "search",
+      "chapter": "Search only · 94 of 179",
+      "text": "Turn off imports. Keeping search results alongside the baseline produces 94 top-three hits.",
+      "start_frame": 1652,
+      "frames": 201,
+      "steady_frames": 201,
+      "render_sha256": "e6f512039bafb40d51402f0c1921685c1395a001426036f61262bac4f8bbff12"
+    },
+    {
+      "id": "baseline",
+      "chapter": "Baseline · 72 of 179",
+      "text": "Turn off search as well. The baseline uses earlier file visits and path similarity. It finds the next file 72 times.",
+      "start_frame": 1853,
+      "frames": 263,
+      "steady_frames": 263,
+      "render_sha256": "911ea188e4d7a2e27059054519a45907065c68f4b55e4a8b2fadc0864508edc9"
+    },
+    {
+      "id": "imports",
+      "chapter": "Imports only · 78 of 179",
+      "text": "Enable imports alone. The total rises to 78. Both controls use information available before the next file was opened.",
+      "start_frame": 2116,
+      "frames": 254,
+      "steady_frames": 254,
+      "render_sha256": "1c7c91e1e1d1a1cc279d0f8eca2d454ac3d79f0a9854142d2c4a07466b6f3f7a"
+    },
+    {
+      "id": "observed",
+      "chapter": "Reveal the observed next file",
+      "text": "Restore both signals and reveal the next file for this transition. The highlighted path comes from the recorded agent trajectory.",
+      "start_frame": 2370,
+      "frames": 222,
+      "steady_frames": 219,
+      "render_sha256": "709cdd8b76f2e340c6e5ca8057318e7d1d6d7a84202b39f6dae1e85526c7020a"
+    }
+  ]
+}

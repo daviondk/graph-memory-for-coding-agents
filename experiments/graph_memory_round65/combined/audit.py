@@ -2,6 +2,7 @@
 import argparse
 import gzip
 import json
+from itertools import permutations
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
@@ -67,11 +68,31 @@ def audit(tag):
                 missed_individual_union=union_miss,unique_to_combination=joint_only)
 
 
+def check_budget():
+    checks = 0
+    base = list(range(5))
+    for k in range(1, len(base)+1):
+        mobile = base[k:]
+        lists = [tuple()] + [(p,) for p in mobile] + list(permutations(mobile, 2))
+        def insert(picks):
+            return base[:k] + list(picks) + [p for p in mobile if p not in picks]
+        for search in lists:
+            for imports in lists:
+                two = list(dict.fromkeys(search + imports))[:2]
+                combined = insert(two)
+                first, second = insert(search), insert(imports)
+                for depth in range(1, len(base)+1):
+                    assert set(combined[:depth]) <= set(first[:depth]) | set(second[:depth])
+                    checks += 1
+    return checks
+
+
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--verify",action="store_true")
     args=cli.parse_args()
     res={t:audit(t) for t in ("development","external")}
+    res["small_budget_union_checks"]=check_budget()
     file=HERE/"audit.json"
     if args.verify:
         assert load(file)==res

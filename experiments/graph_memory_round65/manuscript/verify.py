@@ -100,6 +100,11 @@ def audit():
         assert all(str(x) in src for x in counts[:4]) and str(panel["n"]) in src
         channels[cohort]=[panel["n"],*counts]
         if cohort=="external":
+            signs=read(ROUND/"combined"/"inference.json")["external"]["search"]
+            assert (signs["positive"],signs["zero"],signs["negative"])==(4,7,0)
+            assert f'p={signs["p_two_sided"]:.3f}' in src and "Four repositories gained and seven tied" in src
+            coverage=read(ROUND/"combined"/"audit.json")["external"]
+            assert coverage["missed_individual_union"]==coverage["unique_to_combination"]==0
             paired=rank["repo"]["search"]
             assert paired["wins"]==5 and paired["losses"]==0 and counts[-1]==95
             for z in [paired["delta"],*paired["ci"],*rank["repo"]["placebo"]["ci"]]:

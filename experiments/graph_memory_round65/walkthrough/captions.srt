@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:10,120
+This BugsJS replay shows which file an assistant might read after its first inspection. Follow one observed import in the Mongoose repository.
+
+2
+00:00:10,120 --> 00:00:21,120
+The recorded target is lib/query.js. Keyword search initially puts it at position 810, far outside the first five files.
+
+3
+00:00:21,120 --> 00:00:30,160
+The first file imports lib/query.js. Including its observed dependencies moves the target to third place.
+
+4
+00:00:30,160 --> 00:00:41,320
+Add files that changed together with those dependencies. The target now ranks fifth. On this issue, direct imports alone gave it a higher rank.
+
+5
+00:00:41,320 --> 00:00:52,960
+Uncheck lib/query.js. Its direct signal and the history attached to that import are withdrawn. The target falls to position 812.
+
+6
+00:00:52,960 --> 00:01:06,080
+A second workload replays 179 observed SWE-agent file transitions. With search results and imports, the next file appears among the top three in 99 cases.
+
+7
+00:01:06,080 --> 00:01:14,120
+Turn off imports. Keeping search results alongside the baseline produces 94 top-three hits.
+
+8
+00:01:14,120 --> 00:01:24,640
+Turn off search as well. The baseline uses earlier file visits and path similarity. It finds the next file 72 times.
+
+9
+00:01:24,640 --> 00:01:34,800
+Enable imports alone. The total rises to 78. Both controls use information available before the next file was opened.
+
+10
+00:01:34,800 --> 00:01:43,680
+Restore both signals and reveal the next file for this transition. The highlighted path comes from the recorded agent trajectory.
