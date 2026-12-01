@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence behind a file ranking</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1b2926;font:16px/1.5 "Segoe UI",Arial,sans-serif;background:#f5f7f5}main{max-width:980px;margin:auto;padding:2rem 1.25rem 4rem}h1{font-size:clamp(1.7rem,5vw,2.7rem);font-weight:620;line-height:1.15;margin:0 0 .4rem}h2{font-size:1.18rem;margin:1.6rem 0 .4rem}p{margin:.5rem 0 .85rem}section{border-top:1px solid #b7c8c0;margin-top:1.5rem;padding-top:1rem}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1rem}label{display:block;font-weight:600}select{font:inherit;width:100%;margin-top:.25rem;padding:.45rem;background:white;color:inherit;border:1px solid #8caaa0;border-radius:4px}a{color:#12624f}button{font:inherit;color:#134e41;background:#eef5f1;border:1px solid #789c8e;border-radius:4px;padding:.3rem .6rem}button:focus,select:focus,input:focus{outline:2px solid #156551}code{overflow-wrap:anywhere;font-size:.92em}table{width:100%;border-collapse:collapse;font-size:.96rem}th,td{text-align:left;padding:.3rem .4rem;border-bottom:1px solid #d6dfd9}th{font-size:.87rem;font-weight:600}td:first-child{width:2.5rem;font-variant-numeric:tabular-nums}tr.cut td{border-bottom:2px solid #648a79}tr.relevant{background:#e2f0e5}tr.dim{color:#59645e}details{margin:.45rem 0}summary{cursor:pointer}#evaluation{font-weight:600}#goldControl{display:inline-flex;align-items:center;gap:.45rem}small{color:#465b52}td.file,#anchors,#source,#events{overflow-wrap:anywhere}.controls>label{min-width:0}select{max-width:100%}ul{padding-left:1.2rem}@media(max-width:500px){main{padding:1.1rem .75rem}td,th{padding:.25rem .22rem}table{font-size:.85rem}}
+</style>
+<main>
+<h1>Evidence behind a file ranking</h1>
+<p>Inspect the 20 files returned by Qwen3-Embedding-8B on Agent Retrieval Bench. Retract a past commit to see whether its evidence changes the top five.</p>
+<div class="controls"><label>Benchmark query<select id="query"></select></label><label>Evidence available<select id="state"></select></label></div>
+<p id="source"></p><p id="anchors"></p>
+<section><label id="goldControl"><input type="checkbox" id="gold"> Reveal benchmark relevance</label><p id="evaluation" aria-live="polite"></p>
+<table><thead><tr><th>Rank</th><th>File at the base revision</th><th>Qwen rank</th><th id="truthHead" hidden>Gold</th></tr></thead><tbody id="rank"></tbody></table>
+<small>The line marks the top-five cutoff. The candidate pool is fixed.</small></section>
+<section><h2>Stored observations</h2><p>Each entry lists files from the original twenty that co-changed with an input anchor. An empty intersection can still occupy a slot in memory.</p><div id="events"></div></section>
+</main><script id="data" type="application/json">##CASE_DATA##</script><script>
+"use strict";
+const rows=JSON.parse(document.getElementById("data").textContent);
+const byId=id=>document.getElementById(id);
+const query=byId("query"), state=byId("state"), gold=byId("gold");
+const el=(name,value)=>{const node=document.createElement(name);if(value!==undefined)node.textContent=value;return node};
+const link=(text,url)=>{const a=el("a",text);a.href=url;a.rel="noreferrer";a.target="_blank";return a};
+const option=(text,value)=>new Option(text,value);
+const defaultId="46cbbb206ba9c760f4550ec1";
+for(const [id,x] of Object.entries(rows).sort((a,b)=>a[1].repo.localeCompare(b[1].repo)||a[1].kind.localeCompare(b[1].kind)||a[0].localeCompare(b[0]))){
+ query.add(option(x.repo+" · "+x.kind+" · "+id.slice(0,8),id));
+}
+query.value=defaultId;
+function loadCase(){
+ const x=rows[query.value];
+ state.replaceChildren(option("Path + all stored changes","full"),option("Path only · remove every change","all"),option("Original Qwen ranking","native"));
+ for(const sha of Object.keys(x.after).filter(s=>s!=="all"))state.add(option("Retract "+sha.slice(0,10),sha));
+ byId("source").replaceChildren("Base revision: ",link(x.repo+" @ "+x.base.slice(0,10),"https://github.com/"+x.repo+"/commit/"+x.base));
+ byId("anchors").textContent="Input anchors: "+(x.anchors.join(", ")||"none provided by the benchmark");
+ gold.checked=false;render();
+}
+function render(){
+ const x=rows[query.value], key=state.value;
+ const order=key==="native"?x.native:key==="full"?x.full:x.after[key];
+ byId("truthHead").hidden=!gold.checked;const body=byId("rank");body.replaceChildren();
+ for(const [pos,i] of order.entries()){
+  const tr=el("tr");if(pos===4)tr.classList.add("cut");
+  const file=el("td");file.className="file";file.append(el("code",x.paths[i]));
+  tr.append(el("td",String(pos+1)),file,el("td",String(i+1)));
+  if(gold.checked){const ok=x.gold.includes(i);if(ok)tr.classList.add("relevant");tr.append(el("td",ok?"Yes":"—"))}
+  body.append(tr);
+ }
+ const n=order.slice(0,5).filter(i=>x.gold.includes(i)).length;
+ byId("evaluation").textContent=gold.checked?"Top five cover "+n+" of "+x.denominator+" relevant file"+(x.denominator===1?"":"s")+".":"";
+ const target=byId("events");target.replaceChildren();
+ for(const [ix,slots] of x.events.entries()){
+  for(const [rev,size,members] of slots){
+   const d=el("details"), s=el("summary");
+   s.textContent=x.anchors[ix]+" · "+rev.slice(0,10)+" · "+size+" files"+(key==="all"||key===rev?" · retracted":"");
+   const p=el("p");p.append(link("Open historical commit","https://github.com/"+x.repo+"/commit/"+rev));
+   const candidates=el("p","Other candidates: "+(members.map(i=>x.paths[i]).join(", ")||"none in the original twenty"));
+   d.append(s,p,candidates);target.append(d);
+  }
+ }
+ if(!target.children.length)target.append(el("p","No eligible stored observation for this query."));
+}
+query.addEventListener("change",loadCase);state.addEventListener("change",render);gold.addEventListener("change",render);loadCase();
+</script></html>
