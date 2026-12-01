@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:11,240
+A public benchmark query asks for code context for a review comment in Microsoft Playwright. Follow dashboardApp.ts through the same twenty candidates.
+
+2
+00:00:11,240 --> 00:00:19,400
+CodeNib ranks dashboardApp.ts sixteenth. An agent reading only the first five files would miss it.
+
+3
+00:00:19,400 --> 00:00:29,040
+The path-based rule moves the file to ninth. Names and directory structure help, but the file still falls outside the first five.
+
+4
+00:00:29,040 --> 00:00:38,440
+With historical co-change counts, the file rises to third. The evidence comes from commits available at the benchmark revision.
+
+5
+00:00:38,440 --> 00:00:45,880
+Combining paths and history ranks the file first. The benchmark relevance labels are still hidden.
+
+6
+00:00:45,880 --> 00:00:54,800
+Expand the commit to inspect which input file and candidate changed together. This observation contributes to the file's rank.
+
+7
+00:00:54,800 --> 00:01:05,880
+Clear the commit's check box. With the same paths and candidates, the server recomputes the combined ranking. The file moves from first to ninth.
+
+8
+00:01:05,880 --> 00:01:17,760
+The SQLite updates page shows a separate example from w3lib. Each bit records whether two files changed together in one of eight recent edits to the selected file.
+
+9
+00:01:17,760 --> 00:01:28,120
+After eight simulated edits to the selected file alone, all former co-change scores are zero. The packed map contains no positive neighbors.

@@ -38,13 +38,14 @@ def read(path):
 
 def write(name,obj,verify=False):
     path=HERE/name
-    if verify:
-        assert read(path)==obj,name
-        return
     zipped=path.suffix==".gz"
     raw=(json.dumps(obj,sort_keys=True,indent=None if zipped else 2,
                     separators=(",",":") if zipped else None)+"\n").encode()
-    path.write_bytes(gzip.compress(raw,mtime=0) if zipped else raw)
+    if verify:
+        stored=path.read_bytes()
+        assert (gzip.decompress(stored) if zipped else stored)==raw,name
+    else:
+        path.write_bytes(gzip.compress(raw,mtime=0) if zipped else raw)
 
 
 def tokens(text):

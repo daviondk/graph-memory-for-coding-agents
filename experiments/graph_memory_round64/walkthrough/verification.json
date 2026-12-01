@@ -1,0 +1,405 @@
+{
+  "file_sha256": "b1bb7b70b4cde22cfdc73377d5abbcbb0818f5e885bc61ff93cc6e70549c4f93",
+  "captions_sha256": "1b909a3b528c852987569cd97124e00fabb9601e8cffe7429abc8663a3388a51",
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 816,
+        "pix_fmt": "yuv420p",
+        "nb_frames": "2203"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "22050",
+        "channels": 1,
+        "nb_frames": "1899"
+      }
+    ],
+    "format": {
+      "duration": "88.120000",
+      "size": "2471636"
+    }
+  },
+  "decoded_full_file": true,
+  "verified_scenes": [
+    {
+      "id": "intro",
+      "rgb_mean_absolute_error": 2.847,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3115.0
+    },
+    {
+      "id": "native",
+      "rgb_mean_absolute_error": 2.808,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3093.0
+    },
+    {
+      "id": "path",
+      "rgb_mean_absolute_error": 2.829,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3073.1
+    },
+    {
+      "id": "history",
+      "rgb_mean_absolute_error": 2.898,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 2989.5
+    },
+    {
+      "id": "combined",
+      "rgb_mean_absolute_error": 2.904,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3052.4
+    },
+    {
+      "id": "source",
+      "rgb_mean_absolute_error": 2.975,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3149.5
+    },
+    {
+      "id": "withdraw",
+      "rgb_mean_absolute_error": 2.832,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3006.7
+    },
+    {
+      "id": "fresh",
+      "rgb_mean_absolute_error": 2.198,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3178.1
+    },
+    {
+      "id": "expired",
+      "rgb_mean_absolute_error": 2.169,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3169.9
+    }
+  ],
+  "ui": {
+    "browser": "158.0.4370.45",
+    "archive_sha256": "26455d598125557654de847e92e7c170205573d43f74ffc7ee8aa8d8e139a08d",
+    "states": [
+      {
+        "scene": "native",
+        "mode": "native",
+        "case": "405caf34d52dc85b3655ad2f",
+        "target": "packages/playwright-core/src/tools/dashboard/dashboardApp.ts",
+        "original": 16,
+        "rank": 16,
+        "candidate_count": 20,
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "revoked": [],
+        "gold_used": false
+      },
+      {
+        "scene": "path",
+        "mode": "path",
+        "case": "405caf34d52dc85b3655ad2f",
+        "target": "packages/playwright-core/src/tools/dashboard/dashboardApp.ts",
+        "original": 16,
+        "rank": 9,
+        "candidate_count": 20,
+        "order": [
+          0,
+          1,
+          2,
+          6,
+          4,
+          7,
+          19,
+          8,
+          15,
+          18,
+          16,
+          3,
+          5,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          17
+        ],
+        "revoked": [],
+        "gold_used": false
+      },
+      {
+        "scene": "history",
+        "mode": "history",
+        "case": "405caf34d52dc85b3655ad2f",
+        "target": "packages/playwright-core/src/tools/dashboard/dashboardApp.ts",
+        "original": 16,
+        "rank": 3,
+        "candidate_count": 20,
+        "order": [
+          3,
+          1,
+          15,
+          0,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19
+        ],
+        "revoked": [],
+        "gold_used": false
+      },
+      {
+        "scene": "combined",
+        "mode": "path_history",
+        "case": "405caf34d52dc85b3655ad2f",
+        "target": "packages/playwright-core/src/tools/dashboard/dashboardApp.ts",
+        "original": 16,
+        "rank": 1,
+        "candidate_count": 20,
+        "order": [
+          15,
+          1,
+          0,
+          3,
+          2,
+          6,
+          4,
+          7,
+          19,
+          8,
+          18,
+          16,
+          5,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          17
+        ],
+        "revoked": [],
+        "gold_used": false
+      },
+      {
+        "scene": "source",
+        "sha": "d8c56b0253640b9f180ee09093c38892d31661d7",
+        "participating": [
+          "Anchor: packages/playwright-core/src/tools/cli-client/program.ts",
+          "tests/mcp/cli-fixtures.ts",
+          "packages/playwright-core/src/tools/dashboard/dashboardApp.ts"
+        ]
+      },
+      {
+        "scene": "withdraw",
+        "mode": "path_history",
+        "case": "405caf34d52dc85b3655ad2f",
+        "target": "packages/playwright-core/src/tools/dashboard/dashboardApp.ts",
+        "original": 16,
+        "rank": 9,
+        "candidate_count": 20,
+        "order": [
+          0,
+          1,
+          2,
+          6,
+          4,
+          7,
+          19,
+          8,
+          15,
+          18,
+          16,
+          3,
+          5,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          17
+        ],
+        "revoked": [
+          "d8c56b0253640b9f180ee09093c38892d31661d7"
+        ],
+        "gold_used": false
+      },
+      {
+        "scene": "fresh",
+        "source": "scrapy/w3lib@5423e0a7",
+        "anchor": "tests/test_encoding.py",
+        "age": 0,
+        "scores": [
+          7,
+          6,
+          5,
+          5,
+          5,
+          3,
+          3,
+          3
+        ],
+        "packed_map": "00510279007f017903790170005006c1009000f901c00060"
+      },
+      {
+        "scene": "expired",
+        "source": "scrapy/w3lib@5423e0a7",
+        "anchor": "tests/test_encoding.py",
+        "age": 8,
+        "scores": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "packed_map": "(empty)"
+      }
+    ],
+    "highlight": "Recording overlay tracks the focal row, amber pointer indicates actual mouse position.",
+    "local_request_paths": [
+      "/",
+      "/age",
+      "/api/cases",
+      "/api/state",
+      "/cases",
+      "/state"
+    ],
+    "external_requests": 0,
+    "page_errors": []
+  },
+  "inputs": {
+    "graph_memory_round64/walkthrough/record_demo.py": "5506903fb7a65b8b9616c22f78ecc6a2ccfd6cc204c309f05c696c62765eb975",
+    "graph_memory_round64/walkthrough/scenes.json": "e16838392239d6dea199eaa6fdc1f646cfe973ddfcdcd195205d5d3dc5205d73",
+    "graph_memory_round64/demo/check_ui.py": "f1e67f928e82579a0eb76ec84ed01f4981ce4581e31bc135db1789ce2fd914e5",
+    "graph_memory_round55/demo_video/record.py": "256eab83eb03db1a0488f8dd498b0e19a83cd7b58ef3447781b76c1a17971db7",
+    "graph_memory_round55/demo_video/capture.py": "5272571c3f57cb832cd3bf5280a93a66af74a46c1868a15b8782bc314b22419e",
+    "graph_memory_round55/demo_video/speak.ps1": "f910ffff395359605b1f122951d2372d430111396f024f42a488c974fb0f1349"
+  },
+  "voice": "Microsoft Zira Desktop",
+  "timeline": [
+    {
+      "id": "intro",
+      "chapter": "One query, twenty candidate files",
+      "text": "A public benchmark query asks for code context for a review comment in Microsoft Playwright. Follow dashboardApp.ts through the same twenty candidates.",
+      "start_frame": 0,
+      "frames": 281,
+      "steady_frames": 281,
+      "render_sha256": "bed8c49b44881f5d4e7dd3840fac02f5803b5dc1ad7242fa6e618a05a9e3aa91"
+    },
+    {
+      "id": "native",
+      "chapter": "Original CodeNib ranking",
+      "text": "CodeNib ranks dashboardApp.ts sixteenth. An agent reading only the first five files would miss it.",
+      "start_frame": 281,
+      "frames": 204,
+      "steady_frames": 204,
+      "render_sha256": "fb4d8dc3a9981004ed2ad40a12b724febc70ea87c32b392faecf459440ca0dc1"
+    },
+    {
+      "id": "path",
+      "chapter": "Path information alone",
+      "text": "The path-based rule moves the file to ninth. Names and directory structure help, but the file still falls outside the first five.",
+      "start_frame": 485,
+      "frames": 241,
+      "steady_frames": 241,
+      "render_sha256": "98a955e02e6accbbf319e448bb583e3755e68f88edcb9b682c861aa2931d78b7"
+    },
+    {
+      "id": "history",
+      "chapter": "Co-change evidence alone",
+      "text": "With historical co-change counts, the file rises to third. The evidence comes from commits available at the benchmark revision.",
+      "start_frame": 726,
+      "frames": 235,
+      "steady_frames": 235,
+      "render_sha256": "cfb3916e278a3d1f7561059685a3e2ee635e8652723e24b86720637e4c3a0d83"
+    },
+    {
+      "id": "combined",
+      "chapter": "Paths and co-change evidence",
+      "text": "Combining paths and history ranks the file first. The benchmark relevance labels are still hidden.",
+      "start_frame": 961,
+      "frames": 186,
+      "steady_frames": 186,
+      "render_sha256": "a5246f83238b7122b2a691f5b2d9764ab1c26ad027fac067dd10dc9785732eda"
+    },
+    {
+      "id": "source",
+      "chapter": "Inspect a historical observation",
+      "text": "Expand the commit to inspect which input file and candidate changed together. This observation contributes to the file's rank.",
+      "start_frame": 1147,
+      "frames": 223,
+      "steady_frames": 223,
+      "render_sha256": "16f055f70a0bf169d754fd0961ca7906fba9244776099102e1db8f483c0dab23"
+    },
+    {
+      "id": "withdraw",
+      "chapter": "Retract the source commit",
+      "text": "Clear the commit's check box. With the same paths and candidates, the server recomputes the combined ranking. The file moves from first to ninth.",
+      "start_frame": 1370,
+      "frames": 277,
+      "steady_frames": 274,
+      "render_sha256": "a247284a76c5b4c3c1ef3049a6ece4b8bfdf8a471e66f7f240a0fe54c7e92396"
+    },
+    {
+      "id": "fresh",
+      "chapter": "When does evidence expire?",
+      "text": "The SQLite updates page shows a separate example from w3lib. Each bit records whether two files changed together in one of eight recent edits to the selected file.",
+      "start_frame": 1647,
+      "frames": 297,
+      "steady_frames": 297,
+      "render_sha256": "264c222f91775621cb1cf761472a269fa2b586fc8fd243e9d0d191bc395f5b37"
+    },
+    {
+      "id": "expired",
+      "chapter": "Advance the local clock",
+      "text": "After eight simulated edits to the selected file alone, all former co-change scores are zero. The packed map contains no positive neighbors.",
+      "start_frame": 1944,
+      "frames": 259,
+      "steady_frames": 259,
+      "render_sha256": "55cbf1243a29b2ae17d71194047395047d79c6dfc3da9f3dd01964dfbc8c0d6b"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  [
+    "intro",
+    "One query, twenty candidate files",
+    "A public benchmark query asks for code context for a review comment in Microsoft Playwright. Follow dashboardApp.ts through the same twenty candidates."
+  ],
+  [
+    "native",
+    "Original CodeNib ranking",
+    "CodeNib ranks dashboardApp.ts sixteenth. An agent reading only the first five files would miss it."
+  ],
+  [
+    "path",
+    "Path information alone",
+    "The path-based rule moves the file to ninth. Names and directory structure help, but the file still falls outside the first five."
+  ],
+  [
+    "history",
+    "Co-change evidence alone",
+    "With historical co-change counts, the file rises to third. The evidence comes from commits available at the benchmark revision."
+  ],
+  [
+    "combined",
+    "Paths and co-change evidence",
+    "Combining paths and history ranks the file first. The benchmark relevance labels are still hidden."
+  ],
+  [
+    "source",
+    "Inspect a historical observation",
+    "Expand the commit to inspect which input file and candidate changed together. This observation contributes to the file's rank."
+  ],
+  [
+    "withdraw",
+    "Retract the source commit",
+    "Clear the commit's check box. With the same paths and candidates, the server recomputes the combined ranking. The file moves from first to ninth."
+  ],
+  [
+    "fresh",
+    "When does evidence expire?",
+    "The SQLite updates page shows a separate example from w3lib. Each bit records whether two files changed together in one of eight recent edits to the selected file."
+  ],
+  [
+    "expired",
+    "Advance the local clock",
+    "After eight simulated edits to the selected file alone, all former co-change scores are zero. The packed map contains no positive neighbors."
+  ]
+]

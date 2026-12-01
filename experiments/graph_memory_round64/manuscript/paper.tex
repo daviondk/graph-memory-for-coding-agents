@@ -1,0 +1,130 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,balance}
+\usepackage[hidelinks]{hyperref}
+\usepackage{iftex}
+\ifXeTeX
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf]
+\fi
+\hypersetup{pdftitle={Which Commit Changed the Ranking? Inspecting Graph Memory for Coding Agents},pdfauthor={Working draft, authorship pending}}
+\newcommand{\artifact}{\href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/research/graph-memory-round20/experiments/graph_memory_round64/demo}{demonstration and launch instructions}}
+\title{Which Commit Changed the Ranking?\\Inspecting Graph Memory for Coding Agents}
+\author{\IEEEauthorblockN{Working draft}\IEEEauthorblockA{Author names and affiliations pending}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A coding agent opening a file can use past changes to decide what to read next. When a historical neighbor displaces a file recommended by a strong retriever, which observation accounts for the change? We demonstrate a local SQLite system in which a visitor can withdraw an individual Git commit, replay a ranking, and inspect the files that cross the reading cutoff. A second interaction advances an anchor's clock and compares event and edge representations of the same evidence. On 345 positive Agent Retrieval Bench tasks, adding bounded co-change counts to a cross-encoder with path similarity raises mean Recall@5 from 51.31\% to 54.07\%. The paired gain is 2.75 percentage points, with a repository-bootstrap interval of [0.88, 6.08]. The cross-encoder alone reaches 51.49\%, and the direct comparison has a wider interval that includes zero. A depth-preserving reorder retains the ten files chosen by the historical policy on every query. Visitors can observe the costs of that constraint at five files and under a token budget.
+\end{abstract}
+
+\section{Motivation}
+A reviewer asks for context about a command-line client in Playwright. The released cross-encoder ranks the relevant dashboard implementation sixteenth. Its file name and directories move it to ninth. A previous commit changed four files, including the client and the dashboard. Combining that evidence with path similarity puts the dashboard first. Removing the commit returns it to ninth. For a reader with five slots, that historical observation determines whether the file is visible at all.
+
+Such movements can also cause losses. In another Playwright review, the same cross-encoder places the relevant session implementation fifth. Path similarity alone puts it fourth, while paths and historical evidence together move it to sixth. A record of a final rank is insufficient to examine either case. An analyst needs the candidate list at the correct base revision, the memberships that generated a vote, their temporal extent, and a way to ask what survives a change of evidence.
+
+We demonstrate these queries through a single local application with two workspaces. In the first, the visitor replays released candidate lists, withdraws a specific observed commit from every retained anchor that references it, and can reveal the target labels after inspecting the changes. In the second, the visitor supplies hypothetical new edits and executes two physical SQLite representations of a bounded memory. One intervention removes an observation from a fixed historical sample. The other advances time, which can expire evidence even when a new edit creates no neighbor at all. The \artifact{} are available with the research code.
+
+Mining files that change together has a long history in software engineering \cite{rose,ying}. The system contribution here is a repeatable, user-directed intervention on the evidence entering a strong, already computed ranking, combined with an executable inspection of how that evidence is maintained. Visitors can measure how one record changes a rank, whether that rank changes a limited read, and how much data the database returns to answer the query.
+
+\section{Data and architecture}
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{architecture.pdf}
+\caption{Rank replay uses a frozen file list and a revision-bounded evidence relation. Target tables are consulted only to score or reveal results.}
+\label{fig:arch}
+\end{figure}
+Figure~\ref{fig:arch} shows the inputs to the ranking workspace. Each task carries a repository, base commit and one native list of candidate paths. CodeNib \cite{codenib} retrieves with Qwen3-Embedding-4B, rescores fifty candidates with Qwen3-Reranker-4B, and combines the resulting order with its dense ranking. We take its exact released first twenty positions and preserve the tail. Historical anchors must be paths explicitly supplied by the initial task. The benchmark includes 106 code-to-test, 80 comment-to-context, 101 trace-to-code and 58 edit-to-ripple requests \cite{arb}. The trace tasks supply no structured anchor. Four edit tasks inherit a previously registered exclusion. All 105 retain their original ranking and remain in the denominator of 345.
+
+For each eligible request we inspect 64 first-parent transitions ending at its base. The base commit describes an already observable change. Every retained diff is taken against its verified first parent. An event contains the added, modified and type-changed paths, with rename detection disabled. For each supplied anchor we retain its eight latest co-changes touching between two and twenty paths. The stored SHA identifies a real observation and deduplicates a commit body shared by several anchors. Window and event-size limits determine which questions can be answered from the stored state.
+
+The database has relations for tasks, ordered candidates, anchors, slots and event memberships. A slot identifies its request, anchor, age, commit and original event size. A membership maps a commit to a path. Thus multiple tasks can reference one membership list. The scoring query joins surviving slots with their members and the task's twenty candidates. A single exclusion applies across all matching anchors. Removing a vote leaves the other eight-slot windows at the same ages and does not backfill an older ninth observation. Visitor edits take effect within the scenario. The released input can be replayed again after resetting it. Gold membership and denominators reside in separate evaluation tables.
+
+\subsection{Rank fusion and optional depth constraint}
+Let $c$ be a candidate, $A$ the supplied anchors, $J(a)$ the retained events for $a$, and $U$ the set of withdrawn SHAs. The historical score is
+\begin{equation}
+ h_U(c)=\sum_{a\in A}\ \sum_{e\in J(a)}
+       \mathbf{1}[e\notin U]\,\mathbf{1}[c\in e].
+ \label{eq:count}
+\end{equation}
+Distinct anchors each contribute their evidence, including when a single commit relates a candidate to more than one anchor. The static path channel compares filename and directory tokens across anchors. It orders candidates lexicographically by exact nonempty stem, stem-token Dice overlap, common directory suffix, directory-token Dice overlap and common directory prefix. Each candidate gets its best comparison across anchors. Camel-case boundaries, punctuation and a fixed set of generic tokens are handled identically in all variants.
+
+For a positive channel score, its competition rank is one plus the number of eligible candidates with strictly higher score. Each positive channel of rank $r$ adds $1/(8+r)$ to the reciprocal native-rank contribution \cite{rrf}. Zero-valued channels add zero. Native order breaks final ties. Supplied anchors keep their original slots. A path-only run consequently serves as a matched comparator when all historical votes are removed. A second control cyclically reassigns historical scores solely within groups with identical static path similarity. This preserves the distribution of vote strengths within each group and tests their association with candidate identity.
+
+The optional depth constraint takes the top ten selected by the history-only fusion as one group and the remaining ten as another. In each group the path-plus-history rank fills movable slots, keeping anchors fixed. The first ten therefore contain precisely the history-selected set for \emph{every} relevance assignment. The internal order agrees with unrestricted fusion on every pair of movable files within the same group. At five files the reader may gain or lose evidence. A token budget can cut within a long file, so even preserving a set of ten files leaves budgeted coverage free to change.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{interventions.pdf}
+\caption{Two visitor actions on recorded inputs. Left: one Playwright commit explains a change in the position of a relevant file. Right: source bytes and packed-answer bytes depend on where aggregation occurs. The two workspaces use different histories and workload definitions.}
+\label{fig:controls}
+\end{figure*}
+
+\section{Visitor walkthrough}
+\subsection{Retract historical evidence at a fixed base}
+Choose the Playwright review associated with snapshot \texttt{00dcb5cd} and the CLI client file \texttt{program.ts}. Inspect the native top twenty, then switch to path and history. The shortened filenames in Fig.~\ref{fig:controls} correspond to exact repository-relative paths. Figure~\ref{fig:screen} shows the live control. Reveal the target to verify that \texttt{dashboardApp.ts} enters the top five. Expand the contributing commit \texttt{d8c56b0} and disable it. The native order and snapshot stay fixed while the dashboard drops from first to ninth. Restoring the SHA restores the ranking. The history-only ranking places the same file third. This example was selected to illustrate a reversible threshold crossing. Neither its direction nor its magnitude estimates a population effect.
+
+For the loss, switch to the review of the dashboard implementation in the same repository. The relevant file \texttt{session.ts} then slips below fifth. In either case disabling all supporting commits gives the path-only ranking. Switching to the depth-preserving operator lets a visitor check that the first-ten membership agrees with the current history-selected set, while individual positions can still change. Revealing gold after choosing a policy enables an independent check of whether a movement changes recall. Source ranks and the evaluation policy are frozen between interactions.
+
+\subsection{Advance time and inspect the underlying query}
+In the aging workspace, select the w3lib project. Its anchor is the Python test file \texttt{tests/test\_encoding.py}. Each added step simulates a single-file edit to that anchor, increments its clock, and evicts the oldest slot when the window is full. The interface marks simulated steps and distinguishes them from observed commits. Switch from counting occurrences to an exponentially weighted rule and compare candidate scores before and after the edit. After eight advances all original co-change votes have expired. A common recent-file prior still breaks ties. The demonstration uses a private in-memory copy of the bundled database for each scenario.
+
+This workspace uses Python-path changes and includes singleton anchor edits in its age clock. Its source histories cap an event at 64 relevant paths, and its tie prior covers 32 transitions. The ARB ranking workspace instead retains only qualifying multi-file events. The different definitions make it possible to teach aging, run an exact physical comparison on historical streams, and evaluate retrieval on a published benchmark without confounding those measurements.
+
+For an anchor, a neighbor's eight-bit mask stores one bit for each age at which that neighbor appeared. Popcount answers a count query. Weighting each bit by its age implements exponential scoring. The alternative stores shared event bodies with a per-anchor slot-occupancy field and event references. SQLite resolves the references for an event-oriented read or aggregates replies into the same packed neighbor map. The visitor can inspect the bytes and compare an answer produced from either layout. At the initial w3lib prefix, the raw event reply uses 53~B of BLOB content and the raw mask reply uses 24~B. Asking both operators to return the same packed map yields 24~B from each. File IDs, integer fields, rows and interface boundaries have distinct accounting. The byte counts describe returned BLOB content. HTTP traffic and database page I/O are separate quantities.
+
+\section{Measurements and limits}
+\begin{table}[t]
+\centering
+\caption{All 345 CodeNib requests. Recall and budgeted context yield (BCY) are percentages. MRR uses the full ranking.}
+\label{tab:rank}
+\begin{tabular}{lrrrr}
+\toprule
+Ranking policy & R@5 & R@10 & BCY@8k & MRR\\
+\midrule
+Native cross-encoder&51.49&71.42&55.90&.3293\\
+Add path&51.31&69.96&54.50&.3266\\
+Add historical count&52.98&73.11&56.67&.3331\\
+Add path and history&\textbf{54.07}&69.76&\textbf{56.71}&.3354\\
+Path and reassigned votes&51.94&69.23&55.17&.3248\\
+Preserve historical top ten&53.73&\textbf{73.11}&56.47&\textbf{.3390}\\
+\bottomrule
+\end{tabular}
+\end{table}
+We evaluate policies as paired permutations of each released candidate list (Table~\ref{tab:rank}). All published native ranking depths and eight published scores per task were checked against CodeNib's receipts, giving 2,760 matched score cells within the authors' $10^{-6}$ tolerance. Four of those scores are budgeted context yield at 4k, 8k, 16k and 32k tokens. BCY counts a target file as covered when at least one content token fits after its header in a prefix packed in rank order. We use the canonical benchmark corpus and tokenizer. The native full-ranking tail is preserved for MRR. The added methods have access to prior Git metadata in addition to the base retriever's outputs.
+
+\paragraph{History over a matched path signal} Adding co-change counts to the same path policy increases mean Recall@5 by 2.75 percentage points (pp), with 16 wins, five losses and 324 ties. A paired bootstrap resampling whole repositories gives a 95\% interval of [0.88, 6.08]~pp over 10,000 draws across 25 projects. BCY@8k improves by 2.21~pp [0.48, 5.39]. Each task has equal weight in the reported means. Averaging the primary effect equally across repositories gives +7.45~pp, with eight positive, two negative and fifteen zero project effects. Two queries from a small project both gain a full unit of recall and contribute heavily to the project average. The path-matched permutation gives a smaller mechanism contrast of +2.13~pp [$-$0.35, 5.66]. Thus an additional positively ranked channel could explain part of the observed gain.
+
+\paragraph{Comparison with the cross-encoder} The unrestricted combination moves Recall@5 from 51.49\% to 54.07\%, with a direct difference of +2.57~pp [$-$1.68, 6.23]. The equal-project estimate is $-$1.29~pp. The strongest task-level increase occurs on comment-to-context (34.17\% to 42.29\%). On code-to-test the corresponding change is 54.47\% to 54.59\%. During these experiments 126 of the 240 eligible requests had a historical vote within the native twenty. Interventions can only rerank available candidates, and all variants yield the same 80.06\% Recall@20.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{viewer.png}
+\caption{The live CodeNib workspace at the Playwright query. The visitor can expand the four-file commit, uncheck its SHA to withdraw all its votes, inspect the new order, and restore it. The relevance overlay is optional.}
+\label{fig:screen}
+\end{figure*}
+
+\paragraph{Choosing a cutoff} Preserving the historical top ten raises Recall@10 relative to unrestricted fusion from 69.76\% to 73.11\%, a secondary difference of +3.34~pp [0.63, 7.34]. Its cost in Recall@5 is $-$0.34~pp [$-$0.96, 0.42]. Relative to history alone, its primary Recall@5 change is +0.75~pp [$-$2.35, 2.63]. At 8k tokens, 20 queries improve and 21 lose coverage against history alone. In the overlapping 287-task Qwen3-Embedding-8B release, preserving the historical set also retains Recall@10 exactly at 55.34\%, but costs 1.41~pp of Recall@5 versus unrestricted fusion. Those are the same task IDs under a different candidate source. They assess ranker dependence. They do not form an additional sample of independent tasks.
+
+\paragraph{Serving the evidence} A separate six-project chronological workload contains 238 memory queries. Event joins returned 6,505 B of BLOB content and materialized masks returned 4,800 B. Both produced exactly 4,800 B under a packed-map return contract. Maintaining the derived index over the full workload supplied 10,401 B to SQLite for the event layout and 39,350 B for masks. The three interactive examples were chosen to exhibit reduction, increase and equality of raw response bytes. They are illustrative traces from this systems experiment. None of these byte counts estimate the cost of the CodeNib model, end-to-end agent runtime or physical disk writes.
+
+\paragraph{A separate execution check} File-level recall measures what the reader receives. We also ran a local Qwen3.8-27B model on 15 function-reconstruction tasks from three Python libraries. In each task it saw a contract and one previously recorded test example selected from memory. Adding graph evidence to the selection rule changed the example on eight tasks and the generated code on seven of those. Both conditions passed every executable check on the same 13 of 15 functions and passed 70 of 74 individual doctests. Those examples, the model and the acceptance criteria differ from the ARB panels. This small pilot provides no observed gain in execution success.
+
+\balance
+\section{Related work and scope}
+ROSE \cite{rose} and Ying \emph{et al.} \cite{ying} established that evolutionary coupling can guide software changes. Reciprocal rank fusion \cite{rrf} provides the rank-combination primitive used here. Database provenance models trace query outputs to contributing source tuples \cite{provenance}. Our interface retains identifiers of individual historical observations and asks which changes alter a downstream cutoff. Its intervention has a causal interpretation for the deterministic replay at that fixed input. It cannot establish how a developer or a model would have acted after seeing a different file.
+
+MemOS treats provenance and lifecycle management as memory-system concerns \cite{memos}. TAPE models temporal relations in personal-agent memory \cite{tape}. MemoryArena evaluates agents acting across interdependent sessions \cite{arena}. Our demonstration measures a repository operation upstream of action. It selects file addresses and accounts for the cost of maintaining the records that support them. The combination of withdrawal, clock advancement and comparison at a fixed output contract exposes both useful and harmful uses of history. An independent repository population and a larger test of downstream agent behavior would be needed to establish transfer beyond the static workload.
+
+\section*{Acknowledgments}
+OpenAI Codex assisted with the software implementation, experiment execution and verification, data analysis, figures, and drafting and editing of all sections of this working manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{rose} T.~Zimmermann, P.~Wei{\ss}gerber, S.~Diehl, and A.~Zeller, “Mining version histories to guide software changes,” in \emph{ICSE}, 2004, pp.~563--572. \href{https://doi.org/10.1109/ICSE.2004.1317478}{Publisher record}.
+\bibitem{ying} A.~T.~T. Ying, G.~C. Murphy, R.~Ng, and M.~C. Chu-Carroll, “Predicting source code changes by mining change history,” \emph{IEEE Trans. Softw. Eng.}, vol.~30, no.~9, pp.~574--586, 2004. \href{https://doi.org/10.1109/TSE.2004.52}{Publisher record}.
+\bibitem{codenib} CodeNib, “Agent Retrieval Bench,” evaluation documentation and published rankings, rev.~9ac10c35. \href{https://docs.codenib.ai/evaluation/agent_retrieval_bench/}{Evaluation} and \href{https://huggingface.co/datasets/sysevol-ai/codenib-arb-rankings/tree/9ac10c350738533b5444cf4e68ac9a3b83531d24}{rankings}.
+\bibitem{arb} B.~Qin and Y.~Xie, “Agent Retrieval Bench: Evaluating repository context retrieval for coding agents,” arXiv:2607.24882, 2026. \href{https://arxiv.org/abs/2607.24882}{Preprint}.
+\bibitem{rrf} G.~V. Cormack, C.~L.~A. Clarke, and S.~B{\"u}ttcher, “Reciprocal rank fusion outperforms Condorcet and individual rank learning methods,” in \emph{SIGIR}, 2009, pp.~758--759. \href{https://doi.org/10.1145/1571941.1572114}{Publisher record}.
+\bibitem{provenance} T.~J. Green, G.~Karvounarakis, and V.~Tannen, “Provenance semirings,” in \emph{PODS}, 2007, pp.~31--40. \href{https://doi.org/10.1145/1265530.1265535}{Publisher record}.
+\bibitem{memos} Z.~Li \emph{et al.}, “MemOS: A memory OS for AI system,” arXiv:2507.03724, 2025. \href{https://arxiv.org/abs/2507.03724}{Preprint}.
+\bibitem{tape} C.~Luo, Q.~Liu, W.~Zhang, and Y.~Gao, “TAPE: A temporal graph-based memory system for personal LLM agents,” in \emph{ICDE}, 2026, pp.~4168--4171. \href{https://doi.org/10.1109/ICDE65706.2026.00318}{Publisher record}.
+\bibitem{arena} Z.~He \emph{et al.}, “Benchmarking agent memory in interdependent multi-session agentic tasks,” in \emph{ICML}, 2026, pp.~41975--42005. \href{https://proceedings.mlr.press/v306/he26am.html}{Proceedings}.
+\end{thebibliography}
+\end{document}
