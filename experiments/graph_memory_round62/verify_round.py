@@ -82,6 +82,13 @@ def metrics():
     assert (fresh["paired"]["anchor8"]["win"],fresh["paired"]["anchor8"]["loss"])==(1,4)
     assert read("online_ranking/transfer.json")["chosen"]=="blend25"
     assert digest(HERE/"rank_panel/events.json.gz")=="30172e17a423ca94c4c6ef97da34e5cb33ebd11b5515af2a91536b559b91cfdc"
+    cost=read("retention_cost/results.json")["totals"]
+    for prefix,total in (("common",126976),("owned",110592)):
+        long,short=(cost[prefix+"/"+m] for m in ("full","last8"))
+        assert long["queries"]==short["queries"]==382
+        assert long["final"]["file_bytes"]==short["final"]["file_bytes"]==total
+        assert (long["reads"]["primary_bytes"],short["reads"]["primary_bytes"])==(71652,14490)
+        assert long["reads"]["prior_bytes"]==short["reads"]["prior_bytes"]==17149
     repeat=read("point_refill/repeat.json")
     assert len(repeat)==6 and sum(n for _,n,_ in repeat.values())==96
     pres=read("prefetch/results.json")["65536"]
