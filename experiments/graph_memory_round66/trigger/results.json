@@ -1,0 +1,288 @@
+{
+  "bootstrap": 10000,
+  "groups": {
+    "all": {
+      "gated_real_vs": {
+        "always_plain": {
+          "cluster_ci95": [
+            -0.03278688524590164,
+            0.06976744186046512
+          ],
+          "delta_hit": 0.011494252873563218,
+          "equal_project_delta_hit": 0.008181818181818182,
+          "hit_ties": 84,
+          "losses": 1,
+          "path_agreement": 0.896551724137931,
+          "path_changes": 9,
+          "relative_saved": -0.07010401612148105,
+          "sign_p": 1.0,
+          "tokens_saved": -3444,
+          "wins": 2
+        },
+        "always_real": {
+          "cluster_ci95": [
+            -0.03488372093023256,
+            0.0
+          ],
+          "delta_hit": -0.011494252873563218,
+          "equal_project_delta_hit": -0.007692307692307693,
+          "hit_ties": 86,
+          "losses": 1,
+          "path_agreement": 0.9540229885057471,
+          "path_changes": 4,
+          "relative_saved": 0.12129772013104233,
+          "sign_p": 1.0,
+          "tokens_saved": 7257,
+          "wins": 0
+        },
+        "gated_masked": {
+          "cluster_ci95": [
+            0.0,
+            0.0
+          ],
+          "delta_hit": 0,
+          "equal_project_delta_hit": 0,
+          "hit_ties": 87,
+          "losses": 0,
+          "path_agreement": 0.9655172413793104,
+          "path_changes": 3,
+          "relative_saved": 0.0,
+          "sign_p": 1.0,
+          "tokens_saved": 0,
+          "wins": 0
+        }
+      },
+      "n": 87,
+      "oracle": 25,
+      "policies": {
+        "always_plain": {
+          "card_rows": 0,
+          "hit_at_1": 0.22988505747126436,
+          "hits": 20,
+          "input_tokens": 49127,
+          "queries": 87,
+          "queries_with_cards": 0,
+          "unique_prompt_hashes": 87
+        },
+        "always_real": {
+          "card_rows": 435,
+          "hit_at_1": 0.25287356321839083,
+          "hits": 22,
+          "input_tokens": 59828,
+          "queries": 87,
+          "queries_with_cards": 87,
+          "unique_prompt_hashes": 87
+        },
+        "gated_masked": {
+          "card_rows": 140,
+          "hit_at_1": 0.2413793103448276,
+          "hits": 21,
+          "input_tokens": 52571,
+          "queries": 87,
+          "queries_with_cards": 28,
+          "unique_prompt_hashes": 87
+        },
+        "gated_real": {
+          "card_rows": 140,
+          "hit_at_1": 0.2413793103448276,
+          "hits": 21,
+          "input_tokens": 52571,
+          "queries": 87,
+          "queries_with_cards": 28,
+          "unique_prompt_hashes": 87
+        }
+      }
+    },
+    "gate_off": {
+      "gated_real_vs": {
+        "always_plain": {
+          "cluster_ci95": [
+            0.0,
+            0.0
+          ],
+          "delta_hit": 0,
+          "equal_project_delta_hit": 0,
+          "hit_ties": 59,
+          "losses": 0,
+          "path_agreement": 1.0,
+          "path_changes": 0,
+          "relative_saved": 0.0,
+          "sign_p": 1.0,
+          "tokens_saved": 0,
+          "wins": 0
+        },
+        "always_real": {
+          "cluster_ci95": [
+            -0.048786465805834525,
+            0.0
+          ],
+          "delta_hit": -0.01694915254237288,
+          "equal_project_delta_hit": -0.008333333333333333,
+          "hit_ties": 58,
+          "losses": 1,
+          "path_agreement": 0.9322033898305084,
+          "path_changes": 4,
+          "relative_saved": 0.1831928106225072,
+          "sign_p": 1.0,
+          "tokens_saved": 7257,
+          "wins": 0
+        },
+        "gated_masked": {
+          "cluster_ci95": [
+            0.0,
+            0.0
+          ],
+          "delta_hit": 0,
+          "equal_project_delta_hit": 0,
+          "hit_ties": 59,
+          "losses": 0,
+          "path_agreement": 1.0,
+          "path_changes": 0,
+          "relative_saved": 0.0,
+          "sign_p": 1.0,
+          "tokens_saved": 0,
+          "wins": 0
+        }
+      },
+      "n": 59,
+      "oracle": 12,
+      "policies": {
+        "always_plain": {
+          "card_rows": 0,
+          "hit_at_1": 0.1694915254237288,
+          "hits": 10,
+          "input_tokens": 32357,
+          "queries": 59,
+          "queries_with_cards": 0,
+          "unique_prompt_hashes": 59
+        },
+        "always_real": {
+          "card_rows": 295,
+          "hit_at_1": 0.1864406779661017,
+          "hits": 11,
+          "input_tokens": 39614,
+          "queries": 59,
+          "queries_with_cards": 59,
+          "unique_prompt_hashes": 59
+        },
+        "gated_masked": {
+          "card_rows": 0,
+          "hit_at_1": 0.1694915254237288,
+          "hits": 10,
+          "input_tokens": 32357,
+          "queries": 59,
+          "queries_with_cards": 0,
+          "unique_prompt_hashes": 59
+        },
+        "gated_real": {
+          "card_rows": 0,
+          "hit_at_1": 0.1694915254237288,
+          "hits": 10,
+          "input_tokens": 32357,
+          "queries": 59,
+          "queries_with_cards": 0,
+          "unique_prompt_hashes": 59
+        }
+      }
+    },
+    "gate_on": {
+      "gated_real_vs": {
+        "always_plain": {
+          "cluster_ci95": [
+            -0.15,
+            0.13793103448275862
+          ],
+          "delta_hit": 0.03571428571428571,
+          "equal_project_delta_hit": -0.03333333333333333,
+          "hit_ties": 25,
+          "losses": 1,
+          "path_agreement": 0.6785714285714286,
+          "path_changes": 9,
+          "relative_saved": -0.20536672629695885,
+          "sign_p": 1.0,
+          "tokens_saved": -3444,
+          "wins": 2
+        },
+        "always_real": {
+          "cluster_ci95": [
+            0.0,
+            0.0
+          ],
+          "delta_hit": 0,
+          "equal_project_delta_hit": 0,
+          "hit_ties": 28,
+          "losses": 0,
+          "path_agreement": 1.0,
+          "path_changes": 0,
+          "relative_saved": 0.0,
+          "sign_p": 1.0,
+          "tokens_saved": 0,
+          "wins": 0
+        },
+        "gated_masked": {
+          "cluster_ci95": [
+            0.0,
+            0.0
+          ],
+          "delta_hit": 0,
+          "equal_project_delta_hit": 0,
+          "hit_ties": 28,
+          "losses": 0,
+          "path_agreement": 0.8928571428571429,
+          "path_changes": 3,
+          "relative_saved": 0.0,
+          "sign_p": 1.0,
+          "tokens_saved": 0,
+          "wins": 0
+        }
+      },
+      "n": 28,
+      "oracle": 13,
+      "policies": {
+        "always_plain": {
+          "card_rows": 0,
+          "hit_at_1": 0.35714285714285715,
+          "hits": 10,
+          "input_tokens": 16770,
+          "queries": 28,
+          "queries_with_cards": 0,
+          "unique_prompt_hashes": 28
+        },
+        "always_real": {
+          "card_rows": 140,
+          "hit_at_1": 0.39285714285714285,
+          "hits": 11,
+          "input_tokens": 20214,
+          "queries": 28,
+          "queries_with_cards": 28,
+          "unique_prompt_hashes": 28
+        },
+        "gated_masked": {
+          "card_rows": 140,
+          "hit_at_1": 0.39285714285714285,
+          "hits": 11,
+          "input_tokens": 20214,
+          "queries": 28,
+          "queries_with_cards": 28,
+          "unique_prompt_hashes": 28
+        },
+        "gated_real": {
+          "card_rows": 140,
+          "hit_at_1": 0.39285714285714285,
+          "hits": 11,
+          "input_tokens": 20214,
+          "queries": 28,
+          "queries_with_cards": 28,
+          "unique_prompt_hashes": 28
+        }
+      }
+    }
+  },
+  "hashes": {
+    "cards": "7fa7a573defaa158b246143328398157f74df4cc4f67dc423e4a20d4d57f7a7b",
+    "new_answers": "2881dce88fe4e2524e53d0f893a720294779f00d9263e5c89127f5b221cd7d32",
+    "official_labels": "592175b3dc77567499fbc237410c0932dd26504a893019253d29b7b4bd5b1980",
+    "old_answers": "dfa5041563265003ffa7ee90bc3535f6b00f3475c57c754bf45cc3e9728d1a01"
+  },
+  "seed": 660332
+}

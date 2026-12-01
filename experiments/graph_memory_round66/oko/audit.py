@@ -6,6 +6,7 @@ from fractions import Fraction
 import itertools
 from math import isclose
 from pathlib import Path
+from urllib.request import urlopen
 from replay import EXP, HERE, METRICS, METHODS, originals, read, save, sha256
 
 SCORER = Path("D:/CodexResearch/x20-r63-codenib-input/baseline.py")
@@ -13,7 +14,13 @@ SOURCE_HASH = "5a82f9a087eb90f9ada2ad6b6047fe8b9781b013749f3d176b1cbdbe7b7f05d1"
 
 
 def main(verify):
-    raw = SCORER.read_bytes()
+    if SCORER.exists():
+        raw = SCORER.read_bytes()
+    else:
+        url = ("https://raw.githubusercontent.com/eyuansu62/agent-retrieval-bench/"
+               "07014c986f3deadb1548c62b32c0ffbe6a81465d/src/agent_retrieval_bench/baseline.py")
+        with urlopen(url, timeout=30) as response:
+            raw = response.read()
     assert sha256(raw).hexdigest() == SOURCE_HASH
     keep = [n for n in ast.parse(raw).body if isinstance(n, ast.FunctionDef)
             and n.name in {"recall_at", "reciprocal_rank"}]
