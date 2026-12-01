@@ -1,0 +1,1051 @@
+{
+  "base06": {
+    "average": {
+      "boundary": {
+        "Hit@5": 0.6173913043478261,
+        "MRR": 0.3282294194163566,
+        "Recall@10": 0.6801932367149759,
+        "Recall@20": 0.7835748792270532,
+        "Recall@5": 0.515072463768116
+      },
+      "carrier": {
+        "Hit@5": 0.6086956521739131,
+        "MRR": 0.3272582112025854,
+        "Recall@10": 0.6768115942028986,
+        "Recall@20": 0.7835748792270532,
+        "Recall@5": 0.5073429951690821
+      },
+      "guard": {
+        "Hit@5": 0.6086956521739131,
+        "MRR": 0.3272582112025854,
+        "Recall@10": 0.6768115942028986,
+        "Recall@20": 0.7835748792270532,
+        "Recall@5": 0.5073429951690821
+      },
+      "matched_guard": {
+        "Hit@5": 0.6086956521739131,
+        "MRR": 0.3272582112025854,
+        "Recall@10": 0.6768115942028986,
+        "Recall@20": 0.7835748792270532,
+        "Recall@5": 0.5073429951690821
+      },
+      "naive": {
+        "Hit@5": 0.6173913043478261,
+        "MRR": 0.32523550511809446,
+        "Recall@10": 0.6782608695652174,
+        "Recall@20": 0.7835748792270532,
+        "Recall@5": 0.5160386473429952
+      },
+      "native": {
+        "Hit@5": 0.5942028985507246,
+        "MRR": 0.3189652658201933,
+        "Recall@10": 0.6681642512077295,
+        "Recall@20": 0.7835748792270532,
+        "Recall@5": 0.49826086956521737
+      },
+      "placebo": {
+        "Hit@5": 0.6086956521739131,
+        "MRR": 0.3272582112025854,
+        "Recall@10": 0.6768115942028986,
+        "Recall@20": 0.7835748792270532,
+        "Recall@5": 0.5073429951690821
+      }
+    },
+    "contrasts": {
+      "boundary-carrier": {
+        "losses": 2,
+        "query_ci": [
+          -0.00563063063063063,
+          0.03015873015873016
+        ],
+        "query_delta": 0.007729468599033816,
+        "repo_ci": [
+          -0.0017543859649122805,
+          0.06491228070175438
+        ],
+        "repo_delta": 0.02245614035087719,
+        "ties": 338,
+        "wins": 5
+      },
+      "guard-boundary": {
+        "losses": 5,
+        "query_ci": [
+          -0.030165912518853696,
+          0.00563063063063063
+        ],
+        "query_delta": -0.007729468599033816,
+        "repo_ci": [
+          -0.06491228070175438,
+          0.0017543859649122805
+        ],
+        "repo_delta": -0.02245614035087719,
+        "ties": 338,
+        "wins": 2
+      },
+      "guard-carrier": {
+        "losses": 0,
+        "query_ci": [
+          0.0,
+          0.0
+        ],
+        "query_delta": 0.0,
+        "repo_ci": [
+          0.0,
+          0.0
+        ],
+        "repo_delta": 0.0,
+        "ties": 345,
+        "wins": 0
+      },
+      "guard-naive": {
+        "losses": 6,
+        "query_ci": [
+          -0.030744336569579287,
+          0.0030864197530864196
+        ],
+        "query_delta": -0.008695652173913044,
+        "repo_ci": [
+          -0.06561403508771929,
+          0.0010526315789473684
+        ],
+        "repo_delta": -0.02280701754385965,
+        "ties": 337,
+        "wins": 2
+      },
+      "matched_guard-placebo": {
+        "losses": 0,
+        "query_ci": [
+          0.0,
+          0.0
+        ],
+        "query_delta": 0.0,
+        "repo_ci": [
+          0.0,
+          0.0
+        ],
+        "repo_delta": 0.0,
+        "ties": 345,
+        "wins": 0
+      },
+      "naive-carrier": {
+        "losses": 2,
+        "query_ci": [
+          -0.0030864197530864196,
+          0.030690537084398978
+        ],
+        "query_delta": 0.008695652173913044,
+        "repo_ci": [
+          -0.0010526315789473684,
+          0.06561403508771929
+        ],
+        "repo_delta": 0.02280701754385965,
+        "ties": 337,
+        "wins": 6
+      }
+    },
+    "counts": {
+      "admitted": 2,
+      "admitted_pairs": 2,
+      "attainable_rows": 7,
+      "below_cutoff_evidence": 99,
+      "below_cutoff_evidence_gold": 7,
+      "boundary_loss": 2,
+      "boundary_loss_avoided": 2,
+      "boundary_loss_created": 0,
+      "boundary_neither": 61,
+      "boundary_skip": 277,
+      "boundary_win": 5,
+      "boundary_win_created": 0,
+      "boundary_win_lost": 5,
+      "candidate_files": 6900,
+      "challenger_unsupported": 29,
+      "first5_changed": 2,
+      "guard_attainable_rows": 0,
+      "guard_neither": 2,
+      "guard_skip": 343,
+      "has_below_cutoff_gold": 7,
+      "has_challenger": 68,
+      "incumbent_supported": 37,
+      "matched": 2,
+      "no_challenger": 277,
+      "oracle_gain_blocked": 7
+    },
+    "guard_oracle": 0.5073429951690821,
+    "matched_rank_distance": {
+      "max": 3,
+      "mean": 2,
+      "n": 2
+    },
+    "oracle": 0.5213526570048309
+  },
+  "base4": {
+    "average": {
+      "boundary": {
+        "Hit@5": 0.6608695652173913,
+        "MRR": 0.33631111770799804,
+        "Recall@10": 0.702463768115942,
+        "Recall@20": 0.8006280193236714,
+        "Recall@5": 0.5440579710144927
+      },
+      "carrier": {
+        "Hit@5": 0.6550724637681159,
+        "MRR": 0.33541087179496437,
+        "Recall@10": 0.6976328502415459,
+        "Recall@20": 0.8006280193236714,
+        "Recall@5": 0.5406763285024154
+      },
+      "guard": {
+        "Hit@5": 0.6550724637681159,
+        "MRR": 0.33541087179496437,
+        "Recall@10": 0.6976328502415459,
+        "Recall@20": 0.8006280193236714,
+        "Recall@5": 0.5406763285024154
+      },
+      "matched_guard": {
+        "Hit@5": 0.6550724637681159,
+        "MRR": 0.33541087179496437,
+        "Recall@10": 0.6976328502415459,
+        "Recall@20": 0.8006280193236714,
+        "Recall@5": 0.5406763285024154
+      },
+      "naive": {
+        "Hit@5": 0.6550724637681159,
+        "MRR": 0.3325831870235456,
+        "Recall@10": 0.7010144927536232,
+        "Recall@20": 0.8006280193236714,
+        "Recall@5": 0.5411594202898551
+      },
+      "native": {
+        "Hit@5": 0.6115942028985507,
+        "MRR": 0.3292718635076185,
+        "Recall@10": 0.7141545893719806,
+        "Recall@20": 0.8006280193236714,
+        "Recall@5": 0.514927536231884
+      },
+      "placebo": {
+        "Hit@5": 0.6550724637681159,
+        "MRR": 0.33541087179496437,
+        "Recall@10": 0.6976328502415459,
+        "Recall@20": 0.8006280193236714,
+        "Recall@5": 0.5406763285024154
+      }
+    },
+    "contrasts": {
+      "boundary-carrier": {
+        "losses": 4,
+        "query_ci": [
+          -0.0029411764705882353,
+          0.011848341232227487
+        ],
+        "query_delta": 0.003381642512077295,
+        "repo_ci": [
+          -0.001424561403508772,
+          0.061422222222222225
+        ],
+        "repo_delta": 0.020486549707602338,
+        "ties": 336,
+        "wins": 5
+      },
+      "guard-boundary": {
+        "losses": 5,
+        "query_ci": [
+          -0.011904761904761904,
+          0.002936857562408223
+        ],
+        "query_delta": -0.003381642512077295,
+        "repo_ci": [
+          -0.061422222222222225,
+          0.001424561403508772
+        ],
+        "repo_delta": -0.020486549707602338,
+        "ties": 336,
+        "wins": 4
+      },
+      "guard-carrier": {
+        "losses": 0,
+        "query_ci": [
+          0.0,
+          0.0
+        ],
+        "query_delta": 0.0,
+        "repo_ci": [
+          0.0,
+          0.0
+        ],
+        "repo_delta": 0.0,
+        "ties": 345,
+        "wins": 0
+      },
+      "guard-naive": {
+        "losses": 5,
+        "query_ci": [
+          -0.016666666666666666,
+          0.013388734995383194
+        ],
+        "query_delta": -0.00048309178743961357,
+        "repo_ci": [
+          -0.059722222222222225,
+          0.009319298245614034
+        ],
+        "repo_delta": -0.01672923976608187,
+        "ties": 335,
+        "wins": 5
+      },
+      "matched_guard-placebo": {
+        "losses": 0,
+        "query_ci": [
+          0.0,
+          0.0
+        ],
+        "query_delta": 0.0,
+        "repo_ci": [
+          0.0,
+          0.0
+        ],
+        "repo_delta": 0.0,
+        "ties": 345,
+        "wins": 0
+      },
+      "naive-carrier": {
+        "losses": 5,
+        "query_ci": [
+          -0.013388734995383194,
+          0.016611295681063124
+        ],
+        "query_delta": 0.00048309178743961357,
+        "repo_ci": [
+          -0.009319298245614034,
+          0.059722222222222225
+        ],
+        "repo_delta": 0.01672923976608187,
+        "ties": 335,
+        "wins": 5
+      }
+    },
+    "counts": {
+      "admitted": 3,
+      "admitted_pairs": 3,
+      "attainable_rows": 5,
+      "below_cutoff_evidence": 119,
+      "below_cutoff_evidence_gold": 6,
+      "boundary_both": 1,
+      "boundary_loss": 4,
+      "boundary_loss_avoided": 4,
+      "boundary_loss_created": 0,
+      "boundary_neither": 63,
+      "boundary_skip": 272,
+      "boundary_win": 5,
+      "boundary_win_created": 0,
+      "boundary_win_lost": 5,
+      "candidate_files": 6900,
+      "challenger_unsupported": 27,
+      "first5_changed": 3,
+      "guard_attainable_rows": 0,
+      "guard_neither": 3,
+      "guard_skip": 342,
+      "has_below_cutoff_gold": 6,
+      "has_challenger": 73,
+      "incumbent_supported": 43,
+      "matched": 2,
+      "no_challenger": 271,
+      "no_incumbent": 1,
+      "oracle_gain_blocked": 5
+    },
+    "guard_oracle": 0.5406763285024154,
+    "matched_rank_distance": {
+      "max": 4,
+      "mean": 2.5,
+      "n": 2
+    },
+    "oracle": 0.5508212560386473
+  },
+  "oko1": {
+    "average": {
+      "boundary": {
+        "Hit@5": 0.5768115942028985,
+        "MRR": 0.40526852497925686,
+        "Recall@10": 0.5975845410628019,
+        "Recall@20": 0.6995169082125604,
+        "Recall@5": 0.4888888888888889
+      },
+      "carrier": {
+        "Hit@5": 0.5855072463768116,
+        "MRR": 0.406292187307267,
+        "Recall@10": 0.6048309178743961,
+        "Recall@20": 0.6995169082125604,
+        "Recall@5": 0.4927536231884058
+      },
+      "guard": {
+        "Hit@5": 0.5855072463768116,
+        "MRR": 0.406292187307267,
+        "Recall@10": 0.6057971014492753,
+        "Recall@20": 0.6995169082125604,
+        "Recall@5": 0.49371980676328503
+      },
+      "matched_guard": {
+        "Hit@5": 0.5855072463768116,
+        "MRR": 0.406292187307267,
+        "Recall@10": 0.6057971014492753,
+        "Recall@20": 0.6995169082125604,
+        "Recall@5": 0.49371980676328503
+      },
+      "naive": {
+        "Hit@5": 0.5652173913043478,
+        "MRR": 0.4019729167795566,
+        "Recall@10": 0.6,
+        "Recall@20": 0.6995169082125604,
+        "Recall@5": 0.47632850241545893
+      },
+      "native": {
+        "Hit@5": 0.5855072463768116,
+        "MRR": 0.406292187307267,
+        "Recall@10": 0.6048309178743961,
+        "Recall@20": 0.6995169082125604,
+        "Recall@5": 0.4927536231884058
+      },
+      "placebo": {
+        "Hit@5": 0.591304347826087,
+        "MRR": 0.4067994336840786,
+        "Recall@10": 0.6048309178743961,
+        "Recall@20": 0.6995169082125604,
+        "Recall@5": 0.4971014492753623
+      }
+    },
+    "contrasts": {
+      "boundary-carrier": {
+        "losses": 6,
+        "query_ci": [
+          -0.012531328320802004,
+          0.004820936639118457
+        ],
+        "query_delta": -0.003864734299516908,
+        "repo_ci": [
+          -0.018454545454545456,
+          0.0012998405103668259
+        ],
+        "repo_delta": -0.006910685805422648,
+        "ties": 335,
+        "wins": 4
+      },
+      "guard-boundary": {
+        "losses": 3,
+        "query_ci": [
+          -0.0022222222222222222,
+          0.012711864406779662
+        ],
+        "query_delta": 0.004830917874396135,
+        "repo_ci": [
+          -0.0005980861244019139,
+          0.01859489633173844
+        ],
+        "repo_delta": 0.0072615629984051034,
+        "ties": 336,
+        "wins": 6
+      },
+      "guard-carrier": {
+        "losses": 0,
+        "query_ci": [
+          0.0,
+          0.003105590062111801
+        ],
+        "query_delta": 0.000966183574879227,
+        "repo_ci": [
+          0.0,
+          0.0010526315789473684
+        ],
+        "repo_delta": 0.0003508771929824561,
+        "ties": 344,
+        "wins": 1
+      },
+      "guard-naive": {
+        "losses": 2,
+        "query_ci": [
+          0.006230529595015576,
+          0.0373015873015873
+        ],
+        "query_delta": 0.017391304347826087,
+        "repo_ci": [
+          0.008521303258145364,
+          0.06547910685805422
+        ],
+        "repo_delta": 0.03286958304853042,
+        "ties": 332,
+        "wins": 11
+      },
+      "matched_guard-placebo": {
+        "losses": 2,
+        "query_ci": [
+          -0.011695906432748537,
+          0.0
+        ],
+        "query_delta": -0.003381642512077295,
+        "repo_ci": [
+          -0.007850877192982456,
+          0.0
+        ],
+        "repo_delta": -0.002675438596491228,
+        "ties": 342,
+        "wins": 1
+      },
+      "naive-carrier": {
+        "losses": 11,
+        "query_ci": [
+          -0.03682896379525593,
+          -0.004545454545454545
+        ],
+        "query_delta": -0.01642512077294686,
+        "repo_ci": [
+          -0.06519220779220779,
+          -0.008111688311688311
+        ],
+        "repo_delta": -0.03251870585554796,
+        "ties": 331,
+        "wins": 3
+      }
+    },
+    "counts": {
+      "admitted": 17,
+      "admitted_pairs": 21,
+      "attainable_rows": 4,
+      "below_cutoff_evidence": 187,
+      "below_cutoff_evidence_gold": 4,
+      "boundary_loss": 6,
+      "boundary_loss_avoided": 6,
+      "boundary_loss_created": 0,
+      "boundary_neither": 85,
+      "boundary_skip": 250,
+      "boundary_win": 4,
+      "boundary_win_created": 0,
+      "boundary_win_lost": 3,
+      "candidate_files": 6900,
+      "challenger_unsupported": 45,
+      "first5_changed": 17,
+      "guard_attainable_rows": 1,
+      "guard_neither": 16,
+      "guard_skip": 328,
+      "guard_win": 1,
+      "has_below_cutoff_gold": 4,
+      "has_challenger": 95,
+      "incumbent_supported": 33,
+      "matched": 13,
+      "no_challenger": 248,
+      "no_incumbent": 2,
+      "oracle_gain_blocked": 3
+    },
+    "guard_oracle": 0.49371980676328503,
+    "matched_rank_distance": {
+      "max": 11,
+      "mean": 3.1538461538461537,
+      "n": 13
+    },
+    "oracle": 0.4990338164251208
+  },
+  "oko2": {
+    "average": {
+      "boundary": {
+        "Hit@5": 0.5710144927536231,
+        "MRR": 0.3993229427157139,
+        "Recall@10": 0.5937198067632851,
+        "Recall@20": 0.7033816425120772,
+        "Recall@5": 0.4864734299516908
+      },
+      "carrier": {
+        "Hit@5": 0.5826086956521739,
+        "MRR": 0.4008537790291589,
+        "Recall@10": 0.6024154589371981,
+        "Recall@20": 0.7033816425120772,
+        "Recall@5": 0.49468599033816424
+      },
+      "guard": {
+        "Hit@5": 0.5826086956521739,
+        "MRR": 0.4008537790291589,
+        "Recall@10": 0.6033816425120773,
+        "Recall@20": 0.7033816425120772,
+        "Recall@5": 0.4956521739130435
+      },
+      "matched_guard": {
+        "Hit@5": 0.5826086956521739,
+        "MRR": 0.4008537790291589,
+        "Recall@10": 0.6033816425120773,
+        "Recall@20": 0.7033816425120772,
+        "Recall@5": 0.4956521739130435
+      },
+      "naive": {
+        "Hit@5": 0.5652173913043478,
+        "MRR": 0.39603906877966605,
+        "Recall@10": 0.5975845410628019,
+        "Recall@20": 0.7033816425120772,
+        "Recall@5": 0.4797101449275362
+      },
+      "native": {
+        "Hit@5": 0.5826086956521739,
+        "MRR": 0.4008537790291589,
+        "Recall@10": 0.6024154589371981,
+        "Recall@20": 0.7033816425120772,
+        "Recall@5": 0.49468599033816424
+      },
+      "placebo": {
+        "Hit@5": 0.5884057971014492,
+        "MRR": 0.401208046339948,
+        "Recall@10": 0.6024154589371981,
+        "Recall@20": 0.7033816425120772,
+        "Recall@5": 0.4990338164251208
+      }
+    },
+    "contrasts": {
+      "boundary-carrier": {
+        "losses": 8,
+        "query_ci": [
+          -0.019841269841269844,
+          0.0017730496453900702
+        ],
+        "query_delta": -0.00821256038647343,
+        "repo_ci": [
+          -0.02348211437685122,
+          -0.0014456140350877194
+        ],
+        "repo_delta": -0.011367828662565504,
+        "ties": 333,
+        "wins": 4
+      },
+      "guard-boundary": {
+        "losses": 3,
+        "query_ci": [
+          0.00045787545787545777,
+          0.020169851380042462
+        ],
+        "query_delta": 0.009178743961352657,
+        "repo_ci": [
+          0.001982775119617225,
+          0.023697060833902942
+        ],
+        "repo_delta": 0.01171870585554796,
+        "ties": 334,
+        "wins": 8
+      },
+      "guard-carrier": {
+        "losses": 0,
+        "query_ci": [
+          0.0,
+          0.003105590062111801
+        ],
+        "query_delta": 0.000966183574879227,
+        "repo_ci": [
+          0.0,
+          0.0010526315789473684
+        ],
+        "repo_delta": 0.0003508771929824561,
+        "ties": 344,
+        "wins": 1
+      },
+      "guard-naive": {
+        "losses": 2,
+        "query_ci": [
+          0.005887681159420289,
+          0.034013605442176874
+        ],
+        "query_delta": 0.015942028985507246,
+        "repo_ci": [
+          0.0077662337662337665,
+          0.06439220779220779
+        ],
+        "repo_delta": 0.032069583048530415,
+        "ties": 333,
+        "wins": 10
+      },
+      "matched_guard-placebo": {
+        "losses": 2,
+        "query_ci": [
+          -0.011695906432748537,
+          0.0
+        ],
+        "query_delta": -0.003381642512077295,
+        "repo_ci": [
+          -0.007850877192982456,
+          0.0
+        ],
+        "repo_delta": -0.002675438596491228,
+        "ties": 342,
+        "wins": 1
+      },
+      "naive-carrier": {
+        "losses": 10,
+        "query_ci": [
+          -0.033619456366237484,
+          -0.00423728813559322
+        ],
+        "query_delta": -0.01497584541062802,
+        "repo_ci": [
+          -0.06422077922077922,
+          -0.007333333333333334
+        ],
+        "repo_delta": -0.03171870585554796,
+        "ties": 332,
+        "wins": 3
+      }
+    },
+    "counts": {
+      "admitted": 16,
+      "admitted_pairs": 21,
+      "attainable_rows": 5,
+      "below_cutoff_evidence": 180,
+      "below_cutoff_evidence_gold": 5,
+      "boundary_loss": 8,
+      "boundary_loss_avoided": 8,
+      "boundary_loss_created": 0,
+      "boundary_neither": 80,
+      "boundary_skip": 253,
+      "boundary_win": 4,
+      "boundary_win_created": 0,
+      "boundary_win_lost": 3,
+      "candidate_files": 6900,
+      "challenger_unsupported": 41,
+      "first5_changed": 16,
+      "guard_attainable_rows": 1,
+      "guard_neither": 15,
+      "guard_skip": 329,
+      "guard_win": 1,
+      "has_below_cutoff_gold": 5,
+      "has_challenger": 92,
+      "incumbent_supported": 35,
+      "matched": 13,
+      "no_challenger": 251,
+      "no_incumbent": 2,
+      "oracle_gain_blocked": 4
+    },
+    "guard_oracle": 0.4956521739130435,
+    "matched_rank_distance": {
+      "max": 14,
+      "mean": 3.6153846153846154,
+      "n": 13
+    },
+    "oracle": 0.503864734299517
+  },
+  "oko3": {
+    "average": {
+      "boundary": {
+        "Hit@5": 0.5623188405797102,
+        "MRR": 0.4048312223624996,
+        "Recall@10": 0.5980676328502416,
+        "Recall@20": 0.7028985507246377,
+        "Recall@5": 0.48405797101449277
+      },
+      "carrier": {
+        "Hit@5": 0.5681159420289855,
+        "MRR": 0.40560646965948605,
+        "Recall@10": 0.6014492753623188,
+        "Recall@20": 0.7028985507246377,
+        "Recall@5": 0.48695652173913045
+      },
+      "guard": {
+        "Hit@5": 0.5652173913043478,
+        "MRR": 0.4052683054082783,
+        "Recall@10": 0.5995169082125604,
+        "Recall@20": 0.7028985507246377,
+        "Recall@5": 0.485024154589372
+      },
+      "matched_guard": {
+        "Hit@5": 0.5652173913043478,
+        "MRR": 0.4052683054082783,
+        "Recall@10": 0.5995169082125604,
+        "Recall@20": 0.7028985507246377,
+        "Recall@5": 0.485024154589372
+      },
+      "naive": {
+        "Hit@5": 0.5565217391304348,
+        "MRR": 0.40076770938594314,
+        "Recall@10": 0.5966183574879227,
+        "Recall@20": 0.7028985507246377,
+        "Recall@5": 0.4758454106280193
+      },
+      "native": {
+        "Hit@5": 0.5681159420289855,
+        "MRR": 0.40560646965948605,
+        "Recall@10": 0.6014492753623188,
+        "Recall@20": 0.7028985507246377,
+        "Recall@5": 0.48695652173913045
+      },
+      "placebo": {
+        "Hit@5": 0.5681159420289855,
+        "MRR": 0.40534634331240316,
+        "Recall@10": 0.6,
+        "Recall@20": 0.7028985507246377,
+        "Recall@5": 0.4855072463768116
+      }
+    },
+    "contrasts": {
+      "boundary-carrier": {
+        "losses": 6,
+        "query_ci": [
+          -0.016778523489932886,
+          0.005529225908372827
+        ],
+        "query_delta": -0.002898550724637681,
+        "repo_ci": [
+          -0.028999999999999998,
+          0.0008666666666666665
+        ],
+        "repo_delta": -0.011700584795321637,
+        "ties": 335,
+        "wins": 4
+      },
+      "guard-boundary": {
+        "losses": 3,
+        "query_ci": [
+          -0.007972665148063782,
+          0.013671875
+        ],
+        "query_delta": 0.000966183574879227,
+        "repo_ci": [
+          -0.0022222222222222222,
+          0.023022222222222218
+        ],
+        "repo_delta": 0.007495906432748538,
+        "ties": 338,
+        "wins": 4
+      },
+      "guard-carrier": {
+        "losses": 2,
+        "query_ci": [
+          -0.008152173913043478,
+          0.0020263424518743665
+        ],
+        "query_delta": -0.001932367149758454,
+        "repo_ci": [
+          -0.012964912280701756,
+          0.0007017543859649122
+        ],
+        "repo_delta": -0.0042046783625731,
+        "ties": 342,
+        "wins": 1
+      },
+      "guard-naive": {
+        "losses": 2,
+        "query_ci": [
+          -0.0029368575624082235,
+          0.02981651376146789
+        ],
+        "query_delta": 0.009178743961352657,
+        "repo_ci": [
+          0.0024,
+          0.05833333333333333
+        ],
+        "repo_delta": 0.025637259816207184,
+        "ties": 336,
+        "wins": 7
+      },
+      "matched_guard-placebo": {
+        "losses": 1,
+        "query_ci": [
+          -0.001557632398753894,
+          0.0
+        ],
+        "query_delta": -0.00048309178743961357,
+        "repo_ci": [
+          -0.0005263157894736843,
+          0.0
+        ],
+        "repo_delta": -0.00017543859649122808,
+        "ties": 343,
+        "wins": 1
+      },
+      "naive-carrier": {
+        "losses": 9,
+        "query_ci": [
+          -0.032981530343007916,
+          1.5505908165155818e-19
+        ],
+        "query_delta": -0.011111111111111112,
+        "repo_ci": [
+          -0.062254636591478694,
+          -0.005804511278195489
+        ],
+        "repo_delta": -0.029841938178780284,
+        "ties": 333,
+        "wins": 3
+      }
+    },
+    "counts": {
+      "admitted": 13,
+      "admitted_pairs": 15,
+      "attainable_rows": 5,
+      "below_cutoff_evidence": 186,
+      "below_cutoff_evidence_gold": 5,
+      "boundary_loss": 6,
+      "boundary_loss_avoided": 4,
+      "boundary_loss_created": 0,
+      "boundary_neither": 85,
+      "boundary_skip": 250,
+      "boundary_win": 4,
+      "boundary_win_created": 0,
+      "boundary_win_lost": 3,
+      "candidate_files": 6900,
+      "challenger_unsupported": 50,
+      "first5_changed": 13,
+      "guard_attainable_rows": 1,
+      "guard_loss": 2,
+      "guard_neither": 10,
+      "guard_skip": 332,
+      "guard_win": 1,
+      "has_below_cutoff_gold": 5,
+      "has_challenger": 95,
+      "incumbent_supported": 32,
+      "matched": 10,
+      "no_challenger": 249,
+      "no_incumbent": 1,
+      "oracle_gain_blocked": 4
+    },
+    "guard_oracle": 0.48792270531400966,
+    "matched_rank_distance": {
+      "max": 9,
+      "mean": 4,
+      "n": 10
+    },
+    "oracle": 0.4961352657004831
+  },
+  "oko_mean": {
+    "average": {
+      "boundary": {
+        "Hit@5": 0.5700483091787439,
+        "MRR": 0.4031408966858235,
+        "Recall@10": 0.5964573268921095,
+        "Recall@20": 0.7019323671497585,
+        "Recall@5": 0.4864734299516908
+      },
+      "carrier": {
+        "Hit@5": 0.578743961352657,
+        "MRR": 0.4042508119986373,
+        "Recall@10": 0.6028985507246377,
+        "Recall@20": 0.7019323671497585,
+        "Recall@5": 0.49146537842190013
+      },
+      "guard": {
+        "Hit@5": 0.5777777777777777,
+        "MRR": 0.4041380905815681,
+        "Recall@10": 0.6028985507246377,
+        "Recall@20": 0.7019323671497585,
+        "Recall@5": 0.49146537842190013
+      },
+      "matched_guard": {
+        "Hit@5": 0.5777777777777777,
+        "MRR": 0.4041380905815681,
+        "Recall@10": 0.6028985507246377,
+        "Recall@20": 0.7019323671497585,
+        "Recall@5": 0.49146537842190013
+      },
+      "naive": {
+        "Hit@5": 0.5623188405797102,
+        "MRR": 0.3995932316483886,
+        "Recall@10": 0.5980676328502416,
+        "Recall@20": 0.7019323671497585,
+        "Recall@5": 0.47729468599033814
+      },
+      "native": {
+        "Hit@5": 0.578743961352657,
+        "MRR": 0.4042508119986373,
+        "Recall@10": 0.6028985507246377,
+        "Recall@20": 0.7019323671497585,
+        "Recall@5": 0.49146537842190013
+      },
+      "placebo": {
+        "Hit@5": 0.5826086956521739,
+        "MRR": 0.40445127444547657,
+        "Recall@10": 0.6024154589371981,
+        "Recall@20": 0.7019323671497585,
+        "Recall@5": 0.4938808373590982
+      }
+    },
+    "contrasts": {
+      "boundary-carrier": {
+        "losses": 13,
+        "query_ci": [
+          -0.014619883040935673,
+          0.0031595576619273293
+        ],
+        "query_delta": -0.00499194847020934,
+        "repo_ci": [
+          -0.021360284549758232,
+          -0.0010826510721247565
+        ],
+        "repo_delta": -0.00999303308776993,
+        "ties": 328,
+        "wins": 4
+      },
+      "guard-boundary": {
+        "losses": 3,
+        "query_ci": [
+          -0.001785714285714286,
+          0.013374485596707819
+        ],
+        "query_delta": 0.00499194847020934,
+        "repo_ci": [
+          0.0012817599554441656,
+          0.018091668565352777
+        ],
+        "repo_delta": 0.008825391762233868,
+        "ties": 331,
+        "wins": 11
+      },
+      "guard-carrier": {
+        "losses": 2,
+        "query_ci": [
+          -0.002594033722438391,
+          0.002506265664160401
+        ],
+        "query_delta": 8.045094381341714e-20,
+        "repo_ci": [
+          -0.004185185185185185,
+          0.0007017543859649122
+        ],
+        "repo_delta": -0.0011676413255360624,
+        "ties": 342,
+        "wins": 1
+      },
+      "guard-naive": {
+        "losses": 2,
+        "query_ci": [
+          0.0036330608537693005,
+          0.03340716131413806
+        ],
+        "query_delta": 0.014170692431561997,
+        "repo_ci": [
+          0.006920857699805067,
+          0.06241580719475456
+        ],
+        "repo_delta": 0.03019214197108934,
+        "ties": 331,
+        "wins": 12
+      },
+      "matched_guard-placebo": {
+        "losses": 2,
+        "query_ci": [
+          -0.00796812749003984,
+          0.0
+        ],
+        "query_delta": -0.0024154589371980675,
+        "repo_ci": [
+          -0.005350877192982456,
+          0.0
+        ],
+        "repo_delta": -0.0018421052631578947,
+        "ties": 342,
+        "wins": 1
+      },
+      "naive-carrier": {
+        "losses": 14,
+        "query_ci": [
+          -0.03420781893004115,
+          -0.0030774214447683835
+        ],
+        "query_delta": -0.014170692431561997,
+        "repo_ci": [
+          -0.06376623376623376,
+          -0.00714602161970583
+        ],
+        "repo_delta": -0.0313597832966254,
+        "ties": 328,
+        "wins": 3
+      }
+    }
+  }
+}
