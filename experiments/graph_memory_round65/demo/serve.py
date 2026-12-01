@@ -75,8 +75,14 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         parts=urlsplit(self.path)
         try:
-            if parts.path=="/":
-                content=(HERE/"index.html").read_bytes()
+            if parts.path in ("/", "/navigation", "/navigation.html"):
+                if parts.path == "/":
+                    page = HERE / "index.html"
+                else:
+                    page = HERE / "navigation.html"
+                    if not page.is_file():
+                        page = HERE.parent / "combined" / "demo" / "navigation.html"
+                content = page.read_bytes()
                 kind="text/html; charset=utf-8"
             else:
                 fields=parse_qs(parts.query,max_num_fields=16)

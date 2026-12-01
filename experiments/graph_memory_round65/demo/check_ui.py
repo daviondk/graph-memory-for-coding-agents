@@ -57,11 +57,23 @@ def run(capture):
                 page.set_viewport_size({"width":390,"height":844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert not page.locator("#err").inner_text() and not errors and not unknown
+                page.get_by_role("link",name="Replay agent navigation").click()
+                assert page.locator("#case option").count()==179
+                assert "99 / 179" in page.locator("#score").inner_text()
+                page.locator("#I").uncheck()
+                assert "94 / 179" in page.locator("#score").inner_text()
+                page.locator("#S").uncheck()
+                assert "72 / 179" in page.locator("#score").inner_text()
+                page.locator("#I").check()
+                assert "78 / 179" in page.locator("#score").inner_text()
+                assert not unknown and not errors
+                page.locator("#back").click()
+                page.get_by_role("link",name="Replay agent navigation").wait_for()
                 result=dict(issues=87,page_errors=errors,external_requests=unknown,mobile_width=390,
                             Mongoose17=dict(native=810,direct=3,history_and_imports=5,withdraw_query_import=812,restored=5),
                             Mongoose19=dict(native=19,direct=21,history_and_imports=3,withdraw_all=19),
                             Express20=dict(native=3,direct=8,history_and_imports=13),
-                            unobserved_extension="Bower/1",all_paths_button=True)
+                            unobserved_extension="Bower/1",all_paths_button=True,navigation_cases=179,navigation_scores=[99,94,72,78],return_to_issues=True)
                 browser.close()
         finally:http.shutdown();t.join()
     return result

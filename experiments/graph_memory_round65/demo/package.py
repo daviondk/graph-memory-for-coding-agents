@@ -10,7 +10,7 @@ from urllib.request import urlopen
 import zipfile
 
 HERE=Path(__file__).resolve().parent
-FILES=("START.txt","serve.py","index.html","evidence.sqlite")
+FILES=("START.txt","serve.py","index.html","evidence.sqlite","navigation.html")
 ARCHIVE=HERE/"first-read-memory.zip"
 
 def archive():
@@ -19,7 +19,8 @@ def archive():
         for name in FILES:
             entry=zipfile.ZipInfo(name,date_time=(1980,1,1,0,0,0));entry.compress_type=zipfile.ZIP_DEFLATED
             entry.external_attr=0o644<<16
-            z.writestr(entry,(HERE/name).read_bytes(),compresslevel=9)
+            source = HERE.parent / "combined" / "demo" / name if name == "navigation.html" else HERE / name
+            z.writestr(entry,source.read_bytes(),compresslevel=9)
     return data.getvalue()
 
 def smoke():
@@ -37,6 +38,8 @@ def smoke():
             with urlopen(address+"api/replay?q=Mongoose%2F19&gold=1",timeout=10) as res:
                 assert json.load(res)["evaluation"]["targets"][0]["rank"]==3
             with urlopen(address,timeout=10) as res:assert b"First-read memory" in res.read()
+            with urlopen(address+"navigation",timeout=10) as res:
+                assert res.status == 200 and b"<html" in res.read().lower()
         finally:
             process.terminate();process.communicate(timeout=10)
 
