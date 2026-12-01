@@ -1,0 +1,3 @@
+# Ambiguity audit of the exact navigation labels
+
+The scored 12-question pilot had a single discordance on suppress_warnings. Its sampled Sphinx declaration is followed by :noindex:, indicating another location may be canonical. This is a post-outcome audit. Across every .rst under doc/usage at the same pinned revision, extract the same exact declaration syntax, path, one-based line and whether :noindex: follows in the nearby options block. Recheck all 12 supplied gold references. Report results on declarations that are unique across these 41 files and do not have :noindex: at the gold location. Do not edit the pilot answers or redefine its primary closed-card label. The audit covers this subtree, not every Sphinx release or external site.

@@ -1,0 +1,32 @@
+[
+  [
+    "intro",
+    "Reading a co-change graph",
+    "These two examples replay Git histories. The client ranks files by how often they changed with an anchor. A priority decides which file wins when scores tie."
+  ],
+  [
+    "rank",
+    "One score settles the tie",
+    "Eight touched files have uncertain scores. Only the attributes file could enter the top eight. Its point lookup returns six. The file enters at rank seven."
+  ],
+  [
+    "transfer",
+    "Point lookup and complete refill",
+    "Both methods return the same eight files. The selective exchange takes fourteen bytes against thirty-four for a complete refill. SQLite returns twenty-seven bytes of data against one hundred seventy-one."
+  ],
+  [
+    "local",
+    "A recorded local answer",
+    "Choose the second example. At the recorded priorities both touched files can be excluded. The client returns the complete ranking locally, with zero traffic."
+  ],
+  [
+    "priority",
+    "Change a tie priority",
+    "Raise the Markdown file's priority from zero to two. It could now enter on a tie, so the client asks for one score. This is a counterfactual read."
+  ],
+  [
+    "packet",
+    "Inspect the exchange",
+    "The exact score is two, below the cutoff of four. The eight files stay the same. Open the exchange to inspect the frame bytes and the command for checking them in SQLite."
+  ]
+]

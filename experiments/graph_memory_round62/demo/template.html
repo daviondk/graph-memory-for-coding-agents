@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selective reads in a co-change graph</title>
+<style>
+:root{color-scheme:light;--text:#142923;--muted:#4b625b;--green:#006045;--line:#cdd9d0;--paper:#f6f7f1;--white:#fff;--pale:#e3f1e8;--amber:#775308}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--text);font:15px/1.5 Inter,"Segoe UI",Arial,sans-serif}
+main,header .wrap{max-width:1250px;margin:auto;padding:0 clamp(16px,4vw,60px)}header{background:#123a30;color:white;padding:28px 0 25px}
+h1{font-size:clamp(29px,4.2vw,52px);line-height:1.04;letter-spacing:-.043em;font-weight:650;margin:0 0 12px}
+header p{max-width:800px;margin:0;color:#d9ece2;font-size:16px}h2,h3{line-height:1.2;letter-spacing:-.024em}h2{font-size:24px;margin:0 0 6px}h3{font-size:19px;margin:0 0 5px}
+p{margin:5px 0 12px}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #14876c;outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:23px 0 18px}nav button,.reset{border:1px solid #aebfb4;background:white;padding:7px 13px;border-radius:4px;color:var(--text)}
+nav button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}.reset:hover,nav button[aria-pressed=false]:hover{background:#edf4ee}
+.context{margin-bottom:16px}.context p{margin:3px 0}.meta,.sub,.small{color:var(--muted)}.meta,.small{font-size:13px}.mono,code,.num{font-family:"IBM Plex Mono",Consolas,ui-monospace,monospace}
+.controls{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;background:white;border:1px solid var(--line);border-radius:8px;padding:17px 20px;margin:13px 0}
+.focus_name,.filepath{word-break:break-word;overflow-wrap:anywhere}.focus_name{font-size:14px;color:var(--green)}
+.sliderline{display:flex;align-items:center;gap:12px}.sliderline input{width:100%;accent-color:var(--green);cursor:pointer}output{min-width:2.2em;line-height:1.6;border:1px solid var(--line);border-radius:3px;text-align:center}.reset{font-size:13px;white-space:nowrap;padding:4px 8px}
+.status{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.label{display:inline-block;font-size:12px;letter-spacing:.03em;font-weight:650;border-radius:3px;background:#dbe9df;padding:2px 6px;color:#245a47}
+.label.alternate{background:#fbefd2;color:var(--amber)}.status strong{font-size:19px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 16px;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:white}
+.metric{padding:10px 15px;border-right:1px solid var(--line)}.metric:last-child{border:0}.metric small{display:block;color:var(--muted)}.metric b{font-size:22px;font-variant-numeric:tabular-nums}.metric span{font-size:12px;color:var(--muted);margin-left:5px}
+.layout{display:grid;grid-template-columns:1.14fr 1fr;gap:16px;align-items:start}.card,details{background:white;border:1px solid var(--line);border-radius:7px;padding:15px 17px}
+.card p,.small{line-height:1.35}.card .sub{font-size:13px;margin:4px 0 14px}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}th{font-weight:550;color:var(--muted);font-size:11px;letter-spacing:.045em;text-transform:uppercase}th,td{border-bottom:1px solid #e4eae4;padding:6px 4px;vertical-align:top}tr:last-child td{border-bottom:0}
+.num{white-space:nowrap;text-align:right;font-size:13px}.filepath{font-size:12px;line-height:1.4}.tag{white-space:nowrap;color:var(--muted);font-size:12px}.asked{color:var(--green);font-weight:650}.hit{padding:1px 5px;background:var(--pale);color:var(--green);border-radius:3px;font-size:10px;margin-left:4px;display:inline-block}details{margin:16px 0 30px;font-size:13px}summary{cursor:pointer;font-size:15px;font-weight:600}.data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}.data code{overflow-wrap:anywhere}.note{font-size:12px;color:var(--muted);margin:12px 0 0}
+@media(max-width:780px){.controls,.layout{grid-template-columns:1fr}.controls{gap:12px}.metric{padding:7px 8px}.metric span{display:block;margin-left:0}.metric b{font-size:17px}header{padding:24px 0 20px}}
+@media(max-width:480px){nav{gap:5px}nav button{font-size:12px;padding:6px 7px}.data{grid-template-columns:1fr}.card{padding:13px 9px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Selective reads in a co-change graph</h1>
+<p>When files change together, their edge gains one point. Can a client recover the exact top eight by reading only the competitors that could enter the answer?</p></div></header>
+<main>
+<nav id="scenarios" aria-label="Recorded scenarios"></nav>
+<section class="context"><h2 id="project"></h2><p id="snapshot"></p><p class="meta" id="meta"></p></section>
+<section class="controls" aria-label="Priority interaction">
+<div><label for="priority"><strong>Change one file’s tie priority</strong></label><div class="focus_name mono" id="focus"></div><div class="small">Higher values win ties. The smaller file ID breaks equal priorities.</div></div>
+<div><div class="sliderline"><input id="priority" type="range" min="0" max="32" step="1"><output id="value" for="priority"></output><button type="button" class="reset" id="reset">Reset</button></div><div class="small" id="recorded"></div></div>
+</section>
+<div class="status" aria-live="polite"><span id="mode" class="label"></span><strong id="action"></strong></div>
+<div class="metrics">
+<div class="metric"><small>Touched files queried</small><b id="targets"></b><span>eligible to displace rank 8</span></div>
+<div class="metric"><small>Request + response</small><b id="wire"></b><span id="compwire"></span></div>
+<div class="metric"><small>SQLite payload</small><b id="bytes"></b><span id="compbytes"></span></div>
+</div>
+<div class="layout">
+<section class="card"><h3>Which files need a score?</h3><p class="sub" id="cutoff"></p>
+<table><thead><tr><th>Changed file</th><th class="num">Bound</th><th class="num">Priority</th><th>Decision</th></tr></thead><tbody id="affected"></tbody></table>
+<p class="note">The bound adds observed co-changes to the largest possible omitted score at the last full read.</p></section>
+<section class="card"><h3>Exact top eight</h3><p class="sub" id="exact"></p>
+<table><thead><tr><th>#</th><th>File</th><th class="num">Score</th></tr></thead><tbody id="rank"></tbody></table>
+<p class="note">“Entered” marks a file absent from the eight ranked using the cached exact scores alone.</p></section>
+</div>
+<details><summary>Inspect the exchange and source</summary><div class="data">
+<div><b>Selective request</b><div><code id="req"></code></div><b>Selective response</b><div><code id="res"></code></div><p id="source"></p></div>
+<div><b>Committed graph prefix</b><div><code id="rev"></code></div><b>Triggering commit</b><div><code id="sha"></code></div><p id="command" class="mono"></p></div>
+</div><div class="note">The browser replays an embedded snapshot. The companion Python command executes the same request against a read-only SQLite database over loopback TCP. Bytes cover application frames and selected SQLite BLOBs. The optional complete frontier read is a separate verification operation.</div></details>
+</main>
+<script type="application/json" id="fixture">{{SNAPSHOTS}}</script>
+<script>
+"use strict";
+const cases=JSON.parse(document.getElementById("fixture").textContent);
+const $=id=>document.getElementById(id);
+let current=cases[0];
+function el(tag,txt,cls){const node=document.createElement(tag);node.textContent=txt;if(cls)node.className=cls;return node;}
+function vint(v){const out=[];while(v>=128){out.push(128+(v%128));v=Math.floor(v/128);}out.push(v);return out;}
+function frame(op,data){const n=data.length+1;return [n>>>24,(n>>>16)&255,(n>>>8)&255,n&255,op,...data];}
+function rankOf(c,score,priority){return c.names.map((_,i)=>i).filter(i=>i!==c.anchor).sort((a,b)=>(score[b]||0)-(score[a]||0)||priority[b]-priority[a]||a-b).slice(0,8);}
+function hex(bytes){return bytes.map(n=>n.toString(16).padStart(2,"0")).join("");}
+function calculate(c,p){
+ const prior=c.priority.slice();prior[c.focus]=p;
+ const cached=rankOf(c,c.known,prior),weak=cached[7],min=c.known[weak];
+ const touched=Object.keys(c.changed).map(Number);
+ const rivals=touched.filter(i=>{const b=c.bound+c.changed[i];return b>min || (b===min && (prior[i]>prior[weak] || (prior[i]===prior[weak] && i<weak)));}).sort((a,b)=>a-b);
+ const resolved={...c.known};let req=[],res=[],blob=0;
+ if(rivals.length){let last=-1;const body=[...vint(c.anchor+1),...vint(rivals.length)];const answer=[];blob=c.postingBytes[c.anchor]||0;
+ for(const i of rivals){body.push(...vint(i-last-1));last=i;resolved[i]=c.truth[i]||0;answer.push(...vint(resolved[i]));blob+=c.postingBytes[i]||0;}
+ req=frame(5,body);res=frame(0,answer);}
+ const ranked=rankOf(c,resolved,prior);const oracle=rankOf(c,c.truth,prior);
+ const exact=ranked.every((i,j)=>i===oracle[j]&&(resolved[i]||0)===(c.truth[i]||0));
+ const recorded=p===c.priority[c.focus];
+ if(!exact || (recorded&&(hex(req)!==c.observed.request||hex(res)!==c.observed.reply)))throw Error("Snapshot integrity mismatch");
+ return {prior,cached,weak,min,touched,rivals,resolved,ranked,req,res,blob,exact,recorded};
+}
+function select(c){current=c;$("priority").value=c.priority[c.focus];for(const b of $("scenarios").children)b.setAttribute("aria-pressed",String(Number(b.dataset.key)===c.case));render();}
+function render(){
+ const c=current,p=Number($("priority").value), s=calculate(c,p);
+ $("project").textContent=c.repo;$("snapshot").replaceChildren(document.createTextNode("Anchor file "),el("code",c.names[c.anchor]));
+ $("meta").textContent=c.comment+"  ·  "+c.prefix+" accepted co-change events  ·  1 KiB client  ·  frontier width 12";
+ $("focus").textContent=c.names[c.focus]+"  ·  ID "+c.focus;$("value").textContent=p;
+ $("recorded").textContent="Recorded priority "+c.priority[c.focus]+". Explore 0–32, the range of the 32-commit recency count.";
+ $("mode").textContent=s.recorded?"Recorded replay":"Counterfactual priority";$("mode").className="label"+(s.recorded?"":" alternate");
+ $("action").textContent=s.rivals.length?"Resolve "+s.rivals.length+" candidate"+(s.rivals.length===1?"":"s")+" in one point request":"Return the cached ranking locally";
+ $("targets").textContent=s.rivals.length+" / "+s.touched.length;$("wire").textContent=(s.req.length+s.res.length)+" B";
+ $("compwire").textContent="complete frontier "+c.full.wire+" B";$("bytes").textContent=s.blob+" B";
+ $("compbytes").textContent="complete frontier "+((c.full.sql.posting_bytes||0)+(c.full.sql.body_bytes||0))+" B";
+ $("cutoff").replaceChildren(document.createTextNode("Eighth cached file "),el("code",c.names[s.weak]),document.createTextNode(" has score "+s.min+", priority "+s.prior[s.weak]+" and ID "+s.weak+"."));
+ const rows=s.touched.slice().sort((a,b)=>Number(s.rivals.includes(b))-Number(s.rivals.includes(a))||c.changed[b]-c.changed[a]||a-b);
+ $("affected").replaceChildren(...rows.map(i=>{const tr=document.createElement("tr"),ask=s.rivals.includes(i);tr.dataset.id=i;
+ tr.append(el("td",c.names[i],"filepath mono"),el("td",c.bound+c.changed[i],"num"),el("td",s.prior[i],"num"),el("td",ask?"Read · "+s.resolved[i]:"Skip","tag"+(ask?" asked":"")));return tr;}));
+ $("rank").replaceChildren(...s.ranked.map((i,j)=>{const tr=document.createElement("tr"),name=el("td",c.names[i],"filepath mono");tr.dataset.id=i;tr.dataset.score=s.resolved[i]||0;
+ if(!s.cached.includes(i))name.append(el("span","Entered","hit"));tr.append(el("td",j+1),name,el("td",s.resolved[i]||0,"num"));return tr;}));
+ $("exact").textContent="All eight IDs and scores match the full graph at this priority.";
+ $("req").textContent=hex(s.req)||"No request";$("res").textContent=hex(s.res)||"No response";
+ $("source").textContent=s.recorded?"The selective frames match the recorded TCP bytes.":"These frame bytes are computed for the edited priority.";
+ $("rev").textContent=c.state_sha;$("sha").textContent=c.sha;$("command").textContent="python replay.py --case "+c.case+(s.recorded?"":" --priority "+p)+" --verify";
+}
+for(const c of cases){const b=el("button",c.title);b.type="button";b.dataset.key=c.case;b.onclick=()=>select(c);$("scenarios").append(b);}
+$("priority").addEventListener("input",render);$("reset").onclick=()=>select(current);select(cases[0]);
+</script>
+</body></html>

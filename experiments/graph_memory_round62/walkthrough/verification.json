@@ -1,0 +1,513 @@
+{
+  "file_sha256": "b1e2c6cad5be17f83a47875b5cb39c8e5982dbbac288e78c671637823d1c375d",
+  "captions_sha256": "3bdb43f636cb21b5ecd56ef89aec4c88b3130d1f417e3b4d988fc47719e41c78",
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 816,
+        "pix_fmt": "yuv420p",
+        "nb_frames": "1855"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "22050",
+        "channels": 1,
+        "nb_frames": "1599"
+      }
+    ],
+    "format": {
+      "duration": "74.200000",
+      "size": "2006716"
+    }
+  },
+  "decoded_full_file": true,
+  "verified_scenes": [
+    {
+      "id": "intro",
+      "rgb_mean_absolute_error": 2.258,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3126.7
+    },
+    {
+      "id": "rank",
+      "rgb_mean_absolute_error": 1.987,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 2849.7
+    },
+    {
+      "id": "transfer",
+      "rgb_mean_absolute_error": 2.197,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3129.0
+    },
+    {
+      "id": "local",
+      "rgb_mean_absolute_error": 1.953,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 2948.4
+    },
+    {
+      "id": "priority",
+      "rgb_mean_absolute_error": 2.004,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 2968.7
+    },
+    {
+      "id": "packet",
+      "rgb_mean_absolute_error": 1.944,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3012.2
+    }
+  ],
+  "inputs": {
+    "graph_memory_round62/demo/index.html": "af6dae816dbc91306cc62bed5b3e042d62a9003f42c46afa2beb72f9c654fc72",
+    "graph_memory_round62/demo/cases.json": "f549c7198a6907fb73639bfe5830ead0c33b33059af1fef022acb896971b4a67",
+    "graph_memory_round62/demo/examples.sqlite": "605891a701540bbd5a080e8940e6b93ed4cdca62b37901470bc0829c5f2b7282",
+    "graph_memory_round62/demo/replay.py": "4aea588220dc8bbede52b092f14f189c4460a0b7690508e38972c1cfd3944230",
+    "graph_memory_round62/walkthrough/scenes.json": "cb7dc340a156fd38f3d0de2cd574700c2f7589cf4b0feb0989cf0ca179a72530",
+    "graph_memory_round62/walkthrough/record_demo.py": "f7b29e516a4ede8ba8fee57e012b069cb64acf02a34c0dcb55fdfd34acb58968",
+    "graph_memory_round55/demo_video/record.py": "256eab83eb03db1a0488f8dd498b0e19a83cd7b58ef3447781b76c1a17971db7",
+    "graph_memory_round55/demo_video/capture.py": "5272571c3f57cb832cd3bf5280a93a66af74a46c1868a15b8782bc314b22419e",
+    "graph_memory_round55/demo_video/speak.ps1": "f910ffff395359605b1f122951d2372d430111396f024f42a488c974fb0f1349"
+  },
+  "ui": {
+    "states": [
+      {
+        "scene": "intro",
+        "case": 1,
+        "ref": "recorded",
+        "priority": 5,
+        "graph_prefix": 48,
+        "decision": "Resolve 1 candidate in one point request",
+        "limited_wire": 14,
+        "full_wire": 34,
+        "req": "00000004050b012b",
+        "reply": "000000020006",
+        "sql": {
+          "posting_calls": 1,
+          "posting_rows": 2,
+          "posting_bytes": 27
+        },
+        "full_sql": {
+          "posting_calls": 1,
+          "posting_rows": 1,
+          "posting_bytes": 14,
+          "body_calls": 1,
+          "body_rows": 14,
+          "body_bytes": 157
+        },
+        "targets": [
+          43
+        ],
+        "rank": [
+          [
+            12,
+            8
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            16,
+            7
+          ],
+          [
+            28,
+            7
+          ],
+          [
+            43,
+            6
+          ],
+          [
+            40,
+            6
+          ]
+        ]
+      },
+      {
+        "scene": "rank",
+        "case": 1,
+        "ref": "recorded",
+        "priority": 5,
+        "graph_prefix": 48,
+        "decision": "Resolve 1 candidate in one point request",
+        "limited_wire": 14,
+        "full_wire": 34,
+        "req": "00000004050b012b",
+        "reply": "000000020006",
+        "sql": {
+          "posting_calls": 1,
+          "posting_rows": 2,
+          "posting_bytes": 27
+        },
+        "full_sql": {
+          "posting_calls": 1,
+          "posting_rows": 1,
+          "posting_bytes": 14,
+          "body_calls": 1,
+          "body_rows": 14,
+          "body_bytes": 157
+        },
+        "targets": [
+          43
+        ],
+        "rank": [
+          [
+            12,
+            8
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            16,
+            7
+          ],
+          [
+            28,
+            7
+          ],
+          [
+            43,
+            6
+          ],
+          [
+            40,
+            6
+          ]
+        ]
+      },
+      {
+        "scene": "transfer",
+        "case": 1,
+        "ref": "recorded",
+        "priority": 5,
+        "graph_prefix": 48,
+        "decision": "Resolve 1 candidate in one point request",
+        "limited_wire": 14,
+        "full_wire": 34,
+        "req": "00000004050b012b",
+        "reply": "000000020006",
+        "sql": {
+          "posting_calls": 1,
+          "posting_rows": 2,
+          "posting_bytes": 27
+        },
+        "full_sql": {
+          "posting_calls": 1,
+          "posting_rows": 1,
+          "posting_bytes": 14,
+          "body_calls": 1,
+          "body_rows": 14,
+          "body_bytes": 157
+        },
+        "targets": [
+          43
+        ],
+        "rank": [
+          [
+            12,
+            8
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            16,
+            7
+          ],
+          [
+            28,
+            7
+          ],
+          [
+            43,
+            6
+          ],
+          [
+            40,
+            6
+          ]
+        ]
+      },
+      {
+        "scene": "local",
+        "case": 2,
+        "ref": "recorded",
+        "priority": 0,
+        "graph_prefix": 253,
+        "decision": "Return the cached ranking locally",
+        "limited_wire": 0,
+        "full_wire": 32,
+        "req": "",
+        "reply": "",
+        "sql": {},
+        "full_sql": {
+          "posting_calls": 1,
+          "posting_rows": 1,
+          "posting_bytes": 28,
+          "body_calls": 1,
+          "body_rows": 17,
+          "body_bytes": 122
+        },
+        "targets": [],
+        "rank": [
+          [
+            25,
+            10
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            23,
+            6
+          ],
+          [
+            27,
+            5
+          ],
+          [
+            26,
+            5
+          ],
+          [
+            40,
+            5
+          ],
+          [
+            34,
+            4
+          ],
+          [
+            29,
+            4
+          ]
+        ]
+      },
+      {
+        "scene": "priority",
+        "case": 2,
+        "ref": "counterfactual",
+        "priority": 2,
+        "graph_prefix": 253,
+        "decision": "Resolve 1 candidate in one point request",
+        "limited_wire": 14,
+        "full_wire": 32,
+        "req": "0000000405190133",
+        "reply": "000000020002",
+        "sql": {
+          "posting_calls": 1,
+          "posting_rows": 2,
+          "posting_bytes": 32
+        },
+        "full_sql": {
+          "posting_calls": 1,
+          "posting_rows": 1,
+          "posting_bytes": 28,
+          "body_calls": 1,
+          "body_rows": 17,
+          "body_bytes": 122
+        },
+        "targets": [
+          51
+        ],
+        "rank": [
+          [
+            25,
+            10
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            23,
+            6
+          ],
+          [
+            27,
+            5
+          ],
+          [
+            26,
+            5
+          ],
+          [
+            40,
+            5
+          ],
+          [
+            34,
+            4
+          ],
+          [
+            29,
+            4
+          ]
+        ]
+      },
+      {
+        "scene": "packet",
+        "case": 2,
+        "ref": "counterfactual",
+        "priority": 2,
+        "graph_prefix": 253,
+        "decision": "Resolve 1 candidate in one point request",
+        "limited_wire": 14,
+        "full_wire": 32,
+        "req": "0000000405190133",
+        "reply": "000000020002",
+        "sql": {
+          "posting_calls": 1,
+          "posting_rows": 2,
+          "posting_bytes": 32
+        },
+        "full_sql": {
+          "posting_calls": 1,
+          "posting_rows": 1,
+          "posting_bytes": 28,
+          "body_calls": 1,
+          "body_rows": 17,
+          "body_bytes": 122
+        },
+        "targets": [
+          51
+        ],
+        "rank": [
+          [
+            25,
+            10
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            23,
+            6
+          ],
+          [
+            27,
+            5
+          ],
+          [
+            26,
+            5
+          ],
+          [
+            40,
+            5
+          ],
+          [
+            34,
+            4
+          ],
+          [
+            29,
+            4
+          ]
+        ]
+      }
+    ],
+    "actions": [
+      "Select Certify a local answer",
+      "Raise tie priority to one",
+      "Raise tie priority to two",
+      "Open exchange and source"
+    ],
+    "external_requests": []
+  },
+  "voice": "Microsoft Zira Desktop",
+  "timeline": [
+    {
+      "id": "intro",
+      "chapter": "Reading a co-change graph",
+      "text": "These two examples replay Git histories. The client ranks files by how often they changed with an anchor. A priority decides which file wins when scores tie.",
+      "start_frame": 0,
+      "frames": 293,
+      "steady_frames": 293,
+      "render_sha256": "37f8331f19b269defb2810db6433ee6bc5f03464a66366c6b2c2c634e726ad08"
+    },
+    {
+      "id": "rank",
+      "chapter": "One score settles the tie",
+      "text": "Eight touched files have uncertain scores. Only the attributes file could enter the top eight. Its point lookup returns six. The file enters at rank seven.",
+      "start_frame": 293,
+      "frames": 308,
+      "steady_frames": 305,
+      "render_sha256": "946a294e11125f206f335acbf405c6765f8472f7ee23882a9997aae266c0cd5a"
+    },
+    {
+      "id": "transfer",
+      "chapter": "Point lookup and complete refill",
+      "text": "Both methods return the same eight files. The selective exchange takes fourteen bytes against thirty-four for a complete refill. SQLite returns twenty-seven bytes of data against one hundred seventy-one.",
+      "start_frame": 601,
+      "frames": 358,
+      "steady_frames": 352,
+      "render_sha256": "9153128cd6e9b1ef442160e4523bd48df2c74d24d925c0b2aeecd403ced02b57"
+    },
+    {
+      "id": "local",
+      "chapter": "A recorded local answer",
+      "text": "Choose the second example. At the recorded priorities both touched files can be excluded. The client returns the complete ranking locally, with zero traffic.",
+      "start_frame": 959,
+      "frames": 300,
+      "steady_frames": 294,
+      "render_sha256": "8d06fff2c906dd7992f3efccaa4d458852433162922568683898df37b702ebc4"
+    },
+    {
+      "id": "priority",
+      "chapter": "Change a tie priority",
+      "text": "Raise the Markdown file's priority from zero to two. It could now enter on a tie, so the client asks for one score. This is a counterfactual read.",
+      "start_frame": 1259,
+      "frames": 289,
+      "steady_frames": 280,
+      "render_sha256": "1eeb324d179438f26bb35121de200dffa6c29b43c58a261fbac99c44a54ffaee"
+    },
+    {
+      "id": "packet",
+      "chapter": "Inspect the exchange",
+      "text": "The exact score is two, below the cutoff of four. The eight files stay the same. Open the exchange to inspect the frame bytes and the command for checking them in SQLite.",
+      "start_frame": 1548,
+      "frames": 307,
+      "steady_frames": 301,
+      "render_sha256": "10b449c0e7f991f146fd05bd36e21d0de56e7c3585a4f4fde66cf27163ac4ebe"
+    }
+  ]
+}

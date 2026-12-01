@@ -1,0 +1,160 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,balance}
+\usepackage[hidelinks]{hyperref}
+\usepackage{iftex}
+\ifXeTeX
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf]
+\fi
+\hypersetup{pdftitle={Selective Reads in a Co-change Graph},pdfauthor={Anonymous authors}}
+\title{Selective Reads in a Co-change Graph\\for Coding-Agent Memory}
+\author{\IEEEauthorblockN{Anonymous authors}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A coding agent can retrieve files that frequently changed with the file it is inspecting. What should the agent read again after new commits arrive? An exact score can change without altering the answer. A tie can also change the answer while every score stays fixed. We demonstrate a client that keeps a bounded record of a previous graph query and asks a database for exact scores of just the files that could now enter its top eight. Visitors vary a file's priority, inspect the ranking certificate, and compare the resulting request with a complete refresh on the same Git prefix. Two separately registered panels of six projects contribute 756 and 733 modeled reads on real histories. At 1 KiB of retained cache and refill depth 12, selective reads reduce bidirectional application traffic by 6.4\% and 8.5\% with identical ordered scores. A covering index changes the server-time result. We demonstrate both the source of the savings and a workload with no opportunity to realize them.
+\end{abstract}
+
+\section{An uncertain score in an agent's memory}
+A developer examining a Markdown extension asks which files tend to change together. Software history is a natural source of such evidence \cite{rose}. Consider a client that has already read its top candidates. It has since observed several commits and knows that eight previously omitted files may have increased in score. Refreshing the complete list will resolve their scores in context. The client can instead rule out seven files and ask for one integer. On a recorded prefix of \texttt{mdit-py-plugins}, the remaining file, \texttt{attrs/index.py}, has six co-changes with the anchor. It enters the answer. Fetching the one score costs 14 application bytes compared with 34 for a full refresh. This is query 18 of the measured suffix in that project. Its exact source prefix is included in the demonstration.
+
+What makes a read necessary? The score belongs to the graph, while the tie order belongs to the client. A file whose maximum possible score ties rank eight may win or lose on local priority. Sending back the eight winning file IDs loses information needed to serve the next request cheaply. Sending every score gives the client more information but consumes storage shared among unrelated queries. The operator presented here separates the evidence the client retains from the values the server must supply when a specific query becomes uncertain.
+
+Visitors can test this distinction directly. Moving the priority of \texttt{attrs/index.py} from five to zero changes the recorded case to a certified local answer. The underlying Git prefix and its co-change counts remain fixed. A separate command-line client executes the corresponding requests against a read-only SQLite fixture. Together these views expose the input state, certificate, message and exact result of one retrieval decision.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{architecture.pdf}
+\caption{A warm reader stores evidence about earlier counts. At the same committed prefix it may certify a local result, request a list of exact integers or fetch a complete frontier after eviction.}
+\label{fig:arch}
+\end{figure}
+
+\section{Graph and storage contract}
+The input is a chronological sequence of Git first-parent transitions. An accepted event $e_j$ comprises the distinct Python paths changed in one transition containing 2--64 such paths. Assign IDs in chronological order. At prefix $t$ the count for a partner $x$ of anchor $f$ is
+\begin{equation}
+s_t(f,x)=\sum_{j<t}\mathbf{1}\{f,x\in e_j\},\qquad f\ne x .
+\end{equation}
+Ranks use the descending key $(s_t(f,x),p_t(x),-x)$. In the workload $p_t$ counts occurrences in the preceding 32 raw transitions. The client can have its own priority order. The API returns the first eight file IDs with their exact counts. When fewer than eight partners have positive scores, the prior fills the remaining slots with zero-score candidates, excluding the anchor. A smaller catalog returns fewer files.
+
+Both parties observe each confirmed append in order (Fig.~\ref{fig:arch}). The client can restart and read a new frontier at the current prefix. A cold read obtains positive scores down to depth $h\geq8$, including the entire tie group at the cutoff. The server packs this frontier in a binary message. The client stores each admitted record in a shared byte-budgeted LRU cache. The budget counts serialized persistent records. Construction of a reply, transient buffers, the stream of updates available to both policies and ordinary process memory are outside that accounting.
+
+\emph{Source and reader.} The base SQLite schema stores an immutable event body and, for each file, a posting list of incident events. The full endpoint retrieves the anchor posting and the incident event bodies to compute its frontier. The point endpoint receives the anchor and a sorted list of partner IDs. It intersects each partner posting with the anchor posting, returning exact counts in request order. The alternative indexed schema maintains directed pair counts and a covering rank index. The endpoint contract and bytes observed by the reader are the same for both schemas.
+
+\emph{What a return visit can reuse.} Let $S$ contain the retained exact scores. When a full reply contained at least $h$ positives, the initial score of every omitted file was at most $b=\min_{i\in S}s(f,i)-1$. With fewer positives, $b=0$. Each newly observed event that contains $f$ and $i$ increments a known score or the counter $d_i$ for an omitted partner. Thus the client learns the interval
+\begin{equation}
+d_i \leq s_t(f,i) \leq b+d_i .
+\label{eq:bound}
+\end{equation}
+If $b=0$ the score is exact. For $b>0$, untouched omitted files cannot reach the eighth known positive because cached exact scores grow monotonically. A return visit need only inspect omitted partners that actually co-changed with $f$ after admission.
+
+\section{Which scores to ask for}
+First rank the known candidates under the current tie priority. Form an upper key for each touched omitted candidate from the upper bound in (\ref{eq:bound}), its priority and its ID. Collect those whose upper key exceeds the eighth known key. If the set is empty, the current result is certified. Otherwise send one length-framed point request containing the sorted, gap-coded candidate IDs. The server sends a framed status and unsigned variable-length counts. The primary policy promotes these counts into the cached exact set. A cold miss still uses the full endpoint. A missed append or a score decrement invalidates the premise of (\ref{eq:bound}) and requires a fresh snapshot.
+
+Threshold algorithms already use bounds to stop evaluation of ranked aggregates \cite{ta}. TPUT uses a uniform threshold to prune communication in distributed top-$k$ queries \cite{tput}. Materialized top-$k$ views can retain candidates below $k$ to amortize refills \cite{yi}. Here the uncertain coordinates come from an earlier tie-complete graph read and a confirmed append stream. The private, changeable tie order, per-score promotion, shared byte budget and alternative source layouts can be examined on the same recorded query.
+
+\subsection{Tightening the lower bound}
+A touched file can itself establish part of the threshold. Give every candidate a lower key $L_i$ and an upper key $U_i$ using (\ref{eq:bound}) and the exact secondary keys. For a known file these keys coincide. Let $T_{-i}$ be the eighth largest lower key of the \emph{other} candidates, or a bottom sentinel if there are fewer. The following test identifies which uncertain coordinates to include in a single batch.
+\begin{equation}
+\mathcal{Q}=\{i:\ L_i\ne U_i\ \wedge\ U_i>T_{-i}\}.
+\end{equation}
+
+\emph{Why it works.} If $U_i\leq T_{-i}$, eight other candidates outrank $i$ even after they take their minimum admissible values. Omitting $i$ cannot change the scored answer. Conversely, suppose $U_i>T_{-i}$. Assign all other coordinates their lower values and give $i$ its upper value. It is selected. Changing $i$ to its lower value either removes it or changes the exact score it contributes. The two worlds agree on every other coordinate. A procedure that never queried $i$ could not distinguish them. This establishes necessity and sufficiency of this one simultaneous set for independently varying integer intervals, fixed tie keys and a scored result. Correlations imposed by shared Git events may rule out some of those worlds. A byte-optimal policy with future reads or an adaptive multiround procedure has a different objective. Selection with queries under explorable uncertainty has an established theory, including round-competitive algorithms \cite{stacs}.
+
+\emph{When identity establishes provenance.} A second refinement records the number of allocated IDs when a full frontier is read. An ID allocated later has initial score zero by construction. The client can promote its first observed co-change immediately, even when $b>0$. This watermark is stored and charged in each record. It persists across point reads and resets at a full read. Recycled IDs would break the inference. The implementation includes counterexamples for nonmonotone identity, missing appends and signed score changes. An exhaustive small-domain checker with four candidates, $k=2$ and integer scores from zero to two enumerates 31,104 interval orders and 240,000 admissible worlds to compare the rule with single-coordinate dependence of the complete scored result.
+
+\section{What the measurements establish}
+\emph{Sampling and endpoints.} We fixed twelve repository revisions across two disjoint panels of six small public Python projects. Panel A preceded panel B. Membership and SHA for each panel were registered before measuring that panel. The interval and provenance extensions were specified after panel A and before the independent confirmation on panel B. Projects were selected purposively. Panel A covers humanize, mdit-py-plugins, docformatter, sphinxcontrib-bibtex, pyexcel, and pycldf. Panel B covers towncrier, mccabe, pymdown-extensions, python-docx, typeguard, and pyproject-hooks. Their repository-level variation is visible even at the same operating point. The client starts cold halfway through the accepted event history. Each subsequent accepted event produces a modeled anchor read just before its own append. All policies see identical prefixes, anchors and priorities, and each ordered answer is checked against the exact chronological oracle. This yields 756 reads in A and 733 in B.
+
+The full-refill control applies the same per-partner upper test as the selective policy. The policies part company only after the test fails. One refreshes the entire frontier, the other selects competitive scores. Entries can grow, displace other cached anchors or cause a later cold miss. Consequently, a complete per-policy replay is needed to evaluate cumulative cost, even though the triggering inputs are identical.
+
+The primary comparison uses a 1 KiB serialized cache and $h=12$. Each full and point request runs over loopback TCP against SQLite. The main metric sums complete application request and response frames. The SQL metric counts BLOB payload returned to the server application from posting and event queries. Neither TCP/IP overhead nor storage pages can be inferred from these counts. Runs with the same events under another width or cache size are repeated measurements. All reported totals are paired on the same reads within each panel.
+
+\begin{table}[t]
+\caption{Costs at 1 KiB. Each panel row uses the same queries and scored top eight. Bytes include requests and responses.}
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrr}
+\toprule
+&\multicolumn{2}{c}{Panel A (756)}&\multicolumn{2}{c}{Panel B (733)}\\
+Policy & Bytes & RPCs & Bytes & RPCs\\\midrule
+Stateless frontier, $h=8$&21,857&756&20,981&733\\
+Cache all positive scores&15,492&276&11,226&258\\
+Full refill, $h=8$&10,554&360&9,565&331\\
+Full refill, $h=12$&10,064&295&9,194&282\\
+Full refill, $h=16$&10,621&275&9,287&265\\
+Full refill, $h=32$&12,931&273&10,717&262\\\midrule
+Read all touched, $h=12$&9,728&293&8,563&272\\
+Discard point reply, $h=12$&10,460&325&9,659&340\\
+Promote point reply, $h=12$&9,420&293&8,415&278\\
+Promote point reply, $h=8$&9,130&339&8,046&314\\
+\bottomrule
+\end{tabular}
+\label{tab:panels}
+\end{table}
+
+\emph{Which mechanism saves bytes?} The width-matched primary policy saved 644 bytes in A (6.4\%) and 779 in B (8.5\%). All returned ranks and exact scores agreed. Five of six projects in A and four of six in B improved. Remaining projects tied (Fig.~\ref{fig:projects}). The number of RPCs fell by only two and four. In A the selective client actually sent 126 more request bytes while receiving 770 fewer reply bytes. The base server's SQL payload fell from 49,670 to 41,150 bytes in A and from 35,086 to 27,727 in B. At 4 KiB, complete versus selective traffic was 9,094 versus 8,109 bytes in A and 8,314 versus 7,401 in B.
+
+Table~\ref{tab:panels} separates several rival explanations. The larger depths and full-map controls were registered after A had been measured and before B. A deeper complete result saves RPCs but can increase the average payload. The best complete depth among the four listed on each panel is 12. Caching all positive scores makes still fewer calls than selective reads at depth 12 but sends more bytes. Reading every touched score increases traffic on both panels, including in B where it takes fewer calls. Discarding an exact point answer after serving this query performs worse than full refills in both panels. The measured gain depends on reusing information after it is read.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{projects.pdf}
+\caption{Paired project totals for the primary endpoint. Panel A appears above the rule and panel B below it. Zero means that the policies used equal application bytes.}
+\label{fig:projects}
+\end{figure}
+
+\emph{Better information also has a cost.} The prespecified follow-up on panel B used $h=8$ and 1 KiB. The selective client requested 199 scores. Lower intervals plus the allocation watermark reduced the number to 147. Traffic changed from 8,046 to 7,955 bytes (1.13\%), RPCs from 314 to 308, and SQL BLOB volume from 31,624 to 30,881 bytes. Intervals alone used 8,019 bytes and the watermark alone 7,968. Storing the watermark without consulting it used 8,126 bytes. The 52 fewer addressed scores do not translate proportionally into network savings because admission, eviction, and later full misses can change.
+
+\begin{table}[t]
+\caption{Physical source cost on panel A. Three paired blocks, 756 writes and reads per block. Read times are sums of server request handling in milliseconds. Writes are median block sums.}
+\centering\small
+\begin{tabular}{llrr}
+\toprule
+Source & Client & Read times (ms) & Writes (ms)\\\midrule
+Postings & Full & 39.68 / 36.32 / 36.27 & 340.76\\
+Postings & Point & 37.55 / 32.96 / 32.50 & 344.00\\
+Pair index & Full & 15.31 / 14.81 / 14.65 & 424.52\\
+Pair index & Point & 15.75 / 14.17 / 14.42 & 435.76\\
+\bottomrule
+\end{tabular}
+\label{tab:backend}
+\end{table}
+
+\emph{Does the database respond faster?} Table~\ref{tab:backend} repeats the primary panel-A policies on an AMD Ryzen 7 8700F workstation. With event postings, point reads took less total server-read time in all three paired blocks. With precomputed counts and a covering rank index the differences were small and changed sign. Maintaining pair counts also changed the write workload. Across the six databases the checkpointed footprint at the initial midpoint rose from 102,400 bytes to 487,424 bytes. The aggregate application traffic remained identical across the two physical schemas. Separately on B, inserting a controlled 4 ms delay per exchange made the full map faster than selective depth 12 in all three measured blocks. The full map saved 20 calls while sending 2,811 additional application bytes. These are local backend measurements under the recorded write/read ratio, with no WAN delay or concurrent sessions. They support a bandwidth result under both layouts and a conditional read-time result.
+
+\section{Demonstration and limits}
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{viewer.png}
+\caption{Controls and counters from the offline viewer. The visitor can change one tie priority and compare application bytes with the SQLite payload. The displayed example begins with one necessary score among eight touched files.}
+\label{fig:viewer}
+\end{figure}
+
+Open the \href{../demo/index.html}{offline viewer} or unpack the \href{../demo/candidate.zip}{portable artifact}. A \href{../walkthrough/walkthrough.mp4}{74-second narrated walkthrough} follows two queries. Three interactive scenarios retain the pre-query state and complete source prefix of recorded graph requests. In each, a visitor sets one file's priority from 0 to 32. The candidate table shows why a file can be excluded or queried. The result table shows the exact eight scored paths. An expandable panel shows the frame bytes, commit and state hashes. Reset returns to the recorded priority. The browser evaluates alternative priorities on the stored snapshot. The companion program executes requests against the bundled SQLite database and checks them against full recomputation.
+
+\emph{One new winner.} In the \texttt{mdit-py-plugins} example, identify the single queried entry, its exact score and its rank (Fig.~\ref{fig:viewer}). Compare returned SQL payload of 27 and 171 bytes with application traffic of 14 and 34 bytes. Move the priority down and see which file replaces it. The distinction between network and source work remains visible even when both favor the same action.
+
+\emph{A certificate reverses.} Select the \texttt{pycldf} query. The two touched omitted files can initially be excluded and the client answers locally. Moving the Markdown command from priority zero to two requires a point request. Its exact score is two, leaving it outside the top eight. Inspecting the full-read comparison here shows the cost of a forced full fetch. The historical full-refill control itself also answered locally at the recorded priority.
+
+\emph{Multiple rivals in one request.} Select the \texttt{pyexcel} case. Four omitted files have changed. Three need exact scores and two enter the top eight. Secondary priorities can change which IDs are requested, and one batched frame carries the query. Across all three traces and 33 settings per trace, the SQLite companion reproduced 99 of 99 exact scored rankings. Five settings certified locally and 94 required a point request. These are controlled interventions on three selected examples.
+
+\emph{When does an agent return?} Git-derived anchors create opportunities for return queries while writes are arriving. As an external check of that workload assumption, we linked the observed editor windows of eight released SWE-agent trajectories \cite{swe} at four Sphinx base revisions in forward Git ancestry, separately for each model release. The resulting 33 windows contained no repeat of the same path across a revision boundary in the same model chain. Full-refill, ordinary memoization and point policies each consumed 307 bytes at 1 KiB in this replay. The absence of eligible returns limits what those sessions say about update maintenance. Of the 33 editor windows, 13 referred to paths absent from the historical catalog at that prefix and received zero-score rankings from the client prior. Twelve reads were local cache hits on the same prefix. Linking separately recorded tasks into a persistent model-specific reader is an explicit assumption of this diagnostic. It also suggests a deployment diagnostic. Count returns to a retained anchor after a relevant write before estimating benefits to a live agent.
+
+\emph{Reproducing the evidence.} A visitor can take the selected prefix and anchor ID from a scenario, replay a query at the displayed priority, and compare the emitted frames with the archived exchanged bytes at the original setting. For aggregate results, the repository contains manifests of Git heads, chronological path-projection archives, and per-query ordered-rank hashes. A separate auditor reconstructed all 12,096 positions across 16 panel-A configurations. Of these positions 6,999 were local and 5,097 used the network, including 913 point requests. The audit reconstructs candidate eligibility, LRU residency and eviction, request fields, exact reply scores and SQL payloads from the chronological events. An independent backend check verified 3,528 server exchanges in 72 project-level replays. Counts across settings describe test coverage. Each panel still contains only six sampled repositories.
+
+We also scored the ranking against the other files in each query-generating commit. Using one known file of the current commit as the supplied anchor, average Recall@8 across 1,489 reads was 62.82\% for the cumulative graph, 52.92\% for file frequency over the preceding 32 transitions, and 63.53\% for the eight most recent changes involving that anchor. This measures historical co-change prediction given an anchor. The workload does not record an agent choosing that anchor.
+
+Temporal graph memories such as TAPE \cite{tape} address a broader agent memory lifecycle. Our evaluation isolates one co-change query under an exact ranked interface. It establishes properties of the read decision and its physical costs. The relevance of this ranking to a particular developer, effects on generated patches and improvements in benchmark issue resolution require separate outcome measurements.
+
+\balance
+\section*{Acknowledgments}
+OpenAI Codex assisted with the implementation, audits, data analysis, demonstration, figures and drafting and editing of all sections.
+
+\begin{thebibliography}{7}
+\bibitem{rose} T.~Zimmermann, P.~Wei{\ss}gerber, S.~Diehl, and A.~Zeller, “Mining version histories to guide software changes,” in \emph{ICSE}, 2004, pp.~563--572. \href{https://doi.org/10.1109/ICSE.2004.1317478}{Publisher record}.
+\bibitem{ta} R.~Fagin, A.~Lotem, and M.~Naor, “Optimal aggregation algorithms for middleware,” \emph{J. Comput. Syst. Sci.}, vol.~66, no.~4, pp.~614--656, 2003. \href{https://doi.org/10.1016/S0022-0000(03)00026-6}{Publisher record}.
+\bibitem{tput} P.~Cao and Z.~Wang, “Efficient top-$k$ query calculation in distributed networks,” in \emph{PODC}, 2004, pp.~206--215. \href{https://crypto.stanford.edu/~cao/topk.html}{Authors' page}.
+\bibitem{yi} K.~Yi, H.~Yu, J.~Yang, G.~Xia, and Y.~Chen, “Efficient maintenance of materialized top-$k$ views,” in \emph{ICDE}, 2003, pp.~189--200. \href{https://doi.org/10.1109/ICDE.2003.1260792}{Publisher record}.
+\bibitem{stacs} T.~Erlebach, M.~Hoffmann, and M.~Santos de Lima, “Round-competitive algorithms for uncertainty problems with parallel queries,” in \emph{STACS}, 2021, pp.~27:1--27:18. \href{https://doi.org/10.4230/LIPIcs.STACS.2021.27}{Proceedings}.
+\bibitem{swe} J.~Yang \emph{et al.}, “SWE-agent: Agent-computer interfaces enable automated software engineering,” in \emph{NeurIPS}, 2024. \href{https://proceedings.neurips.cc/paper_files/paper/2024/hash/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html}{Proceedings}.
+\bibitem{tape} C.~Luo, Q.~Liu, W.~Zhang, and Y.~Gao, “TAPE: A temporal graph-based memory system for personal LLM agents,” in \emph{ICDE}, 2026, pp.~4168--4171. \href{https://doi.org/10.1109/ICDE65706.2026.00318}{Publisher record}.
+\end{thebibliography}
+\end{document}
