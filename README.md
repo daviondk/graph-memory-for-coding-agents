@@ -2,7 +2,9 @@
 
 Исследование того, какие наблюдения из работы с кодом стоит сохранять, как обновлять их после правок и когда показывать агенту.
 
-**Рабочая рукопись для ICDE Demonstrations** · [PDF, 4 страницы](experiments/graph_memory_round60/manuscript/paper.pdf) · [Демонстрация с SQLite и видео](experiments/graph_memory_round60/release/README.md) · [Предыдущая рукопись](experiments/graph_memory_round59/manuscript/paper.pdf).
+**Рабочая рукопись для ICDE Demonstrations** · [Точный top-8 после обновления графа, PDF](experiments/graph_memory_round61/manuscript/paper.pdf) · [Интерактивная демонстрация с SQLite](experiments/graph_memory_round61/release/README.md) · [Английское видео](experiments/graph_memory_round61/walkthrough/walkthrough.mp4) · [Предыдущая рукопись о хранении событий](experiments/graph_memory_round60/manuscript/paper.pdf).
+
+[Когда агенту снова читать граф](experiments/graph_memory_round61/REPORT_RU.md). На 485 запросах при 1 КиБ индивидуальные верхние границы снизили двусторонний трафик с 8 612 до 7 447 байт при полном совпадении top-8. Учёт ничьих дал 6 939 байт. Сравнение на 24 репозиториях выявило цену расширения числа хранимых соседей. На 37 других задачах SWE-bench Verified использование путей из только что выполненного поиска увеличило число правильно предсказанных открытий с 47/149 до 57/149. [Краткий отчёт](docs/progress-report-r61.md) · [Сильные контроли и литература](experiments/graph_memory_round61/PRIOR_ART_RU.md).
 
 [Память о вытесненных событиях](experiments/graph_memory_round60/REPORT_RU.md). На 485 запросах к шести новым проектам при 1 КиБ запись недостающих ID снизила объём чтения с 11 372 до 9 201 байта при одинаковом выборе кодеков. При 4 КиБ и на коротких редакторских сессиях преимущество исчезло. На всех 99 задачах SWE-ContextBench Lite выборочное перечитывание эпизодов дало 73 верных выбора при 31 обращении к 27B-модели, постоянное — 75 при 99 обращениях. [Краткий отчёт](docs/progress-report-r60.md) · [Ближайшие исследования](experiments/graph_memory_round60/PRIOR_ART_RU.md).
 

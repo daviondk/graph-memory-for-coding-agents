@@ -1,0 +1,179 @@
+{
+  "file_sha256": "0cec979b5ef362db6d4293fce57921e518cb5dda57704f6f7200b1dbb8032716",
+  "captions_sha256": "981b34528912c9bdac449d0df1114e4a2cd12a699c5b43303166e2cf8ea2190d",
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 816,
+        "pix_fmt": "yuv420p",
+        "nb_frames": "1459"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "22050",
+        "channels": 1,
+        "nb_frames": "1258"
+      }
+    ],
+    "format": {
+      "duration": "58.360000",
+      "size": "1376121"
+    }
+  },
+  "decoded_full_file": true,
+  "verified_scenes": [
+    {
+      "id": "intro",
+      "rgb_mean_absolute_error": 1.606,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3313.9
+    },
+    {
+      "id": "strict",
+      "rgb_mean_absolute_error": 1.956,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3102.3
+    },
+    {
+      "id": "tie",
+      "rgb_mean_absolute_error": 1.928,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3158.6
+    },
+    {
+      "id": "change",
+      "rgb_mean_absolute_error": 1.94,
+      "decoded_to_speech_pcm_correlation": 0.99997,
+      "decoded_audio_rms_s16": 3022.7
+    },
+    {
+      "id": "refresh",
+      "rgb_mean_absolute_error": 1.913,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3089.0
+    }
+  ],
+  "input_sha256": {
+    "graph_memory_round61/frontier_cache/demo-en.html": "32731d01326c72c16cdb53be2d7ea118300a5fc0a2cb4c8dc991a511ebbfbc6d",
+    "graph_memory_round61/frontier_cache/demo.html": "45fcbcd4205bed233a4ffcf2aec222b59fea4783ca66e9fddd7090026ac19c67",
+    "graph_memory_round61/frontier_cache/examples.json": "5cd7851eba443587c856ef5967724de058555163364b47e8fe4c26f8e26a3823",
+    "graph_memory_round61/walkthrough/scenes.json": "2c9717cb16b20aa57d9e9e6d330fc7e0d76bcf70c8e8fe7c6c4ce0b6889d295e",
+    "graph_memory_round61/walkthrough/record_demo.py": "9c2a0f49a3aacb8b50e3858da648f66478a181f916bc58e8963a22fd7d5b141b",
+    "graph_memory_round55/demo_video/record.py": "c0adc0c65f5c9057dbc25923c75d7fe5274799a9a9b6dac10a4c664260fe9795",
+    "graph_memory_round55/demo_video/capture.py": "2610372352c8831dd4bc01c32e07b08532f1bb6c4c89d2d4caf591eea5e3ee11",
+    "graph_memory_round55/demo_video/speak.ps1": "7efbcc26b994ac3c54bf475ff55cd86ad455383b1ba6ceb47fc1244f401c2ba5"
+  },
+  "ui": [
+    {
+      "scene": "intro",
+      "step": 142,
+      "decision": "The client can return the exact top eight from memory.",
+      "recorded_bytes": 0,
+      "displayed_rows": [
+        "Eighth known file\t11\t2\t15",
+        "Competitor\t\u2264 11\t2\t31"
+      ],
+      "rank": "(17, 40) (1, 38) (20, 32) (9, 25) (16, 18) (0, 13) (28, 12) (15, 11)"
+    },
+    {
+      "scene": "strict",
+      "step": 136,
+      "decision": "The client can return the exact top eight from memory.",
+      "recorded_bytes": 0,
+      "displayed_rows": [
+        "Eighth known file\t11\t2\t15",
+        "All other files\t\u2264 10\t\u2014\t\u2014"
+      ],
+      "rank": "(17, 39) (1, 37) (20, 30) (9, 23) (16, 17) (0, 13) (28, 12) (15, 11)"
+    },
+    {
+      "scene": "tie",
+      "step": 142,
+      "decision": "The client can return the exact top eight from memory.",
+      "recorded_bytes": 0,
+      "displayed_rows": [
+        "Eighth known file\t11\t2\t15",
+        "Competitor\t\u2264 11\t2\t31"
+      ],
+      "rank": "(17, 40) (1, 38) (20, 32) (9, 25) (16, 18) (0, 13) (28, 12) (15, 11)"
+    },
+    {
+      "scene": "change",
+      "step": 142,
+      "decision": "The client must ask the server for fresh boundary scores.",
+      "recorded_bytes": 0,
+      "displayed_rows": [
+        "Eighth known file\t11\t2\t15",
+        "Competitor\t\u2264 11\t3\t31"
+      ],
+      "rank": "(17, 40) (1, 38) (20, 32) (9, 25) (16, 18) (0, 13) (28, 12) (15, 11)"
+    },
+    {
+      "scene": "refresh",
+      "step": 141,
+      "decision": "The client must ask the server for fresh boundary scores.",
+      "recorded_bytes": 30,
+      "displayed_rows": [
+        "Eighth known file\t8\t1\t28",
+        "Competitor\t\u2264 8\t2\t30"
+      ],
+      "rank": "(9, 41) (19, 39) (20, 26) (1, 13) (16, 13) (18, 9) (0, 8) (28, 8)"
+    }
+  ],
+  "voice": "Microsoft Zira Desktop",
+  "timeline": [
+    {
+      "id": "intro",
+      "chapter": "Inspecting a recorded run",
+      "text": "This inspector replays three queries on a SQLite graph of TOML Kit's Git history. Files are ranked by how often they changed together. No language model runs during playback.",
+      "start_frame": 0,
+      "frames": 329,
+      "steady_frames": 329,
+      "render_sha256": "c99bf837523249fc512d33c821b2f279c1ce52722e0f0c5b69ebce9d34a7d1cc"
+    },
+    {
+      "id": "strict",
+      "chapter": "A strict score bound",
+      "text": "The eighth file scores eleven. Every omitted file scores at most ten, so the client can return the exact top eight without contacting the server.",
+      "start_frame": 329,
+      "frames": 260,
+      "steady_frames": 257,
+      "render_sha256": "45c7e6a484bc32eba38eb81b946cc1c0c4704d2b095d69347a31f7b664cc1961"
+    },
+    {
+      "id": "tie",
+      "chapter": "Breaking a tie",
+      "text": "Here the score bound equals eleven and both priorities are two. File fifteen keeps eighth place because its identifier is smaller than thirty-one.",
+      "start_frame": 589,
+      "frames": 255,
+      "steady_frames": 252,
+      "render_sha256": "cfb03d71b2d61be9756c25c4f442b83ce5ab67eca075d39c4fab0cce892a8c5a"
+    },
+    {
+      "id": "change",
+      "chapter": "Changing the priority",
+      "text": "Raise the competitor's priority to three. The client now needs a fresh response. This slider changes the decision on screen. The recorded transfer stays at zero bytes.",
+      "start_frame": 844,
+      "frames": 328,
+      "steady_frames": 325,
+      "render_sha256": "d99e1175d4108881a1d5332e393aeb272320fbeb5aeeadb764692dce0a8e64c3"
+    },
+    {
+      "id": "refresh",
+      "chapter": "A recorded server request",
+      "text": "In this recorded query the competitor had higher priority. The client sent six bytes and received twenty-four. Open the list to inspect the eight scores returned.",
+      "start_frame": 1172,
+      "frames": 287,
+      "steady_frames": 284,
+      "render_sha256": "6ae830a0b7e5c56a1b3988fc455a8b824fbc4a6195b05139bb8f5e7615c0b835"
+    }
+  ],
+  "external_page_requests": 0,
+  "live_llm_calls": 0
+}

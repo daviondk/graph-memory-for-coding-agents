@@ -1,0 +1,9 @@
+# Transfer of the missing-ID certificate
+
+Frozen after examining the R59/R60 half-loss results, before running these arms on the replication and seed_pair panels of R58. All twelve project histories have been used for other research, including R60 with clean delivery. This is a new fault/codec evaluation, not twelve unseen projects. Use the same dense causal prefix query schedule as R60. Same full-list codecs, cache and fault mask in each pair. The server and confirmed writes are reliable.
+
+Primary specification: 1 KiB, count plus XOR plus explicit exceptions versus count plus explicit exceptions. For each of five fixed masks (seeds 0 to 4), suppress an event's last-copy notice if the first byte of SHA256 of seed, repository and event index is below 128. Use the equally weighted average of paired SQLite payload byte differences, retaining project clustering and reporting the range over masks. Seeds share workloads, so do not treat five masks as five independent datasets. Raw trace, repo deltas and exact full and pure XOR controls required. Secondary 4 KiB reversal and clean no-loss condition. No fitting.
+
+Both arms and both full-list controls use a byte-minimal choice of varint, gaps, packed bitmaps, one-block Elias–Fano, BIC and PyRoaring; charge the actual serialized format tags. The exception lists are allowed the same choice. XOR-only still chooses the shorter of XOR metadata and the adaptive full list. Full results from SQLite and query rankings checked against expanding the chronological event graph. Include sums, call counts and local scan bytes to distinguish a SQL result benefit from a reduction in total work.
+
+As an implementation cross-check, apply the same clean coverage and exact controls to the six R60 dense schedules and match their 1/4 KiB per-query payloads with the independent R60 succinct run.

@@ -1,0 +1,147 @@
+{
+  "counterexamples": {
+    "equality": {
+      "cause": "At admission source scores were (2,1). Observed +1 to ID 1 only raises its bound to 2.",
+      "claimed_upper": 2,
+      "client_scores": [
+        2,
+        0
+      ],
+      "condition": ">=",
+      "correct": [
+        1,
+        2
+      ],
+      "incorrect": [
+        0,
+        2
+      ],
+      "retained": [
+        0
+      ],
+      "source_scores": [
+        2,
+        2
+      ],
+      "tie_order": [
+        1,
+        0
+      ]
+    },
+    "invalid_global_decrement": {
+      "cause": "Source initially (3,2,2); +1 to ID 2 then -1 to ID 1. Subtracting one from the scalar maximum for every deletion reduces it below ID 2's true score.",
+      "claimed_upper": 2,
+      "client_scores": [
+        3,
+        0,
+        0
+      ],
+      "condition": ">",
+      "correct": [
+        2,
+        3
+      ],
+      "incorrect": [
+        0,
+        3
+      ],
+      "retained": [
+        0
+      ],
+      "source_scores": [
+        3,
+        1,
+        3
+      ],
+      "tie_order": [
+        2,
+        0,
+        1
+      ]
+    },
+    "missed_known_decrease": {
+      "cause": "Source initially (2,1). Removing one incidence of ID 0 is ignored by an append-only reader.",
+      "claimed_upper": 1,
+      "client_scores": [
+        2,
+        0
+      ],
+      "condition": ">",
+      "correct": [
+        1,
+        1
+      ],
+      "incorrect": [
+        0,
+        2
+      ],
+      "retained": [
+        0
+      ],
+      "source_scores": [
+        1,
+        1
+      ],
+      "tie_order": [
+        1,
+        0
+      ]
+    },
+    "missed_unknown_increase": {
+      "cause": "Source initially (2,1); +1 to ID 1 was lost. Claimed upper 1 is stale.",
+      "claimed_upper": 1,
+      "client_scores": [
+        2,
+        0
+      ],
+      "condition": ">",
+      "correct": [
+        1,
+        2
+      ],
+      "incorrect": [
+        0,
+        2
+      ],
+      "retained": [
+        0
+      ],
+      "source_scores": [
+        2,
+        2
+      ],
+      "tie_order": [
+        1,
+        0
+      ]
+    }
+  },
+  "domain": {
+    "event_alphabet": "all 16 subsets; empty also models unrelated writes",
+    "event_sequence_length": 2,
+    "initial_scores": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "k": [
+      1,
+      2
+    ],
+    "partners": 4,
+    "tie_orders": 24
+  },
+  "exhaustive": {
+    "bounded_states": 106496,
+    "equality_cases": 845568,
+    "false_naive_greater_equal": 207168,
+    "full_exact_states": 24576,
+    "gold_rankings_computed": 3145728,
+    "per_id_certified_states": 60056,
+    "per_id_only_states": 6720,
+    "scalar_certified_states": 53336,
+    "tie_aware_extra_rank_checks": 380640
+  },
+  "sha256_protocol_lf": "f8ccb5ac151584b22b5e84384cd46bbdf153287d4916f3a1dde0ac5e44a21b6c"
+}

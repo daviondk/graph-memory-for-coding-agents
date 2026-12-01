@@ -1,0 +1,1222 @@
+{
+  "comparisons": {
+    "history": {
+      "ci95_pp": [
+        0.684931506849315,
+        6.134969325153374
+      ],
+      "diff_pp": 3.3557046979865772,
+      "issues_down": 0,
+      "issues_tied": 33,
+      "issues_up": 4,
+      "loss": 1,
+      "n": 149,
+      "tie": 142,
+      "win": 6
+    },
+    "linear": {
+      "ci95_pp": [
+        0.7142857142857143,
+        7.936507936507937
+      ],
+      "diff_pp": 4.026845637583893,
+      "issues_down": 0,
+      "issues_tied": 33,
+      "issues_up": 4,
+      "loss": 1,
+      "n": 149,
+      "tie": 141,
+      "win": 7
+    },
+    "mru": {
+      "ci95_pp": [
+        2.3622047244094486,
+        13.114754098360656
+      ],
+      "diff_pp": 6.7114093959731544,
+      "issues_down": 0,
+      "issues_tied": 30,
+      "issues_up": 7,
+      "loss": 0,
+      "n": 149,
+      "tie": 139,
+      "win": 10
+    },
+    "reverse": {
+      "ci95_pp": [
+        -2.586206896551724,
+        4.069767441860465
+      ],
+      "diff_pp": 0.0,
+      "issues_down": 2,
+      "issues_tied": 34,
+      "issues_up": 1,
+      "loss": 3,
+      "n": 149,
+      "tie": 143,
+      "win": 3
+    },
+    "search_first": {
+      "ci95_pp": [
+        0.7142857142857143,
+        10.404624277456648
+      ],
+      "diff_pp": 5.369127516778524,
+      "issues_down": 0,
+      "issues_tied": 33,
+      "issues_up": 4,
+      "loss": 1,
+      "n": 149,
+      "tie": 139,
+      "win": 9
+    }
+  },
+  "lists": {
+    "after_search_switch": {
+      "all": {
+        "available": 16,
+        "hit1": 10,
+        "hit3": 14,
+        "n": 16,
+        "slots": 82,
+        "uniform_expected_hits": 9.681168831168831
+      },
+      "empty": {
+        "available": 0,
+        "hit1": 0,
+        "hit3": 0,
+        "n": 0,
+        "slots": 0,
+        "uniform_expected_hits": 0
+      },
+      "multiple": {
+        "available": 9,
+        "hit1": 3,
+        "hit3": 7,
+        "n": 9,
+        "slots": 75,
+        "uniform_expected_hits": 2.681168831168831
+      },
+      "single": {
+        "available": 7,
+        "hit1": 7,
+        "hit3": 7,
+        "n": 7,
+        "slots": 7,
+        "uniform_expected_hits": 7.0
+      }
+    },
+    "cold_immediate_open": {
+      "all": {
+        "available": 34,
+        "hit1": 20,
+        "hit3": 31,
+        "n": 34,
+        "slots": 119,
+        "uniform_expected_hits": 20.866811594202897
+      },
+      "empty": {
+        "available": 0,
+        "hit1": 0,
+        "hit3": 0,
+        "n": 0,
+        "slots": 0,
+        "uniform_expected_hits": 0
+      },
+      "multiple": {
+        "available": 21,
+        "hit1": 7,
+        "hit3": 18,
+        "n": 21,
+        "slots": 106,
+        "uniform_expected_hits": 7.866811594202899
+      },
+      "single": {
+        "available": 13,
+        "hit1": 13,
+        "hit3": 13,
+        "n": 13,
+        "slots": 13,
+        "uniform_expected_hits": 13.0
+      }
+    }
+  },
+  "panels": {
+    "20240402_sweagent_gpt4": {
+      "methods": {
+        "ceiling": {
+          "available": 18,
+          "hit1": 11,
+          "hit3": 15,
+          "mrr": 0.5604166666666667,
+          "presented_top3_slots": 48,
+          "total_candidates": 965
+        },
+        "history": {
+          "available": 18,
+          "hit1": 11,
+          "hit3": 15,
+          "mrr": 0.5625,
+          "presented_top3_slots": 48,
+          "total_candidates": 965
+        },
+        "immediate": {
+          "available": 16,
+          "hit1": 12,
+          "hit3": 15,
+          "mrr": 0.5638888888888889,
+          "presented_top3_slots": 32,
+          "total_candidates": 58
+        },
+        "linear": {
+          "available": 18,
+          "hit1": 10,
+          "hit3": 14,
+          "mrr": 0.5395833333333333,
+          "presented_top3_slots": 46,
+          "total_candidates": 957
+        },
+        "mru": {
+          "available": 8,
+          "hit1": 7,
+          "hit3": 8,
+          "mrr": 0.3125,
+          "presented_top3_slots": 17,
+          "total_candidates": 17
+        },
+        "reverse": {
+          "available": 16,
+          "hit1": 11,
+          "hit3": 14,
+          "mrr": 0.5229166666666667,
+          "presented_top3_slots": 32,
+          "total_candidates": 58
+        },
+        "search_first": {
+          "available": 18,
+          "hit1": 8,
+          "hit3": 15,
+          "mrr": 0.47787269045811187,
+          "presented_top3_slots": 46,
+          "total_candidates": 957
+        },
+        "search_only": {
+          "available": 14,
+          "hit1": 7,
+          "hit3": 13,
+          "mrr": 0.41111111111111115,
+          "presented_top3_slots": 39,
+          "total_candidates": 947
+        }
+      },
+      "n": 24,
+      "tasks": 11,
+      "traces": 11
+    },
+    "20240620_sweagent_claude3.5sonnet": {
+      "methods": {
+        "ceiling": {
+          "available": 80,
+          "hit1": 42,
+          "hit3": 74,
+          "mrr": 0.46413333333333334,
+          "presented_top3_slots": 215,
+          "total_candidates": 258
+        },
+        "history": {
+          "available": 80,
+          "hit1": 41,
+          "hit3": 75,
+          "mrr": 0.46413333333333334,
+          "presented_top3_slots": 215,
+          "total_candidates": 258
+        },
+        "immediate": {
+          "available": 77,
+          "hit1": 45,
+          "hit3": 73,
+          "mrr": 0.47053333333333336,
+          "presented_top3_slots": 205,
+          "total_candidates": 248
+        },
+        "linear": {
+          "available": 80,
+          "hit1": 41,
+          "hit3": 75,
+          "mrr": 0.46413333333333334,
+          "presented_top3_slots": 215,
+          "total_candidates": 258
+        },
+        "mru": {
+          "available": 69,
+          "hit1": 40,
+          "hit3": 66,
+          "mrr": 0.42253333333333337,
+          "presented_top3_slots": 194,
+          "total_candidates": 208
+        },
+        "reverse": {
+          "available": 77,
+          "hit1": 46,
+          "hit3": 73,
+          "mrr": 0.47354782608695656,
+          "presented_top3_slots": 205,
+          "total_candidates": 248
+        },
+        "search_first": {
+          "available": 80,
+          "hit1": 41,
+          "hit3": 76,
+          "mrr": 0.4652,
+          "presented_top3_slots": 215,
+          "total_candidates": 258
+        },
+        "search_only": {
+          "available": 14,
+          "hit1": 9,
+          "hit3": 13,
+          "mrr": 0.08666666666666667,
+          "presented_top3_slots": 40,
+          "total_candidates": 65
+        }
+      },
+      "n": 125,
+      "tasks": 27,
+      "traces": 27
+    },
+    "after_search": {
+      "methods": {
+        "ceiling": {
+          "available": 16,
+          "hit1": 6,
+          "hit3": 11,
+          "mrr": 0.5697916666666667,
+          "presented_top3_slots": 38,
+          "total_candidates": 95
+        },
+        "history": {
+          "available": 16,
+          "hit1": 10,
+          "hit3": 12,
+          "mrr": 0.7364583333333333,
+          "presented_top3_slots": 38,
+          "total_candidates": 95
+        },
+        "immediate": {
+          "available": 16,
+          "hit1": 10,
+          "hit3": 14,
+          "mrr": 0.7520833333333333,
+          "presented_top3_slots": 37,
+          "total_candidates": 93
+        },
+        "linear": {
+          "available": 16,
+          "hit1": 10,
+          "hit3": 12,
+          "mrr": 0.7385416666666667,
+          "presented_top3_slots": 37,
+          "total_candidates": 93
+        },
+        "mru": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": 0.0,
+          "presented_top3_slots": 11,
+          "total_candidates": 12
+        },
+        "reverse": {
+          "available": 16,
+          "hit1": 10,
+          "hit3": 13,
+          "mrr": 0.7141757246376812,
+          "presented_top3_slots": 37,
+          "total_candidates": 93
+        },
+        "search_first": {
+          "available": 16,
+          "hit1": 10,
+          "hit3": 14,
+          "mrr": 0.7520833333333333,
+          "presented_top3_slots": 37,
+          "total_candidates": 93
+        },
+        "search_only": {
+          "available": 16,
+          "hit1": 10,
+          "hit3": 14,
+          "mrr": 0.7520833333333333,
+          "presented_top3_slots": 31,
+          "total_candidates": 82
+        }
+      },
+      "n": 16,
+      "tasks": 10,
+      "traces": 14
+    },
+    "all": {
+      "methods": {
+        "ceiling": {
+          "available": 98,
+          "hit1": 53,
+          "hit3": 89,
+          "mrr": 0.4796420581655481,
+          "presented_top3_slots": 263,
+          "total_candidates": 1223
+        },
+        "history": {
+          "available": 98,
+          "hit1": 52,
+          "hit3": 90,
+          "mrr": 0.47997762863534676,
+          "presented_top3_slots": 263,
+          "total_candidates": 1223
+        },
+        "immediate": {
+          "available": 93,
+          "hit1": 57,
+          "hit3": 88,
+          "mrr": 0.4855704697986577,
+          "presented_top3_slots": 237,
+          "total_candidates": 306
+        },
+        "linear": {
+          "available": 98,
+          "hit1": 51,
+          "hit3": 89,
+          "mrr": 0.47628635346756154,
+          "presented_top3_slots": 261,
+          "total_candidates": 1215
+        },
+        "mru": {
+          "available": 77,
+          "hit1": 47,
+          "hit3": 74,
+          "mrr": 0.40480984340044746,
+          "presented_top3_slots": 211,
+          "total_candidates": 225
+        },
+        "reverse": {
+          "available": 93,
+          "hit1": 57,
+          "hit3": 87,
+          "mrr": 0.48149985409979573,
+          "presented_top3_slots": 237,
+          "total_candidates": 306
+        },
+        "search_first": {
+          "available": 98,
+          "hit1": 49,
+          "hit3": 91,
+          "mrr": 0.46724123873150797,
+          "presented_top3_slots": 261,
+          "total_candidates": 1215
+        },
+        "search_only": {
+          "available": 28,
+          "hit1": 16,
+          "hit3": 26,
+          "mrr": 0.1389261744966443,
+          "presented_top3_slots": 79,
+          "total_candidates": 1012
+        }
+      },
+      "n": 149,
+      "tasks": 30,
+      "traces": 38
+    },
+    "django/django": {
+      "methods": {
+        "ceiling": {
+          "available": 58,
+          "hit1": 38,
+          "hit3": 53,
+          "mrr": 0.49945652173913047,
+          "presented_top3_slots": 149,
+          "total_candidates": 1091
+        },
+        "history": {
+          "available": 58,
+          "hit1": 38,
+          "hit3": 53,
+          "mrr": 0.5003623188405797,
+          "presented_top3_slots": 149,
+          "total_candidates": 1091
+        },
+        "immediate": {
+          "available": 53,
+          "hit1": 41,
+          "hit3": 51,
+          "mrr": 0.4985507246376812,
+          "presented_top3_slots": 131,
+          "total_candidates": 185
+        },
+        "linear": {
+          "available": 58,
+          "hit1": 37,
+          "hit3": 52,
+          "mrr": 0.4943840579710145,
+          "presented_top3_slots": 149,
+          "total_candidates": 1088
+        },
+        "mru": {
+          "available": 40,
+          "hit1": 33,
+          "hit3": 40,
+          "mrr": 0.3949275362318841,
+          "presented_top3_slots": 108,
+          "total_candidates": 108
+        },
+        "reverse": {
+          "available": 53,
+          "hit1": 40,
+          "hit3": 50,
+          "mrr": 0.48652331442974167,
+          "presented_top3_slots": 131,
+          "total_candidates": 185
+        },
+        "search_first": {
+          "available": 58,
+          "hit1": 37,
+          "hit3": 54,
+          "mrr": 0.4906044699745799,
+          "presented_top3_slots": 149,
+          "total_candidates": 1088
+        },
+        "search_only": {
+          "available": 20,
+          "hit1": 11,
+          "hit3": 18,
+          "mrr": 0.15434782608695652,
+          "presented_top3_slots": 61,
+          "total_candidates": 994
+        }
+      },
+      "n": 92,
+      "tasks": 21,
+      "traces": 28
+    },
+    "first_open": {
+      "methods": {
+        "ceiling": {
+          "available": 21,
+          "hit1": 6,
+          "hit3": 15,
+          "mrr": 0.15486111111111112,
+          "presented_top3_slots": 96,
+          "total_candidates": 598
+        },
+        "history": {
+          "available": 21,
+          "hit1": 11,
+          "hit3": 16,
+          "mrr": 0.19953703703703704,
+          "presented_top3_slots": 96,
+          "total_candidates": 598
+        },
+        "immediate": {
+          "available": 16,
+          "hit1": 10,
+          "hit3": 14,
+          "mrr": 0.16712962962962963,
+          "presented_top3_slots": 79,
+          "total_candidates": 137
+        },
+        "linear": {
+          "available": 21,
+          "hit1": 11,
+          "hit3": 16,
+          "mrr": 0.2,
+          "presented_top3_slots": 94,
+          "total_candidates": 594
+        },
+        "mru": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": 0.0,
+          "presented_top3_slots": 53,
+          "total_candidates": 56
+        },
+        "reverse": {
+          "available": 16,
+          "hit1": 10,
+          "hit3": 13,
+          "mrr": 0.15870571658615137,
+          "presented_top3_slots": 79,
+          "total_candidates": 137
+        },
+        "search_first": {
+          "available": 21,
+          "hit1": 11,
+          "hit3": 19,
+          "mrr": 0.20416666666666666,
+          "presented_top3_slots": 94,
+          "total_candidates": 594
+        },
+        "search_only": {
+          "available": 21,
+          "hit1": 11,
+          "hit3": 19,
+          "mrr": 0.20416666666666666,
+          "presented_top3_slots": 52,
+          "total_candidates": 544
+        }
+      },
+      "n": 72,
+      "tasks": 30,
+      "traces": 38
+    },
+    "matplotlib/matplotlib": {
+      "methods": {
+        "ceiling": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": 0.0,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        },
+        "history": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": 0.0,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        },
+        "immediate": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": 0.0,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        },
+        "linear": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": 0.0,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        },
+        "mru": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": 0.0,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        },
+        "reverse": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": 0.0,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        },
+        "search_first": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": 0.0,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        },
+        "search_only": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": 0.0,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        }
+      },
+      "n": 1,
+      "tasks": 1,
+      "traces": 1
+    },
+    "other_prefix": {
+      "methods": {
+        "ceiling": {
+          "available": 82,
+          "hit1": 47,
+          "hit3": 78,
+          "mrr": 0.46879699248120305,
+          "presented_top3_slots": 225,
+          "total_candidates": 1128
+        },
+        "history": {
+          "available": 82,
+          "hit1": 42,
+          "hit3": 78,
+          "mrr": 0.44912280701754387,
+          "presented_top3_slots": 225,
+          "total_candidates": 1128
+        },
+        "immediate": {
+          "available": 77,
+          "hit1": 47,
+          "hit3": 74,
+          "mrr": 0.4535087719298246,
+          "presented_top3_slots": 200,
+          "total_candidates": 213
+        },
+        "linear": {
+          "available": 82,
+          "hit1": 41,
+          "hit3": 77,
+          "mrr": 0.44473684210526315,
+          "presented_top3_slots": 224,
+          "total_candidates": 1122
+        },
+        "mru": {
+          "available": 77,
+          "hit1": 47,
+          "hit3": 74,
+          "mrr": 0.4535087719298246,
+          "presented_top3_slots": 200,
+          "total_candidates": 213
+        },
+        "reverse": {
+          "available": 77,
+          "hit1": 47,
+          "hit3": 74,
+          "mrr": 0.4535087719298246,
+          "presented_top3_slots": 200,
+          "total_candidates": 213
+        },
+        "search_first": {
+          "available": 82,
+          "hit1": 39,
+          "hit3": 77,
+          "mrr": 0.43297452058391994,
+          "presented_top3_slots": 224,
+          "total_candidates": 1122
+        },
+        "search_only": {
+          "available": 12,
+          "hit1": 6,
+          "hit3": 12,
+          "mrr": 0.06516290726817042,
+          "presented_top3_slots": 48,
+          "total_candidates": 930
+        }
+      },
+      "n": 133,
+      "tasks": 28,
+      "traces": 35
+    },
+    "pallets/flask": {
+      "methods": {
+        "ceiling": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": null,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        },
+        "history": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": null,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        },
+        "immediate": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": null,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        },
+        "linear": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": null,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        },
+        "mru": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": null,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        },
+        "reverse": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": null,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        },
+        "search_first": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": null,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        },
+        "search_only": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": null,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        }
+      },
+      "n": 0,
+      "tasks": 0,
+      "traces": 0
+    },
+    "psf/requests": {
+      "methods": {
+        "ceiling": {
+          "available": 16,
+          "hit1": 7,
+          "hit3": 12,
+          "mrr": 0.4006666666666667,
+          "presented_top3_slots": 53,
+          "total_candidates": 71
+        },
+        "history": {
+          "available": 16,
+          "hit1": 6,
+          "hit3": 13,
+          "mrr": 0.3993333333333333,
+          "presented_top3_slots": 53,
+          "total_candidates": 71
+        },
+        "immediate": {
+          "available": 16,
+          "hit1": 8,
+          "hit3": 13,
+          "mrr": 0.4393333333333333,
+          "presented_top3_slots": 47,
+          "total_candidates": 62
+        },
+        "linear": {
+          "available": 16,
+          "hit1": 6,
+          "hit3": 13,
+          "mrr": 0.3993333333333333,
+          "presented_top3_slots": 51,
+          "total_candidates": 66
+        },
+        "mru": {
+          "available": 14,
+          "hit1": 7,
+          "hit3": 11,
+          "mrr": 0.3793333333333333,
+          "presented_top3_slots": 45,
+          "total_candidates": 59
+        },
+        "reverse": {
+          "available": 16,
+          "hit1": 9,
+          "hit3": 13,
+          "mrr": 0.4593333333333333,
+          "presented_top3_slots": 47,
+          "total_candidates": 62
+        },
+        "search_first": {
+          "available": 16,
+          "hit1": 4,
+          "hit3": 13,
+          "mrr": 0.3593333333333333,
+          "presented_top3_slots": 51,
+          "total_candidates": 66
+        },
+        "search_only": {
+          "available": 4,
+          "hit1": 1,
+          "hit3": 4,
+          "mrr": 0.1,
+          "presented_top3_slots": 12,
+          "total_candidates": 12
+        }
+      },
+      "n": 25,
+      "tasks": 3,
+      "traces": 4
+    },
+    "pydata/xarray": {
+      "methods": {
+        "ceiling": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": null,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        },
+        "history": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": null,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        },
+        "immediate": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": null,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        },
+        "linear": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": null,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        },
+        "mru": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": null,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        },
+        "reverse": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": null,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        },
+        "search_first": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": null,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        },
+        "search_only": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": null,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        }
+      },
+      "n": 0,
+      "tasks": 0,
+      "traces": 0
+    },
+    "revisit": {
+      "methods": {
+        "ceiling": {
+          "available": 77,
+          "hit1": 47,
+          "hit3": 74,
+          "mrr": 0.7833333333333333,
+          "presented_top3_slots": 167,
+          "total_candidates": 625
+        },
+        "history": {
+          "available": 77,
+          "hit1": 41,
+          "hit3": 74,
+          "mrr": 0.7422077922077922,
+          "presented_top3_slots": 167,
+          "total_candidates": 625
+        },
+        "immediate": {
+          "available": 77,
+          "hit1": 47,
+          "hit3": 74,
+          "mrr": 0.7833333333333333,
+          "presented_top3_slots": 158,
+          "total_candidates": 169
+        },
+        "linear": {
+          "available": 77,
+          "hit1": 40,
+          "hit3": 73,
+          "mrr": 0.7346320346320346,
+          "presented_top3_slots": 167,
+          "total_candidates": 621
+        },
+        "mru": {
+          "available": 77,
+          "hit1": 47,
+          "hit3": 74,
+          "mrr": 0.7833333333333333,
+          "presented_top3_slots": 158,
+          "total_candidates": 169
+        },
+        "reverse": {
+          "available": 77,
+          "hit1": 47,
+          "hit3": 74,
+          "mrr": 0.7833333333333333,
+          "presented_top3_slots": 158,
+          "total_candidates": 169
+        },
+        "search_first": {
+          "available": 77,
+          "hit1": 38,
+          "hit3": 72,
+          "mrr": 0.7132330463765543,
+          "presented_top3_slots": 167,
+          "total_candidates": 621
+        },
+        "search_only": {
+          "available": 7,
+          "hit1": 5,
+          "hit3": 7,
+          "mrr": 0.07792207792207792,
+          "presented_top3_slots": 27,
+          "total_candidates": 468
+        }
+      },
+      "n": 77,
+      "tasks": 19,
+      "traces": 23
+    },
+    "scikit-learn/scikit-learn": {
+      "methods": {
+        "ceiling": {
+          "available": 2,
+          "hit1": 2,
+          "hit3": 2,
+          "mrr": 1.0,
+          "presented_top3_slots": 2,
+          "total_candidates": 2
+        },
+        "history": {
+          "available": 2,
+          "hit1": 2,
+          "hit3": 2,
+          "mrr": 1.0,
+          "presented_top3_slots": 2,
+          "total_candidates": 2
+        },
+        "immediate": {
+          "available": 2,
+          "hit1": 2,
+          "hit3": 2,
+          "mrr": 1.0,
+          "presented_top3_slots": 2,
+          "total_candidates": 2
+        },
+        "linear": {
+          "available": 2,
+          "hit1": 2,
+          "hit3": 2,
+          "mrr": 1.0,
+          "presented_top3_slots": 2,
+          "total_candidates": 2
+        },
+        "mru": {
+          "available": 1,
+          "hit1": 1,
+          "hit3": 1,
+          "mrr": 0.5,
+          "presented_top3_slots": 1,
+          "total_candidates": 1
+        },
+        "reverse": {
+          "available": 2,
+          "hit1": 2,
+          "hit3": 2,
+          "mrr": 1.0,
+          "presented_top3_slots": 2,
+          "total_candidates": 2
+        },
+        "search_first": {
+          "available": 2,
+          "hit1": 2,
+          "hit3": 2,
+          "mrr": 1.0,
+          "presented_top3_slots": 2,
+          "total_candidates": 2
+        },
+        "search_only": {
+          "available": 2,
+          "hit1": 2,
+          "hit3": 2,
+          "mrr": 1.0,
+          "presented_top3_slots": 2,
+          "total_candidates": 2
+        }
+      },
+      "n": 2,
+      "tasks": 1,
+      "traces": 1
+    },
+    "sphinx-doc/sphinx": {
+      "methods": {
+        "ceiling": {
+          "available": 4,
+          "hit1": 4,
+          "hit3": 4,
+          "mrr": 0.6666666666666666,
+          "presented_top3_slots": 6,
+          "total_candidates": 6
+        },
+        "history": {
+          "available": 4,
+          "hit1": 4,
+          "hit3": 4,
+          "mrr": 0.6666666666666666,
+          "presented_top3_slots": 6,
+          "total_candidates": 6
+        },
+        "immediate": {
+          "available": 4,
+          "hit1": 4,
+          "hit3": 4,
+          "mrr": 0.6666666666666666,
+          "presented_top3_slots": 6,
+          "total_candidates": 6
+        },
+        "linear": {
+          "available": 4,
+          "hit1": 4,
+          "hit3": 4,
+          "mrr": 0.6666666666666666,
+          "presented_top3_slots": 6,
+          "total_candidates": 6
+        },
+        "mru": {
+          "available": 4,
+          "hit1": 4,
+          "hit3": 4,
+          "mrr": 0.6666666666666666,
+          "presented_top3_slots": 6,
+          "total_candidates": 6
+        },
+        "reverse": {
+          "available": 4,
+          "hit1": 4,
+          "hit3": 4,
+          "mrr": 0.6666666666666666,
+          "presented_top3_slots": 6,
+          "total_candidates": 6
+        },
+        "search_first": {
+          "available": 4,
+          "hit1": 4,
+          "hit3": 4,
+          "mrr": 0.6666666666666666,
+          "presented_top3_slots": 6,
+          "total_candidates": 6
+        },
+        "search_only": {
+          "available": 0,
+          "hit1": 0,
+          "hit3": 0,
+          "mrr": 0.0,
+          "presented_top3_slots": 0,
+          "total_candidates": 0
+        }
+      },
+      "n": 6,
+      "tasks": 1,
+      "traces": 1
+    },
+    "sympy/sympy": {
+      "methods": {
+        "ceiling": {
+          "available": 18,
+          "hit1": 2,
+          "hit3": 18,
+          "mrr": 0.41304347826086957,
+          "presented_top3_slots": 53,
+          "total_candidates": 53
+        },
+        "history": {
+          "available": 18,
+          "hit1": 2,
+          "hit3": 18,
+          "mrr": 0.41304347826086957,
+          "presented_top3_slots": 53,
+          "total_candidates": 53
+        },
+        "immediate": {
+          "available": 18,
+          "hit1": 2,
+          "hit3": 18,
+          "mrr": 0.41304347826086957,
+          "presented_top3_slots": 51,
+          "total_candidates": 51
+        },
+        "linear": {
+          "available": 18,
+          "hit1": 2,
+          "hit3": 18,
+          "mrr": 0.41304347826086957,
+          "presented_top3_slots": 53,
+          "total_candidates": 53
+        },
+        "mru": {
+          "available": 18,
+          "hit1": 2,
+          "hit3": 18,
+          "mrr": 0.41304347826086957,
+          "presented_top3_slots": 51,
+          "total_candidates": 51
+        },
+        "reverse": {
+          "available": 18,
+          "hit1": 2,
+          "hit3": 18,
+          "mrr": 0.41304347826086957,
+          "presented_top3_slots": 51,
+          "total_candidates": 51
+        },
+        "search_first": {
+          "available": 18,
+          "hit1": 2,
+          "hit3": 18,
+          "mrr": 0.41304347826086957,
+          "presented_top3_slots": 53,
+          "total_candidates": 53
+        },
+        "search_only": {
+          "available": 2,
+          "hit1": 2,
+          "hit3": 2,
+          "mrr": 0.08695652173913043,
+          "presented_top3_slots": 4,
+          "total_candidates": 4
+        }
+      },
+      "n": 23,
+      "tasks": 3,
+      "traces": 3
+    }
+  },
+  "steps": 1990,
+  "tasks": 37,
+  "traces": 74,
+  "type_counts": {
+    "find_file": 83,
+    "open": 252,
+    "other": 1387,
+    "search_dir": 24,
+    "window": 244
+  },
+  "unavailable": 0
+}

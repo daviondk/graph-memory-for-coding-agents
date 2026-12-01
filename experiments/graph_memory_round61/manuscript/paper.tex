@@ -1,0 +1,157 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,balance}
+\usepackage[hidelinks]{hyperref}
+\usepackage{iftex}
+\ifXeTeX
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf]
+\fi
+\hypersetup{pdftitle={When Can a Coding Agent Reuse Its Top Eight?},pdfauthor={Anonymous authors}}
+\title{When Can a Coding Agent Reuse Its Top Eight?\\A Demonstration on Git Co-Change Graphs}
+\author{\IEEEauthorblockN{Anonymous authors}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A coding agent can ask which files changed most often with the one it just opened. The database holds the graph, while the agent holds a changing preference order for files with equal scores. We demonstrate an exact, byte-bounded cache for this split. The server sends positive scores down to a cutoff, including every tie. As new changes arrive, the client maintains exact counts for retained files and upper bounds for omitted ones. Visitors can change a rival's priority on a recorded Git query and inspect the inequality that decides whether to contact the server. On 485 reads in six repositories, transmitting the tied cutoff used 14,314 application bytes. At a 1\,KiB cache budget, per-file bounds with tie checking used 6,939 bytes. Retaining scores through rank 16 reduced this to 6,191. A wider buffer increased costs on another six-project panel. On eight fixed-revision agent sessions, ordinary memoization matched the bounded method. The demonstration preserves every returned file ID and score.
+\end{abstract}
+
+\section{An exact memory read with two owners}
+An agent investigating a configuration parser opens a file and asks for eight others that repeatedly changed alongside it. Revision histories already support this kind of change recommendation \cite{rose}. Now consider two clients examining the same graph. When scores tie, one client prefers files touched by its recent working context. The other may have a different order. A ranking cached at the server can become stale from either owner's perspective. The graph may gain a co-change, or a previously losing tied file may gain priority without any change in its graph score.
+
+The demonstration starts at a real tie in TOML Kit. The file ranked eighth has exact score 11. The only omitted challenger that could tie has an upper bound of 11. Both have priority 2. File ID 15 precedes rival ID 31. The client can certify the result. Moving the rival's priority from 2 to 3 makes that certificate fail and exposes exactly which information the server must refresh. A visitor can trace this example to the commit, the cache record, and the captured application frames.
+
+The data engineering question is how much information must cross the client/server boundary to maintain an exact, ordered result. Storing only eight final IDs loses the evidence needed to resolve new ties. Keeping every positive score makes updates straightforward, but a large record can evict other anchors. The intermediate design transmits a cutoff with its ties, retains bounds on what was omitted, and consults the \emph{current} client priority when the bounds meet.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{architecture.pdf}
+\caption{The source and client see each confirmed sparse update. A cache miss or a failed certificate sends the anchor to the server. The tie order stays with the client.}
+\label{fig:arch}
+\end{figure}
+
+\section{Graph, ranking and network contract}
+Each accepted change is a hyperedge $e_j$ containing the distinct Python paths changed in one first-parent Git transition. The experiment retains events with 2--64 paths. File IDs are assigned chronologically. At prefix $t$ the score of candidate $x$ for anchor $f$ is
+\begin{equation}
+s_t(f,x)=\sum_{j<t}\mathbf{1}\{f,x\in e_j\},\qquad x\ne f .
+\end{equation}
+The client orders candidates by the descending triple $(s_t(f,x),p_t(x),-x)$. Here $p_t$ is frequency in the last 32 raw transitions, including transitions that produced no graph event. For fewer than eight positive candidates, the client fills any remaining positions from its prior, excluding the anchor. It returns fewer than eight if the catalog is smaller. The answer includes the exact count for every selected ID.
+
+One SQLite table stores immutable event bodies. A second table maps each anchor to its incident event IDs. The server reads this posting and retrieves event bodies in batches of up to 400, computing positive scores at the current committed prefix. One baseline sends the client's recent-priority vector, either in full or as changes from the previous request, and asks the server to resolve the final top eight. That baseline pays to synchronize information which need not always leave the client.
+
+\subsection{A sufficient reply}
+Let $h\geq k$ denote server cutoff depth and $k=8$ the requested result count. When at least $h$ partners have positive scores, the server sends all positive $(x,s)$ pairs scoring at least as highly as the $h$th partner. This is the familiar \emph{with ties} operation \cite{ties}. It sends all positive pairs when fewer qualify. The client sorts by its locally available prior and fills zeros if necessary. Every discarded positive pair scores strictly below the cutoff, so changing only the prior cannot make it a winner at that prefix.
+
+The request is an anchor ID. The response is either a list of delta-coded IDs with scores, or groups of equal scores whose IDs are gap-coded or represented by a bit mask. Each message uses the shorter complete encoding, with the choice included in its header. Both directions use length-prefixed frames. An oversized frontier still yields an exact answer even if it is too large to admit to the cache. This matters when many files first appear together and share a score of one.
+
+\subsection{Reusing a reply after appends}
+Upon admission let $S$ contain the returned IDs and let $b$ bound each omitted score. If fewer than $h$ positive scores were returned, set $b=0$. Otherwise set $b=\min_{i\in S}s(f,i)-1$. A cutoff of one also gives $b=0$. An update containing $f$ increments the exact scores of all retained partners present. When $b=0$, a previously unlisted partner begins at precisely one and can be added directly. For $b>0$, the client records $d_x$, the number of observed updates containing both $f$ and omitted $x$, since admission. Then
+\begin{equation}
+s_t(f,x)\leq U_t(x)=b+d_x\quad(x\notin S).
+\label{eq:bound}
+\end{equation}
+Only unknown partners actually touched by a subsequent update need a counter. The implementation charges known scores and counters, including headers and keys, against one serialized LRU quota shared by all anchors. Updates do not promote a record's recency.
+
+Let $y$ be the eighth retained candidate under the current tie order, with score $\theta$. When every omitted upper bound is below $\theta$, the known ranking is exact. When the largest upper bound equals $\theta>b$, it remains sufficient to test each touched rival at equality. The client may answer if
+\begin{equation}
+(p_t(x),-x)<(p_t(y),-y)
+\quad\text{for all }x\notin S\text{ with }U_t(x)=\theta .
+\end{equation}
+Untouched omitted IDs have upper bound $b<\theta$ in this test. If a rival could rank higher, a bound exceeds $\theta$, or the record is absent, the client asks for a fresh frontier. Because the retained scores are exact and every rival is dominated by the weakest retained winner, both the identities \emph{and scores} of those returned are correct. A certificate failure indicates uncertainty and may cause a refresh even when the true ranking would have stayed unchanged.
+
+
+\subsection{Controls that isolate the certificate}
+A plain cached frontier can be dropped on any change involving its anchor. A stronger control updates every retained score and drops the record only on an unseen partner with $b>0$. It already exploits the information that a complete positive map can be maintained exactly. Another compact control replaces the map of $d_x$ values by one count $D$: the number of appends that contain at least one unknown partner. Then $s_t(f,x)\leq b+D$ for all omitted $x$, since a single accepted event contains each partner at most once. Two appends involving different rivals can make $D=2$ while both individual counters still equal one. This is precisely where a per-partner certificate can accept a query rejected by the scalar control. Conversely, individual counters occupy space and can cause an earlier eviction. Neither improvement follows merely from keeping a larger cache.
+
+A small exhaustive test exercises the equality rule beyond the three displayed cases. For four candidate files, initial scores from zero to three, output depths one and two, two subsequent subsets of observed partners, and all 24 tie orders, a reference enumerator evaluated 3,145,728 rankings. Equality with the upper bound occurred in 845,568 order-specific cases. Accepting equality unconditionally produced 207,168 incorrect results in this finite domain. The lexicographic check admitted 380,640 additional safe comparisons at equality. These are counts in a constructed state space; the actual traces determine how often a tie saves a network call.
+
+\section{What a visitor can do}
+The standalone \href{../frontier_cache/demo-en.html}{English viewer} opens locally, without credentials or network access. The selector loads three recorded TOML Kit queries. The table shows the eighth retained file, challengers at its boundary, their scores or bounds, their client priorities and their IDs. The slider changes the displayed rival's priority. The decision updates on each change. The measured network cost and original eight score pairs remain visible separately; they belong to the recorded execution. The viewer simulates the certificate, while the paired TCP benchmark can be rerun separately.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.94\columnwidth]{viewer.png}
+\caption{English viewer at the observed tie on \texttt{tomlkit/items.py}. Raising the rival's priority one step changes the required action. The trace's observed transfer remains zero bytes.}
+\label{fig:viewer}
+\end{figure}
+
+\emph{Start with a strict bound.} Select the first query. At committed prefix 136 for \texttt{tomlkit/items.py} (commit \texttt{a766d3a2a2}), the eighth exact score is 11, above every rival's upper bound of 10. The cached record occupies 24 bytes. This state needs no priority comparison or remote read.
+
+\emph{Cross the tie.} Choose the second query (Fig.~\ref{fig:viewer}). At prefix 142, commit \texttt{7ed7d3a0c9}, the stored base bound is nine. Four omitted IDs have acquired counters; only ID 31 can reach 11. Its priority of two ties ID 15, which wins on the smaller ID. At the observed priority the client used a 28-byte record and sent zero bytes. A stateless response to that same query would have used 28 bytes on the wire. The equal numbers measure different resources. Raising ID 31's priority to three changes the on-screen decision to request fresh scores. Returning the slider to two restores the local decision, without assuming the rival's true count is 11.
+
+\emph{Inspect a charged fallback.} The third query opens \texttt{tomlkit/container.py} at prefix 141, commit \texttt{e07f6a11d5}. Stored file 28 has eighth score eight and priority one. File 30 may also score eight and has priority two. The actual request and reply occupy six and 24 bytes. Lowering its priority to one makes the smaller ID decisive in the visitor's counterfactual. Each example admits at most one challenger at equality; the client implementation checks all such rivals.
+
+The companion \href{../frontier_cache/inspect_query.py}{inspector} reconstructs the client's state from observed appends and recorded RPCs. From the directory containing the viewer, \texttt{python inspect\_query.py --decision local\_tie} prints the full revision, record size, rank, challenger and measured request and reply lengths. The \texttt{--verify} option reconstructs all three records. The \href{../release/candidate.zip}{portable demonstration} also bundles a read-only SQLite source and a standard-library client. After extracting the archive, \texttt{python replay.py --case 2 --priority 3} queries the database to resolve the counterfactual. At the recorded priority this case can return locally.
+
+\section{What the comparison measures}
+The dense workload uses six Git histories in each of four project panels. A read precedes insertion of its query-generating co-change. The deterministic schedule picks an anchor among participating files; this is a modeled request series on real histories. The client begins cold halfway through the accepted event history and receives every subsequent committed append. All policies use identical inputs, cut points, prefix oracle, client prior and parameterized reader budget. The main panel consists of Alabaster, Jinja, numpy-financial, pydata-sphinx-theme, Tablib and TOML Kit. The three additional six-project panels test transfer to previously collected histories.
+
+\begin{table}[t]
+\caption{Paired costs on the main six repositories. The 1\,KiB limit covers serialized cache records. SQL bytes are retrieved BLOB payloads.}
+\label{tab:main}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Exact policy & Wire B & RPCs & SQL B\\\midrule
+Server sorts using synchronized prior & 22,511 &485 &129,135\\
+Stateless cutoff with all ties &14,314&485&129,135\\
+Full map of positive scores &9,147&171&26,089\\
+Invalidate on first unseen partner &8,612&291&68,993\\
+One upper bound for all rivals &7,940&267&60,455\\
+Per-rival bounds, strict cutoff &7,447&250&53,426\\
+Per-rival bounds, resolve ties ($h=8$) &6,939&234&48,618\\
+Same, wider refill ($h=16$)&6,191&167&26,093\\\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Network and server work.} Table~\ref{tab:main} counts requests and responses including both four-byte length fields. Endpoints ran over real loopback TCP against committed SQLite transactions. A separate enumerator checked the ranked pairs. For the 485 stateless requests, ties expanded the transmitted set beyond eight at 308 positions. The server read 21,912 bytes of posting lists and 107,223 bytes of event bodies. The total includes 15,939 bodies. Leaving the prior with the client saves 8,197 wire bytes against the synchronized server. The advantage of caching depends on the resource in question. The full-map control uses 171 round trips against 234 for the depth-eight tie certificate at 1\,KiB.
+
+\emph{Buffer depth and transfer.} Materialized top-$k$ views can retain more candidates than a query returns to reduce refills. Yi et al.\ studied and adapted this depth to workload costs \cite{yi}. Here the stream carries unit score increments, the local order can change, and the cache stores several anchor-specific views under a byte limit. We test fixed depths $8,12,16,32$ at each budget. This is a fixed-depth adaptation of the extra-candidate principle; the literature's adaptive controller remains a separate comparison. All comparisons retain the full tie group at the chosen depth and return the same eight pairs to the caller.
+
+\begin{table}[t]
+\caption{Wire bytes on four six-project panels at 1\,KiB. Columns change the admission depth of the tie-aware certificate.}
+\label{tab:transfer}
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+History panel & Reads & $h=8$ & $h=12$ & $h=16$ & $h=32$\\\midrule
+Main &485&6,939&6,284&\textbf{6,191}&8,170\\
+Earlier holdout &721&11,111&\textbf{10,471}&11,312&15,446\\
+Replication &783&11,539&\textbf{11,274}&12,630&18,406\\
+Seed-pair history &1,280&\textbf{30,731}&33,801&36,849&46,596\\\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:transfer} gives the complete depth sweep at 1\,KiB. In the main panel a wider certificate reduces refills from 234 to 167. In the seed-pair histories every tested expansion raises aggregate traffic. At 4\,KiB, the full-map cache on the main panel transfers 6,224 bytes, below 6,541 for the depth-eight certificate. Widening the certificate to 16 changes that comparison again (5,491 bytes). On the earlier holdout the corresponding figures are 10,651 bytes for the map and 8,623 for depth 16. Treating the best depth from each observed panel as one deployable policy would grant access to future measurements.
+
+
+\subsection{Why a wider refill can lose}
+The unit of comparison is the same query position under two cache policies. Split the positions into RPCs made by both policies, RPCs made only at the larger depth and RPCs avoided at that depth. Local answers have no frame. The total difference equals the extra bytes on shared RPCs, plus the full charge for newly necessary RPCs, minus the bytes saved where an RPC disappears. A refill that brings more candidates into memory can increase coverage for one anchor while evicting an unrelated anchor. Paired per-position records distinguish these cases directly.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{refill-work.pdf}
+\caption{Changing the refill depth from eight to 16 at 1\,KiB. Bars show source-dependent wire charges normalized by query count. In the seed-pair histories, larger replies on shared RPCs outweigh the calls saved.}
+\label{fig:decompose}
+\end{figure}
+
+For example, the main panel gains 2,238 bytes by eliminating 73 RPCs, pays 214 bytes on six added RPCs, and pays an additional 1,276 bytes on 161 retained RPCs. The net saving is 748 bytes. On the seed-pair histories the larger depth eliminates 90 calls worth 2,880 bytes. But 847 shared calls cost an additional 7,485 bytes, and 36 new calls add 1,513 bytes. Total traffic grows by 6,118 bytes even though there are fewer RPCs. Figure~\ref{fig:decompose} scales the four panel-level comparisons to their respective query counts.
+
+Holding depth fixed gives a cleaner test of update logic. The tie-aware per-partner control used fewer bytes than invalidating on the first newly encountered partner in all 32 panel--budget--depth combinations. It beat the scalar upper bound in 29 of those 32 cells. These are repeated comparisons on four panels, with overlapping streams across configurations. All 32 measurements share those four history panels. Furthermore, a favorable bandwidth result need not reduce work on every operation. A hit may require decoding a packed record, and updates to a large record can cost local CPU time.
+
+\balance
+\emph{Observed editor requests.} Eight released SWE-agent trajectories \cite{swe} provide a second type of evidence. We project the file paths of 33 observed editor windows to co-change graphs built from 1,024 first-parent transitions ending at each of four Sphinx issues' official base revisions. The cache restarts between sessions. There are 18 repeated paths within sessions, and 20 of the 33 reads address files with historical co-change edges. With the graph and tie prior held fixed, the stateless frontier costs 917 bytes across 33 RPCs. Both ordinary frontier memoization and the strict per-rival cache cost 360 bytes across 15 RPCs. Static repeat reads thus measure ordinary reuse. They supply no evidence that maintaining bounds under writes improves such sessions.
+
+\section{Relation to prior work and scope}
+Association-rule mining from revision histories uses earlier changes to suggest related files \cite{rose}. Temporal graph memories have also been demonstrated for personal agents \cite{tape}. We fix the co-change score and ranking semantics and measure the cost of serving them. Distributed top-$k$ monitoring uses local constraints to reduce communication about a changing answer \cite{babcock}. The combination illustrated here has a client-held tie order, exact transmitted score pairs, sparse unit increments for omitted partners and an explicit packed budget. Standard SQL cutoff ties and extra-candidate materialization both contribute to it. The demonstration shows their interaction at an inspectable, reproducible boundary.
+
+The correctness argument relies on complete, ordered observation of committed appends for retained anchors. A missing event can invalidate a local counter. A deployment needs a trusted stream position or a new snapshot when continuity fails. The application bytes exclude TCP/IP headers, connection setup and the cost of distributing the shared write stream. SQL totals count logical BLOBs. In three shared-machine blocks with an added 2\,ms delay per loopback RPC, the main panel's median read-plus-client-update times at 1\,KiB were 619.5\,ms for the full map, 737.7\,ms at depth eight, and 579.3\,ms at depth 16. These figures describe the emulated link. All dynamic workloads here have modeled anchors. The agent trajectories supply real reads at a fixed revision. No live solver received a modified memory policy or generated a new issue-resolution result in these experiments.
+
+\section*{Acknowledgments}
+OpenAI Codex assisted with experiment implementation and checking, the example viewer and figures, data analysis, and drafting and editing all sections. The reported counts can be reproduced from the accompanying artifacts.
+
+\begin{thebibliography}{6}
+\bibitem{rose} T.~Zimmermann, P.~Wei{\ss}gerber, S.~Diehl, and A.~Zeller, “Mining version histories to guide software changes,” in \emph{ICSE}, 2004, pp.~563--572. \href{https://doi.org/10.1109/ICSE.2004.1317478}{Publisher record}.
+\bibitem{ties} PostgreSQL Global Development Group, “SELECT,” \emph{PostgreSQL Documentation}, section on \texttt{FETCH WITH TIES}. \href{https://www.postgresql.org/docs/current/sql-select.html#SQL-LIMIT}{Reference manual}.
+\bibitem{yi} K.~Yi, H.~Yu, J.~Yang, G.~Xia, and Y.~Chen, “Efficient maintenance of materialized top-$k$ views,” in \emph{ICDE}, 2003, pp.~189--200. \href{https://doi.org/10.1109/ICDE.2003.1260792}{Publisher record}.
+\bibitem{swe} J.~Yang, C.~E.~Jimenez, A.~Wettig, K.~Lieret, S.~Yao, K.~Narasimhan, and O.~Press, “SWE-agent: Agent-computer interfaces enable automated software engineering,” in \emph{NeurIPS}, 2024. \href{https://proceedings.neurips.cc/paper_files/paper/2024/hash/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html}{Proceedings}.
+\bibitem{tape} C.~Luo, Q.~Liu, W.~Zhang, and Y.~Gao, “TAPE: A temporal graph-based memory system for personal LLM agents,” in \emph{ICDE}, 2026, pp.~4168--4171. \href{https://doi.org/10.1109/ICDE65706.2026.00318}{Publisher record}.
+\bibitem{babcock} B.~Babcock and C.~Olston, “Distributed top-$k$ monitoring,” in \emph{SIGMOD}, 2003, pp.~28--39. \href{https://doi.org/10.1145/872757.872764}{Publisher record}.
+\end{thebibliography}
+\end{document}
