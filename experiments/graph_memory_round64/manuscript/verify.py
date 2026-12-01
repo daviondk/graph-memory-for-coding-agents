@@ -7,6 +7,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+from statistics import median
 import sys
 import time
 import unicodedata
@@ -58,6 +59,36 @@ def serving_check(tex):
     return checked
 
 
+def panel_timing():
+    folder=ROUND/"serving"/"timing"
+    matched=folder/"transaction"
+    results=read(matched/"results.json")
+    raw=read(matched/"measurements.json.gz")
+    digest=sha256((matched/"measurements.json.gz").read_bytes()).hexdigest()
+    control=read(matched/"transactions.json")
+    assert digest==results["raw_sha256"]==control["measurements_sha256"]
+    assert raw["blocks"]==results["blocks_per_group"]==12 and raw["inner_repeats"]==16
+    states=control["default_state_probed"]
+    assert {a for a,s in states.items() if s["after_warmed_request"]}=={"temp"}
+    assert control["common_begin"]["verified_groups"]==len(raw["groups"])
+    default=read(folder/"results.json")
+    output={}
+    for tag in ("base06","base4"):
+        groups=[g for g in raw["groups"] if g["pool"]==tag]
+        assert sum(len(g["queries"]) for g in groups)==345
+        times={}
+        for arm in ("bind","json","temp"):
+            totals=[sum(g["blocks"][i]["ns"][arm] for g in groups)/16e6 for i in range(12)]
+            actual=median(totals)
+            assert actual==results["pools"][tag]["all"]["panel_ms"][arm]["median"]
+            times[arm]=actual
+        original=default["pools"][tag]["all"]["panel_ms"]
+        assert original["temp"]["median"]<original["bind"]["median"]<original["json"]["median"]
+        assert times["bind"]<times["json"]<times["temp"]
+        output[tag]={a:f"{x:.2f}" for a,x in times.items()}
+    return output
+
+
 def validate():
     tex=(HERE/"paper.tex").read_text("utf8")
     stripped=re.sub(r"\\textbf\{([^}]+)\}",r"\1",tex)
@@ -88,6 +119,7 @@ def validate():
     for row in physical:
         assert all(f"{v:,}" in tex for v in row)
     serving=serving_check(tex)
+    elapsed=panel_timing()
     pilot=read(ROUND/"solver"/"results.json")["overall"]["arms"]
     passes=[[v["n"],v["ok"],v["passed_examples"],v["oracle_examples"]] for v in pilot.values()]
     assert passes==[[15,13,70,74],[15,13,70,74]]
@@ -114,10 +146,12 @@ def validate():
     for pool in serving.values():
         assert all(f"{n:,}" in pdf_text for n in pool["steps"].values())
         assert all(value+"%" in pdf_text for value in pool["percentage_savings"])
+    for pool in elapsed.values():
+        assert all(value in pdf_text and value in tex for value in pool.values())
     return dict(pages=len(doc),fonts_embedded=len(all_fonts),external_links=sorted(pdf_links),page_words=list(map(len,words)),
                 paper_sha256=sha256(paper.read_bytes()).hexdigest(),table=table,project_cluster_intervals=effects,
                 observed_query=q,position_by_method=rows,sqlite_layout_bytes=sqlite,physical_panel_counts=physical,
-                sqlite_path_serving=serving,downstream=passes)
+                sqlite_path_serving=serving,matched_panel_median_ms=elapsed,downstream=passes)
 
 
 def check_external(links):
