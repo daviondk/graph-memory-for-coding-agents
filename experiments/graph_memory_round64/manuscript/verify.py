@@ -1,5 +1,6 @@
 """Verify the typeset demo against its SQLite operations, raw R63/R64 outcomes, and evidence links."""
 import argparse
+from collections import Counter
 from contextlib import closing
 import gzip
 from hashlib import sha256
@@ -26,6 +27,35 @@ def read(path):
 
 def save(path,data):
     path.write_text(json.dumps(data,sort_keys=True,indent=2)+"\n","utf8",newline="\n")
+
+
+def serving_check(tex):
+    results=read(ROUND/"serving"/"results.json")
+    calls=read(ROUND/"serving"/"calls.json.gz")
+    assert results["sqlite"]==calls["sqlite"] and calls["warm_statements"]
+    assert results["sqlite"] in tex
+    arms=("json-lazy","temp-lazy","bind-lazy")
+    checked={}
+    for tag in ("base06","base4"):
+        pool=results["pools"][tag]
+        queries=calls["pools"][tag]
+        inputs=read(ROUND/"dispatch"/(tag+"-inputs.json.gz"))
+        assert queries.keys()==inputs.keys() and len(queries)==pool["n"]==345
+        sums=Counter()
+        for q,call in queries.items():
+            row=inputs[q]
+            weights=Counter(row["paths"][i] for slots in row["events"] for _,_,indices in slots for i in indices)
+            packed=json.dumps(sorted(weights.items()),ensure_ascii=False,separators=(",",":")).encode()
+            assert sha256(packed).hexdigest()==call["out_hash"]
+            assert len(weights)==call["positive"] and sum(weights.values())==call["weight"]
+            for arm in arms:
+                sums[arm]+=call["arms"][arm]["total"]["steps"]
+        counts=[sums[arm] for arm in arms]
+        assert counts==[pool["groups"]["all"][a]["total"]["steps"] for a in arms]
+        gains=[f"{100*(1-counts[0]/v):.2f}" for v in counts[1:]]
+        assert all(f"{v:,}" in tex for v in counts) and all(v+r"\%" in tex for v in gains)
+        checked[tag]=dict(queries=len(queries),steps=dict(sums),percentage_savings=gains)
+    return checked
 
 
 def validate():
@@ -57,6 +87,7 @@ def validate():
     assert physical==[[238,6505,4800,10401],[238,4800,4800,39350]]
     for row in physical:
         assert all(f"{v:,}" in tex for v in row)
+    serving=serving_check(tex)
     pilot=read(ROUND/"solver"/"results.json")["overall"]["arms"]
     passes=[[v["n"],v["ok"],v["passed_examples"],v["oracle_examples"]] for v in pilot.values()]
     assert passes==[[15,13,70,74],[15,13,70,74]]
@@ -80,9 +111,13 @@ def validate():
     pdf_text=unicodedata.normalize("NFKC"," ".join(pg.get_text() for pg in doc))
     for term in ("Working draft","affiliations pending","OpenAI Codex","d8c56b0","54.07","51.49","6,505","70 of 74"):
         assert term in pdf_text
+    for pool in serving.values():
+        assert all(f"{n:,}" in pdf_text for n in pool["steps"].values())
+        assert all(value+"%" in pdf_text for value in pool["percentage_savings"])
     return dict(pages=len(doc),fonts_embedded=len(all_fonts),external_links=sorted(pdf_links),page_words=list(map(len,words)),
                 paper_sha256=sha256(paper.read_bytes()).hexdigest(),table=table,project_cluster_intervals=effects,
-                observed_query=q,position_by_method=rows,sqlite_layout_bytes=sqlite,physical_panel_counts=physical,downstream=passes)
+                observed_query=q,position_by_method=rows,sqlite_layout_bytes=sqlite,physical_panel_counts=physical,
+                sqlite_path_serving=serving,downstream=passes)
 
 
 def check_external(links):

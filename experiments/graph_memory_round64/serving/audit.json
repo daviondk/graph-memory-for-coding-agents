@@ -1,0 +1,70 @@
+{
+  "checked_receipts": 4140,
+  "exceptions": {
+    "base06": {
+      "anchors": 8,
+      "case": "c5186727aa0268eb514ee57c",
+      "eligible": 16,
+      "extra_steps": 124,
+      "kind": "code2test",
+      "positive": 5,
+      "repo": "tokio-rs/tokio"
+    },
+    "base4": {
+      "anchors": 8,
+      "case": "c5186727aa0268eb514ee57c",
+      "eligible": 15,
+      "extra_steps": 156,
+      "kind": "code2test",
+      "positive": 4,
+      "repo": "tokio-rs/tokio"
+    }
+  },
+  "pools": {
+    "base06": {
+      "json_vs": {
+        "bind-lazy": {
+          "equal": 105,
+          "fewer": 152,
+          "more": 88
+        },
+        "temp-batch-lazy": {
+          "equal": 106,
+          "fewer": 205,
+          "more": 34
+        },
+        "temp-lazy": {
+          "equal": 105,
+          "fewer": 239,
+          "more": 1
+        }
+      },
+      "legacy_delta_frequency": {
+        "-3": 218,
+        "0": 127
+      }
+    },
+    "base4": {
+      "json_vs": {
+        "bind-lazy": {
+          "equal": 105,
+          "fewer": 152,
+          "more": 88
+        },
+        "temp-batch-lazy": {
+          "equal": 106,
+          "fewer": 208,
+          "more": 31
+        },
+        "temp-lazy": {
+          "equal": 105,
+          "fewer": 239,
+          "more": 1
+        }
+      },
+      "legacy_delta_frequency": {
+        "0": 345
+      }
+    }
+  }
+}

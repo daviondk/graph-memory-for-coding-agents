@@ -1,0 +1,1353 @@
+{
+  "n_bases": 218,
+  "pools": {
+    "base06": {
+      "groups": {
+        "all": {
+          "bind-lazy": {
+            "n": 345,
+            "phases": {
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 190272,
+                "rows": 353,
+                "statements": 240,
+                "steps": 62969
+              }
+            },
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 190272,
+              "rows": 353,
+              "statements": 240,
+              "steps": 62969
+            }
+          },
+          "json-eager": {
+            "n": 345,
+            "phases": {
+              "select": {
+                "json_bytes": 255396,
+                "param_bytes": 255396,
+                "rows": 353,
+                "statements": 345,
+                "steps": 51737
+              }
+            },
+            "total": {
+              "json_bytes": 255396,
+              "param_bytes": 255396,
+              "rows": 353,
+              "statements": 345,
+              "steps": 51737
+            }
+          },
+          "json-lazy": {
+            "n": 345,
+            "phases": {
+              "select": {
+                "json_bytes": 205353,
+                "param_bytes": 205353,
+                "rows": 353,
+                "statements": 240,
+                "steps": 48692
+              }
+            },
+            "total": {
+              "json_bytes": 205353,
+              "param_bytes": 205353,
+              "rows": 353,
+              "statements": 240,
+              "steps": 48692
+            }
+          },
+          "temp-batch-lazy": {
+            "n": 345,
+            "phases": {
+              "load": {
+                "json_bytes": 205353,
+                "param_bytes": 205353,
+                "rows": 0,
+                "statements": 480,
+                "steps": 42761
+              },
+              "reset": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 480,
+                "steps": 2400
+              },
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 353,
+                "statements": 240,
+                "steps": 22299
+              }
+            },
+            "total": {
+              "json_bytes": 205353,
+              "param_bytes": 205353,
+              "rows": 353,
+              "statements": 1200,
+              "steps": 67460
+            }
+          },
+          "temp-eager": {
+            "n": 345,
+            "phases": {
+              "load": {
+                "json_bytes": 0,
+                "param_bytes": 233700,
+                "rows": 0,
+                "statements": 6967,
+                "steps": 117591
+              },
+              "map": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 1823,
+                "statements": 690,
+                "steps": 95568
+              },
+              "reset": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 690,
+                "steps": 3450
+              },
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 353,
+                "statements": 139,
+                "steps": 17818
+              }
+            },
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 233700,
+              "rows": 2176,
+              "statements": 8486,
+              "steps": 234427
+            }
+          },
+          "temp-lazy": {
+            "n": 345,
+            "phases": {
+              "load": {
+                "json_bytes": 0,
+                "param_bytes": 190272,
+                "rows": 0,
+                "statements": 4867,
+                "steps": 84231
+              },
+              "map": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 1463,
+                "statements": 480,
+                "steps": 85560
+              },
+              "reset": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 480,
+                "steps": 2400
+              },
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 353,
+                "statements": 139,
+                "steps": 17818
+              }
+            },
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 190272,
+              "rows": 1816,
+              "statements": 5966,
+              "steps": 190009
+            }
+          }
+        },
+        "empty_input": {
+          "bind-lazy": {
+            "n": 105,
+            "phases": {},
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 0,
+              "rows": 0,
+              "statements": 0,
+              "steps": 0
+            }
+          },
+          "json-eager": {
+            "n": 105,
+            "phases": {
+              "select": {
+                "json_bytes": 50043,
+                "param_bytes": 50043,
+                "rows": 0,
+                "statements": 105,
+                "steps": 3045
+              }
+            },
+            "total": {
+              "json_bytes": 50043,
+              "param_bytes": 50043,
+              "rows": 0,
+              "statements": 105,
+              "steps": 3045
+            }
+          },
+          "json-lazy": {
+            "n": 105,
+            "phases": {},
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 0,
+              "rows": 0,
+              "statements": 0,
+              "steps": 0
+            }
+          },
+          "temp-batch-lazy": {
+            "n": 105,
+            "phases": {},
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 0,
+              "rows": 0,
+              "statements": 0,
+              "steps": 0
+            }
+          },
+          "temp-eager": {
+            "n": 105,
+            "phases": {
+              "load": {
+                "json_bytes": 0,
+                "param_bytes": 43428,
+                "rows": 0,
+                "statements": 2100,
+                "steps": 33360
+              },
+              "map": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 360,
+                "statements": 210,
+                "steps": 10008
+              },
+              "reset": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 210,
+                "steps": 1050
+              }
+            },
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 43428,
+              "rows": 360,
+              "statements": 2520,
+              "steps": 44418
+            }
+          },
+          "temp-lazy": {
+            "n": 105,
+            "phases": {},
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 0,
+              "rows": 0,
+              "statements": 0,
+              "steps": 0
+            }
+          }
+        },
+        "nonempty_no_evidence": {
+          "bind-lazy": {
+            "n": 121,
+            "phases": {
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 111066,
+                "rows": 0,
+                "statements": 121,
+                "steps": 9124
+              }
+            },
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 111066,
+              "rows": 0,
+              "statements": 121,
+              "steps": 9124
+            }
+          },
+          "json-eager": {
+            "n": 121,
+            "phases": {
+              "select": {
+                "json_bytes": 118691,
+                "param_bytes": 118691,
+                "rows": 0,
+                "statements": 121,
+                "steps": 7841
+              }
+            },
+            "total": {
+              "json_bytes": 118691,
+              "param_bytes": 118691,
+              "rows": 0,
+              "statements": 121,
+              "steps": 7841
+            }
+          },
+          "json-lazy": {
+            "n": 121,
+            "phases": {
+              "select": {
+                "json_bytes": 118691,
+                "param_bytes": 118691,
+                "rows": 0,
+                "statements": 121,
+                "steps": 7841
+              }
+            },
+            "total": {
+              "json_bytes": 118691,
+              "param_bytes": 118691,
+              "rows": 0,
+              "statements": 121,
+              "steps": 7841
+            }
+          },
+          "temp-batch-lazy": {
+            "n": 121,
+            "phases": {
+              "load": {
+                "json_bytes": 118691,
+                "param_bytes": 118691,
+                "rows": 0,
+                "statements": 242,
+                "steps": 18732
+              },
+              "reset": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 242,
+                "steps": 1210
+              },
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 121,
+                "steps": 2916
+              }
+            },
+            "total": {
+              "json_bytes": 118691,
+              "param_bytes": 118691,
+              "rows": 0,
+              "statements": 605,
+              "steps": 22858
+            }
+          },
+          "temp-eager": {
+            "n": 121,
+            "phases": {
+              "load": {
+                "json_bytes": 0,
+                "param_bytes": 111066,
+                "rows": 0,
+                "statements": 2461,
+                "steps": 39712
+              },
+              "map": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 478,
+                "statements": 242,
+                "steps": 45020
+              },
+              "reset": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 242,
+                "steps": 1210
+              },
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 20,
+                "steps": 876
+              }
+            },
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 111066,
+              "rows": 478,
+              "statements": 2965,
+              "steps": 86818
+            }
+          },
+          "temp-lazy": {
+            "n": 121,
+            "phases": {
+              "load": {
+                "json_bytes": 0,
+                "param_bytes": 111066,
+                "rows": 0,
+                "statements": 2461,
+                "steps": 39712
+              },
+              "map": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 478,
+                "statements": 242,
+                "steps": 45020
+              },
+              "reset": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 242,
+                "steps": 1210
+              },
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 20,
+                "steps": 876
+              }
+            },
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 111066,
+              "rows": 478,
+              "statements": 2965,
+              "steps": 86818
+            }
+          }
+        },
+        "positive": {
+          "bind-lazy": {
+            "n": 119,
+            "phases": {
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 79206,
+                "rows": 353,
+                "statements": 119,
+                "steps": 53845
+              }
+            },
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 79206,
+              "rows": 353,
+              "statements": 119,
+              "steps": 53845
+            }
+          },
+          "json-eager": {
+            "n": 119,
+            "phases": {
+              "select": {
+                "json_bytes": 86662,
+                "param_bytes": 86662,
+                "rows": 353,
+                "statements": 119,
+                "steps": 40851
+              }
+            },
+            "total": {
+              "json_bytes": 86662,
+              "param_bytes": 86662,
+              "rows": 353,
+              "statements": 119,
+              "steps": 40851
+            }
+          },
+          "json-lazy": {
+            "n": 119,
+            "phases": {
+              "select": {
+                "json_bytes": 86662,
+                "param_bytes": 86662,
+                "rows": 353,
+                "statements": 119,
+                "steps": 40851
+              }
+            },
+            "total": {
+              "json_bytes": 86662,
+              "param_bytes": 86662,
+              "rows": 353,
+              "statements": 119,
+              "steps": 40851
+            }
+          },
+          "temp-batch-lazy": {
+            "n": 119,
+            "phases": {
+              "load": {
+                "json_bytes": 86662,
+                "param_bytes": 86662,
+                "rows": 0,
+                "statements": 238,
+                "steps": 24029
+              },
+              "reset": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 238,
+                "steps": 1190
+              },
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 353,
+                "statements": 119,
+                "steps": 19383
+              }
+            },
+            "total": {
+              "json_bytes": 86662,
+              "param_bytes": 86662,
+              "rows": 353,
+              "statements": 595,
+              "steps": 44602
+            }
+          },
+          "temp-eager": {
+            "n": 119,
+            "phases": {
+              "load": {
+                "json_bytes": 0,
+                "param_bytes": 79206,
+                "rows": 0,
+                "statements": 2406,
+                "steps": 44519
+              },
+              "map": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 985,
+                "statements": 238,
+                "steps": 40540
+              },
+              "reset": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 238,
+                "steps": 1190
+              },
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 353,
+                "statements": 119,
+                "steps": 16942
+              }
+            },
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 79206,
+              "rows": 1338,
+              "statements": 3001,
+              "steps": 103191
+            }
+          },
+          "temp-lazy": {
+            "n": 119,
+            "phases": {
+              "load": {
+                "json_bytes": 0,
+                "param_bytes": 79206,
+                "rows": 0,
+                "statements": 2406,
+                "steps": 44519
+              },
+              "map": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 985,
+                "statements": 238,
+                "steps": 40540
+              },
+              "reset": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 238,
+                "steps": 1190
+              },
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 353,
+                "statements": 119,
+                "steps": 16942
+              }
+            },
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 79206,
+              "rows": 1338,
+              "statements": 3001,
+              "steps": 103191
+            }
+          }
+        }
+      },
+      "n": 345,
+      "original_published": 235081,
+      "original_warm_difference": -654,
+      "paired_vs_temp_lazy": {
+        "bind-lazy": {
+          "best": 915,
+          "equal": 105,
+          "fewer": 239,
+          "more": 1,
+          "net_saved": 127040,
+          "worst": -222
+        },
+        "json-eager": {
+          "best": 910,
+          "equal": 0,
+          "fewer": 239,
+          "more": 106,
+          "net_saved": 138272,
+          "worst": -124
+        },
+        "json-lazy": {
+          "best": 910,
+          "equal": 105,
+          "fewer": 239,
+          "more": 1,
+          "net_saved": 141317,
+          "worst": -124
+        },
+        "temp-batch-lazy": {
+          "best": 818,
+          "equal": 105,
+          "fewer": 240,
+          "more": 0,
+          "net_saved": 122549,
+          "worst": 0
+        },
+        "temp-eager": {
+          "best": 0,
+          "equal": 240,
+          "fewer": 0,
+          "more": 105,
+          "net_saved": -44418,
+          "worst": -909
+        },
+        "temp-lazy": {
+          "best": 0,
+          "equal": 345,
+          "fewer": 0,
+          "more": 0,
+          "net_saved": 0,
+          "worst": 0
+        }
+      },
+      "positives": 353,
+      "weights": 518
+    },
+    "base4": {
+      "groups": {
+        "all": {
+          "bind-lazy": {
+            "n": 345,
+            "phases": {
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 189035,
+                "rows": 375,
+                "statements": 240,
+                "steps": 63855
+              }
+            },
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 189035,
+              "rows": 375,
+              "statements": 240,
+              "steps": 63855
+            }
+          },
+          "json-eager": {
+            "n": 345,
+            "phases": {
+              "select": {
+                "json_bytes": 253500,
+                "param_bytes": 253500,
+                "rows": 375,
+                "statements": 345,
+                "steps": 52439
+              }
+            },
+            "total": {
+              "json_bytes": 253500,
+              "param_bytes": 253500,
+              "rows": 375,
+              "statements": 345,
+              "steps": 52439
+            }
+          },
+          "json-lazy": {
+            "n": 345,
+            "phases": {
+              "select": {
+                "json_bytes": 204065,
+                "param_bytes": 204065,
+                "rows": 375,
+                "statements": 240,
+                "steps": 49394
+              }
+            },
+            "total": {
+              "json_bytes": 204065,
+              "param_bytes": 204065,
+              "rows": 375,
+              "statements": 240,
+              "steps": 49394
+            }
+          },
+          "temp-batch-lazy": {
+            "n": 345,
+            "phases": {
+              "load": {
+                "json_bytes": 204065,
+                "param_bytes": 204065,
+                "rows": 0,
+                "statements": 480,
+                "steps": 42847
+              },
+              "reset": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 480,
+                "steps": 2400
+              },
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 375,
+                "statements": 240,
+                "steps": 23140
+              }
+            },
+            "total": {
+              "json_bytes": 204065,
+              "param_bytes": 204065,
+              "rows": 375,
+              "statements": 1200,
+              "steps": 68387
+            }
+          },
+          "temp-eager": {
+            "n": 345,
+            "phases": {
+              "load": {
+                "json_bytes": 0,
+                "param_bytes": 231855,
+                "rows": 0,
+                "statements": 6950,
+                "steps": 117562
+              },
+              "map": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 1842,
+                "statements": 690,
+                "steps": 95625
+              },
+              "reset": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 690,
+                "steps": 3450
+              },
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 375,
+                "statements": 138,
+                "steps": 18507
+              }
+            },
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 231855,
+              "rows": 2217,
+              "statements": 8468,
+              "steps": 235144
+            }
+          },
+          "temp-lazy": {
+            "n": 345,
+            "phases": {
+              "load": {
+                "json_bytes": 0,
+                "param_bytes": 189035,
+                "rows": 0,
+                "statements": 4850,
+                "steps": 84147
+              },
+              "map": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 1477,
+                "statements": 480,
+                "steps": 85602
+              },
+              "reset": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 480,
+                "steps": 2400
+              },
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 375,
+                "statements": 138,
+                "steps": 18507
+              }
+            },
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 189035,
+              "rows": 1852,
+              "statements": 5948,
+              "steps": 190656
+            }
+          }
+        },
+        "empty_input": {
+          "bind-lazy": {
+            "n": 105,
+            "phases": {},
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 0,
+              "rows": 0,
+              "statements": 0,
+              "steps": 0
+            }
+          },
+          "json-eager": {
+            "n": 105,
+            "phases": {
+              "select": {
+                "json_bytes": 49435,
+                "param_bytes": 49435,
+                "rows": 0,
+                "statements": 105,
+                "steps": 3045
+              }
+            },
+            "total": {
+              "json_bytes": 49435,
+              "param_bytes": 49435,
+              "rows": 0,
+              "statements": 105,
+              "steps": 3045
+            }
+          },
+          "json-lazy": {
+            "n": 105,
+            "phases": {},
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 0,
+              "rows": 0,
+              "statements": 0,
+              "steps": 0
+            }
+          },
+          "temp-batch-lazy": {
+            "n": 105,
+            "phases": {},
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 0,
+              "rows": 0,
+              "statements": 0,
+              "steps": 0
+            }
+          },
+          "temp-eager": {
+            "n": 105,
+            "phases": {
+              "load": {
+                "json_bytes": 0,
+                "param_bytes": 42820,
+                "rows": 0,
+                "statements": 2100,
+                "steps": 33415
+              },
+              "map": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 365,
+                "statements": 210,
+                "steps": 10023
+              },
+              "reset": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 210,
+                "steps": 1050
+              }
+            },
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 42820,
+              "rows": 365,
+              "statements": 2520,
+              "steps": 44488
+            }
+          },
+          "temp-lazy": {
+            "n": 105,
+            "phases": {},
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 0,
+              "rows": 0,
+              "statements": 0,
+              "steps": 0
+            }
+          }
+        },
+        "nonempty_no_evidence": {
+          "bind-lazy": {
+            "n": 114,
+            "phases": {
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 104597,
+                "rows": 0,
+                "statements": 114,
+                "steps": 6582
+              }
+            },
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 104597,
+              "rows": 0,
+              "statements": 114,
+              "steps": 6582
+            }
+          },
+          "json-eager": {
+            "n": 114,
+            "phases": {
+              "select": {
+                "json_bytes": 111740,
+                "param_bytes": 111740,
+                "rows": 0,
+                "statements": 114,
+                "steps": 5871
+              }
+            },
+            "total": {
+              "json_bytes": 111740,
+              "param_bytes": 111740,
+              "rows": 0,
+              "statements": 114,
+              "steps": 5871
+            }
+          },
+          "json-lazy": {
+            "n": 114,
+            "phases": {
+              "select": {
+                "json_bytes": 111740,
+                "param_bytes": 111740,
+                "rows": 0,
+                "statements": 114,
+                "steps": 5871
+              }
+            },
+            "total": {
+              "json_bytes": 111740,
+              "param_bytes": 111740,
+              "rows": 0,
+              "statements": 114,
+              "steps": 5871
+            }
+          },
+          "temp-batch-lazy": {
+            "n": 114,
+            "phases": {
+              "load": {
+                "json_bytes": 111740,
+                "param_bytes": 111740,
+                "rows": 0,
+                "statements": 228,
+                "steps": 17139
+              },
+              "reset": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 228,
+                "steps": 1140
+              },
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 114,
+                "steps": 2471
+              }
+            },
+            "total": {
+              "json_bytes": 111740,
+              "param_bytes": 111740,
+              "rows": 0,
+              "statements": 570,
+              "steps": 20750
+            }
+          },
+          "temp-eager": {
+            "n": 114,
+            "phases": {
+              "load": {
+                "json_bytes": 0,
+                "param_bytes": 104597,
+                "rows": 0,
+                "statements": 2305,
+                "steps": 36769
+              },
+              "map": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 409,
+                "statements": 228,
+                "steps": 41871
+              },
+              "reset": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 228,
+                "steps": 1140
+              },
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 12,
+                "steps": 418
+              }
+            },
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 104597,
+              "rows": 409,
+              "statements": 2773,
+              "steps": 80198
+            }
+          },
+          "temp-lazy": {
+            "n": 114,
+            "phases": {
+              "load": {
+                "json_bytes": 0,
+                "param_bytes": 104597,
+                "rows": 0,
+                "statements": 2305,
+                "steps": 36769
+              },
+              "map": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 409,
+                "statements": 228,
+                "steps": 41871
+              },
+              "reset": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 228,
+                "steps": 1140
+              },
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 12,
+                "steps": 418
+              }
+            },
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 104597,
+              "rows": 409,
+              "statements": 2773,
+              "steps": 80198
+            }
+          }
+        },
+        "positive": {
+          "bind-lazy": {
+            "n": 126,
+            "phases": {
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 84438,
+                "rows": 375,
+                "statements": 126,
+                "steps": 57273
+              }
+            },
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 84438,
+              "rows": 375,
+              "statements": 126,
+              "steps": 57273
+            }
+          },
+          "json-eager": {
+            "n": 126,
+            "phases": {
+              "select": {
+                "json_bytes": 92325,
+                "param_bytes": 92325,
+                "rows": 375,
+                "statements": 126,
+                "steps": 43523
+              }
+            },
+            "total": {
+              "json_bytes": 92325,
+              "param_bytes": 92325,
+              "rows": 375,
+              "statements": 126,
+              "steps": 43523
+            }
+          },
+          "json-lazy": {
+            "n": 126,
+            "phases": {
+              "select": {
+                "json_bytes": 92325,
+                "param_bytes": 92325,
+                "rows": 375,
+                "statements": 126,
+                "steps": 43523
+              }
+            },
+            "total": {
+              "json_bytes": 92325,
+              "param_bytes": 92325,
+              "rows": 375,
+              "statements": 126,
+              "steps": 43523
+            }
+          },
+          "temp-batch-lazy": {
+            "n": 126,
+            "phases": {
+              "load": {
+                "json_bytes": 92325,
+                "param_bytes": 92325,
+                "rows": 0,
+                "statements": 252,
+                "steps": 25708
+              },
+              "reset": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 252,
+                "steps": 1260
+              },
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 375,
+                "statements": 126,
+                "steps": 20669
+              }
+            },
+            "total": {
+              "json_bytes": 92325,
+              "param_bytes": 92325,
+              "rows": 375,
+              "statements": 630,
+              "steps": 47637
+            }
+          },
+          "temp-eager": {
+            "n": 126,
+            "phases": {
+              "load": {
+                "json_bytes": 0,
+                "param_bytes": 84438,
+                "rows": 0,
+                "statements": 2545,
+                "steps": 47378
+              },
+              "map": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 1068,
+                "statements": 252,
+                "steps": 43731
+              },
+              "reset": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 252,
+                "steps": 1260
+              },
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 375,
+                "statements": 126,
+                "steps": 18089
+              }
+            },
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 84438,
+              "rows": 1443,
+              "statements": 3175,
+              "steps": 110458
+            }
+          },
+          "temp-lazy": {
+            "n": 126,
+            "phases": {
+              "load": {
+                "json_bytes": 0,
+                "param_bytes": 84438,
+                "rows": 0,
+                "statements": 2545,
+                "steps": 47378
+              },
+              "map": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 1068,
+                "statements": 252,
+                "steps": 43731
+              },
+              "reset": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 0,
+                "statements": 252,
+                "steps": 1260
+              },
+              "select": {
+                "json_bytes": 0,
+                "param_bytes": 0,
+                "rows": 375,
+                "statements": 126,
+                "steps": 18089
+              }
+            },
+            "total": {
+              "json_bytes": 0,
+              "param_bytes": 84438,
+              "rows": 1443,
+              "statements": 3175,
+              "steps": 110458
+            }
+          }
+        }
+      },
+      "n": 345,
+      "original_published": 235144,
+      "original_warm_difference": 0,
+      "paired_vs_temp_lazy": {
+        "bind-lazy": {
+          "best": 901,
+          "equal": 105,
+          "fewer": 239,
+          "more": 1,
+          "net_saved": 126801,
+          "worst": -250
+        },
+        "json-eager": {
+          "best": 896,
+          "equal": 0,
+          "fewer": 239,
+          "more": 106,
+          "net_saved": 138217,
+          "worst": -156
+        },
+        "json-lazy": {
+          "best": 896,
+          "equal": 105,
+          "fewer": 239,
+          "more": 1,
+          "net_saved": 141262,
+          "worst": -156
+        },
+        "temp-batch-lazy": {
+          "best": 821,
+          "equal": 105,
+          "fewer": 240,
+          "more": 0,
+          "net_saved": 122269,
+          "worst": 0
+        },
+        "temp-eager": {
+          "best": 0,
+          "equal": 240,
+          "fewer": 0,
+          "more": 105,
+          "net_saved": -44488,
+          "worst": -937
+        },
+        "temp-lazy": {
+          "best": 0,
+          "equal": 345,
+          "fewer": 0,
+          "more": 0,
+          "net_saved": 0,
+          "worst": 0
+        }
+      },
+      "positives": 375,
+      "weights": 539
+    }
+  },
+  "sqlite": "3.50.4",
+  "synthetic_cases": 36
+}
