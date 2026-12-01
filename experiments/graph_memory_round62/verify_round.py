@@ -75,6 +75,13 @@ def metrics():
         result=contrasts[group+"/1024/12"]
         assert result["T"]["queries"]==result["B[T]"]["queries"]==n
         assert (result["T"]["saved_bytes"],result["B[T]"]["saved_bytes"])==(sparse,dense)
+    fresh=read("online_ranking/fresh-results.json")["B"]["all"]
+    assert fresh["pooled"]["n"]==382
+    for m,percent in (("adaptive",73.70),("anchor8",74.99),("graph",68.78),("blend25",74.18)):
+        assert round(100*fresh["equal_projects"][m]["recall"],2)==percent
+    assert (fresh["paired"]["anchor8"]["win"],fresh["paired"]["anchor8"]["loss"])==(1,4)
+    assert read("online_ranking/transfer.json")["chosen"]=="blend25"
+    assert digest(HERE/"rank_panel/events.json.gz")=="30172e17a423ca94c4c6ef97da34e5cb33ebd11b5515af2a91536b559b91cfdc"
     repeat=read("point_refill/repeat.json")
     assert len(repeat)==6 and sum(n for _,n,_ in repeat.values())==96
     pres=read("prefetch/results.json")["65536"]
