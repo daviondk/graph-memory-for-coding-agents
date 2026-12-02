@@ -1,0 +1,879 @@
+{
+  "Claude3": {
+    "answers": 447,
+    "budgets": {
+      "128": {
+        "HybridLRU": {
+          "ci95_saving": [
+            0.0,
+            0.21028063725490193
+          ],
+          "mean_saving": 0.06758928571428571,
+          "totals": {
+            "all_sql_rows": 27,
+            "control": 1776,
+            "control_mode_1": 11,
+            "control_mode_2": 3,
+            "excluded": 10,
+            "fixed_0": 1885,
+            "fixed_1": 1785,
+            "fixed_2": 1795,
+            "fixed_3": 1855,
+            "fixed_4": 1700,
+            "gross_saved": 89,
+            "plain": 1939,
+            "request": 147,
+            "returned": 17,
+            "returned_blob": 1532,
+            "selects": 14,
+            "shared": 1687,
+            "shared_mode_1": 8,
+            "shared_mode_4": 6,
+            "sql_blob": 2282,
+            "strict": 6
+          },
+          "win_projects": 2,
+          "win_tasks": 2
+        },
+        "InternPool": {
+          "ci95_saving": [
+            0.0,
+            0.14199373433583948
+          ],
+          "mean_saving": 0.04830357142857143,
+          "totals": {
+            "all_sql_rows": 47,
+            "control": 1642,
+            "control_mode_1": 6,
+            "control_mode_2": 3,
+            "control_mode_empty": 31,
+            "excluded": 35,
+            "fixed_0": 1722,
+            "fixed_1": 1651,
+            "fixed_2": 1652,
+            "fixed_3": 1696,
+            "fixed_4": 1586,
+            "gross_saved": 62,
+            "plain": 1761,
+            "request": 427,
+            "returned": 12,
+            "returned_blob": 1030,
+            "selects": 40,
+            "shared": 1580,
+            "shared_mode_1": 4,
+            "shared_mode_4": 5,
+            "shared_mode_empty": 31,
+            "sql_blob": 3921,
+            "strict": 5
+          },
+          "win_projects": 2,
+          "win_tasks": 2
+        },
+        "PlusBoth": {
+          "ci95_saving": [
+            0.0,
+            0.21028063725490193
+          ],
+          "mean_saving": 0.06758928571428571,
+          "totals": {
+            "all_sql_rows": 31,
+            "control": 1866,
+            "control_mode_1": 12,
+            "control_mode_2": 3,
+            "excluded": 13,
+            "fixed_0": 1981,
+            "fixed_1": 1875,
+            "fixed_2": 1886,
+            "fixed_3": 1950,
+            "fixed_4": 1791,
+            "gross_saved": 89,
+            "plain": 2038,
+            "request": 158,
+            "returned": 18,
+            "returned_blob": 1604,
+            "selects": 15,
+            "shared": 1777,
+            "shared_mode_1": 9,
+            "shared_mode_4": 6,
+            "sql_blob": 2524,
+            "strict": 6
+          },
+          "win_projects": 2,
+          "win_tasks": 2
+        }
+      },
+      "32": {
+        "HybridLRU": {
+          "ci95_saving": [
+            0.03694391025641025,
+            0.44230401154401144
+          ],
+          "mean_saving": 0.20779014636157495,
+          "totals": {
+            "all_sql_rows": 162,
+            "control": 12913,
+            "control_mode_1": 102,
+            "control_mode_2": 15,
+            "excluded": 26,
+            "fixed_0": 14043,
+            "fixed_1": 13233,
+            "fixed_2": 13067,
+            "fixed_3": 13716,
+            "fixed_4": 12886,
+            "gross_saved": 169,
+            "plain": 14474,
+            "request": 1194,
+            "returned": 136,
+            "returned_blob": 11180,
+            "selects": 117,
+            "shared": 12744,
+            "shared_mode_1": 93,
+            "shared_mode_2": 11,
+            "shared_mode_4": 13,
+            "sql_blob": 11913,
+            "strict": 13
+          },
+          "win_projects": 6,
+          "win_tasks": 8
+        },
+        "InternPool": {
+          "ci95_saving": [
+            0.1410929479746444,
+            0.906798879419192
+          ],
+          "mean_saving": 0.47145369511440943,
+          "totals": {
+            "all_sql_rows": 212,
+            "control": 10892,
+            "control_mode_1": 82,
+            "control_mode_2": 3,
+            "control_mode_empty": 130,
+            "excluded": 124,
+            "fixed_0": 11435,
+            "fixed_1": 10911,
+            "fixed_2": 11017,
+            "fixed_3": 11323,
+            "fixed_4": 10698,
+            "gross_saved": 292,
+            "plain": 11702,
+            "request": 2260,
+            "returned": 88,
+            "returned_blob": 7526,
+            "selects": 215,
+            "shared": 10600,
+            "shared_mode_1": 65,
+            "shared_mode_2": 1,
+            "shared_mode_4": 19,
+            "shared_mode_empty": 130,
+            "sql_blob": 13040,
+            "strict": 19
+          },
+          "win_projects": 8,
+          "win_tasks": 10
+        },
+        "PlusBoth": {
+          "ci95_saving": [
+            0.18284608215580603,
+            1.046917667848025
+          ],
+          "mean_saving": 0.5749216656359514,
+          "totals": {
+            "all_sql_rows": 202,
+            "control": 13994,
+            "control_mode_1": 119,
+            "control_mode_2": 13,
+            "excluded": 55,
+            "fixed_0": 15113,
+            "fixed_1": 14237,
+            "fixed_2": 14174,
+            "fixed_3": 14795,
+            "fixed_4": 13726,
+            "gross_saved": 414,
+            "plain": 15573,
+            "request": 1368,
+            "returned": 147,
+            "returned_blob": 11913,
+            "selects": 132,
+            "shared": 13580,
+            "shared_mode_1": 92,
+            "shared_mode_2": 6,
+            "shared_mode_4": 34,
+            "sql_blob": 13448,
+            "strict": 34
+          },
+          "win_projects": 9,
+          "win_tasks": 11
+        }
+      }
+    },
+    "projects": 34,
+    "reads": 486,
+    "sessions": 57,
+    "tasks": 56
+  },
+  "Claude4": {
+    "answers": 469,
+    "budgets": {
+      "128": {
+        "HybridLRU": {
+          "ci95_saving": [
+            0.0,
+            0.09446064139941691
+          ],
+          "mean_saving": 0.038285714285714284,
+          "totals": {
+            "all_sql_rows": 30,
+            "control": 1726,
+            "control_mode_1": 12,
+            "control_mode_2": 3,
+            "control_mode_empty": 1,
+            "excluded": 12,
+            "fixed_0": 1896,
+            "fixed_1": 1793,
+            "fixed_2": 1743,
+            "fixed_3": 1864,
+            "fixed_4": 1695,
+            "gross_saved": 44,
+            "plain": 1955,
+            "request": 169,
+            "returned": 18,
+            "returned_blob": 1506,
+            "selects": 16,
+            "shared": 1682,
+            "shared_mode_1": 8,
+            "shared_mode_2": 2,
+            "shared_mode_4": 5,
+            "shared_mode_empty": 1,
+            "sql_blob": 1963,
+            "strict": 5
+          },
+          "win_projects": 3,
+          "win_tasks": 3
+        },
+        "InternPool": {
+          "ci95_saving": [
+            0.0,
+            0.2046964982624961
+          ],
+          "mean_saving": 0.06369655172413793,
+          "totals": {
+            "all_sql_rows": 55,
+            "control": 1564,
+            "control_mode_1": 12,
+            "control_mode_empty": 34,
+            "excluded": 43,
+            "fixed_0": 1636,
+            "fixed_1": 1564,
+            "fixed_2": 1580,
+            "fixed_3": 1619,
+            "fixed_4": 1492,
+            "gross_saved": 81,
+            "plain": 1672,
+            "request": 490,
+            "returned": 12,
+            "returned_blob": 854,
+            "selects": 46,
+            "shared": 1483,
+            "shared_mode_1": 7,
+            "shared_mode_4": 5,
+            "shared_mode_empty": 34,
+            "sql_blob": 3104,
+            "strict": 5
+          },
+          "win_projects": 2,
+          "win_tasks": 2
+        },
+        "PlusBoth": {
+          "ci95_saving": [
+            0.010775862068965518,
+            0.4586033549051805
+          ],
+          "mean_saving": 0.1790305418719212,
+          "totals": {
+            "all_sql_rows": 42,
+            "control": 1901,
+            "control_mode_1": 18,
+            "control_mode_2": 1,
+            "control_mode_empty": 1,
+            "excluded": 22,
+            "fixed_0": 2049,
+            "fixed_1": 1932,
+            "fixed_2": 1925,
+            "fixed_3": 2025,
+            "fixed_4": 1725,
+            "gross_saved": 187,
+            "plain": 2111,
+            "request": 214,
+            "returned": 20,
+            "returned_blob": 1577,
+            "selects": 20,
+            "shared": 1714,
+            "shared_mode_1": 7,
+            "shared_mode_2": 1,
+            "shared_mode_4": 11,
+            "shared_mode_empty": 1,
+            "sql_blob": 2766,
+            "strict": 11
+          },
+          "win_projects": 4,
+          "win_tasks": 4
+        }
+      },
+      "32": {
+        "HybridLRU": {
+          "ci95_saving": [
+            0.12589598477479844,
+            1.1069187593050978
+          ],
+          "mean_saving": 0.524793809235733,
+          "totals": {
+            "all_sql_rows": 175,
+            "control": 11661,
+            "control_mode_1": 97,
+            "control_mode_2": 15,
+            "control_mode_empty": 3,
+            "excluded": 42,
+            "fixed_0": 12874,
+            "fixed_1": 12087,
+            "fixed_2": 11804,
+            "fixed_3": 12520,
+            "fixed_4": 11545,
+            "gross_saved": 230,
+            "plain": 13300,
+            "request": 1187,
+            "returned": 133,
+            "returned_blob": 10057,
+            "selects": 115,
+            "shared": 11431,
+            "shared_mode_1": 75,
+            "shared_mode_2": 13,
+            "shared_mode_4": 24,
+            "shared_mode_empty": 3,
+            "sql_blob": 11008,
+            "strict": 24
+          },
+          "win_projects": 10,
+          "win_tasks": 13
+        },
+        "InternPool": {
+          "ci95_saving": [
+            0.053495978131791806,
+            0.823931489891215
+          ],
+          "mean_saving": 0.39316442425289977,
+          "totals": {
+            "all_sql_rows": 239,
+            "control": 10189,
+            "control_mode_1": 79,
+            "control_mode_2": 5,
+            "control_mode_empty": 139,
+            "excluded": 145,
+            "fixed_0": 10842,
+            "fixed_1": 10283,
+            "fixed_2": 10303,
+            "fixed_3": 10673,
+            "fixed_4": 10033,
+            "gross_saved": 248,
+            "plain": 11136,
+            "request": 2346,
+            "returned": 94,
+            "returned_blob": 6770,
+            "selects": 223,
+            "shared": 9941,
+            "shared_mode_1": 62,
+            "shared_mode_2": 4,
+            "shared_mode_4": 18,
+            "shared_mode_empty": 139,
+            "sql_blob": 12608,
+            "strict": 18
+          },
+          "win_projects": 7,
+          "win_tasks": 11
+        },
+        "PlusBoth": {
+          "ci95_saving": [
+            0.3823000808028152,
+            1.578831350506964
+          ],
+          "mean_saving": 0.9383140665219506,
+          "totals": {
+            "all_sql_rows": 218,
+            "control": 13114,
+            "control_mode_1": 124,
+            "control_mode_2": 11,
+            "control_mode_empty": 4,
+            "excluded": 71,
+            "fixed_0": 14250,
+            "fixed_1": 13379,
+            "fixed_2": 13282,
+            "fixed_3": 13960,
+            "fixed_4": 12707,
+            "gross_saved": 530,
+            "plain": 14709,
+            "request": 1450,
+            "returned": 147,
+            "returned_blob": 10939,
+            "selects": 139,
+            "shared": 12584,
+            "shared_mode_1": 84,
+            "shared_mode_2": 5,
+            "shared_mode_4": 46,
+            "shared_mode_empty": 4,
+            "sql_blob": 12803,
+            "strict": 46
+          },
+          "win_projects": 13,
+          "win_tasks": 16
+        }
+      }
+    },
+    "projects": 32,
+    "reads": 506,
+    "sessions": 57,
+    "tasks": 50
+  },
+  "Cursor3": {
+    "answers": 1866,
+    "budgets": {
+      "128": {
+        "HybridLRU": {
+          "ci95_saving": [
+            0.06632161677760925,
+            0.595239829688662
+          ],
+          "mean_saving": 0.29396031469077355,
+          "totals": {
+            "all_sql_rows": 92,
+            "control": 4648,
+            "control_mode_1": 35,
+            "control_mode_2": 6,
+            "control_mode_empty": 1,
+            "excluded": 43,
+            "fixed_0": 5167,
+            "fixed_1": 4876,
+            "fixed_2": 4705,
+            "fixed_3": 5042,
+            "fixed_4": 4370,
+            "gross_saved": 316,
+            "plain": 5325,
+            "request": 442,
+            "returned": 49,
+            "returned_blob": 4127,
+            "selects": 42,
+            "shared": 4332,
+            "shared_mode_1": 22,
+            "shared_mode_2": 3,
+            "shared_mode_4": 16,
+            "shared_mode_empty": 1,
+            "sql_blob": 5504,
+            "strict": 16
+          },
+          "win_projects": 7,
+          "win_tasks": 8
+        },
+        "InternPool": {
+          "ci95_saving": [
+            0.005555555555555556,
+            0.4047619047619047
+          ],
+          "mean_saving": 0.14977507872244714,
+          "totals": {
+            "all_sql_rows": 306,
+            "control": 4237,
+            "control_mode_1": 18,
+            "control_mode_2": 1,
+            "control_mode_empty": 182,
+            "excluded": 286,
+            "fixed_0": 4362,
+            "fixed_1": 4242,
+            "fixed_2": 4262,
+            "fixed_3": 4321,
+            "fixed_4": 4118,
+            "gross_saved": 138,
+            "plain": 4423,
+            "request": 2134,
+            "returned": 20,
+            "returned_blob": 1245,
+            "selects": 201,
+            "shared": 4099,
+            "shared_mode_1": 14,
+            "shared_mode_4": 5,
+            "shared_mode_empty": 182,
+            "sql_blob": 14102,
+            "strict": 5
+          },
+          "win_projects": 4,
+          "win_tasks": 4
+        },
+        "PlusBoth": {
+          "ci95_saving": [
+            0.6183547420819121,
+            3.162435998050868
+          ],
+          "mean_saving": 1.646872746301441,
+          "totals": {
+            "all_sql_rows": 395,
+            "control": 13248,
+            "control_mode_1": 64,
+            "control_mode_2": 40,
+            "control_mode_empty": 1,
+            "excluded": 218,
+            "fixed_0": 15597,
+            "fixed_1": 14538,
+            "fixed_2": 13351,
+            "fixed_3": 14984,
+            "fixed_4": 10953,
+            "gross_saved": 2344,
+            "plain": 16217,
+            "request": 1147,
+            "returned": 177,
+            "returned_blob": 12526,
+            "selects": 105,
+            "shared": 10904,
+            "shared_mode_1": 29,
+            "shared_mode_2": 5,
+            "shared_mode_4": 70,
+            "shared_mode_empty": 1,
+            "sql_blob": 20887,
+            "strict": 70
+          },
+          "win_projects": 13,
+          "win_tasks": 16
+        }
+      },
+      "32": {
+        "HybridLRU": {
+          "ci95_saving": [
+            0.6613634291805314,
+            1.579832770581683
+          ],
+          "mean_saving": 1.0788912886645174,
+          "totals": {
+            "all_sql_rows": 878,
+            "control": 44213,
+            "control_mode_1": 233,
+            "control_mode_2": 122,
+            "control_mode_empty": 1,
+            "excluded": 312,
+            "fixed_0": 51812,
+            "fixed_1": 48436,
+            "fixed_2": 44589,
+            "fixed_3": 49553,
+            "fixed_4": 43296,
+            "gross_saved": 1201,
+            "plain": 53772,
+            "request": 3758,
+            "returned": 566,
+            "returned_blob": 41798,
+            "selects": 356,
+            "shared": 43012,
+            "shared_mode_1": 176,
+            "shared_mode_2": 74,
+            "shared_mode_4": 105,
+            "shared_mode_empty": 1,
+            "sql_blob": 46955,
+            "strict": 105
+          },
+          "win_projects": 18,
+          "win_tasks": 26
+        },
+        "InternPool": {
+          "ci95_saving": [
+            0.7504718065715142,
+            2.163303249227096
+          ],
+          "mean_saving": 1.3743094006994696,
+          "totals": {
+            "all_sql_rows": 1144,
+            "control": 26889,
+            "control_mode_1": 181,
+            "control_mode_2": 27,
+            "control_mode_empty": 474,
+            "excluded": 891,
+            "fixed_0": 28885,
+            "fixed_1": 27365,
+            "fixed_2": 27142,
+            "fixed_3": 28277,
+            "fixed_4": 25573,
+            "gross_saved": 1476,
+            "plain": 29697,
+            "request": 7274,
+            "returned": 253,
+            "returned_blob": 16659,
+            "selects": 682,
+            "shared": 25413,
+            "shared_mode_1": 112,
+            "shared_mode_2": 10,
+            "shared_mode_4": 86,
+            "shared_mode_empty": 474,
+            "sql_blob": 53265,
+            "strict": 86
+          },
+          "win_projects": 19,
+          "win_tasks": 28
+        },
+        "PlusBoth": {
+          "ci95_saving": [
+            1.4575892827383654,
+            3.4729147317357585
+          ],
+          "mean_saving": 2.405773268425363,
+          "totals": {
+            "all_sql_rows": 1282,
+            "control": 50806,
+            "control_mode_1": 316,
+            "control_mode_2": 121,
+            "control_mode_empty": 1,
+            "excluded": 643,
+            "fixed_0": 59301,
+            "fixed_1": 55501,
+            "fixed_2": 51294,
+            "fixed_3": 56705,
+            "fixed_4": 48069,
+            "gross_saved": 3030,
+            "plain": 61473,
+            "request": 4679,
+            "returned": 639,
+            "returned_blob": 47374,
+            "selects": 438,
+            "shared": 47776,
+            "shared_mode_1": 177,
+            "shared_mode_2": 58,
+            "shared_mode_4": 202,
+            "shared_mode_empty": 1,
+            "sql_blob": 59995,
+            "strict": 202
+          },
+          "win_projects": 20,
+          "win_tasks": 31
+        }
+      }
+    },
+    "projects": 34,
+    "reads": 1013,
+    "sessions": 57,
+    "tasks": 57
+  },
+  "Cursor4": {
+    "answers": 2145,
+    "budgets": {
+      "128": {
+        "HybridLRU": {
+          "ci95_saving": [
+            0.15019320481154386,
+            0.925257960739381
+          ],
+          "mean_saving": 0.4823465350383332,
+          "totals": {
+            "all_sql_rows": 140,
+            "control": 5417,
+            "control_mode_1": 41,
+            "control_mode_2": 7,
+            "control_mode_empty": 2,
+            "excluded": 82,
+            "fixed_0": 5920,
+            "fixed_1": 5573,
+            "fixed_2": 5482,
+            "fixed_3": 5799,
+            "fixed_4": 4943,
+            "gross_saved": 505,
+            "plain": 6105,
+            "request": 534,
+            "returned": 58,
+            "returned_blob": 4675,
+            "selects": 50,
+            "shared": 4912,
+            "shared_mode_1": 20,
+            "shared_mode_2": 2,
+            "shared_mode_4": 26,
+            "shared_mode_empty": 2,
+            "sql_blob": 8093,
+            "strict": 26
+          },
+          "win_projects": 9,
+          "win_tasks": 11
+        },
+        "InternPool": {
+          "ci95_saving": [
+            0.0647674574806882,
+            0.40224466468590186
+          ],
+          "mean_saving": 0.2125315336759476,
+          "totals": {
+            "all_sql_rows": 375,
+            "control": 5522,
+            "control_mode_1": 33,
+            "control_mode_empty": 184,
+            "excluded": 340,
+            "fixed_0": 5739,
+            "fixed_1": 5522,
+            "fixed_2": 5563,
+            "fixed_3": 5663,
+            "fixed_4": 5313,
+            "gross_saved": 226,
+            "plain": 5847,
+            "request": 2324,
+            "returned": 35,
+            "returned_blob": 2235,
+            "selects": 217,
+            "shared": 5296,
+            "shared_mode_1": 18,
+            "shared_mode_4": 15,
+            "shared_mode_empty": 184,
+            "sql_blob": 18954,
+            "strict": 15
+          },
+          "win_projects": 8,
+          "win_tasks": 8
+        },
+        "PlusBoth": {
+          "ci95_saving": [
+            1.3270609220290661,
+            3.791488075479021
+          ],
+          "mean_saving": 2.458326071680839,
+          "totals": {
+            "all_sql_rows": 636,
+            "control": 15761,
+            "control_mode_1": 111,
+            "control_mode_2": 36,
+            "control_mode_empty": 2,
+            "excluded": 431,
+            "fixed_0": 17946,
+            "fixed_1": 16719,
+            "fixed_2": 15907,
+            "fixed_3": 17225,
+            "fixed_4": 12824,
+            "gross_saved": 2992,
+            "plain": 18631,
+            "request": 1624,
+            "returned": 205,
+            "returned_blob": 13951,
+            "selects": 149,
+            "shared": 12769,
+            "shared_mode_1": 41,
+            "shared_mode_2": 7,
+            "shared_mode_4": 99,
+            "shared_mode_empty": 2,
+            "sql_blob": 29166,
+            "strict": 99
+          },
+          "win_projects": 17,
+          "win_tasks": 22
+        }
+      },
+      "32": {
+        "HybridLRU": {
+          "ci95_saving": [
+            0.8398347599249328,
+            2.2963806415110266
+          ],
+          "mean_saving": 1.4836214792259947,
+          "totals": {
+            "all_sql_rows": 995,
+            "control": 44928,
+            "control_mode_1": 258,
+            "control_mode_2": 116,
+            "control_mode_empty": 1,
+            "excluded": 425,
+            "fixed_0": 52412,
+            "fixed_1": 48998,
+            "fixed_2": 45331,
+            "fixed_3": 50098,
+            "fixed_4": 43409,
+            "gross_saved": 1789,
+            "plain": 54358,
+            "request": 3975,
+            "returned": 570,
+            "returned_blob": 42043,
+            "selects": 375,
+            "shared": 43139,
+            "shared_mode_1": 178,
+            "shared_mode_2": 73,
+            "shared_mode_4": 123,
+            "shared_mode_empty": 1,
+            "sql_blob": 50523,
+            "strict": 123
+          },
+          "win_projects": 21,
+          "win_tasks": 26
+        },
+        "InternPool": {
+          "ci95_saving": [
+            0.7685679054035598,
+            2.078099892500804
+          ],
+          "mean_saving": 1.347563135156049,
+          "totals": {
+            "all_sql_rows": 1267,
+            "control": 24172,
+            "control_mode_1": 163,
+            "control_mode_2": 18,
+            "control_mode_empty": 489,
+            "excluded": 1039,
+            "fixed_0": 25869,
+            "fixed_1": 24479,
+            "fixed_2": 24389,
+            "fixed_3": 25261,
+            "fixed_4": 23066,
+            "gross_saved": 1219,
+            "plain": 26607,
+            "request": 7179,
+            "returned": 228,
+            "returned_blob": 14012,
+            "selects": 670,
+            "shared": 22953,
+            "shared_mode_1": 91,
+            "shared_mode_2": 6,
+            "shared_mode_4": 84,
+            "shared_mode_empty": 489,
+            "sql_blob": 57200,
+            "strict": 84
+          },
+          "win_projects": 21,
+          "win_tasks": 26
+        },
+        "PlusBoth": {
+          "ci95_saving": [
+            1.8028207530215938,
+            4.335216523866377
+          ],
+          "mean_saving": 3.037163749134171,
+          "totals": {
+            "all_sql_rows": 1606,
+            "control": 53784,
+            "control_mode_1": 336,
+            "control_mode_2": 135,
+            "control_mode_empty": 1,
+            "excluded": 902,
+            "fixed_0": 62843,
+            "fixed_1": 58626,
+            "fixed_2": 54285,
+            "fixed_3": 60187,
+            "fixed_4": 49906,
+            "gross_saved": 4150,
+            "plain": 65230,
+            "request": 5065,
+            "returned": 704,
+            "returned_blob": 49829,
+            "selects": 472,
+            "shared": 49634,
+            "shared_mode_1": 181,
+            "shared_mode_2": 58,
+            "shared_mode_4": 232,
+            "shared_mode_empty": 1,
+            "sql_blob": 67587,
+            "strict": 232
+          },
+          "win_projects": 23,
+          "win_tasks": 35
+        }
+      }
+    },
+    "projects": 34,
+    "reads": 1087,
+    "sessions": 57,
+    "tasks": 57
+  },
+  "source_projects": 65
+}
