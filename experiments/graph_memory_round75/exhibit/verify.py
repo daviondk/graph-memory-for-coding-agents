@@ -25,6 +25,14 @@ def check(render):
                             env={**os.environ,"TEMP":tmp,"TMP":tmp},args=["--disable-background-networking","--disk-cache-size=1048576"])
                 for width in (1140,390):
                     page=browser.new_page(viewport={"width":width,"height":864})
+                    guidance_masks=[]
+                    def collect(response):
+                        from urllib.parse import parse_qs, urlsplit
+                        addr=urlsplit(response.url)
+                        if addr.path=="/api/guidance":
+                            assert response.status==200
+                            guidance_masks.append(int(parse_qs(addr.query)["mask"][0]))
+                    page.on("response",collect)
                     page.on("pageerror",lambda e: errors.append(str(e)))
                     page.on("request",lambda req:None if req.url.startswith(host+"/") else errors.append(req.url))
                     def verify_mask(mask):
@@ -51,6 +59,7 @@ def check(render):
                     page.locator("#e2").uncheck();verify_mask(5)
                     page.reload();verify_mask(5)
                     page.locator("#replay").click();verify_mask(4)
+                    assert set(guidance_masks)=={4,5,6,7}
                     assert json.load(urlopen(host+case["replay_path"]))["rank"]==2
                     page.locator('a[href="/explain"]').click();page.wait_for_selector("#rank")
                     page.close()

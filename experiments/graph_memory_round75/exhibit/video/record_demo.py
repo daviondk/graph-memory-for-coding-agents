@@ -1,9 +1,11 @@
 """Capture the two real SQLite state changes, narrate and verify the encoded walkthrough."""
 from contextlib import contextmanager
+from hashlib import sha256
 import importlib.util
 import json
 import os
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import sys
 from threading import Thread
 from urllib.request import urlopen
@@ -26,6 +28,8 @@ def local_archive():
     try:
         with urlopen(base+"/case?mask=7",timeout=1.5) as response:
             assert response.read()==(EXHIBIT/"case.html").read_bytes()
+        with urlopen(base+"/api/guidance?sid=3&stop=3&mode=independent&file=8&mask=7&k=2",timeout=1.5) as response:
+            assert json.load(response)["rank"]==8
     except OSError:
         with archive(None) as db:
             class Quiet(handler(db)):
@@ -92,7 +96,30 @@ def capture(tmp):
     assert not errors,errors
     return dict(rendered_frames=frames,focus_bounds={}),states
 
+def verify_existing():
+    """Verify the original recording against the current read-only guidance renderer."""
+    old=json.loads((HERE/"verification.json").read_bytes())
+    scenes=json.loads((HERE/"scenes.json").read_bytes())
+    receipt=json.loads((EXHIBIT/"guidance-verification.json").read_bytes())
+    assert sha256((EXHIBIT/"case.html").read_bytes()).hexdigest()==receipt["page_sha256"]
+    with TemporaryDirectory(prefix="verify-",dir=HERE) as name:
+        work=Path(name)
+        captured,states=capture(work)
+        voice,spans=pipeline.media.voice(work,scenes)
+        assert states==old["ui"] and voice==old["voice"] and spans==[t["frames"] for t in old["timeline"]]
+        for (key,chapter,line),record in zip(scenes,old["timeline"],strict=True):
+            image=pipeline.media.artwork(work,captured["rendered_frames"][key][0],chapter,line,"final-"+key+".png")
+            assert pipeline.media.digest(work/image)==record["render_sha256"],key
+        proof=pipeline.media.verify_media(work,HERE,old["timeline"])
+        for field in ("file_sha256","captions_sha256","ffprobe","decoded_full_file"):
+            assert proof[field]==old[field]
+    print(proof["ffprobe"]["format"],len(scenes),"verified scenes and identical captioned frame hashes")
+
+
 if __name__=="__main__":
-    pipeline.HERE,pipeline.HTML,pipeline.capture=HERE,EXHIBIT/"case.html",capture
-    pipeline.main()
+    if sys.argv[1:]==["--verify"]:
+        verify_existing()
+    else:
+        pipeline.HERE,pipeline.HTML,pipeline.capture=HERE,EXHIBIT/"case.html",capture
+        pipeline.main()
     assert (HERE/"walkthrough.mp4").stat().st_size<1_500_000

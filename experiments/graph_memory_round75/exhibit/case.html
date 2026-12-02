@@ -30,6 +30,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 <script>
 const node = id => document.getElementById(id);
 const query = "/api/query?sid=3&stop=3&mode=independent&file=8&mask=";
+const guidance = "/api/guidance?sid=3&stop=3&mode=independent&file=8&k=2&mask=";
 let scene, serial=0, witness=null;
 async function get(url) {
   const response=await fetch(url);
@@ -40,21 +41,20 @@ async function render(mask, push) {
   const stamp=++serial;
   node("e1").checked=Boolean(mask&1); node("e2").checked=Boolean(mask&2);
   try {
-    const result=await get(query+mask);
+    const result=await get(guidance+mask);
     if (stamp!==serial) return;
     const entries=result.ranking;
     const target=entries.find(r=>r.file==="8");
     node("rank").textContent=String(target.rank); node("score").textContent="score "+target.score;
-    const leaders=new Set(entries.slice(0,2).map(r=>r.file));
-    const active=scene.events.slice(0,2).filter((e,i)=>(mask&(1<<i)) && e.files.some(f=>leaders.has(f)));
-    node("hint").textContent=target.rank===2 ? "F7 leads. F8 keeps its score and now ranks second." :
-      (mask===6 ? "F3 now leads. " : "")+"Searches touching a current leader: "+active.map(e=>"E"+e.seq).join(", ")+".";
+    const active=result.groups.map(group=>group.events.map(seq=>"E"+seq).join(" + "));
+    node("hint").textContent=result.status==="attained" ? "F7 leads. F8 keeps its score and now ranks second." :
+      (mask===6 ? "F"+entries[0].alias+" now leads. " : "")+"Searches touching a current leader: "+active.join(", ")+".";
     node("ranking").replaceChildren(...entries.map(r=>{
       const tr=document.createElement("tr"); if(r.file==="8") tr.className="target";
       for(const value of [r.rank,"F"+r.alias,r.score]) {const td=document.createElement("td"); td.textContent=value; tr.append(td);}
       return tr;
     }));
-    witness=result.witness;node("replay").disabled=witness===null||mask===witness;
+    node("replay").disabled=witness===null||mask===witness;
     node("raw").href=query+mask;node("raw").textContent=String(mask);
     if(push && location.search!=="?mask="+mask) history.pushState(null,"","?mask="+mask);
     node("error").textContent="";document.body.dataset.mask=String(mask);
@@ -63,7 +63,8 @@ async function render(mask, push) {
 function currentMask(){const v=new URLSearchParams(location.search).get("mask");return ["4","5","6","7"].includes(v)?Number(v):7;}
 (async()=>{
   try{
-    scene=await get("/api/window?sid=3&stop=3&mode=independent");
+    const start=await Promise.all([get("/api/window?sid=3&stop=3&mode=independent"),get(query+7)]);
+    scene=start[0];witness=start[1].witness;
     for(const event of scene.events) node("p"+event.seq).textContent=event.files.map(f=>"F"+scene.names[f]).join(" · ");
     node("e1").onchange=node("e2").onchange=()=>render(4+Number(node("e1").checked)+2*Number(node("e2").checked),true);
     node("replay").onclick=()=>render(witness,true);node("reset").onclick=()=>render(7,true);

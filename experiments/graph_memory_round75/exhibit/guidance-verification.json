@@ -1,0 +1,131 @@
+{
+  "invalid_requests": 12,
+  "necessary_but_insufficient_f8": {
+    "rank": 6,
+    "remaining_mask": 6,
+    "start": 7,
+    "target": 2,
+    "withdraw_mask": 1
+  },
+  "out_of_reach_k20_checked": true,
+  "page_sha256": "be33aca863f74f9382a107a94e2766e1d3ab2d6e7970ed699f22f4c46b9919ff",
+  "windows": [
+    {
+      "descendant_pairs": 360,
+      "example_at_k2": [
+        {
+          "mask": 7,
+          "next_group_masks": [
+            1
+          ],
+          "rank": 8,
+          "status": "necessary_set"
+        },
+        {
+          "mask": 6,
+          "next_group_masks": [
+            2
+          ],
+          "rank": 6,
+          "status": "necessary_set"
+        },
+        {
+          "mask": 5,
+          "next_group_masks": [
+            1
+          ],
+          "rank": 4,
+          "status": "necessary_set"
+        },
+        {
+          "mask": 4,
+          "next_group_masks": [],
+          "rank": 2,
+          "status": "attained"
+        }
+      ],
+      "example_raw": "8",
+      "known_files": 9,
+      "masks": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "mode": "independent",
+      "nontrivial_necessary_set_checks": 17,
+      "reasons": {
+        "already_at_rank": 16,
+        "file_absent": 48,
+        "no_withdrawable_support": 18,
+        "touch_a_leader": 59,
+        "touch_target": 19
+      },
+      "sid": 3,
+      "statuses": {
+        "attained": 16,
+        "necessary_set": 78,
+        "unreachable": 66
+      },
+      "stop": 3,
+      "successful_pairs": 36
+    },
+    {
+      "descendant_pairs": 684,
+      "example_at_k2": [
+        {
+          "mask": 15,
+          "next_group_masks": [
+            3,
+            4
+          ],
+          "rank": 4,
+          "status": "necessary_set"
+        },
+        {
+          "mask": 12,
+          "next_group_masks": [],
+          "rank": null,
+          "status": "unreachable"
+        },
+        {
+          "mask": 11,
+          "next_group_masks": [],
+          "rank": 2,
+          "status": "attained"
+        },
+        {
+          "mask": 8,
+          "next_group_masks": [],
+          "rank": null,
+          "status": "unreachable"
+        }
+      ],
+      "example_raw": "4339409859939438",
+      "known_files": 18,
+      "masks": [
+        8,
+        11,
+        12,
+        15
+      ],
+      "mode": "grouped",
+      "nontrivial_necessary_set_checks": 18,
+      "reasons": {
+        "already_at_rank": 16,
+        "file_absent": 96,
+        "no_withdrawable_support": 26,
+        "touch_a_leader": 147,
+        "touch_target": 19
+      },
+      "sid": 107,
+      "statuses": {
+        "attained": 16,
+        "necessary_set": 166,
+        "unreachable": 122
+      },
+      "stop": 4,
+      "successful_pairs": 36
+    }
+  ]
+}
