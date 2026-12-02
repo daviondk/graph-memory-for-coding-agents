@@ -1,0 +1,309 @@
+{
+  "panels": {
+    "Claude3": {
+      "historical_sessions": 57,
+      "methods": {
+        "Index": {
+          "archive_bytes": 396,
+          "client_bytes": 312,
+          "final_pages_bytes": 135168,
+          "logical_keys": 900,
+          "ordinal_bytes": 60,
+          "positive": 13,
+          "postings": 60,
+          "requests": 30,
+          "response_bytes": 13,
+          "schema_pages_bytes": 135168,
+          "sources": 12,
+          "unqueried": 4
+        },
+        "Scan": {
+          "archive_bytes": 396,
+          "client_bytes": 312,
+          "final_pages_bytes": 90112,
+          "logical_keys": 0,
+          "ordinal_bytes": 0,
+          "positive": 13,
+          "postings": 0,
+          "requests": 30,
+          "response_bytes": 13,
+          "schema_pages_bytes": 90112,
+          "sources": 12,
+          "unqueried": 4
+        }
+      },
+      "read": {
+        "including_all_sessions_us": {
+          "Index": 3.0716666666666663,
+          "Scan": 8.15
+        },
+        "scan_minus_index_us": {
+          "ci95": [
+            4.8410416666666665,
+            10.453125
+          ],
+          "index_faster": 8,
+          "mean": 7.375520833333333,
+          "scan_faster": 0,
+          "ties": 0
+        },
+        "task_mean_us": {
+          "Index": 3.9883522727272727,
+          "Scan": 11.363873106060606
+        }
+      },
+      "sessions": 11,
+      "tasks": 11,
+      "tasks_with_queries": 8,
+      "whole": {
+        "including_all_sessions_us": {
+          "Index": 31.035,
+          "Scan": 26.641666666666666
+        },
+        "scan_minus_index_us": {
+          "ci95": [
+            -5.444128787878792,
+            -1.6801917613636366
+          ],
+          "index_faster": 0,
+          "mean": -3.4222537878787893,
+          "scan_faster": 8,
+          "ties": 0
+        },
+        "task_mean_us": {
+          "Index": 35.88139204545455,
+          "Scan": 32.45913825757576
+        }
+      }
+    },
+    "Claude4": {
+      "historical_sessions": 57,
+      "methods": {
+        "Index": {
+          "archive_bytes": 429,
+          "client_bytes": 338,
+          "final_pages_bytes": 135168,
+          "logical_keys": 975,
+          "ordinal_bytes": 65,
+          "positive": 14,
+          "postings": 65,
+          "requests": 22,
+          "response_bytes": 14,
+          "schema_pages_bytes": 135168,
+          "sources": 13,
+          "unqueried": 2
+        },
+        "Scan": {
+          "archive_bytes": 429,
+          "client_bytes": 338,
+          "final_pages_bytes": 90112,
+          "logical_keys": 0,
+          "ordinal_bytes": 0,
+          "positive": 14,
+          "postings": 0,
+          "requests": 22,
+          "response_bytes": 14,
+          "schema_pages_bytes": 90112,
+          "sources": 13,
+          "unqueried": 2
+        }
+      },
+      "read": {
+        "including_all_sessions_us": {
+          "Index": 4.206818181818182,
+          "Scan": 12.806818181818182
+        },
+        "scan_minus_index_us": {
+          "ci95": [
+            8.827499999999999,
+            15.741249999999999
+          ],
+          "index_faster": 10,
+          "mean": 12.34,
+          "scan_faster": 0,
+          "ties": 0
+        },
+        "task_mean_us": {
+          "Index": 5.038833333333334,
+          "Scan": 17.378833333333333
+        }
+      },
+      "sessions": 11,
+      "tasks": 11,
+      "tasks_with_queries": 10,
+      "whole": {
+        "including_all_sessions_us": {
+          "Index": 42.970454545454544,
+          "Scan": 38.46818181818182
+        },
+        "scan_minus_index_us": {
+          "ci95": [
+            -7.750062500000003,
+            -3.454125000000003
+          ],
+          "index_faster": 0,
+          "mean": -5.567916666666669,
+          "scan_faster": 10,
+          "ties": 0
+        },
+        "task_mean_us": {
+          "Index": 59.9,
+          "Scan": 54.33208333333333
+        }
+      }
+    },
+    "CursorRead1": {
+      "historical_sessions": 57,
+      "methods": {
+        "Index": {
+          "archive_bytes": 1617,
+          "client_bytes": 1274,
+          "final_pages_bytes": 380928,
+          "logical_keys": 3675,
+          "ordinal_bytes": 245,
+          "positive": 37,
+          "postings": 245,
+          "requests": 85,
+          "response_bytes": 37,
+          "schema_pages_bytes": 380928,
+          "sources": 49,
+          "unqueried": 13
+        },
+        "Scan": {
+          "archive_bytes": 1617,
+          "client_bytes": 1274,
+          "final_pages_bytes": 253952,
+          "logical_keys": 0,
+          "ordinal_bytes": 0,
+          "positive": 37,
+          "postings": 0,
+          "requests": 85,
+          "response_bytes": 37,
+          "schema_pages_bytes": 253952,
+          "sources": 49,
+          "unqueried": 13
+        }
+      },
+      "read": {
+        "including_all_sessions_us": {
+          "Index": 3.1399999999999997,
+          "Scan": 8.713529411764705
+        },
+        "scan_minus_index_us": {
+          "ci95": [
+            6.554066904761904,
+            10.727760119047616
+          ],
+          "index_faster": 25,
+          "mean": 8.597138095238094,
+          "scan_faster": 0,
+          "ties": 0
+        },
+        "task_mean_us": {
+          "Index": 3.973947619047619,
+          "Scan": 12.571085714285713
+        }
+      },
+      "sessions": 31,
+      "tasks": 31,
+      "tasks_with_queries": 25,
+      "whole": {
+        "including_all_sessions_us": {
+          "Index": 32.65470588235294,
+          "Scan": 28.06058823529412
+        },
+        "scan_minus_index_us": {
+          "ci95": [
+            -6.365355833333333,
+            -3.4079608333333336
+          ],
+          "index_faster": 0,
+          "mean": -4.825166666666667,
+          "scan_faster": 25,
+          "ties": 0
+        },
+        "task_mean_us": {
+          "Index": 43.14581428571429,
+          "Scan": 38.32064761904762
+        }
+      }
+    },
+    "CursorRead2": {
+      "historical_sessions": 57,
+      "methods": {
+        "Index": {
+          "archive_bytes": 1386,
+          "client_bytes": 1092,
+          "final_pages_bytes": 380928,
+          "logical_keys": 3150,
+          "ordinal_bytes": 210,
+          "positive": 30,
+          "postings": 210,
+          "requests": 59,
+          "response_bytes": 30,
+          "schema_pages_bytes": 380928,
+          "sources": 42,
+          "unqueried": 14
+        },
+        "Scan": {
+          "archive_bytes": 1386,
+          "client_bytes": 1092,
+          "final_pages_bytes": 253952,
+          "logical_keys": 0,
+          "ordinal_bytes": 0,
+          "positive": 30,
+          "postings": 0,
+          "requests": 59,
+          "response_bytes": 30,
+          "schema_pages_bytes": 253952,
+          "sources": 42,
+          "unqueried": 14
+        }
+      },
+      "read": {
+        "including_all_sessions_us": {
+          "Index": 3.564406779661017,
+          "Scan": 10.358474576271187
+        },
+        "scan_minus_index_us": {
+          "ci95": [
+            7.9233925865800865,
+            12.378631764069265
+          ],
+          "index_faster": 22,
+          "mean": 10.110367965367965,
+          "scan_faster": 0,
+          "ties": 0
+        },
+        "task_mean_us": {
+          "Index": 4.3040367965367965,
+          "Scan": 14.414404761904763
+        }
+      },
+      "sessions": 31,
+      "tasks": 31,
+      "tasks_with_queries": 22,
+      "whole": {
+        "including_all_sessions_us": {
+          "Index": 45.1771186440678,
+          "Scan": 38.25423728813559
+        },
+        "scan_minus_index_us": {
+          "ci95": [
+            -6.921473755411257,
+            -3.5596144480519487
+          ],
+          "index_faster": 1,
+          "mean": -5.2116125541125555,
+          "scan_faster": 21,
+          "ties": 0
+        },
+        "task_mean_us": {
+          "Index": 51.727142857142866,
+          "Scan": 46.5155303030303
+        }
+      }
+    }
+  },
+  "synthetic_queries": 54
+}
