@@ -1,0 +1,11 @@
+# Replay a search-event withdrawal
+
+Open [search-event-memory.html](search-event-memory.html) in a browser. This standalone 144,405-byte file contains the ranking code and all 528 Claude Code transitions. It runs offline without a server or model. [Preview](preview.png).
+
+- **Hidden candidate** withdraws search result line 65. In the full and exact compact records the recommendation becomes **1 → 129 → 130**. A record restricted to the two original search winners returns **1 → 129 → 2**.
+- **Restored search** withdraws line 42 and fills its place with a previous search. The exact result is **1 → 53 → 134**; keeping only the current window produces **1 → 2 → 27**. Switch to **Leave its slot empty** to obtain the latter answer under the other withdrawal rule.
+- **Shared evidence** shows a file that retains support from a surviving search. Withdraw line 86 to compare the resulting ranks and inspect which event still mentions that file.
+
+Use the transition selector for the full panel, then change the memory window and select any subset of the available event IDs. File numbers are one-based positions in the original baseline for that transition. Search IDs are zero-based source-log lines. The evidence table displays the original vote denominator and the links kept by the joint compact representation. **Original search winners only** reweights the old winning files using all surviving evidence permitted by the active rule. **Current window only** retains all original active event links and cannot fill a newly empty slot from older records.
+
+Run `python build.py --verify` to check the HTML against the event banks and the compact projection. `node check.js --verify` runs the JavaScript embedded in the HTML and compares both exact records against the independent file-name oracle. All **4,600 combinations of transition, event subset, window and withdrawal rule** matched the required search prefix and both ordered file triples for each of the two records. `python check_ui.py --verify` exercises the real interface in offline Chrome with Playwright, including the three presets, both viewports and an individual event toggle. [Node results](node-check.json), [browser verification](browser-check.json), [source experiment](../event_retraction/claude/REPORT_RU.md).
