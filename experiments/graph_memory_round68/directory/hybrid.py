@@ -47,7 +47,7 @@ def experiment(old,new,width,mode):
     decoded=[decode(e.id,e.denominator,blob) for e,blob in zip(old,payload,strict=True)]
     hot=winner_state(tuple(e for e,_ in decoded),width)
     assert hot==W
-    cold=ColdIndex()
+    cold=ColdIndex(record_queries=True)
     for e in old:
         cold.add(e)
     local_returns=0

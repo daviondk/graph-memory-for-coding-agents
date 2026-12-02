@@ -1,0 +1,152 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,balance,iftex}
+\usepackage[hidelinks]{hyperref}
+\ifXeTeX
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf]
+\fi
+\hypersetup{pdftitle={What Should a Coding Agent Remember When a Search Is Withdrawn?},pdfauthor={Working draft, authorship pending}}
+\newcommand{\demo}{\href{https://github.com/daviondk/graph-memory-for-coding-agents/blob/36fe41af1b393eaaddc459b7ce8b94b405998e1f/experiments/graph_memory_round68/demo/search-event-memory.html}{download the interactive replay}}
+\newcommand{\video}{\href{https://github.com/daviondk/graph-memory-for-coding-agents/blob/e6d7eff8/experiments/graph_memory_round68/walkthrough/walkthrough.mp4}{one-minute video}}
+\title{What Should a Coding Agent Remember\\When a Search Is Withdrawn?}
+\author{\IEEEauthorblockN{Working draft}\IEEEauthorblockA{Author names and affiliations pending}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A coding agent's search can support a file recommendation long after the agent opens another file. What should the memory service return if one completed search is withdrawn? We demonstrate an offline system in which visitors remove original observations from recorded agent traces, refill vacated slots from an archive, and inspect the resulting file order. Across 528 Claude Code transitions, refilling the window changed the ordered top three in 15 of 532 single-search withdrawals when searches persisted across file reads. A representation restricted to the two original winning files gave 30 wrong triples even when it recomputed their votes after a withdrawal without refill. An exact projection retained 201 of 669 event--file links and reproduced both withdrawal rules on all 1,464 subsets in the same panel. A union of two separately optimized projections reached the same size. In a separate SQLite replay, materializing answers gave the lowest warm read latency. Visitors can examine the events behind these trade-offs in a single HTML file.
+\end{abstract}
+
+\section{A withdrawal with two correct answers}
+A coding agent opens a file and performs several repository searches. Its memory service can use the results to recommend files for the next read. Suppose that a user later discovers that one search used an unintended scope. A useful debugging question is which recommendations would survive removal of that observation. The search might have supplied a file that appears nowhere else, or several searches might still support the same file. A file that was previously just below the recommendation threshold can become visible. An ordered list of yesterday's recommendations says little about these alternatives.
+
+In one recorded trace, a file read begins at log line 30. The memory service has room for three subsequent searches. Immediately before the next read, the searches in the window completed at lines 42, 44 and 53. An earlier search at line 39 has already been evicted. With all three current searches, the service recommends files at baseline positions $[1,53,2]$. Once the user withdraws line 42, leaving the slot empty yields $[1,2,27]$. Restoring the most recent preceding search fills the slot with line 39 and yields $[1,53,134]$. The event at line 39 was observable in the trace before the decision. The baseline file order, the current imports, and the identities of the remaining searches are identical in both calculations.
+
+The two answers describe different operations an application can expose. A memory service that discards older events can implement a withdrawal from the current buffer. A service that promises to replay the original retention policy after a correction must also be able to recover the earlier search. The difference is visible even if both services returned exactly the same files before the correction.
+
+We demonstrate a local interface for exploring both operations and a data system that determines which evidence either operation actually requires. Visitors can \demo{}, open the saved HTML in a browser, and choose among 528 recorded transition states. A \video{} follows the controls. Every rank in the interface identifies a file by its one-based position in the baseline order of the selected state. These positions make it possible to follow one file across withdrawals.
+
+\section{Using the demonstration}
+\subsection{Withdraw, restore, inspect}
+The \emph{Restored search} preset opens the state described above (Fig.~\ref{fig:screen}). Unchecking line 42 restores its contribution. Checking it again and switching between the two withdrawal rules exposes the difference made by line 39. The evidence table marks the withdrawn event, each surviving event and any restored event. Beside each line the visitor sees its vote weight, original eligible file ranks, and the subset of links kept in the compact graph. For example, line 39 contributes $1/6$ each to files 134 and 53. All surviving mentions are counted. The original search length remains six even when only these two candidates are eligible. The row for surviving line 44 gives file 53 another $1/10$ vote. With refill, file 53 has score $1/6+1/10$ and file 134 has $1/6$. Their closest relevant competitor, file 2, has $1/10+1/20$ from lines 44 and 53. Thus an eight-link compact record for this example can show precisely why file 134 overtakes file 2. Renormalizing the short lists after pruning would change the comparison.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.96\textwidth]{withdrawal.png}
+\caption{A crop of the running offline interface. Search line 42 is withdrawn under the archive-refill rule. The full and compact graphs restore the same ordered triple. The current-window record has discarded line 39 and produces a different triple. Ranks identify files in the original baseline.}
+\label{fig:screen}
+\end{figure*}
+
+The visitor can select a cheap record to compare with the full and compact records. \emph{Current window only} demonstrates the cost of evicting older searches. \emph{Original search winners only} keeps the two original winners eligible and recomputes their votes from all evidence allowed by the selected rule. It can handle support shared by multiple searches. It can still omit a new winner. In the \emph{Hidden candidate} preset, withdrawing line 65 gives $[1,129,130]$ in both exact records. Restricted revoting gives $[1,129,2]$.
+
+\subsection{Follow one shared piece of evidence}
+In the third preset, file 5263 was supported by a search at line 86 and by another search. The visitor can withdraw line 86. File 5263 remains in the exact top three, alongside file 4947, which has now become visible. Restricted revoting gives $[1,5263,2]$. A rule deleting every old winner touched by the withdrawal would also remove 5263 and give $[1,2,3]$. Visitors can track these distinct errors in the rows for the surviving searches. They can then turn on more than one checkbox. This exercises the same retrieval code as the one-event examples and exposes backups that only enter when several slots become available.
+
+The selector and evaluation include states with no eligible searches or available slots. At these states the three records can yield identical rows. The browser has the state-specific evidence, ranks and code needed to compute all comparisons locally. It needs no external model calls, filesystem access to a target project, or network connection after download.
+
+\section{From observations to an exact record}
+\subsection{Event identity and ranking}
+An offline builder identifies unambiguous completed search results in public execution traces. A source event carries its session-local result line, original denominator and ordered candidate paths. For Claude Code, inputs come from recorded Bash, Grep and Glob results. The parser normalizes at most 20 returned paths per accepted event. The denominator is the original length of this normalized result before removing ineligible candidates for the current state. Only files eligible at the pinned repository revision and decision point can contribute. Retaining event identity preserves the distinction between two searches with identical returned paths.
+
+We consider two lifetimes for search memory. \emph{Fresh} admits searches after the current file read. \emph{Retained} allows searches to survive across file reads in the same history. In either case the current window holds the latest three eligible search events or all available if fewer exist. A selected subset of these original events can be withdrawn. Under the refill rule, at most three preceding events are sufficient for every subset. Removing $j$ events can expose only the first $j$ surviving older events when the history is scanned backward. The UI offers no intervention that also withdraws those backups. Event headers survive even when filtering or compression removes every file link from an event.
+
+For the active event set $A$, an eligible file $f$ receives the score
+\[
+  s_A(f)=\sum_{e\in A:\,f\in L_e}1/d_e ,
+\]
+where $L_e$ is the ordered list of eligible files and $d_e$ is the frozen denominator. Newer supporting events break score ties. A tie within the same event follows the original order of occurrence. The implementation uses integer vote weights with a common denominator. Thus a change in the representation or a different floating-point summation order cannot spuriously change a boundary tie.
+
+The base ordering reserves its protected prefix. Up to two remaining slots can be filled from search, then from observed imports, with duplicates suppressed. The base order fills any remaining places up to three. If $N$ is the number of files and $h$ the protected prefix length, search can affect at most $r=\min(2,\max(0,\min(3,N)-h))$ places. The system returns the available ordered search prefix up to $r$, the search-only top three, and the top three after admitting imports. Imports and baseline positions remain fixed as a visitor changes the active searches.
+\subsection{Preserving the family of answers}
+For each state the builder enumerates up to eight subsets of the original window under each rule. It computes the full-graph search prefixes for all these interventions. Its optimization objective is to minimize the total number of retained event--file memberships over that state subject to preserving all those ordered prefixes, including their lengths. It may delete individual memberships while keeping event identity, original denominators, event order and within-event order fixed. A file can retain some of its supporting events and lose others. An arbitrary answer cache would have a different objective and a different set of allowed records.
+
+The search for a minimum first removes files absent from every target prefix. They cannot be necessary because deleting one of these files leaves all other scores and pairwise orders unchanged. Among the surviving files, a candidate's decision variable is a subset of its original supporting events. The constraints require each reported file to have an active vote, keep successive winners in order, and rank the last winner ahead of each outsider. If fewer than $r$ files were returned in the original answer, no extra candidate may survive that intervention. The solver bounds the remaining cost by summing the smallest allowed support count for each undecided file. It can therefore certify a minimum when no cheaper compatible assignment remains. An independent enumerator checked the optima for the observed inputs. The certificate concerns the finite set of supported interventions and this representation of votes.
+
+\section{Evaluating the replay}
+\subsection{Inputs and comparison unit}
+The interactive panel contains 528 successive-read transitions in 210 episodes from 208 Claude Code sessions in a SWE-ContextBench Lite trace collection~\cite{context}. We selected the complete previously established panel. Source-log hashes, historical repository catalogs and the predictions before withdrawal were checked against earlier records. A reference implementation recomputes recommendations on original filenames. An independent implementation with integer weights checks the compact replay.
+
+We count a single intervention once per state and selected search. The same completed search can occur at several decision points when evidence persists across reads. These counts describe the complete fixed workload. A correct answer reproduces the full reference order under the named rule. We retain all valid subsets for each state, including the empty subset that checks the unchanged answer.  No subsequent agent command, issue resolution or revised human preference supplies a label for this question.
+
+\begin{table}[t]
+\centering\caption{Wrong ordered top threes after one withdrawal from the active window without refill. All methods use the same states within each column.}
+\label{tab:errors}\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrr}\toprule
+Treatment of the withdrawn search & Fresh & Retained\\\midrule
+Single-event interventions & 223 & 532\\\midrule
+Return original answer & 58 & 86\\
+Clear all search evidence & 45 & 114\\
+Delete every old winner touched & 21 & 42\\
+Revote among original two winners & 11 & 30\\
+Full or joint compact record & 0 & 0\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{When replay changes the answer}
+Table~\ref{tab:errors} counts errors for withdrawing a single event and leaving its slot empty. Recomputing votes only among the two original winners is a substantially stronger control than clearing search evidence. It still misses 30 retained-window triples. An earlier search was available for refill in 32 of 528 retained-window states and two fresh-window states. Under a single withdrawal, refill changed the combined top three in 15 of 532 and six of 223 interventions, respectively.
+
+For a second trace source, we reconstructed 2,481 decision points in 107 SWE-agent trajectories~\cite{swe}, covering steps at which there could be a future read as well as steps with no later recorded opening. This is a different observation unit from the successive-read transitions in the interactive panel. Restricted revoting missed zero of 96 fresh and one of 514 retained single withdrawals. No earlier eligible event could refill a slot in this panel. This panel checks a second trace structure. Evidence for the value of refill comes from the Claude Code histories.
+
+\subsection{How far can the records shrink?}
+For retained Claude Code histories, the two graphs compared in the interface contain 669 original and 201 retained links summed over states. Retaining all mentions of any file that ever appears in a target prefix required 206 links. The union of two graphs optimized separately for the two rules also required 201 and returned all correct answers here. On the same data, a greedy deletion pass that checks the two visible triples after each removal reached 201 links for that weaker contract. Exact optimization supplies a certificate and a way to inspect which support can be deleted. In this workload it gave no further link saving over those two controls. The union of separately optimized records lost an answer on 11 of 360 small constructed banks. Adding a link to a solution for the first rule can increase a competitor's score under that same rule, even when the link is necessary for the second rule. An edge union therefore needs a joint check.
+
+\begin{table}[t]
+\centering\caption{Retained Claude Code histories. A failed state has at least one error in the ordered search prefix or either triple under an allowed intervention.}
+\label{tab:edges}\small\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{lrr}\toprule
+Source memberships stored & Links & Failed states\\\midrule
+All original memberships & 669 & 0\\
+Optimized for withdrawal only & 177 & 11\\
+Optimized for refill only & 191 & 5\\
+Optimize hot and cold records separately & 194 & 7\\
+Union of rule-specific optima & 201 & 0\\
+All support for possible winners & 206 & 0\\
+Optimize jointly for both rules & 201 & 0\\
+\bottomrule\end{tabular}
+\end{table}
+
+Table~\ref{tab:edges} distinguishes optimizing with respect to a withdrawal rule from optimizing parts of the event history in isolation. For example, an update that merges separately reduced hot and cold records retains fewer links than the joint optimum. Its 194 links are enough for many queries, but seven states contain at least one wrong answer. Missing a single ranked prefix or losing its last file counts as an error even if a particular displayed triple happens to agree.
+
+Across all 1,464 retained and 836 fresh subsets, both rules gave 4,600 combinations of state, subset, window lifetime and rule. The browser ranking code reproduced the required prefix and both ordered triples for every combination using either the full or the compact graph. The 528-state fresh variant required 109 of 275 links. A greedy visible-only projection matched the optimal visible-only size on both trace collections and both lifetimes. On the retained SWE-agent panel it used 40 links where preserving the explanatory search prefix required 41. This difference is possible when the base fill happens to expose a file in exactly the same position that search would have occupied.
+
+\subsection{Physical costs of an exact answer}
+We also replayed 5,856 retained-window requests against five SQLite layouts. Each request specifies a withdrawal mask, a refill flag and an import flag. Ten warm passes used the same requests, independently permuted within each block and shared across plans. A separate correctness pass compared each plan with the saved reference. Latency was timed on one machine with 4 KiB pages and a 4 MiB cache. Table~\ref{tab:storage} reports the observed median and tail query latencies and complete file sizes. The packed graphs and precomputed answer block each use one lookup per version. The answer block resolves the intervention by offset and reuses identical answers within a version.
+
+\begin{table}[t]
+\centering\caption{SQLite size and warm per-request latency on the retained Claude Code workload. Each plan returns the same answer.}
+\label{tab:storage}\small\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{lrrr}\toprule
+Layout & KiB & p50 ($\mu$s) & p95 ($\mu$s)\\\midrule
+Normalized SQL aggregation & 52 & 6.0 & 27.0\\
+Packed full graph & 36 & 4.9 & 11.1\\
+Packed compact graph & 36 & 4.8 & 8.8\\
+Rows per mask and rule & 104 & 4.8 & 5.8\\
+Materialized block per version & 48 & 3.8 & 4.9\\
+\bottomrule\end{tabular}
+\end{table}
+
+\balance
+Preparing the compact data took 7.17 ms versus 1.27 ms for the full graph and 10.53 ms for the answer block, excluding physical database construction. The two graph files occupied the same nine SQLite pages even though their packed payloads differed. The compact graph had a lower total read time in eight of ten paired passes. The materialized block was faster in all ten. A serving system with a fixed query family can therefore buy faster replay by materializing answers. The event graph supports the evidence inspection that the visitor performs row by row.
+
+The archive can sometimes answer a withdrawal after consulting just the header of an evicted event. Each unknown candidate can gain no more than the sum of the vote weights of the nonempty replacement events. If every hot winner remains ahead of all possible competitors, including after applying the tie rule, the archive does not need to fetch their file lists. A control that already skips empty lists and zero search budgets fetched 33 lists containing 174 links across the 532 retained single withdrawals. The bound required 27 lists and 158 links. In fresh histories both strategies fetched six lists. Across the complete retained panel, the additional saving is six of 532 interventions. If a surviving hot file ties the best attainable score of an entirely new cold file, its more recent mention breaks the tie. For two already known files, the certificate also checks their tie order before skipping a lookup. These are counted logical reads. An actual cold-storage latency benefit depends on page placement and the cost of checking the bound.
+
+\section{Related systems and limits}
+Hu and Sintos study smallest subdatabases preserving conjunctive-query answers~\cite{witness}. ProvSQL records provenance using circuits in PostgreSQL~\cite{provsql}. Its ordered-query documentation explicitly considers tuples that can enter a limited result in other possible worlds~\cite{ordering}. FaDE specializes physical lineage to evaluate many interventions efficiently on analytical queries~\cite{fade}. The question here is the amount and identity of source evidence sufficient for one bounded ordered retrieval policy under two meanings of deleting a search.
+
+A separate \href{https://huggingface.co/datasets/choucsan/mimo-claude-code-traces-1k/tree/39cc3fc3ed608fff800220445bad9eb1738516f8}{MiMo-V2.5-Pro trace collection} permits a narrower test using the top three search candidates alone. In 71 complete logs we identified 514 reads. Among 135 single withdrawals with a spare event, refill changed the order in 61. These reduce to eight changes among 12 distinct interventions in three sessions. The actually observed next read appeared in two of 135 triples under either rule. These rankings omit the protected base and imports used in the main panel.
+
+Wang et al.\ evaluate whether retrieved execution evidence is complete under a token budget~\cite{agent}. Our observable output is the prefix selected by a fixed policy. Confirming that this output contains sufficient evidence for a new task would require a separate endpoint. Larger windows, arbitrary withdrawals of archived searches, changed scoring weights, and new interactions between the agent and its environment all expand the family of answers to preserve. The demo lets visitors inspect exactly which archived observation recovers a recommendation and which memory representations can reproduce that answer.
+
+\section*{Acknowledgments}
+OpenAI Codex assisted with implementation, experiment execution and verification, data analysis, figure preparation, and drafting and editing all sections of this working manuscript.
+
+\begin{thebibliography}{10}
+\bibitem{context} J.~Zhu et al., “SWE Context Bench: A benchmark for context learning in coding,” arXiv:2602.08316, 2026. \href{https://arxiv.org/abs/2602.08316}{Preprint}.
+\bibitem{swe} J.~Yang et al., “SWE-agent: Agent-computer interfaces enable automated software engineering,” 2024. \href{https://arxiv.org/abs/2405.15793}{Preprint}.
+\bibitem{witness} X.~Hu and S.~Sintos, “Finding smallest witnesses for conjunctive queries,” in \emph{ICDT}, 2024, pp.~24:1--24:20. \href{https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICDT.2024.24}{Publisher record}.
+\bibitem{provsql} A.~Sen, S.~Maniu, and P.~Senellart, “ProvSQL: A general system for keeping track of the provenance and probability of data,” arXiv:2504.12058, 2025. \href{https://arxiv.org/abs/2504.12058}{Authors' manuscript}.
+\bibitem{ordering} ProvSQL, “Querying with provenance,” \emph{ProvSQL documentation}. \href{https://github.com/PierreSenellart/provsql/blob/a85e448df9a72d5b45805c40e28e685c64599313/doc/source/user/querying.rst}{Ordering and limiting}.
+\bibitem{fade} H.~Mohammed et al., “FaDE: More than a million what-ifs per second,” \emph{Proc. VLDB Endow.}, vol.~18, no.~4, pp.~943--955, 2024. \href{https://www.vldb.org/pvldb/vol18/p943-mohammed.pdf}{Publisher record}.
+\bibitem{agent} Y.~Wang et al., “When does execution provenance help agent memory retrieval?” arXiv:2609.25913, 2026. \href{https://arxiv.org/abs/2609.25913}{Preprint}.
+\end{thebibliography}
+\end{document}
