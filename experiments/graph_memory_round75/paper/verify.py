@@ -5,6 +5,7 @@ from fractions import Fraction
 import gzip
 from hashlib import sha256
 import json
+import math
 from pathlib import Path
 import re
 from statistics import median
@@ -96,18 +97,7 @@ def evidence(tex):
     assert view["sqlite_bytes"]==765952 and view["oracle"]["named_http_queries_against_exhaustive_masks"]==93
     x=load(R73/"explain/interface-verification.json")
     assert [x[s] for s in ("full_window_witnesses","default_nearest_edits","default_minimum_locks")]==[7104,1,4]
-    speed=load(R73/"position/timing-summary.json")
-    assert [speed["all/"+m]["total_us"][0] for m in ("gray","forced")]==[93.1,208.1]
-    batch=load(R73/"bitmap/summary.json")
-    assert [batch["9-15/"+m]["build_us"][0] for m in ("bit_slices","gray")]==[841.8,1443.0]
-    assert batch["9-15/bit_slices"]["n"]==4
-    original=load(R73/"bitmap_external/results.json")["rows"]
-    short=[r for r in original if r["family"] in {"moatless","codestory"} and r["g"]<=8]
-    long=[r for r in original if r["family"] in {"moatless","codestory"} and r["g"]>8]
-    assert len(short)==13 and all(r["scalar_over_bits"]<1 for r in short)
-    assert len(long)==4 and sum(r["scalar_over_bits"]>1 for r in long)==3
-    printed("765,952 bytes","20,251 file","166,948 had","7,104","5,958 mentions",
-            "93.1","208.1","841.8","1,443.0","three of four long Moatless","thirteen shorter")
+    printed("765,952 bytes","20,251 file","166,948 had","7,104","5,958 mentions")
     cold=R75/"rivals_cold"
     panel=load(cold/"results.json")
     cases=load(cold/"correctness.json.gz")
@@ -150,8 +140,57 @@ def evidence(tex):
     for m,t in [("z3","11002.11"),("directed","264.81")]:
         assert abs(percentile95([zmed[i,m] for i in ids])-Fraction(t))<=Fraction(5,1000)
     printed("76 queries from 36 tasks","53,415 worlds","40 of 76","65.15","61.55","11,002.11","264.81")
+    transfer=R75/"transfer"
+    checks={c["key"]:c for c in load(transfer/"correctness.json.gz")}
+    roster=load(transfer/"roster.json.gz")
+    measurements=load(transfer/"times.json.gz")["times"]
+    assert len(measurements)==2664 and len(checks)==len(roster)==148
+    independent={}
+    for w in roster:
+        assert not w["issue_overlap_Claude"] and w["fixed"]==1<<(w["H"]-1)
+        assert w["groups"]==[1<<i for i in range(w["H"]-1)]
+        scale=math.lcm(*(width for width,_ in w["events"]))
+        solutions={}
+        for drop in range(1<<len(w["groups"])):
+            score=Counter(); last={}
+            for i,(width,files) in enumerate(w["events"]):
+                if drop & (1<<i): continue
+                for pos,f in enumerate(files):
+                    score[f]+=scale//width
+                    last[f]=(i,-pos)
+            q=w["target"]
+            if q in score and sum((score[f],last[f])>(score[q],last[q]) for f in score)==1:
+                solutions[drop]=drop.bit_count()
+        case=checks[w["key"]]
+        optimum=min(solutions.values(),default=None)
+        assert case["minimum"]==optimum
+        assert set(case["masks"])=={"min_pair","directed","cardinality"}
+        for mask in case["masks"].values():
+            assert mask is None if optimum is None else mask in solutions and solutions[mask]==optimum
+        independent[w["key"]]=w
+    tmed=aggregate(measurements)
+    issues_by_family={}
+    expected={"moatless":(138,78,9,"58.075","55.725","130.29","150.38"),
+              "codestory":(10,8,5,"20.575","19.95","83.8425","83.835")}
+    for family,(n,nt,h,m1,m2,p1,p2) in expected.items():
+        subset=[w for w in independent.values() if w["family"]==family]
+        issues_by_family[family]={w["task"] for w in subset}
+        assert (len(subset),len(issues_by_family[family]),max(w["H"] for w in subset))==(n,nt,h)
+        for alg,expmed,expp in (("min_pair",m1,p1),("directed",m2,p2)):
+            values=[tmed[w["key"],alg] for w in subset]
+            assert median(values)==Fraction(expmed) and percentile95(values)==Fraction(expp)
+        if family=="moatless":
+            gaps=[]
+            for excluded in issues_by_family[family]:
+                ids=[w["key"] for w in subset if w["task"]!=excluded]
+                gaps.append(percentile95([tmed[i,"directed"] for i in ids])-percentile95([tmed[i,"min_pair"] for i in ids]))
+            assert (min(gaps),max(gaps))==(Fraction("10.105"),Fraction("27.765"))
+    assert not issues_by_family["moatless"] & issues_by_family["codestory"]
+    printed("148 shortest","138 queries from 78","130.29","150.38","58.08","55.73","10.11--27.77",
+            "eight CodeStory","83.8425","83.8350")
     return {"scope_cases":cnt["files"],"changeable":cnt["changeable"],"strong_misses":cnt["strong_misses"],
             "bfs_popped":dict(strata["all"]),"cold_cases":len(cases),"cold_raw_runs":len(times),
+            "transfer_cases":len(roster),"transfer_raw_runs":len(measurements),
             "certified_optimizer_cases":len(z["oracle"]),"optimizer_raw_runs":len(z["times"]),
             "case_ranks":[frames[m]["target_rank"] for m in "7645"]}
 

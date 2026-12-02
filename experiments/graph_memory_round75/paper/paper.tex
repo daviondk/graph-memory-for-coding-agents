@@ -120,7 +120,9 @@ Minimum-union pair & 50.95 & 160.85\\\bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{External and alternative queries.} Z3 4.15.4 independently certified the same 76 distances or infeasibilities. In a separate matched series, its first-query p95 with shared checks was 11,002.11~$\mu$s versus 264.81 for current-top-two BFS. A separate 53-query test measured \emph{any} witness at median 93.1~$\mu$s with scalar Gray enumeration versus 208.1 with group fixing. Whole-window materialization gives all witnesses for all files. On four windows in the longest timing stratum, bit slices~\cite{bsi} built these maps in median 841.8~$\mu$s versus 1,443.0 for scalar Gray. In an external panel, bit slices beat three scalar controls on three of four long Moatless tasks and on none of thirteen shorter windows. Each comparison uses plans for the same requested output.
+\textbf{Transfer across agents.} The three frozen plans agreed on all 148 shortest distances or infeasibilities in \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/639adf1da034cf169f36b63a440cf4f437793a38/experiments/graph_memory_round75/transfer}{two other trace families}; every returned mask replayed. Their issues were disjoint from the primary panel. The archives had been used for a different query. On 138 queries from 78 Moatless issues, minimum-pair and first-two p95 were 130.29 and 150.38~$\mu$s, with medians of 58.08 and 55.73. The p95 advantage persisted in all 78 leave-one-issue-out panels (10.11--27.77~$\mu$s). On ten queries from eight CodeStory issues, p95 was essentially tied (83.8425 versus 83.8350~$\mu$s). The longest windows contained nine searches for Moatless and five for CodeStory.
+
+\textbf{Other query plans.} Z3 4.15.4 independently certified the original 76 answers. In a separate matched series its p95 with shared checks was 11,002.11~$\mu$s versus 264.81 for first-two BFS. Whole-window bit slices support all-file witness queries, with a different output and cost~\cite{bsi}.
 
 \balance
 \section{Related work and scope}
