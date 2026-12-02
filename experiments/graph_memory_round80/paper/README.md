@@ -1,8 +1,12 @@
 # Which Searches Keep a File in First Place?
 
-Four-page English working manuscript for the ICDE 2027 Demonstrations track. Visitors can withdraw the two search groups needed for F6 to overtake F18 in an actual Moatless history. In the Claude Code scene, they can switch the objective and see why withdrawing two smaller groups removes fewer file mentions than the best single group. The first figure is a vector diagram generated from the SQLite response. The second is a capture of the priced view in the running exhibit. [PDF](paper.pdf) · [LaTeX source](paper.tex) · [Interactive exhibit](../exhibit/README.md)
+Four-page English working manuscript for the ICDE 2027 Demonstrations track. Visitors can withdraw the two search groups needed for F6 to overtake F18 in an actual Moatless history. In the Claude Code scene, they can switch the objective and see why withdrawing two smaller groups removes fewer file mentions than the best single group. The first figure is a vector diagram generated from the SQLite response. The second is a capture of the English exhibit after applying the cheaper witness. [PDF](paper.pdf) · [LaTeX source](paper.tex) · [Watch the English walkthrough](../video/walkthrough.mp4)
 
 The paper compares exact witnesses with a scalar reference, a conditional algorithm and a matched sparse representation. Separate experiments test bounded short windows, longer observed chains and unequal withdrawal prices. It also distinguishes the companion runner-up query planner's measurements from the two interactive scenarios. [Unit-cost results](../margin/results.json) · [Sparse control](../margin/sparse/results.json) · [Priced read phases](../margin/priced/phases/summary.json) · [Planner](../planner/summary.json)
+
+## Try both examples in English
+
+From this directory, start the local SQLite service with `python -B ../exhibit/serve.py`, then open the [English exhibit](http://127.0.0.1:8780/?lang=en). In the opening Moatless example, apply the suggested withdrawal. F6 overtakes F18 and F32 takes first place. Switch to the Claude Code example and minimize file mentions. Withdrawing G0 and G2 removes 16 mentions, four fewer than the best single-group choice. The tables show how each decision changes the ranks. [Exhibit and API guide](../exhibit/README.md) · [Walkthrough transcript](../video/captions.srt)
 
 ## Reproduce the PDF
 

@@ -18,10 +18,10 @@ spec.loader.exec_module(codec)
 codec.HERE = HERE
 codec.CLIP = HERE / "walkthrough.mp4"
 codec.SCENES = [
-    ("initial", "Five Moatless searches rank F18 first. F6 starts third.\nWhich search groups must be withdrawn for F6 to overtake F18?"),
-    ("overtake", "With G1 and G2 withdrawn, F6 rises to second and F18 falls to 17th.\nF32 takes first place. Overtaking the original leader has its own exact answer."),
-    ("groups", "In a Claude Code trace, withdrawing G1 is the only one-group solution.\nThe group contains 20 file mentions. SQLite checks all eight possible worlds."),
-    ("mentions", "Change the objective to lost mentions. G0 and G2 cost only 16 together.\nF2 overtakes F24, and F3 leads. Two groups are cheaper than one."),
+    ("initial", "Five searches rank F18 first and F6 third.\nWhich groups must be removed for F6 to pass F18?"),
+    ("overtake", "Withdraw G1 and G2. F6 rises to second.\nF18 falls to 17th and F32 takes first place."),
+    ("groups", "In Claude Code, G1 is the only one-group solution.\nIt costs 20 mentions. SQLite checks all eight masks."),
+    ("mentions", "Now minimize lost mentions. G0 and G2 cost 16.\nF2 passes F24. Two groups cost less than one."),
 ]
 EXPECTED = {
     "initial": (0, 2, 6, 18, 3, 1, 18, 16, False),
@@ -45,19 +45,19 @@ def capture(folder, recording):
                     context = browser.new_context(viewport=codec.SIZE, screen=codec.SIZE, device_scale_factor=1, **options)
                     start = monotonic()
                     page = context.new_page()
-                    page.goto(url)
+                    page.goto(url.rstrip("/") + "/?lang=en")
                     for key, _caption in codec.SCENES:
                         if key == "groups":
                             page.locator("#example-price").click()
-                            page.get_by_text("1 группа · G1", exact=True).wait_for()
+                            page.get_by_text("1 group · G1", exact=True).wait_for()
                         if key == "mentions":
                             page.select_option("#objective", "mentions")
-                            page.get_by_text("16 упоминаний · G0, G2", exact=True).wait_for()
+                            page.get_by_text("16 mentions · G0, G2", exact=True).wait_for()
                         if key != "initial":
                             page.locator("#apply").click()
                         mask, minimum, rival, leader, rival_rank, leader_rank, winner, worlds, ahead = EXPECTED[key]
                         page.wait_for_function(
-                            "mask => document.querySelector('#mask').textContent.startsWith('Маска отзыва ' + mask + ' ·')",
+                            "mask => document.querySelector('#mask').textContent.startsWith('Withdrawal mask ' + mask + ' ·')",
                             arg=mask)
                         raw_url = page.locator("#raw").get_attribute("href")
                         state = page.request.get(url.rstrip("/") + raw_url).json()
@@ -99,6 +99,21 @@ def capture(folder, recording):
     return movie, marks, end, regions, receipts
 
 
+
+def caption_bounds(timeline):
+    """Check that the two caption lines fit within the separate dark band in each scene."""
+    result = {}
+    for scene in timeline:
+        time = (scene["start"] + scene["end"]) / 2
+        pixels = codec.media.run("ffmpeg", "-v", "error", "-ss", f"{time:.3f}", "-i", codec.CLIP,
+                                 "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-", capture=True)
+        frame = Image.frombytes("RGB", (1120, 854), pixels)
+        band = frame.crop((0, 740, 1120, 854)).convert("L").point(lambda x: 255 if x > 180 else 0)
+        bounds = band.getbbox()
+        assert bounds and bounds[0] > 4 and bounds[1] > 4 and bounds[2] < 1116 and bounds[3] < 111, (scene, bounds)
+        result[scene["scene"]] = list(bounds)
+    return result
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -116,9 +131,10 @@ def main():
         movie, marks, end, regions, states = capture(folder, not args.verify)
         timeline = codec.read("timeline.json") if args.verify else codec.encode(folder, movie, marks, end)
         result = codec.verify(timeline, states, regions, not args.verify)
+        result["caption_bounds"] = caption_bounds(timeline)
         if args.verify:
             previous = codec.read("verification.json")
-            assert all(result[k] == previous[k] for k in ("ffprobe", "states", "sha256", "full_decode"))
+            assert all(result[k] == previous[k] for k in ("ffprobe", "states", "sha256", "full_decode", "caption_bounds"))
         else:
             codec.write("verification.json", result)
         print(result["ffprobe"], result["crop_errors"])

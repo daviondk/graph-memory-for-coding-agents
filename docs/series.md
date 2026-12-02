@@ -2,7 +2,9 @@
 
 [Краткий отчёт, 4 страницы](report.pdf). Ниже каждому этапу соответствует подробный первичный документ и каталог с кодом и данными. Номера серий — идентификаторы сохранённых комплектов. Часть наборов использовалась повторно для разработки и последующих сравнений.
 
-[Текущая серия R79](../experiments/graph_memory_round79/REPORT_RU.md) проверяет выбор алгоритма точного объяснения ранга, запись событий при ограниченной памяти, перенос истории на полные ответы Codex и стоимость чтения нескольких попыток. [Краткий отчёт](progress-report-r79.md) · [Рукопись](../experiments/graph_memory_round79/paper/paper.pdf) · [SQLite-демо](../experiments/graph_memory_round79/exhibit/README.md) · [Видео](../experiments/graph_memory_round79/video/walkthrough.mp4).
+[Текущая серия R80](../experiments/graph_memory_round80/REPORT_RU.md) исследует минимальную цену потери первого места, проверяет связь с последующим чтением и сравнивает способы передачи истории на VibeMemBench и опубликованных ответах Codex. [Краткий отчёт](progress-report-r80.md) · [Рукопись](../experiments/graph_memory_round80/paper/paper.pdf) · [SQLite-демо](../experiments/graph_memory_round80/exhibit/README.md) · [Видео](../experiments/graph_memory_round80/video/walkthrough.mp4).
+
+[Серия R79](../experiments/graph_memory_round79/REPORT_RU.md) проверяет выбор алгоритма точного объяснения ранга, запись событий при ограниченной памяти, перенос истории на полные ответы Codex и стоимость чтения нескольких попыток. [Краткий отчёт](progress-report-r79.md) · [Рукопись](../experiments/graph_memory_round79/paper/paper.pdf) · [SQLite-демо](../experiments/graph_memory_round79/exhibit/README.md) · [Видео](../experiments/graph_memory_round79/video/walkthrough.mp4).
 
 [Серия R78](../experiments/graph_memory_round78/REPORT_RU.md) сравнивает инкрементальное и отложенное обновление рангов, выявляет минимальные конфликты защищённых групп и проверяет селективную выдачу файлов на датированных Git-историях. [Краткий отчёт](progress-report-r78.md) · [Рукопись](../experiments/graph_memory_round78/paper/paper.pdf) · [SQLite-демо](../experiments/graph_memory_round78/exhibit/README.md).
 

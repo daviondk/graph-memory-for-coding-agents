@@ -1,6 +1,7 @@
 """Rebuild the four-page IEEE manuscript and audit its SQL figure and benchmark numbers."""
 import argparse
 import gzip
+import io
 import json
 import os
 from pathlib import Path
@@ -10,7 +11,7 @@ import sys
 import tempfile
 
 import fitz
-from PIL import Image
+from PIL import Image, ImageChops, ImageStat
 
 HERE = Path(__file__).resolve().parent
 ROUND = HERE.parent
@@ -117,6 +118,15 @@ def audit_numbers():
     assert plan["cost_minus_us"]["Route"]["wins"] == 29 and round(plan["cost_minus_us"]["Route"]["p50"], 2) == 1.35
 
 
+def english_capture():
+    with Image.open(ROUND / "exhibit/phases-en.png") as screen:
+        assert screen.size == (1240, 960)
+        captured = screen.convert("RGB").crop((44, 346, 1196, 870))
+        out = io.BytesIO()
+        captured.save(out, format="JPEG", quality=90, optimize=True)
+        return out.getvalue()
+
+
 def verify(pdf):
     sources()
     audit_numbers()
@@ -132,17 +142,22 @@ def verify(pdf):
                      "ACKNOWLEDGMENTS", "REFERENCES", "OpenAI Codex"):
             assert word in text, word
         assert "??" not in text and "\ufffd" not in text
-        assert any(p.get_xobjects() for p in doc) and any(p.get_images(full=True) for p in doc)
-    print("Verified four US Letter IEEE pages, vector SQL figure, embedded fonts, unit and priced witnesses, and planner timings.")
+        assert any(p.get_xobjects() for p in doc)
+        with Image.open(io.BytesIO(english_capture())) as expected:
+            figures = [f for p in doc for f in p.get_images(full=True) if (f[2], f[3]) == expected.size]
+            assert len(figures) == 1
+            image_bytes = doc.extract_image(figures[0][0])["image"]
+            with Image.open(io.BytesIO(image_bytes)) as embedded:
+                difference = ImageChops.difference(embedded.convert("RGB"), expected.convert("RGB"))
+                assert max(ImageStat.Stat(difference).mean) < 1, "Embedded screenshot differs from the English exhibit"
+    print("Verified four IEEE pages, fonts, vector SQL figure and English screen capture, both witnesses and planner timings.")
 
 
 def build():
     with tempfile.TemporaryDirectory() as work:
         tmp = Path(work)
         figure(tmp / "witness.pdf", sources())
-        with Image.open(ROUND / "exhibit/phases.png") as screen:
-            assert screen.size == (1240, 960)
-            screen.convert("RGB").crop((44, 346, 1196, 870)).save(tmp / "phase.jpg", quality=90, optimize=True)
+        (tmp / "phase.jpg").write_bytes(english_capture())
         shutil.copyfile(HERE / "paper.tex", tmp / "paper.tex")
         env = dict(os.environ, SOURCE_DATE_EPOCH="1")
         subprocess.run(["tectonic", "--only-cached", "paper.tex"], cwd=tmp, env=env, check=True)
