@@ -2,7 +2,9 @@
 
 [Краткий отчёт, 4 страницы](report.pdf). Ниже каждому этапу соответствует подробный первичный документ и каталог с кодом и данными. Номера серий — идентификаторы сохранённых комплектов. Часть наборов использовалась повторно для разработки и последующих сравнений.
 
-[Текущая серия R74](../experiments/graph_memory_round74/REPORT_RU.md) сравнивает хранение двух прошлых заданий на файл и объединение рекомендаций на ранних, поздних и официальных задачах VibeMemBench. [Краткий отчёт](progress-report-r74.md) · [Официальная панель](../experiments/graph_memory_round74/official/REPORT_RU.md).
+[Текущая серия R75](../experiments/graph_memory_round75/REPORT_RU.md) проверяет точный поиск причин изменений ранга, обслуживание отзывов исторических PR и полезность устойчивых файлов для следующей правки. [Краткий отчёт](progress-report-r75.md) · [Рукопись ICDE](../experiments/graph_memory_round75/paper/paper.pdf) · [Интерактивная демонстрация](../experiments/graph_memory_round75/exhibit/README.md).
+
+[Серия R74](../experiments/graph_memory_round74/REPORT_RU.md) сравнивает хранение двух прошлых заданий на файл и объединение рекомендаций на ранних, поздних и официальных задачах VibeMemBench. [Краткий отчёт](progress-report-r74.md) · [Официальная панель](../experiments/graph_memory_round74/official/REPORT_RU.md).
 
 [Серия R73](../experiments/graph_memory_round73/REPORT_RU.md) исследует минимальное изменение графовой памяти, повторную проверку источников и точное чтение с досрочной остановкой. [Краткий отчёт](progress-report-r73.md) · [Рукопись](../experiments/graph_memory_round73/paper/paper.pdf) · [Рабочая демонстрация](../experiments/graph_memory_round73/explain/INTERFACE.md).
 
