@@ -11,8 +11,8 @@ from PIL import Image,ImageChops
 
 HERE=Path(__file__).resolve().parent
 ROUND=HERE.parent
-FILES=("pinned/results.json","pinned/audit.json","boundary/example.json","boundary/results.json","necessary/results.json",
-       "live/results.json","scale/results.json","demo/browser.json","demo/enumeration.json","demo/pinned-reachability.html","demo/preview.png",
+FILES=("pinned/results.json","pinned/audit.json","boundary/example.json","boundary/results.json","necessary/results.json","order/results.json",
+       "live/results.json","projected/packed-results.json","projected/logical.json","scale/results.json","demo/browser.json","demo/enumeration.json","demo/pinned-reachability.html","demo/preview.png",
        "../graph_memory_round69/codec/results.json")
 def sha(blob):
     return hashlib.sha256(blob).hexdigest()
@@ -47,6 +47,12 @@ def numerics(tex):
     v=read("necessary/results.json")
     assert [v["search"]["swe"][k] for k in ("possible","guaranteed","nonempty_guarantee","conditional_full")]==[920,457,257,228]
     assert [v["reads"]["mixed"][k] for k in ("sure_hit","conditional_hit","impossible_or_unseen_hit","false_guarantee_simple")]==[9,12,26,1]
+    order_totals=read("order/results.json")["totals"]
+    mixed=order_totals["mixed"]
+    assert [mixed[k] for k in ("dynamic_guaranteed","frozen_guaranteed","guaranteed_frozen_only","windows_guaranteed",
+                               "masks","orders_changed","dynamic_possible","frozen_possible")]==[66,70,4,3,426,35,205,196]
+    assert [order_totals["swe-agent"].get(k,0) for k in ("windows","masks","orders_changed")]==[95,139,0]
+    assert "Theorem~4.6" in tex and "mask-dependent" in tex and "independent random voters" in tex
     example=e["example"]
     events={t:(d,ids) for t,d,ids in example["window"]}
     def order(mask):
@@ -82,6 +88,22 @@ def numerics(tex):
     assert (tagged["marked"],tagged["source_bytes"],tagged["payload_bytes"]-tagged["source_bytes"])==(3,1568,17)
     warm=read("../graph_memory_round69/codec/results.json")["swe"]
     assert [warm[k]["all"]["p95_us"] for k in ("raw","tagged","answers_raw")]==[27.7,7.7,4.7]
+    assert "attainable positions within the top three, and possible absence" in tex
+    compact=read("projected/packed-results.json")
+    logical=read("projected/logical.json")
+    for panel,expect in (("swe",(625.25,282.9,21.5,26.0,32768,17,95241)),
+                          ("swe-agent",(40.425,30.8,11.9,13.2,16384,7,651))):
+        x=compact[panel]
+        a=x["warm"]["classify"]
+        t=x["warm"]["top"]
+        b=x["build"]
+        assert (a["raw"]["p95_us"],a["tagged"]["p95_us"])==expect[:2]
+        assert (round(t["raw"]["p95_us"],1),t["tagged"]["p95_us"])==expect[2:4]
+        assert b["raw"]["bytes"]==b["tagged"]["bytes"]==expect[4]
+        assert b["tagged"]["blob_bytes"]-b["raw"]["blob_bytes"]==expect[5]
+        assert logical[panel]["counts"]["mask_pairs"]==expect[6]
+        assert "/".join(format(v,".1f") for v in expect[:2]) in tex
+        assert "/".join(format(v,".1f") for v in expect[2:4]) in tex
     large=read("scale/results.json")["repeated-swe"]
     systems=[large[k] for k in ("raw","tagged","answers_raw")]
     for sys in systems: assert sys["events"]==100000 and sys["sessions"]==49125
