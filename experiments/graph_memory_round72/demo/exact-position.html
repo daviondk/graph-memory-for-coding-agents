@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Can this file rank second?</title>
+<style>
+*{box-sizing:border-box}html{background:#f1f0eb;color:#172e31;font-family:"Segoe UI",sans-serif}body{margin:0}main{max-width:1080px;margin:auto;padding:30px 32px 38px}h1,h2,p{margin:0}h1{font:500 clamp(32px,5vw,54px)/1.07 Georgia,serif;letter-spacing:-.04em}h2{font:500 24px/1.17 Georgia,serif}.head{border-bottom:1px solid #87978f;padding-bottom:15px}.head p{margin-top:8px;color:#425650}.settings{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:16px 0}.settings label{display:grid;gap:3px;color:#334a44;font-size:13px}select,button{font:inherit;color:#173c36;background:white;border:1px solid #83968c;padding:7px 10px;border-radius:4px}select{font-size:15px}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #b86f2d;outline-offset:3px}input{accent-color:#1b5649}.panes{display:grid;grid-template-columns:1.04fr 1fr;gap:12px}.card{background:#fff;border:1px solid #bdc9c1;border-radius:8px;padding:17px 19px}.desc{color:#4d5f56;font-size:14px;line-height:1.45;margin:7px 0 10px}.slots{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.slots button{min-width:40px;font-variant-numeric:tabular-nums}.slots [data-possible=true]{background:#e2eee8;border-color:#629583}.slots [data-possible=false]{border-style:dashed;color:#86502b;background:#fffcf8}.slots [aria-pressed=true]{outline:2px solid #235e54;outline-offset:1px}.note{min-height:38px;color:#304a42;font-size:14px;line-height:1.43}.ranking{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px;margin:9px 0;padding:5px 0;border-bottom:1px solid #dae1d9}.ranking span:last-child{font-family:Consolas,monospace;font-size:16px;font-weight:600}.mismatch{color:#8e4829}.timeline{margin-top:13px}.source{padding:10px 0;border-top:1px solid #d5dcd5;display:grid;grid-template-columns:110px 1fr;gap:12px}.source header{font-size:14px}.source label{display:block;color:#344d44;font-size:13px}.fileline{display:flex;gap:5px;flex-wrap:wrap;align-items:center;font:13px/1.4 Consolas,monospace}.fileline .name{font:12px/1.5 "Segoe UI",sans-serif;color:#4f625c;width:72px}.fileline .target{font-weight:bold;background:#e8cdb5;color:#422b16;padding:0 3px;border-radius:2px}.fileline+.fileline{margin-top:4px}.off{opacity:.58}.mute{font-size:12px;color:#576b64}.action{font-size:14px}.tail{margin-top:13px;font-size:13px;color:#54685f;overflow-wrap:anywhere}
+@media(max-width:680px){main{padding:17px 12px}.panes{grid-template-columns:1fr}.source{grid-template-columns:80px minmax(0,1fr)}.card{padding:14px}.settings{gap:7px}.fileline .name{width:63px}}
+</style></head><body><main>
+<header class="head"><h1>Can this file rank second?</h1><p>Replay recorded searches and find which positions a file can actually occupy.</p></header>
+<div class="settings"><label>Recorded case<select id="scene"></select></label><label>File<select id="file"></select></label><label>Start history at<select id="start"></select></label><button class="action" id="reset">Restore case</button></div>
+<div class="panes"><section class="card"><h2>Attainable positions</h2><p class="desc" id="scope"></p><div class="slots" id="slots"></div><p class="note" id="note" aria-live="polite"></p></section>
+<section class="card"><h2>Replayed top three</h2><div class="ranking"><span>Full search memory</span><span id="raw"></span></div><div class="ranking"><span>Compact memory</span><span id="hot"></span></div><div class="ranking"><span>First three of each search</span><span id="naive"></span></div><p class="desc" id="position" aria-live="polite"></p></section></div>
+<section class="card timeline"><h2>Search evidence</h2><p class="desc">Keep a search to replay it now. Pin it to require it in every attainable-position query. Candidates may be returned from this search. Their scores include all active mentions.</p><div id="events"></div></section><p id="identity" class="tail"></p>
+</main><script>const scenes=[{"title":"A skipped second place","run":"2","session":"421a24f8fcfcad94c78e","task":"c98a5b97bca459e15ff0","stop":2,"events":[[1],[2,3,1]],"weights":[3,1],"fixed":2,"file":1,"mask":2,"deadlines":[[[1,0]],[[2,1],[3,1],[1,1]]],"membership":{"1":3,"2":2,"3":2},"ids":[1,2,3]},{"title":"A recovered recommendation","run":"3","session":"e053a9f29d6b07aac76a","task":"13774b824e7c499f6291","stop":2,"events":[[1,2,3,4,5,6,7,8],[2,9,10,7]],"weights":[1,2],"fixed":3,"file":7,"mask":3,"deadlines":[[[1,0],[2,0],[3,0]],[[2,1],[9,1],[10,1],[7,0]]],"membership":{"1":1,"2":3,"3":1,"7":3,"9":2,"10":2},"ids":[826665660260251,270638114298771,3315436485744079,2648180578340602,1620570739736328,3030883939920593,1748981388317007,2297277219773205,1802712260877925,1168708662565920]},{"title":"An expiring candidate","run":"4","session":"f81151cb1d2327df3bef","task":"52ea3c2980921fc38449","stop":3,"events":[[1,2,3],[4,5,6,2],[7,8]],"weights":[4,3,6],"fixed":4,"file":2,"mask":7,"deadlines":[[[1,0],[2,0],[3,0]],[[4,1],[5,1],[6,1],[2,0]],[[7,2],[8,2]]],"membership":{"1":1,"2":3,"3":1,"4":2,"5":2,"6":2,"7":4,"8":4},"ids":[4041736664256281,1554092378681482,327825660611165,2375215611029652,3706550017148328,3822069140342324,3824447918602698,1973550221813375]}];const el = (id) => document.getElementById(id);
+const label = (p) => "F"+p;
+const option = (value,text) => new Option(text,String(value));
+let scene, file, start, pins, active, selectedSlot, message;
+
+function fullOrder(s,mask,truncate=false) {
+  const vote=new Map();
+  for(let j=s.events.length-1;j>=0;j--) if(mask&(1<<j)) {
+    const row=truncate?s.events[j].slice(0,3):s.events[j];
+    for(const p of row) vote.set(p,(vote.get(p)||0)+s.weights[j]);
+  }
+  return [...vote].sort((a,b)=>b[1]-a[1]).map(item=>item[0]);
+}
+function compact(s,mask,from) {
+  const result=[];
+  for(let j=s.events.length-1;j>=from;j--) if(mask&(1<<j)) {
+    for(const [p,deadline] of s.deadlines[j]) {
+      if(deadline<from) continue;
+      const bits=s.membership[p]&mask;
+      if(31-Math.clz32(bits)!==j) continue;
+      let vote=0;
+      for(let t=from;t<=j;t++) if(bits&(1<<t)) vote+=s.weights[t];
+      result.push([p,vote]);
+    }
+  }
+  return result.sort((a,b)=>b[1]-a[1]).slice(0,3).map(item=>item[0]);
+}
+function limits(s,from,required,p) {
+  const entries=new Map(); let worlds=0,absent=0;
+  for(let mask=0;mask<(1<<s.events.length);mask++) {
+    if((mask&((1<<from)-1)) || (mask&required)!==required) continue;
+    const pos=fullOrder(s,mask).indexOf(p)+1; worlds++;
+    if(pos===0) absent++;
+    else if(!entries.has(pos)) entries.set(pos,mask);
+  }
+  return {entries,worlds,absent};
+}
+function tagFile(p) {
+  const span=document.createElement("span"); span.textContent=label(p);
+  if(p===file) span.className="target";
+  return span;
+}
+function listLine(title,files) {
+  const line=document.createElement("div");line.className="fileline";
+  const name=document.createElement("span");name.className="name";name.textContent=title;line.append(name);
+  for(const p of files) line.append(tagFile(p));return line;
+}
+function checkbox(j,kind,on,disabled,fn) {
+  const lab=document.createElement("label"),ch=document.createElement("input");ch.type="checkbox";
+  ch.setAttribute("aria-label",kind+" search "+(j+1));ch.checked=on;ch.disabled=disabled;
+  ch.onchange=()=>{fn(ch.checked);selectedSlot=null;message="";render();};
+  lab.append(ch," "+kind);return lab;
+}
+function render() {
+  const s=scenes[scene], stats=limits(s,start,pins,file);
+  el("scope").textContent=label(file)+" across "+stats.worlds+" legal "+(stats.worlds===1?"state":"states")+
+    ". Absent in "+stats.absent+". Select a position to inspect its evidence.";
+  const box=el("slots");box.replaceChildren();
+  const max=Math.max(3,...stats.entries.keys());
+  for(let r=1;r<=max;r++) {
+    const b=document.createElement("button"),possible=stats.entries.has(r);b.textContent=r;
+    b.dataset.possible=String(possible);b.setAttribute("aria-label","Position "+r+(possible?", attainable":", unavailable"));
+    b.setAttribute("aria-pressed",String(selectedSlot===r));
+    b.onclick=()=>{selectedSlot=r;
+      if(possible){active=stats.entries.get(r);message="Replayed a state in which "+label(file)+" ranks "+r+".";}
+      else {message="Position "+r+" is unavailable. Examined all "+stats.worlds+" legal states.";}
+      render();};
+    box.append(b);
+  }
+  el("note").textContent=message||"Solid positions have a replay witness. Dashed positions have none.";
+  const raw=fullOrder(s,active), hot=compact(s,active,start), simple=fullOrder(s,active,true).slice(0,3);
+  const fmt=a=>a.length?a.map(label).join(" → "):"Empty";
+  el("raw").textContent=fmt(raw.slice(0,3));el("hot").textContent=fmt(hot);el("naive").textContent=fmt(simple);
+  el("naive").className=fmt(simple)===fmt(hot)?"":"mismatch";
+  const pos=raw.indexOf(file)+1;
+  el("position").textContent=pos?label(file)+" currently ranks "+pos+".":label(file)+" is absent from the active history.";
+  const list=el("events");list.replaceChildren();
+  for(let j=0;j<s.events.length;j++) {
+    const bit=1<<j,expired=j<start,locked=Boolean(pins&bit);
+    const row=document.createElement("div");row.className="source"+(expired||!(active&bit)?" off":"");
+    const hdr=document.createElement("header");hdr.append("Search "+(j+1));
+    hdr.append(checkbox(j,"Keep",Boolean(active&bit),expired||locked,on=>{active=on?active|bit:active&~bit;}));
+    hdr.append(checkbox(j,"Pin",locked,expired,on=>{pins=on?pins|bit:pins&~bit;if(on)active|=bit;}));
+    const lists=document.createElement("div");
+    lists.append(listLine("Observed",s.events[j]),listLine("Candidates",expired?[]:s.deadlines[j].filter(item=>item[1]>=start).map(item=>item[0])));
+    row.append(hdr,lists);list.append(row);
+  }
+  el("identity").textContent="SWE-rebench · Claude Code run "+s.run+" · anonymized session "+s.session+" · search prefix "+s.stop;
+}
+function init(i) {
+  scene=i;const s=scenes[i];file=s.file;start=0;pins=s.fixed;active=s.mask;selectedSlot=null;message="";
+  el("scene").value=i;el("file").replaceChildren(...s.ids.map((_,j)=>option(j+1,label(j+1))));el("file").value=file;
+  el("start").replaceChildren(...s.events.map((_,j)=>option(j,"Search "+(j+1))));el("start").value=0;
+  render();
+}
+el("scene").replaceChildren(...scenes.map((s,i)=>option(i,s.title)));
+el("scene").onchange=e=>init(Number(e.target.value));
+el("file").onchange=e=>{file=Number(e.target.value);selectedSlot=null;message="";render();};
+el("start").onchange=e=>{start=Number(e.target.value);const keep=~((1<<start)-1);active&=keep;pins&=keep;selectedSlot=null;message="";render();};
+el("reset").onclick=()=>init(scene);init(0);
+</script></body></html>
