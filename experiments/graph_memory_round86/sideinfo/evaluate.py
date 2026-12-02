@@ -8,10 +8,17 @@ import numpy as np
 from reply import image, decode, property_cases
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/"pushdown"))
-from study import BUDGETS, MODES, classify, make, read, save, stream, widths
+# Older experiments also have an entry point called study.py. Load this one by path.
+import importlib.util
+spec=importlib.util.spec_from_file_location("r86_pushdown",HERE.parent/"pushdown"/"study.py")
+pushdown=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(pushdown)
 from wire import Archive, choose, parse, encode_rows
 from routes import previous
 from layout import InternPool
+BUDGETS,MODES=pushdown.BUDGETS,pushdown.MODES
+classify,make,widths=pushdown.classify,pushdown.make,pushdown.widths
+read,save,stream=pushdown.read,pushdown.save,pushdown.stream
 
 
 def one_sided(plan,file,server,meter):

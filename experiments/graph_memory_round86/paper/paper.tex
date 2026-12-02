@@ -1,0 +1,103 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{amsmath,booktabs,graphicx,balance,iftex}
+\usepackage[hidelinks]{hyperref}
+\ifXeTeX
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\fi
+\hypersetup{pdftitle={Cache the Search or Cache the Answer?},pdfauthor={Working draft}}
+\title{Cache the Search or Cache the Answer?\\An Interactive Demonstration of Search Provenance}
+\author{\IEEEauthorblockN{Working draft}\IEEEauthorblockA{Human author names and affiliations pending}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A coding agent opens a file. Which earlier searches returned it, and which other files appeared alongside it? Our demonstration replays observed file opens against an append-only SQLite archive. Visitors change how a fixed client memory budget is spent, inspect the bytes retained, and see exactly which database records must travel to reconstruct the same ordered evidence. A hybrid that shares a dictionary across complete searches and keeps sketches of evicted searches issued 15 archive queries on 1,121 opens in a held-out execution, versus 35 for a dictionary alone and 61 for separate sketches with a cache of complete rows. Stronger controls isolate the mechanism. A conventional per-search Bloom filter matched the hybrid's query count, and allowing all clients to push source predicates into a shared archive changed which plan sent the fewest bytes. The browser makes these placement decisions visible for individual opens, and companion replays measure their cost across complete sessions.
+\end{abstract}
+\begin{IEEEkeywords}client caching, data placement, provenance, predicate pushdown, SQLite\end{IEEEkeywords}
+
+\section{An open file has several histories}
+An agent searches for an interface, opens one result, refines its search, then opens a different result of the original search. At that point its latest search can no longer explain where the file appeared. A history service could return the earlier search together with the other files it exposed. A client with limited memory must decide which parts to retain as the graph of searches and files grows.
+
+We model each search as a vertex $s$ with an immutable ordered list $X_s$ of distinct file vertices. Each incidence carries the file's position. For a file $q$ at an observed open, the operator returns
+\[
+  \big[(s,X_s)\mid s \text{ precedes the open and }q\in X_s\big]
+\]
+in source order, preserving the original order within every list. Duplicate lists from distinct searches remain distinct. The prefix contains completed sources from previous tool-call blocks. It can therefore be replayed without consulting a future search or the model's internal state.
+
+How often is history even relevant? On the first four spring executions of Cursor/Composer~2.5 in SWE-rebench~\cite{spring}, 1,790 of 4,544 eligible file opens matched earlier searches and missed the latest. Of these, 776 were the first observed open of that file since the first eligible search in its session. The source projection preserves only the \emph{number} of earlier successful opens. Subtracting that number from each session's count of distinct first-observed old-search files, with a floor of zero, gives a lower bound of 196 genuinely new successful native file opens across sessions. These historical matches motivate the query. They do not establish which observation caused an action.
+
+Semantic caches can compute a remainder query for missing tuples~\cite{dar}. Bloom filters summarize membership with one-sided errors~\cite{bloom}. Semijoins restrict distributed transfers using join keys~\cite{semi}. Our contribution is an executable comparison of these placement and filtering choices for ordered search provenance: a shared-dictionary cache with per-source fallback, an exact source-predicate cost rule, and data tying every saving to concrete returned records. The browser implements the six placement plans. Companion replays exercise the additional archive and filter controls~\cite{artifact}.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth,height=2.45in,keepaspectratio]{view.png}
+\caption{At step 70, the complete dictionary fits. The hybrid answers the open of F12 locally. The separate-sketch plan needs three archive rows to reconstruct the same ordered evidence. The view is captured from the running exhibit.}
+\label{fig:ui}
+\end{figure*}
+
+\section{From immutable searches to an exact answer}
+Each new search appends a row to the catalog and an inverted posting for each contained file. The shared input provides source keys and widths $d_s$. A file address takes 52 bits in the trace encoding. After $n$ writes the persistent client-state ceiling in bytes is
+\[
+ B(n)=b+\sum_{s=1}^{n}\min(26,\lceil52d_s/8\rceil).
+\]
+Here $b$ is a fixed additional allowance. The exhibit uses $b=128$. The ceiling accounts for retained row bodies, dictionary words and indices, cache keys, format tags and lengths. It distinguishes persistent state from temporary decoding space, server storage and process memory.
+
+\emph{Where to spend the bytes.} QueryMemo caches complete answers by queried file and invalidates affected entries on a write. PlusBoth keeps small sources literally and a 26-byte sketch for each wide source. It can replace a sketch with the complete packed list when extra bytes are available. UniformBoth uses a different split between local bits and remotely recovered bits. RawPool caches complete packed rows. InternPool can intern repeated file identifiers across rows, encoding each file once in a dictionary and paying for indices that preserve the row order. When all recorded rows fit it resolves the entire join locally. When a row is missing, the simple global lookup retrieves the matching rows again.
+
+\emph{What remains after eviction.} HybridLRU uses the same full-row dictionary when it fits. On overflow it demotes the least-recently-used complete row to a small literal or a PlusByte sketch until the mixed image fits. The sketch records address tags and part of the relationships between high bits. A negative test certifies absence from that row. A positive test can require a database lookup. In the specialized archive the file address and retained sketch help decode a compact server reply. Admission and eviction use only the accumulated prefix. Querying the immutable archive always completes the answer.
+
+
+
+\section{What visitors can change and inspect}
+The exhibit runs offline from a self-contained Python and SQLite archive. A visitor selects an observed open, chooses a placement policy, and inspects a snapshot of local memory, its byte ceiling, the archive response, and the reconstructed source lists. Moving among steps replays the prefix. Each policy executes its own real SQLite queries when needed. A literal scan checks every returned source and every position. The exhibit offers three reproducible comparisons~\cite{artifact}.
+
+\emph{Reuse a search across file queries.} Start at step 8 in the first session, where F4 matched a six-file source S0. At step 40, F1 is opened for the first time and matches both S0 and the one-file source S2. Select QueryMemo. It must fetch S0 because F1 lacks a cached answer. Its response is an eight-byte BLOB and an eight-byte source key. The 16-byte request allowance brings the modeled read exchange to 32 bytes. Switching to PlusBoth shows that the earlier stored complete search suffices for F1 as well. Both sources now come from the client.
+
+\emph{Inspect what an eviction leaves behind.} At step 47 in the second session, InternPool holds eight of nine lists. Missing one obliges it to ask the archive. It receives four matching lists carrying 99 BLOB bytes and 147 modeled bytes in all. HybridLRU's 269-byte state under a 273-byte ceiling retains the shared 31-word dictionary and a sketch for S2, the missing complete source. Testing that sketch rules out F1. The visitor can inspect all four local matches and the empty SQL receipt.
+
+\emph{Reverse the decision by moving forward.} At step 70, the two full-row dictionary plans fit eleven sources into 285 of the 287 bytes available. F12 matches S2, S4 and S5. PlusBoth lacks two complete rows and receives three BLOBs totaling 168 bytes. Selecting HybridLRU exposes the same three ordered lists with zero SELECTs (Fig.~\ref{fig:ui}). The project archive also contains a 30-second recording of these interactions.
+
+\section{Evidence beyond the exhibit}
+We took completed native grep results containing 1--20 distinct files and successful unambiguous file opens. Search rows and opens are anonymized. The spring sample excludes the full prior July roster of 65 project names. Spring executions reuse tasks and repositories. We compare plans on identical prefixes and count every open, including empty answers. Confidence intervals resample complete projects 10,000 times and average within each task before giving active tasks equal weight.
+
+\begin{table}[ht]
+\centering\caption{Held-out spring execution 4. Every method returns 2,344 ordered source occurrences on 1,121 opens in 99 tasks and 75 projects. Counts are actual SQLite SELECTs.}\label{tab:cost}
+\small\setlength{\tabcolsep}{2.8pt}\begin{tabular}{@{}lrrrr@{}}\toprule
+&\multicolumn{2}{c}{$b=32$}&\multicolumn{2}{c}{$b=128$}\\
+Client and server reply&SELECTs&BLOB B&SELECTs&BLOB B\\\midrule
+Hybrid, compact reply&259&18,360&15&2,530\\
+InternPool, full row&516&42,788&35&4,116\\
+PlusBoth, compact reply&374&23,884&61&7,595\\
+Hybrid, full row&259&35,911&15&3,855\\
+Per-row Bloom, full row&258&35,911&15&3,855\\
+Global Bloom, full row&330&37,972&21&4,102\\\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Which history representation matters?} After freezing the hybrid on earlier executions, its query count dropped to four versus 34 for InternPool on run~2 and to 12 versus 89 on run~3 at $b=128$. A control that also tries three raw DEFLATE representations produced exactly the dictionary's query counts. A shared 16-byte Bloom filter for all evicted rows reduced them to six and 28. Moving a 26-byte Bloom filter to each evicted wide row and matching the resident set and SQL removes the observed routing gap to PlusByte at this budget on all three executions. On the held-out run the full-row plans also returned identical BLOBs (Table~\ref{tab:cost}). The specialized hybrid transferred fewer BLOB bytes through compact responses and different indexing of small rows. Crediting that whole difference to filter selectivity would conflate mechanisms.
+
+At $b=128$, the specialized hybrid's task-weighted saving on run~4 was 2.50 modeled bytes/open over InternPool (95\% interval 0.36--5.71) and 6.15 over PlusBoth (2.31--11.36). Here modeled bytes charge 16 per SELECT, eight per returned source key and the actual BLOB length. Only six of 99 tasks distinguish it from InternPool. At $b=32$, 55 tasks favor the hybrid, one favors InternPool, and 43 tie. At $b=256$ InternPool already answered every open locally on runs~2 and~3. These figures locate a useful range of memory budgets on these workloads.
+
+\emph{What if every plan can filter the same full-row archive?} The client knows which sources match locally, which can be excluded and which require consulting the archive. It can send all uncertain source IDs, exclude known matches, encode their IDs as a bitmap, or restrict a range. Let $K$ be the matching sources already available locally, and $K_p$ those still returned by a permitted predicate $p$. Each candidate preserves every possible remote match. Relative to the unfiltered read, the change in total serialized bytes is
+\[
+ |p|-\sum_{s\in K\setminus K_p}(12+|\mathrm{BLOB}_s|),
+\]
+where $|p|$ is the extra request length, including any change in its length field. The framed response contains an eight-byte key and a four-byte length per row. All terms depend on known records. The client can select the cheapest allowed predicate before learning any remote answer. This is optimal within this packet family.
+
+On run~4 with $b=32$, sending the predicate cut the hybrid's total read-packet bytes from 48,225 to 39,022; the dictionary fell from 62,120 to 22,242. Under filtering, HybridLRU still issued 259 SELECTs against 516 for the dictionary, but sent an extra 10.67 bytes/open on the task-weighted metric (95\% interval 5.54--16.37). At $b=128$, the hybrid and dictionary sent 2,327 and 2,137 bytes. Their paired task-weighted difference was 0.03 [$-0.41$, 0.45]. These are actual lengths of the serialized read packets. They use a common full-row server and exclude writes and transport headers. Thus lower archive call counts and lower transfer volume can favor different clients in the same execution.
+
+\balance
+\emph{Time and task outcomes.} With the original specialized archive and $b=128$, run~2 took 212.07~$\mu$s/open end to end on in-process SQLite for HybridLRU, 206.71 for InternPool and 90.82 for PlusBoth. We separately timed run~4 using the same full-row archive and source predicates for both clients at $b=32$. A separate process served SQLite over TCP loopback. We included writes, acknowledgments, client updates and close. With an added 4~ms server wait per SELECT, six paired repeats per task yielded a hybrid saving of 891~$\mu$s/open [632, 1,172]. With no added wait the saving was 10.52~$\mu$s/open [1.71, 19.76]. Thus on this host the hybrid traded application bytes for time under the same archive contract. Including writes and acknowledgments, the two TCP clients exchanged 76,947 and 62,737 application bytes respectively. In a separate local Qwen-27B pilot, full history, latest search and direct search solved the same three of twelve coding tasks. Task success and deployed network latency require their own measurements.
+
+\section*{Acknowledgments}
+OpenAI Codex drafted the abstract and Sections I--IV. It assisted with the literature analysis, implemented the memory and database experiments and the exhibit, and computed and verified the reported measurements. Human author names, affiliations and submission approval are pending.
+
+\begin{thebibliography}{5}
+\bibitem{dar} S. Dar, M. J. Franklin, B. T. J\'onsson, D. Srivastava, and M. Tan, \emph{Semantic Data Caching and Replacement}, Proc. VLDB, 1996, pp. 330--341. \href{https://www.vldb.org/conf/1996/P330.PDF}{Proceedings}.
+\bibitem{bloom} B. H. Bloom, \emph{Space/time trade-offs in hash coding with allowable errors}, Commun. ACM, 13(7), 422--426, 1970. \href{https://doi.org/10.1145/362686.362692}{DOI}.
+\bibitem{semi} P. A. Bernstein and D.-M. W. Chiu, \emph{Using Semi-Joins to Solve Relational Queries}, J. ACM, 28(1), 25--40, 1981. \href{https://doi.org/10.1145/322234.322238}{DOI}.
+\bibitem{spring} I. Badertdinov and A. Golubev, \emph{Interpreting Coding Agents Through Their Behavioral Trajectories}, 2026. \href{https://arxiv.org/abs/2611.17440}{Manuscript}. \href{https://huggingface.co/datasets/nebius/SWE-rebench-leaderboard-trajectories/blob/ed7fa382d5a6bbdd1524a0fde184f76fc88982e8/README.md}{Pinned trajectories}.
+\bibitem{artifact} \emph{Interactive SQLite search-provenance exhibit and reproducible evaluation}. \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/015a3a4f/experiments/graph_memory_round85/exhibit}{Interactive artifact};
+\href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/research/graph-memory-round20/experiments/graph_memory_round86}{experiment repository}.
+\end{thebibliography}
+\end{document}

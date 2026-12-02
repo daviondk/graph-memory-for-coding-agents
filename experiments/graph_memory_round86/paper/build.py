@@ -1,0 +1,183 @@
+"""Cross-check the manuscript, build IEEEtran and inspect every rendered page."""
+import argparse
+from collections import Counter
+import gzip
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unicodedata
+
+import fitz
+import numpy as np
+from PIL import Image, ImageOps
+
+
+HERE = Path(__file__).resolve().parent
+R86 = HERE.parent
+R85 = R86.parent / "graph_memory_round85"
+CROP = (49, 527, 1082, 851)
+
+
+def read(path):
+    body = path.read_bytes()
+    return json.loads(gzip.decompress(body) if path.suffix == ".gz" else body)
+
+
+def require(ok, label):
+    if not ok:
+        raise ValueError(label)
+
+
+def paired(data, groups, seed):
+    pool = sorted(set(groups))
+    ids = np.array([pool.index(p) for p in groups])
+    draws = np.random.default_rng(seed).integers(len(pool), size=(10000,len(pool)))
+    rates = np.bincount(ids, weights=data)[draws].sum(1) / np.bincount(ids)[draws].sum(1)
+    return [np.mean(data), *np.quantile(rates,[.025,.975])]
+
+
+def claims():
+    demand = read(R86 / "demand/task_metrics.json.gz")
+    totals = Counter()
+    for row in demand:
+        totals.update(row["counts"])
+    require((totals["reads"],totals["old_first"] + totals["old_repeat"],totals["old_first"],
+             totals["old_first_lower"]) == (4544,1790,776,196), "archived-demand claim")
+    x = read(R86 / "external/task_metrics.json.gz")
+    rows = list(x.values())
+    require((len(rows), len({r["task"] for r in rows}), len({r["project"] for r in rows}),
+             sum(r["reads"] for r in rows), sum(r["answers"] for r in rows)) == (99,99,75,1121,2344),
+            "holdout units")
+    special = {"32":{"HybridLRU":(259,18360),"InternPool":(516,42788),"PlusBoth":(374,23884)},
+               "128":{"HybridLRU":(15,2530),"InternPool":(35,4116),"PlusBoth":(61,7595)}}
+    for b,plans in special.items():
+        for plan, wanted in plans.items():
+            body = [r["budgets"][b][plan] for r in rows]
+            require(tuple(sum(z.get(key,0) for z in body) for key in ("sql","blob")) == wanted,
+                    "measured SQL and BLOB " + b + plan)
+    for control, wanted in (("InternPool",[2.50,.36,5.71]),("PlusBoth",[6.15,2.31,11.36])):
+        diffs = [(r["budgets"]["128"][control]["exchange"] - r["budgets"]["128"]["HybridLRU"]["exchange"])
+                 / r["reads"] for r in rows]
+        require(np.allclose(paired(diffs,[r["project"] for r in rows],860431), wanted, atol=.005),
+                "equal-task specialized savings")
+        if control == "InternPool":
+            require(sum(v > 0 for v in diffs) == 6 and sum(v == 0 for v in diffs) == 93, "128 sparse gains")
+    d32 = [r["budgets"]["32"]["InternPool"]["exchange"] - r["budgets"]["32"]["HybridLRU"]["exchange"] for r in rows]
+    require(tuple(sum(np.sign(d32) == s) for s in (1, -1, 0)) == (55,1,43), "32 directions")
+    same = read(R86 / "codec/per_source/transfer_task_metrics.json.gz")
+    ablations = {"32":{"PlusFused":(259,35911),"RowBloom":(258,35911),"GlobalBloom16":(330,37972)},
+                 "128":{"PlusFused":(15,3855),"RowBloom":(15,3855),"GlobalBloom16":(21,4102)}}
+    for b,plans in ablations.items():
+        subset = [r for r in same.values() if r["extra"] == int(b)]
+        require(len(subset) == len(rows), "ablations identical panel")
+        for plan, wanted in plans.items():
+            require(tuple(sum(r["methods"][plan].get(field,0) for r in subset) for field in ("sql","blob")) == wanted,
+                    "per-source selectivity / format " + b + plan)
+        if b == "128":
+            require(all(r["counts"].get("only_PlusFused",0)==r["counts"].get("only_RowBloom",0)==0 for r in subset),
+                    "matched reads")
+    push = list(read(R86 / "pushdown/task_metrics_external.json.gz").values())
+    for b, numbers, interval in (("32",(48225,39022,62120,22242),[10.67,5.54,16.37]),
+                                 ("128",(4617,2327,5242,2137),[.03,-.41,.45])):
+        amounts = []
+        for plan in ("HybridLRU","InternPool"):
+            for mode in ("global","pushdown"):
+                amounts.append(sum(r["costs"][b][plan][mode]["wire"] for r in push))
+        require(tuple(amounts) == numbers, "canonical read frames " + b)
+        diff = [(r["costs"][b]["HybridLRU"]["pushdown"]["wire"] - r["costs"][b]["InternPool"]["pushdown"]["wire"])
+                / r["reads"] for r in push]
+        require(np.allclose(paired(diff,[r["project"] for r in push],860711), interval, atol=.005),
+                "canonical project intervals")
+    bloom = read(R86 / "codec/bloom/results.json")
+    codecs = read(R86 / "codec/results.json")
+    budgets = read(R86 / "budget/results.json")["runs"]
+    for panel,cols in (("Spring2",(4,34,6)), ("Spring3",(12,89,28))):
+        require((bloom[panel]["totals"]["HybridLRU"]["sql"], codecs[panel]["totals"]["DeflateLRU"]["sql"],
+                 bloom[panel]["totals"]["Bloom16"]["sql"]) == cols,"earlier controls")
+        require(budgets[panel]["budgets"]["256"]["methods"]["InternPool"].get("sql",0)==0,"budget saturation")
+    timing = read(R86 / "timing/results.json")
+    require((timing["reps"],timing["opens"],timing["returned"]) == (6,1121,2344),"timing panel")
+    for ms,saving,tol in (("0",[10.52,1.71,19.76],.005),("4",[891,632,1172],.5)):
+        z=timing["hybrid_minus_intern_us"][ms]
+        require(np.allclose([-z["mean"],-z["ci95"][1],-z["ci95"][0]],saving,atol=tol),"shared-server latency")
+    require([timing["wire"][m]["all_bytes"] for m in ("HybridLRU","InternPool")] == [76947,62737],
+            "TCP control and write accounting")
+    t = read(R85 / "hybrid_time/results.json")["Spring2"]["modes"]["session"]["methods"]
+    require(np.allclose([t[k]["mean_us"] for k in ("HybridLRU","InternPool","PlusBoth")],
+                        [212.07,206.71,90.82],atol=.005),"specialized local time")
+    a=read(R85 / "agent/results.json")
+    require(set(a["passed"].values()) == {3} and all(v["all"]["n"] == v["all"]["ties"] == 12 for v in a["comparisons"].values()),
+            "agent outcomes")
+    sys.path.insert(0, str(R85 / "exhibit"))
+    from engine import world
+    for case,step,plan,expected in [("memo",40,"QueryMemo",(1,8,32)),("memo",40,"PlusBoth",(0,0,0)),
+                                     ("sketch",47,"InternPool",(1,99,147)),("sketch",47,"HybridLRU",(0,0,0)),
+                                     ("dictionary",70,"PlusBoth",(1,168,208)),("dictionary",70,"HybridLRU",(0,0,0))]:
+        view=world(step,plan,case)
+        require(tuple(view["selected"][k] for k in ("selects","blob","exchange")) == expected, "live query receipts")
+        if plan == "HybridLRU":
+            before=view["selected"]["before"]
+            want = (269,273,31) if step == 47 else (285,287,35)
+            require((before["bytes"],view["cap"],before["dictionary_entries"]) == want, "live retained state")
+
+
+def render(pdf, preview):
+    pages=[]
+    with fitz.open(pdf) as doc:
+        require(3 <= len(doc) <= 4, "3--4 pages including references")
+        for p in doc:
+            require(tuple(p.rect) == (0,0,612,792), "Letter size")
+            words=p.get_text("words")
+            require(len(words) >= 70 and all(p.rect.contains(fitz.Rect(w[:4])) for w in words),"visible typesetting")
+            require(all(doc.extract_font(f[0])[3] for f in p.get_fonts()),"embedded fonts")
+            pix = p.get_pixmap(matrix=fitz.Matrix(1.2,1.2),alpha=False)
+            im = Image.frombytes("RGB",(pix.width,pix.height),pix.samples)
+            require(ImageOps.grayscale(im).getextrema()[0] < 48,"nonempty raster")
+            pages.append(im)
+        content=unicodedata.normalize("NFKC"," ".join(p.get_text() for p in doc))
+        for needle in ("1,790","4,544","2,344","2,530","35,911","37,972","39,022","22,242","16.37",
+                       "19.76","1,172","76,947","62,737","OpenAI Codex","REFERENCES"):
+            require(needle in content,"missing printed value " + needle)
+        require("??" not in content and "\ufffd" not in content,"broken reference or glyph")
+        links = [x.get("uri","") for p in doc for x in p.get_links()]
+        for key in ("P330.PDF","362686.362692","322234.322238","2611.17440","ed7fa382","graph_memory_round85","graph_memory_round86"):
+            require(any(key in uri for uri in links),"reference link " + key)
+        require(any(row[2:4] == (CROP[2]-CROP[0],CROP[3]-CROP[1]) for p in doc for row in p.get_images()),"actual demo image")
+    if preview:
+        sheet = Image.new("RGB",(sum(i.width for i in pages), max(i.height for i in pages)), "white")
+        offset=0
+        for p in pages:
+            sheet.paste(p, (offset,0))
+            offset+=p.width
+        sheet.save(preview)
+    print("Checked recorded results and rendered",len(pages),"IEEE-format pages.")
+
+
+def build(preview):
+    with tempfile.TemporaryDirectory(dir=HERE) as name:
+        work=Path(name)
+        shutil.copyfile(HERE / "paper.tex", work / "paper.tex")
+        with Image.open(R85 / "exhibit/snapshot.webp") as image:
+            image.crop(CROP).save(work / "view.png")
+        subprocess.run(["tectonic","--only-cached","paper.tex"], cwd=work, check=True,
+                       env=dict(os.environ,SOURCE_DATE_EPOCH="1"))
+        render(work / "paper.pdf",preview)
+        shutil.copyfile(work / "paper.pdf",HERE / "paper.pdf")
+
+
+if __name__ == "__main__":
+    cli=argparse.ArgumentParser(description=__doc__)
+    mode=cli.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--build",action="store_true")
+    mode.add_argument("--verify",action="store_true")
+    cli.add_argument("--preview",type=Path,help="optional contact sheet from all pages")
+    args=cli.parse_args()
+    claims()
+    if args.build:
+        build(args.preview)
+    else:
+        render(HERE / "paper.pdf",args.preview)
