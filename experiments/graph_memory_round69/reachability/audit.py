@@ -34,7 +34,7 @@ def run():
         for tag,test in (("head",heads(events,k)),("latest",latest(events,k))):
             if test!=expected:
                 stats[tag+"_incorrect"]+=1
-                examples.setdefault(tag,dict(events=events,k=k,winners=sorted(expected),shortcut=sorted(test)))
+                examples.setdefault(tag,dict(events=[[d,list(ps)] for d,ps in events],k=k,winners=sorted(expected),shortcut=sorted(test)))
     domain=[(),(1,),(2,)]+list(permutations((1,2)))
     for n in range(4):
         for seq in product(domain,repeat=n):

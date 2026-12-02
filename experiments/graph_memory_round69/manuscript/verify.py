@@ -86,6 +86,14 @@ def main(render):
         assert fmt.format(*vals) in tex
     plan=topics["exceptions"]
     assert (str(plan["db_bytes"]//1024)+r"\,KiB and took "+str(plan["all"]["p95_us"])+r"\,$\mu$s") in tex
+    transfer=read("transfer/results.json")["swe-agent"]
+    cohort=read("transfer/inputs.json")["swe-agent"]
+    assert (cohort["trajectories"],cohort["accepted_events"],cohort["maximum"])==(110,95,4)
+    assert "110 SWE-agent trajectories, 95 accepted searches gave 126 very short windows (at most four events)" in tex
+    layouts=[transfer[k] for k in ("raw","tagged","answers_raw")]
+    assert {p["all"]["n"] for p in layouts}=={126} and {p["db_bytes"] for p in layouts}=={12*1024}
+    assert ("{}, {} and {}".format(*(p["all"]["p95_us"] for p in layouts))+r"\,$\mu$s") in tex
+    assert transfer["tagged"]["overhead"]==7 and "seven extra payload bytes" in tex
     js=read("demo/enumeration.json")
     assert [sum(v[key] for v in js.values()) for key in ("masks","uniqueWindows","perLatest")]==[8934,691,7990]
     browser=read("demo/browser.json")
