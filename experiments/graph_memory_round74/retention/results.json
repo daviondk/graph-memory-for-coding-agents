@@ -1,0 +1,3451 @@
+{
+  "all_predictions": {
+    "changed_order": 445,
+    "changed_set": 363,
+    "empty_pool": 96,
+    "n": 1896,
+    "oracle_hit_after_known": 1112,
+    "policy": {
+      "archive": {
+        "hit1": 432,
+        "hit3": 710,
+        "mrr3": 0.2927215189873418
+      },
+      "diverse2": {
+        "hit1": 364,
+        "hit3": 629,
+        "mrr3": 0.2529887482419128
+      },
+      "fifo2": {
+        "hit1": 353,
+        "hit3": 644,
+        "mrr3": 0.2536040787623066
+      },
+      "frequency": {
+        "hit1": 434,
+        "hit3": 697,
+        "mrr3": 0.2892932489451477
+      },
+      "last1": {
+        "hit1": 339,
+        "hit3": 595,
+        "mrr3": 0.23655063291139242
+      }
+    },
+    "projects": 89
+  },
+  "artifacts_sha256": {
+    "PROTOCOL_RU.md": "fa8f0d3516f4ab6a5e77ed23a437f1d792b6c21c512e8ce763779e3d234e1ea7",
+    "feedback.json.gz": "dd27b75a88a8381e784715bf10098358b5db6c273623fa1a6d942bc2a16fed1a",
+    "ledger.json.gz": "dd41489e6b77b465e4358ed706547a4d220cc943ed71487cac24cb83e4d07f22",
+    "predictions.json.gz": "9c2310da380e4921cc0257a1bfc96e4003935457bc4cce65cf60b69f33061e7e",
+    "replay.py": "a7d450fa05fbd214d7bc299d0af23e74ae621577542dd8dbdcd3c6be7d292afc",
+    "storage.json.gz": "b16894c461b5952b27e48e2186b0384ca5947f9052a1935a90b84d71dff3e689"
+  },
+  "budgets": {
+    "archive": {
+      "cumulative_logical_query_reads": [
+        66966,
+        4590281,
+        45676,
+        3214187
+      ],
+      "final_across_projects": [
+        2807,
+        189682,
+        1829,
+        127141
+      ],
+      "peak_per_project": [
+        165,
+        10434,
+        99,
+        7425
+      ]
+    },
+    "diverse2": {
+      "cumulative_logical_query_reads": [
+        48770,
+        3336176,
+        33307,
+        2346554
+      ],
+      "final_across_projects": [
+        1878,
+        126730,
+        1235,
+        85700
+      ],
+      "peak_per_project": [
+        122,
+        8865,
+        84,
+        6256
+      ]
+    },
+    "fifo2": {
+      "cumulative_logical_query_reads": [
+        48770,
+        3359025,
+        33448,
+        2368467
+      ],
+      "final_across_projects": [
+        1878,
+        128448,
+        1238,
+        86705
+      ],
+      "peak_per_project": [
+        122,
+        8920,
+        84,
+        6231
+      ]
+    },
+    "frequency": {
+      "cumulative_logical_query_reads": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_across_projects": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_per_project": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "last1": {
+      "cumulative_logical_query_reads": [
+        36791,
+        2544587,
+        26185,
+        1858585
+      ],
+      "final_across_projects": [
+        1382,
+        95494,
+        947,
+        66310
+      ],
+      "peak_per_project": [
+        94,
+        6905,
+        67,
+        5321
+      ]
+    }
+  },
+  "final_paths_across_repos": 1382,
+  "meta": {
+    "chain": "09b46e6d453c218d6cf183007234bb5b3ea975b4056a59aed641c44bb69e20d9",
+    "cluster_unit": "repo",
+    "costs": [
+      "stored references",
+      "replicated text tokens",
+      "distinct source texts per repo",
+      "tokens after text interning per repo"
+    ],
+    "primary": "diverse2 vs fifo2; Hit@3",
+    "replicates": 20000,
+    "seed": 74029,
+    "source_history": 1937,
+    "statuses": {
+      "no-production": 58,
+      "submitted": 1829,
+      "topic-project": 16,
+      "topic-skipped": 25,
+      "unsubmitted": 9
+    }
+  },
+  "per_repo": {
+    "CS-SI/eodag": {
+      "changed_order": 11,
+      "changed_set": 8,
+      "empty_pool": 1,
+      "n": 41,
+      "oracle_hit_after_known": 28,
+      "policy": {
+        "archive": {
+          "hit1": 10,
+          "hit3": 14,
+          "mrr3": 0.2926829268292683
+        },
+        "diverse2": {
+          "hit1": 10,
+          "hit3": 14,
+          "mrr3": 0.2886178861788618
+        },
+        "fifo2": {
+          "hit1": 8,
+          "hit3": 15,
+          "mrr3": 0.27235772357723576
+        },
+        "frequency": {
+          "hit1": 7,
+          "hit3": 11,
+          "mrr3": 0.21951219512195122
+        },
+        "last1": {
+          "hit1": 9,
+          "hit3": 13,
+          "mrr3": 0.26422764227642276
+        }
+      },
+      "projects": 1
+    },
+    "Delgan/loguru": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 2,
+      "oracle_hit_after_known": 0,
+      "policy": {
+        "archive": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "diverse2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "fifo2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "frequency": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "last1": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        }
+      },
+      "projects": 1
+    },
+    "DenverCoder1/readme-typing-svg": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 1,
+      "oracle_hit_after_known": 0,
+      "policy": {
+        "archive": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "diverse2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "fifo2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "frequency": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "last1": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        }
+      },
+      "projects": 1
+    },
+    "DevExpress/devextreme-react": {
+      "changed_order": 4,
+      "changed_set": 1,
+      "empty_pool": 1,
+      "n": 11,
+      "oracle_hit_after_known": 6,
+      "policy": {
+        "archive": {
+          "hit1": 2,
+          "hit3": 5,
+          "mrr3": 0.30303030303030304
+        },
+        "diverse2": {
+          "hit1": 3,
+          "hit3": 5,
+          "mrr3": 0.3484848484848485
+        },
+        "fifo2": {
+          "hit1": 2,
+          "hit3": 5,
+          "mrr3": 0.30303030303030304
+        },
+        "frequency": {
+          "hit1": 2,
+          "hit3": 4,
+          "mrr3": 0.2727272727272727
+        },
+        "last1": {
+          "hit1": 3,
+          "hit3": 5,
+          "mrr3": 0.3484848484848485
+        }
+      },
+      "projects": 1
+    },
+    "FHIR/sushi": {
+      "changed_order": 33,
+      "changed_set": 32,
+      "empty_pool": 1,
+      "n": 98,
+      "oracle_hit_after_known": 81,
+      "policy": {
+        "archive": {
+          "hit1": 16,
+          "hit3": 38,
+          "mrr3": 0.2602040816326531
+        },
+        "diverse2": {
+          "hit1": 13,
+          "hit3": 22,
+          "mrr3": 0.1717687074829932
+        },
+        "fifo2": {
+          "hit1": 11,
+          "hit3": 24,
+          "mrr3": 0.1717687074829932
+        },
+        "frequency": {
+          "hit1": 20,
+          "hit3": 38,
+          "mrr3": 0.2755102040816326
+        },
+        "last1": {
+          "hit1": 11,
+          "hit3": 18,
+          "mrr3": 0.14115646258503403
+        }
+      },
+      "projects": 1
+    },
+    "HTTP-APIs/hydrus": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 2,
+      "oracle_hit_after_known": 0,
+      "policy": {
+        "archive": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "diverse2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "fifo2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "frequency": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "last1": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        }
+      },
+      "projects": 1
+    },
+    "HypothesisWorks/hypothesis": {
+      "changed_order": 8,
+      "changed_set": 8,
+      "empty_pool": 1,
+      "n": 30,
+      "oracle_hit_after_known": 19,
+      "policy": {
+        "archive": {
+          "hit1": 6,
+          "hit3": 12,
+          "mrr3": 0.2777777777777778
+        },
+        "diverse2": {
+          "hit1": 4,
+          "hit3": 7,
+          "mrr3": 0.17777777777777776
+        },
+        "fifo2": {
+          "hit1": 4,
+          "hit3": 10,
+          "mrr3": 0.2111111111111111
+        },
+        "frequency": {
+          "hit1": 6,
+          "hit3": 12,
+          "mrr3": 0.28888888888888886
+        },
+        "last1": {
+          "hit1": 5,
+          "hit3": 9,
+          "mrr3": 0.22222222222222224
+        }
+      },
+      "projects": 1
+    },
+    "JoshuaKGoldberg/template-typescript-node-package": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 13,
+      "oracle_hit_after_known": 5,
+      "policy": {
+        "archive": {
+          "hit1": 0,
+          "hit3": 1,
+          "mrr3": 0.038461538461538464
+        },
+        "diverse2": {
+          "hit1": 0,
+          "hit3": 1,
+          "mrr3": 0.038461538461538464
+        },
+        "fifo2": {
+          "hit1": 0,
+          "hit3": 1,
+          "mrr3": 0.038461538461538464
+        },
+        "frequency": {
+          "hit1": 1,
+          "hit3": 3,
+          "mrr3": 0.15384615384615385
+        },
+        "last1": {
+          "hit1": 0,
+          "hit3": 1,
+          "mrr3": 0.038461538461538464
+        }
+      },
+      "projects": 1
+    },
+    "Keats/tera": {
+      "changed_order": 1,
+      "changed_set": 1,
+      "empty_pool": 1,
+      "n": 10,
+      "oracle_hit_after_known": 7,
+      "policy": {
+        "archive": {
+          "hit1": 2,
+          "hit3": 6,
+          "mrr3": 0.38333333333333336
+        },
+        "diverse2": {
+          "hit1": 2,
+          "hit3": 6,
+          "mrr3": 0.4
+        },
+        "fifo2": {
+          "hit1": 2,
+          "hit3": 5,
+          "mrr3": 0.35
+        },
+        "frequency": {
+          "hit1": 3,
+          "hit3": 6,
+          "mrr3": 0.4333333333333333
+        },
+        "last1": {
+          "hit1": 2,
+          "hit3": 6,
+          "mrr3": 0.4
+        }
+      },
+      "projects": 1
+    },
+    "MarcoIeni/release-plz": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 6,
+      "oracle_hit_after_known": 2,
+      "policy": {
+        "archive": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.16666666666666666
+        },
+        "diverse2": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.16666666666666666
+        },
+        "fifo2": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.16666666666666666
+        },
+        "frequency": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.25
+        },
+        "last1": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.16666666666666666
+        }
+      },
+      "projects": 1
+    },
+    "NeurodataWithoutBorders/pynwb": {
+      "changed_order": 16,
+      "changed_set": 14,
+      "empty_pool": 1,
+      "n": 26,
+      "oracle_hit_after_known": 22,
+      "policy": {
+        "archive": {
+          "hit1": 3,
+          "hit3": 5,
+          "mrr3": 0.14743589743589744
+        },
+        "diverse2": {
+          "hit1": 2,
+          "hit3": 6,
+          "mrr3": 0.1282051282051282
+        },
+        "fifo2": {
+          "hit1": 2,
+          "hit3": 6,
+          "mrr3": 0.1346153846153846
+        },
+        "frequency": {
+          "hit1": 4,
+          "hit3": 8,
+          "mrr3": 0.23076923076923078
+        },
+        "last1": {
+          "hit1": 2,
+          "hit3": 6,
+          "mrr3": 0.1282051282051282
+        }
+      },
+      "projects": 1
+    },
+    "PennyLaneAI/pennylane": {
+      "changed_order": 23,
+      "changed_set": 22,
+      "empty_pool": 1,
+      "n": 90,
+      "oracle_hit_after_known": 38,
+      "policy": {
+        "archive": {
+          "hit1": 6,
+          "hit3": 13,
+          "mrr3": 0.10555555555555556
+        },
+        "diverse2": {
+          "hit1": 5,
+          "hit3": 11,
+          "mrr3": 0.08888888888888889
+        },
+        "fifo2": {
+          "hit1": 6,
+          "hit3": 12,
+          "mrr3": 0.1
+        },
+        "frequency": {
+          "hit1": 7,
+          "hit3": 11,
+          "mrr3": 0.09814814814814815
+        },
+        "last1": {
+          "hit1": 6,
+          "hit3": 11,
+          "mrr3": 0.09444444444444444
+        }
+      },
+      "projects": 1
+    },
+    "ProjectEvergreen/wcc": {
+      "changed_order": 1,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 7,
+      "oracle_hit_after_known": 6,
+      "policy": {
+        "archive": {
+          "hit1": 3,
+          "hit3": 6,
+          "mrr3": 0.6428571428571429
+        },
+        "diverse2": {
+          "hit1": 2,
+          "hit3": 6,
+          "mrr3": 0.5714285714285714
+        },
+        "fifo2": {
+          "hit1": 3,
+          "hit3": 6,
+          "mrr3": 0.6428571428571429
+        },
+        "frequency": {
+          "hit1": 3,
+          "hit3": 6,
+          "mrr3": 0.6428571428571429
+        },
+        "last1": {
+          "hit1": 4,
+          "hit3": 6,
+          "mrr3": 0.7142857142857143
+        }
+      },
+      "projects": 1
+    },
+    "Qiskit/qiskit-terra": {
+      "changed_order": 16,
+      "changed_set": 15,
+      "empty_pool": 1,
+      "n": 61,
+      "oracle_hit_after_known": 26,
+      "policy": {
+        "archive": {
+          "hit1": 12,
+          "hit3": 17,
+          "mrr3": 0.23770491803278687
+        },
+        "diverse2": {
+          "hit1": 11,
+          "hit3": 15,
+          "mrr3": 0.21311475409836064
+        },
+        "fifo2": {
+          "hit1": 11,
+          "hit3": 15,
+          "mrr3": 0.21311475409836064
+        },
+        "frequency": {
+          "hit1": 8,
+          "hit3": 13,
+          "mrr3": 0.16393442622950818
+        },
+        "last1": {
+          "hit1": 8,
+          "hit3": 12,
+          "mrr3": 0.15846994535519124
+        }
+      },
+      "projects": 1
+    },
+    "Quick/Nimble": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 5,
+      "oracle_hit_after_known": 0,
+      "policy": {
+        "archive": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "diverse2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "fifo2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "frequency": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "last1": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        }
+      },
+      "projects": 1
+    },
+    "Scille/umongo": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 4,
+      "oracle_hit_after_known": 1,
+      "policy": {
+        "archive": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.25
+        },
+        "diverse2": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.25
+        },
+        "fifo2": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.25
+        },
+        "frequency": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.25
+        },
+        "last1": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.25
+        }
+      },
+      "projects": 1
+    },
+    "Sinaptik-AI/pandas-ai": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 6,
+      "oracle_hit_after_known": 1,
+      "policy": {
+        "archive": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "diverse2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "fifo2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "frequency": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "last1": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        }
+      },
+      "projects": 1
+    },
+    "adamchainz/flake8-comprehensions": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 6,
+      "oracle_hit_after_known": 4,
+      "policy": {
+        "archive": {
+          "hit1": 3,
+          "hit3": 4,
+          "mrr3": 0.5833333333333334
+        },
+        "diverse2": {
+          "hit1": 3,
+          "hit3": 4,
+          "mrr3": 0.5833333333333334
+        },
+        "fifo2": {
+          "hit1": 3,
+          "hit3": 4,
+          "mrr3": 0.5833333333333334
+        },
+        "frequency": {
+          "hit1": 4,
+          "hit3": 4,
+          "mrr3": 0.6666666666666666
+        },
+        "last1": {
+          "hit1": 3,
+          "hit3": 4,
+          "mrr3": 0.5833333333333334
+        }
+      },
+      "projects": 1
+    },
+    "aio-libs/aiohttp": {
+      "changed_order": 5,
+      "changed_set": 5,
+      "empty_pool": 1,
+      "n": 25,
+      "oracle_hit_after_known": 14,
+      "policy": {
+        "archive": {
+          "hit1": 5,
+          "hit3": 9,
+          "mrr3": 0.26666666666666666
+        },
+        "diverse2": {
+          "hit1": 5,
+          "hit3": 9,
+          "mrr3": 0.26666666666666666
+        },
+        "fifo2": {
+          "hit1": 5,
+          "hit3": 9,
+          "mrr3": 0.2733333333333333
+        },
+        "frequency": {
+          "hit1": 4,
+          "hit3": 8,
+          "mrr3": 0.21333333333333332
+        },
+        "last1": {
+          "hit1": 4,
+          "hit3": 9,
+          "mrr3": 0.2533333333333333
+        }
+      },
+      "projects": 1
+    },
+    "allegro/marathon-consul": {
+      "changed_order": 1,
+      "changed_set": 1,
+      "empty_pool": 1,
+      "n": 7,
+      "oracle_hit_after_known": 6,
+      "policy": {
+        "archive": {
+          "hit1": 3,
+          "hit3": 6,
+          "mrr3": 0.619047619047619
+        },
+        "diverse2": {
+          "hit1": 2,
+          "hit3": 6,
+          "mrr3": 0.5476190476190477
+        },
+        "fifo2": {
+          "hit1": 1,
+          "hit3": 5,
+          "mrr3": 0.40476190476190477
+        },
+        "frequency": {
+          "hit1": 3,
+          "hit3": 6,
+          "mrr3": 0.6428571428571429
+        },
+        "last1": {
+          "hit1": 1,
+          "hit3": 5,
+          "mrr3": 0.40476190476190477
+        }
+      },
+      "projects": 1
+    },
+    "alteryx/woodwork": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 5,
+      "oracle_hit_after_known": 3,
+      "policy": {
+        "archive": {
+          "hit1": 3,
+          "hit3": 3,
+          "mrr3": 0.6
+        },
+        "diverse2": {
+          "hit1": 3,
+          "hit3": 3,
+          "mrr3": 0.6
+        },
+        "fifo2": {
+          "hit1": 3,
+          "hit3": 3,
+          "mrr3": 0.6
+        },
+        "frequency": {
+          "hit1": 2,
+          "hit3": 3,
+          "mrr3": 0.5
+        },
+        "last1": {
+          "hit1": 2,
+          "hit3": 3,
+          "mrr3": 0.4666666666666667
+        }
+      },
+      "projects": 1
+    },
+    "analysis-dev/diktat": {
+      "changed_order": 22,
+      "changed_set": 22,
+      "empty_pool": 1,
+      "n": 68,
+      "oracle_hit_after_known": 34,
+      "policy": {
+        "archive": {
+          "hit1": 5,
+          "hit3": 13,
+          "mrr3": 0.12745098039215685
+        },
+        "diverse2": {
+          "hit1": 5,
+          "hit3": 12,
+          "mrr3": 0.12009803921568626
+        },
+        "fifo2": {
+          "hit1": 6,
+          "hit3": 12,
+          "mrr3": 0.12745098039215685
+        },
+        "frequency": {
+          "hit1": 4,
+          "hit3": 10,
+          "mrr3": 0.09803921568627451
+        },
+        "last1": {
+          "hit1": 9,
+          "hit3": 16,
+          "mrr3": 0.1715686274509804
+        }
+      },
+      "projects": 1
+    },
+    "apiflask/apiflask": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 3,
+      "oracle_hit_after_known": 2,
+      "policy": {
+        "archive": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.6666666666666666
+        },
+        "diverse2": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.6666666666666666
+        },
+        "fifo2": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.6666666666666666
+        },
+        "frequency": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.6666666666666666
+        },
+        "last1": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.6666666666666666
+        }
+      },
+      "projects": 1
+    },
+    "apollographql/apollo-rs": {
+      "changed_order": 11,
+      "changed_set": 11,
+      "empty_pool": 1,
+      "n": 21,
+      "oracle_hit_after_known": 13,
+      "policy": {
+        "archive": {
+          "hit1": 2,
+          "hit3": 4,
+          "mrr3": 0.13492063492063494
+        },
+        "diverse2": {
+          "hit1": 2,
+          "hit3": 5,
+          "mrr3": 0.15079365079365079
+        },
+        "fifo2": {
+          "hit1": 2,
+          "hit3": 4,
+          "mrr3": 0.13492063492063494
+        },
+        "frequency": {
+          "hit1": 1,
+          "hit3": 3,
+          "mrr3": 0.09523809523809523
+        },
+        "last1": {
+          "hit1": 1,
+          "hit3": 4,
+          "mrr3": 0.10317460317460317
+        }
+      },
+      "projects": 1
+    },
+    "apple/swift-argument-parser": {
+      "changed_order": 4,
+      "changed_set": 3,
+      "empty_pool": 1,
+      "n": 22,
+      "oracle_hit_after_known": 13,
+      "policy": {
+        "archive": {
+          "hit1": 4,
+          "hit3": 13,
+          "mrr3": 0.356060606060606
+        },
+        "diverse2": {
+          "hit1": 4,
+          "hit3": 13,
+          "mrr3": 0.36363636363636365
+        },
+        "fifo2": {
+          "hit1": 4,
+          "hit3": 13,
+          "mrr3": 0.356060606060606
+        },
+        "frequency": {
+          "hit1": 4,
+          "hit3": 10,
+          "mrr3": 0.28787878787878785
+        },
+        "last1": {
+          "hit1": 4,
+          "hit3": 12,
+          "mrr3": 0.3484848484848485
+        }
+      },
+      "projects": 1
+    },
+    "argoproj/argo": {
+      "changed_order": 9,
+      "changed_set": 9,
+      "empty_pool": 1,
+      "n": 77,
+      "oracle_hit_after_known": 51,
+      "policy": {
+        "archive": {
+          "hit1": 20,
+          "hit3": 29,
+          "mrr3": 0.30952380952380953
+        },
+        "diverse2": {
+          "hit1": 11,
+          "hit3": 18,
+          "mrr3": 0.17748917748917747
+        },
+        "fifo2": {
+          "hit1": 10,
+          "hit3": 19,
+          "mrr3": 0.17965367965367965
+        },
+        "frequency": {
+          "hit1": 26,
+          "hit3": 34,
+          "mrr3": 0.38095238095238093
+        },
+        "last1": {
+          "hit1": 8,
+          "hit3": 13,
+          "mrr3": 0.12987012987012986
+        }
+      },
+      "projects": 1
+    },
+    "aws-cloudformation/cfn-lint": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 5,
+      "oracle_hit_after_known": 0,
+      "policy": {
+        "archive": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "diverse2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "fifo2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "frequency": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "last1": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        }
+      },
+      "projects": 1
+    },
+    "babel/minify": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 13,
+      "oracle_hit_after_known": 2,
+      "policy": {
+        "archive": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.10256410256410256
+        },
+        "diverse2": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.10256410256410256
+        },
+        "fifo2": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.10256410256410256
+        },
+        "frequency": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.15384615384615385
+        },
+        "last1": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.10256410256410256
+        }
+      },
+      "projects": 1
+    },
+    "bashtage/arch": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 2,
+      "oracle_hit_after_known": 0,
+      "policy": {
+        "archive": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "diverse2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "fifo2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "frequency": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "last1": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        }
+      },
+      "projects": 1
+    },
+    "benbjohnson/litestream": {
+      "changed_order": 1,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 7,
+      "oracle_hit_after_known": 5,
+      "policy": {
+        "archive": {
+          "hit1": 4,
+          "hit3": 4,
+          "mrr3": 0.5714285714285714
+        },
+        "diverse2": {
+          "hit1": 4,
+          "hit3": 4,
+          "mrr3": 0.5714285714285714
+        },
+        "fifo2": {
+          "hit1": 4,
+          "hit3": 4,
+          "mrr3": 0.5714285714285714
+        },
+        "frequency": {
+          "hit1": 3,
+          "hit3": 4,
+          "mrr3": 0.5
+        },
+        "last1": {
+          "hit1": 3,
+          "hit3": 3,
+          "mrr3": 0.42857142857142855
+        }
+      },
+      "projects": 1
+    },
+    "brazilian-utils/brutils-python": {
+      "changed_order": 2,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 10,
+      "oracle_hit_after_known": 8,
+      "policy": {
+        "archive": {
+          "hit1": 5,
+          "hit3": 8,
+          "mrr3": 0.6166666666666667
+        },
+        "diverse2": {
+          "hit1": 6,
+          "hit3": 8,
+          "mrr3": 0.6666666666666667
+        },
+        "fifo2": {
+          "hit1": 5,
+          "hit3": 8,
+          "mrr3": 0.6166666666666667
+        },
+        "frequency": {
+          "hit1": 4,
+          "hit3": 8,
+          "mrr3": 0.5666666666666667
+        },
+        "last1": {
+          "hit1": 6,
+          "hit3": 8,
+          "mrr3": 0.6666666666666667
+        }
+      },
+      "projects": 1
+    },
+    "cli/cli": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 13,
+      "oracle_hit_after_known": 2,
+      "policy": {
+        "archive": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.15384615384615385
+        },
+        "diverse2": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.15384615384615385
+        },
+        "fifo2": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.15384615384615385
+        },
+        "frequency": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.15384615384615385
+        },
+        "last1": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.10256410256410256
+        }
+      },
+      "projects": 1
+    },
+    "codezonediitj/pydatastructs": {
+      "changed_order": 2,
+      "changed_set": 2,
+      "empty_pool": 1,
+      "n": 15,
+      "oracle_hit_after_known": 8,
+      "policy": {
+        "archive": {
+          "hit1": 2,
+          "hit3": 5,
+          "mrr3": 0.23333333333333334
+        },
+        "diverse2": {
+          "hit1": 2,
+          "hit3": 5,
+          "mrr3": 0.23333333333333334
+        },
+        "fifo2": {
+          "hit1": 2,
+          "hit3": 5,
+          "mrr3": 0.23333333333333334
+        },
+        "frequency": {
+          "hit1": 2,
+          "hit3": 5,
+          "mrr3": 0.22222222222222224
+        },
+        "last1": {
+          "hit1": 3,
+          "hit3": 5,
+          "mrr3": 0.26666666666666666
+        }
+      },
+      "projects": 1
+    },
+    "cpisciotta/xcbeautify": {
+      "changed_order": 1,
+      "changed_set": 1,
+      "empty_pool": 1,
+      "n": 6,
+      "oracle_hit_after_known": 4,
+      "policy": {
+        "archive": {
+          "hit1": 2,
+          "hit3": 3,
+          "mrr3": 0.4166666666666667
+        },
+        "diverse2": {
+          "hit1": 3,
+          "hit3": 3,
+          "mrr3": 0.5
+        },
+        "fifo2": {
+          "hit1": 2,
+          "hit3": 3,
+          "mrr3": 0.4166666666666667
+        },
+        "frequency": {
+          "hit1": 2,
+          "hit3": 3,
+          "mrr3": 0.4166666666666667
+        },
+        "last1": {
+          "hit1": 2,
+          "hit3": 3,
+          "mrr3": 0.3888888888888889
+        }
+      },
+      "projects": 1
+    },
+    "danvergara/dblab": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 4,
+      "oracle_hit_after_known": 2,
+      "policy": {
+        "archive": {
+          "hit1": 0,
+          "hit3": 2,
+          "mrr3": 0.25
+        },
+        "diverse2": {
+          "hit1": 0,
+          "hit3": 2,
+          "mrr3": 0.25
+        },
+        "fifo2": {
+          "hit1": 0,
+          "hit3": 2,
+          "mrr3": 0.25
+        },
+        "frequency": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.375
+        },
+        "last1": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.375
+        }
+      },
+      "projects": 1
+    },
+    "dbader/node-datadog-metrics": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 5,
+      "oracle_hit_after_known": 4,
+      "policy": {
+        "archive": {
+          "hit1": 2,
+          "hit3": 3,
+          "mrr3": 0.5
+        },
+        "diverse2": {
+          "hit1": 2,
+          "hit3": 3,
+          "mrr3": 0.5
+        },
+        "fifo2": {
+          "hit1": 2,
+          "hit3": 3,
+          "mrr3": 0.5
+        },
+        "frequency": {
+          "hit1": 2,
+          "hit3": 3,
+          "mrr3": 0.5
+        },
+        "last1": {
+          "hit1": 1,
+          "hit3": 4,
+          "mrr3": 0.4666666666666667
+        }
+      },
+      "projects": 1
+    },
+    "dbt-labs/dbt-redshift": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 1,
+      "oracle_hit_after_known": 0,
+      "policy": {
+        "archive": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "diverse2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "fifo2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "frequency": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "last1": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        }
+      },
+      "projects": 1
+    },
+    "decorators-squad/eo-yaml": {
+      "changed_order": 5,
+      "changed_set": 5,
+      "empty_pool": 1,
+      "n": 26,
+      "oracle_hit_after_known": 18,
+      "policy": {
+        "archive": {
+          "hit1": 1,
+          "hit3": 7,
+          "mrr3": 0.1282051282051282
+        },
+        "diverse2": {
+          "hit1": 2,
+          "hit3": 6,
+          "mrr3": 0.1346153846153846
+        },
+        "fifo2": {
+          "hit1": 1,
+          "hit3": 7,
+          "mrr3": 0.1346153846153846
+        },
+        "frequency": {
+          "hit1": 3,
+          "hit3": 8,
+          "mrr3": 0.19871794871794873
+        },
+        "last1": {
+          "hit1": 2,
+          "hit3": 7,
+          "mrr3": 0.16666666666666666
+        }
+      },
+      "projects": 1
+    },
+    "delvedor/find-my-way": {
+      "changed_order": 1,
+      "changed_set": 1,
+      "empty_pool": 1,
+      "n": 6,
+      "oracle_hit_after_known": 4,
+      "policy": {
+        "archive": {
+          "hit1": 4,
+          "hit3": 4,
+          "mrr3": 0.6666666666666666
+        },
+        "diverse2": {
+          "hit1": 3,
+          "hit3": 4,
+          "mrr3": 0.5555555555555556
+        },
+        "fifo2": {
+          "hit1": 4,
+          "hit3": 4,
+          "mrr3": 0.6666666666666666
+        },
+        "frequency": {
+          "hit1": 3,
+          "hit3": 4,
+          "mrr3": 0.5833333333333334
+        },
+        "last1": {
+          "hit1": 3,
+          "hit3": 4,
+          "mrr3": 0.5555555555555556
+        }
+      },
+      "projects": 1
+    },
+    "doctrine/migrations": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 2,
+      "oracle_hit_after_known": 0,
+      "policy": {
+        "archive": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "diverse2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "fifo2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "frequency": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "last1": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        }
+      },
+      "projects": 1
+    },
+    "dprint/dprint-plugin-typescript": {
+      "changed_order": 7,
+      "changed_set": 7,
+      "empty_pool": 1,
+      "n": 17,
+      "oracle_hit_after_known": 14,
+      "policy": {
+        "archive": {
+          "hit1": 9,
+          "hit3": 11,
+          "mrr3": 0.5882352941176471
+        },
+        "diverse2": {
+          "hit1": 9,
+          "hit3": 11,
+          "mrr3": 0.5882352941176471
+        },
+        "fifo2": {
+          "hit1": 8,
+          "hit3": 11,
+          "mrr3": 0.5490196078431373
+        },
+        "frequency": {
+          "hit1": 13,
+          "hit3": 14,
+          "mrr3": 0.7941176470588235
+        },
+        "last1": {
+          "hit1": 8,
+          "hit3": 12,
+          "mrr3": 0.5588235294117647
+        }
+      },
+      "projects": 1
+    },
+    "dtolnay/cxx": {
+      "changed_order": 26,
+      "changed_set": 24,
+      "empty_pool": 1,
+      "n": 40,
+      "oracle_hit_after_known": 34,
+      "policy": {
+        "archive": {
+          "hit1": 16,
+          "hit3": 28,
+          "mrr3": 0.525
+        },
+        "diverse2": {
+          "hit1": 17,
+          "hit3": 20,
+          "mrr3": 0.4583333333333333
+        },
+        "fifo2": {
+          "hit1": 15,
+          "hit3": 26,
+          "mrr3": 0.4791666666666667
+        },
+        "frequency": {
+          "hit1": 16,
+          "hit3": 28,
+          "mrr3": 0.525
+        },
+        "last1": {
+          "hit1": 10,
+          "hit3": 15,
+          "mrr3": 0.30416666666666664
+        }
+      },
+      "projects": 1
+    },
+    "elastic/curator": {
+      "changed_order": 4,
+      "changed_set": 4,
+      "empty_pool": 1,
+      "n": 23,
+      "oracle_hit_after_known": 15,
+      "policy": {
+        "archive": {
+          "hit1": 4,
+          "hit3": 6,
+          "mrr3": 0.2028985507246377
+        },
+        "diverse2": {
+          "hit1": 3,
+          "hit3": 5,
+          "mrr3": 0.15942028985507245
+        },
+        "fifo2": {
+          "hit1": 3,
+          "hit3": 5,
+          "mrr3": 0.15942028985507245
+        },
+        "frequency": {
+          "hit1": 7,
+          "hit3": 12,
+          "mrr3": 0.3768115942028985
+        },
+        "last1": {
+          "hit1": 3,
+          "hit3": 5,
+          "mrr3": 0.15942028985507245
+        }
+      },
+      "projects": 1
+    },
+    "ember-cli/eslint-plugin-ember": {
+      "changed_order": 8,
+      "changed_set": 5,
+      "empty_pool": 1,
+      "n": 24,
+      "oracle_hit_after_known": 13,
+      "policy": {
+        "archive": {
+          "hit1": 10,
+          "hit3": 12,
+          "mrr3": 0.4444444444444444
+        },
+        "diverse2": {
+          "hit1": 9,
+          "hit3": 12,
+          "mrr3": 0.4166666666666667
+        },
+        "fifo2": {
+          "hit1": 7,
+          "hit3": 12,
+          "mrr3": 0.3680555555555556
+        },
+        "frequency": {
+          "hit1": 8,
+          "hit3": 10,
+          "mrr3": 0.3680555555555556
+        },
+        "last1": {
+          "hit1": 6,
+          "hit3": 10,
+          "mrr3": 0.3263888888888889
+        }
+      },
+      "projects": 1
+    },
+    "eslint/doctrine": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 10,
+      "oracle_hit_after_known": 9,
+      "policy": {
+        "archive": {
+          "hit1": 9,
+          "hit3": 9,
+          "mrr3": 0.9
+        },
+        "diverse2": {
+          "hit1": 9,
+          "hit3": 9,
+          "mrr3": 0.9
+        },
+        "fifo2": {
+          "hit1": 9,
+          "hit3": 9,
+          "mrr3": 0.9
+        },
+        "frequency": {
+          "hit1": 9,
+          "hit3": 9,
+          "mrr3": 0.9
+        },
+        "last1": {
+          "hit1": 9,
+          "hit3": 9,
+          "mrr3": 0.9
+        }
+      },
+      "projects": 1
+    },
+    "eslint/eslint": {
+      "changed_order": 11,
+      "changed_set": 10,
+      "empty_pool": 1,
+      "n": 80,
+      "oracle_hit_after_known": 33,
+      "policy": {
+        "archive": {
+          "hit1": 7,
+          "hit3": 14,
+          "mrr3": 0.12083333333333332
+        },
+        "diverse2": {
+          "hit1": 6,
+          "hit3": 11,
+          "mrr3": 0.09791666666666667
+        },
+        "fifo2": {
+          "hit1": 7,
+          "hit3": 12,
+          "mrr3": 0.11041666666666668
+        },
+        "frequency": {
+          "hit1": 7,
+          "hit3": 20,
+          "mrr3": 0.15625
+        },
+        "last1": {
+          "hit1": 6,
+          "hit3": 10,
+          "mrr3": 0.09375
+        }
+      },
+      "projects": 1
+    },
+    "fatiando/harmonica": {
+      "changed_order": 1,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 7,
+      "oracle_hit_after_known": 2,
+      "policy": {
+        "archive": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.21428571428571427
+        },
+        "diverse2": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.21428571428571427
+        },
+        "fifo2": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.21428571428571427
+        },
+        "frequency": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.21428571428571427
+        },
+        "last1": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.21428571428571427
+        }
+      },
+      "projects": 1
+    },
+    "gardener/machine-controller-manager": {
+      "changed_order": 3,
+      "changed_set": 1,
+      "empty_pool": 1,
+      "n": 8,
+      "oracle_hit_after_known": 5,
+      "policy": {
+        "archive": {
+          "hit1": 4,
+          "hit3": 5,
+          "mrr3": 0.5625
+        },
+        "diverse2": {
+          "hit1": 3,
+          "hit3": 4,
+          "mrr3": 0.4375
+        },
+        "fifo2": {
+          "hit1": 5,
+          "hit3": 5,
+          "mrr3": 0.625
+        },
+        "frequency": {
+          "hit1": 3,
+          "hit3": 5,
+          "mrr3": 0.5
+        },
+        "last1": {
+          "hit1": 3,
+          "hit3": 3,
+          "mrr3": 0.375
+        }
+      },
+      "projects": 1
+    },
+    "getmoto/moto": {
+      "changed_order": 17,
+      "changed_set": 14,
+      "empty_pool": 1,
+      "n": 99,
+      "oracle_hit_after_known": 46,
+      "policy": {
+        "archive": {
+          "hit1": 5,
+          "hit3": 10,
+          "mrr3": 0.0707070707070707
+        },
+        "diverse2": {
+          "hit1": 4,
+          "hit3": 10,
+          "mrr3": 0.06734006734006734
+        },
+        "fifo2": {
+          "hit1": 4,
+          "hit3": 11,
+          "mrr3": 0.06902356902356901
+        },
+        "frequency": {
+          "hit1": 1,
+          "hit3": 4,
+          "mrr3": 0.021885521885521883
+        },
+        "last1": {
+          "hit1": 5,
+          "hit3": 11,
+          "mrr3": 0.07744107744107745
+        }
+      },
+      "projects": 1
+    },
+    "gluesql/gluesql": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 6,
+      "oracle_hit_after_known": 1,
+      "policy": {
+        "archive": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.16666666666666666
+        },
+        "diverse2": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.16666666666666666
+        },
+        "fifo2": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.16666666666666666
+        },
+        "frequency": {
+          "hit1": 0,
+          "hit3": 1,
+          "mrr3": 0.08333333333333333
+        },
+        "last1": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.16666666666666666
+        }
+      },
+      "projects": 1
+    },
+    "google/yamlfmt": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 6,
+      "oracle_hit_after_known": 2,
+      "policy": {
+        "archive": {
+          "hit1": 0,
+          "hit3": 2,
+          "mrr3": 0.16666666666666666
+        },
+        "diverse2": {
+          "hit1": 0,
+          "hit3": 2,
+          "mrr3": 0.16666666666666666
+        },
+        "fifo2": {
+          "hit1": 0,
+          "hit3": 2,
+          "mrr3": 0.16666666666666666
+        },
+        "frequency": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.25
+        },
+        "last1": {
+          "hit1": 0,
+          "hit3": 2,
+          "mrr3": 0.13888888888888887
+        }
+      },
+      "projects": 1
+    },
+    "hdmf-dev/hdmf": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 7,
+      "oracle_hit_after_known": 1,
+      "policy": {
+        "archive": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.14285714285714285
+        },
+        "diverse2": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.14285714285714285
+        },
+        "fifo2": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.14285714285714285
+        },
+        "frequency": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.14285714285714285
+        },
+        "last1": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.14285714285714285
+        }
+      },
+      "projects": 1
+    },
+    "horike37/serverless-step-functions": {
+      "changed_order": 4,
+      "changed_set": 3,
+      "empty_pool": 1,
+      "n": 15,
+      "oracle_hit_after_known": 9,
+      "policy": {
+        "archive": {
+          "hit1": 7,
+          "hit3": 8,
+          "mrr3": 0.4888888888888889
+        },
+        "diverse2": {
+          "hit1": 5,
+          "hit3": 7,
+          "mrr3": 0.3777777777777778
+        },
+        "fifo2": {
+          "hit1": 5,
+          "hit3": 6,
+          "mrr3": 0.36666666666666664
+        },
+        "frequency": {
+          "hit1": 2,
+          "hit3": 7,
+          "mrr3": 0.2777777777777778
+        },
+        "last1": {
+          "hit1": 4,
+          "hit3": 5,
+          "mrr3": 0.28888888888888886
+        }
+      },
+      "projects": 1
+    },
+    "i18next/i18next-parser": {
+      "changed_order": 2,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 9,
+      "oracle_hit_after_known": 7,
+      "policy": {
+        "archive": {
+          "hit1": 4,
+          "hit3": 6,
+          "mrr3": 0.5555555555555556
+        },
+        "diverse2": {
+          "hit1": 4,
+          "hit3": 6,
+          "mrr3": 0.5555555555555556
+        },
+        "fifo2": {
+          "hit1": 4,
+          "hit3": 6,
+          "mrr3": 0.537037037037037
+        },
+        "frequency": {
+          "hit1": 2,
+          "hit3": 7,
+          "mrr3": 0.462962962962963
+        },
+        "last1": {
+          "hit1": 4,
+          "hit3": 7,
+          "mrr3": 0.5925925925925926
+        }
+      },
+      "projects": 1
+    },
+    "imdario/mergo": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 1,
+      "oracle_hit_after_known": 0,
+      "policy": {
+        "archive": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "diverse2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "fifo2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "frequency": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "last1": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        }
+      },
+      "projects": 1
+    },
+    "ipython/traitlets": {
+      "changed_order": 1,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 12,
+      "oracle_hit_after_known": 8,
+      "policy": {
+        "archive": {
+          "hit1": 5,
+          "hit3": 8,
+          "mrr3": 0.5416666666666666
+        },
+        "diverse2": {
+          "hit1": 5,
+          "hit3": 8,
+          "mrr3": 0.5277777777777778
+        },
+        "fifo2": {
+          "hit1": 5,
+          "hit3": 8,
+          "mrr3": 0.5277777777777778
+        },
+        "frequency": {
+          "hit1": 6,
+          "hit3": 7,
+          "mrr3": 0.5416666666666666
+        },
+        "last1": {
+          "hit1": 5,
+          "hit3": 8,
+          "mrr3": 0.5277777777777778
+        }
+      },
+      "projects": 1
+    },
+    "jeremymailen/kotlinter-gradle": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 3,
+      "oracle_hit_after_known": 1,
+      "policy": {
+        "archive": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.3333333333333333
+        },
+        "diverse2": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.3333333333333333
+        },
+        "fifo2": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.3333333333333333
+        },
+        "frequency": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.3333333333333333
+        },
+        "last1": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.3333333333333333
+        }
+      },
+      "projects": 1
+    },
+    "jhillyerd/enmime": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 9,
+      "oracle_hit_after_known": 4,
+      "policy": {
+        "archive": {
+          "hit1": 1,
+          "hit3": 4,
+          "mrr3": 0.2777777777777778
+        },
+        "diverse2": {
+          "hit1": 1,
+          "hit3": 4,
+          "mrr3": 0.2777777777777778
+        },
+        "fifo2": {
+          "hit1": 1,
+          "hit3": 4,
+          "mrr3": 0.2777777777777778
+        },
+        "frequency": {
+          "hit1": 2,
+          "hit3": 4,
+          "mrr3": 0.3148148148148148
+        },
+        "last1": {
+          "hit1": 2,
+          "hit3": 4,
+          "mrr3": 0.3333333333333333
+        }
+      },
+      "projects": 1
+    },
+    "jhump/protoreflect": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 2,
+      "oracle_hit_after_known": 0,
+      "policy": {
+        "archive": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "diverse2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "fifo2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "frequency": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "last1": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        }
+      },
+      "projects": 1
+    },
+    "jlongster/prettier": {
+      "changed_order": 22,
+      "changed_set": 4,
+      "empty_pool": 1,
+      "n": 61,
+      "oracle_hit_after_known": 56,
+      "policy": {
+        "archive": {
+          "hit1": 35,
+          "hit3": 56,
+          "mrr3": 0.7322404371584699
+        },
+        "diverse2": {
+          "hit1": 28,
+          "hit3": 51,
+          "mrr3": 0.6147540983606558
+        },
+        "fifo2": {
+          "hit1": 29,
+          "hit3": 51,
+          "mrr3": 0.6366120218579235
+        },
+        "frequency": {
+          "hit1": 40,
+          "hit3": 56,
+          "mrr3": 0.7814207650273224
+        },
+        "last1": {
+          "hit1": 27,
+          "hit3": 49,
+          "mrr3": 0.587431693989071
+        }
+      },
+      "projects": 1
+    },
+    "joelittlejohn/jsonschema2pojo": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 5,
+      "oracle_hit_after_known": 1,
+      "policy": {
+        "archive": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "diverse2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "fifo2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "frequency": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.2
+        },
+        "last1": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        }
+      },
+      "projects": 1
+    },
+    "jpsim/Yams": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 1,
+      "oracle_hit_after_known": 0,
+      "policy": {
+        "archive": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "diverse2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "fifo2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "frequency": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "last1": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        }
+      },
+      "projects": 1
+    },
+    "kubernetes-sigs/cloud-provider-azure": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 16,
+      "oracle_hit_after_known": 11,
+      "policy": {
+        "archive": {
+          "hit1": 5,
+          "hit3": 9,
+          "mrr3": 0.40625
+        },
+        "diverse2": {
+          "hit1": 5,
+          "hit3": 9,
+          "mrr3": 0.40625
+        },
+        "fifo2": {
+          "hit1": 5,
+          "hit3": 9,
+          "mrr3": 0.40625
+        },
+        "frequency": {
+          "hit1": 8,
+          "hit3": 10,
+          "mrr3": 0.5416666666666666
+        },
+        "last1": {
+          "hit1": 4,
+          "hit3": 7,
+          "mrr3": 0.3229166666666667
+        }
+      },
+      "projects": 1
+    },
+    "mozilla/nunjucks": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 4,
+      "oracle_hit_after_known": 2,
+      "policy": {
+        "archive": {
+          "hit1": 0,
+          "hit3": 2,
+          "mrr3": 0.25
+        },
+        "diverse2": {
+          "hit1": 0,
+          "hit3": 2,
+          "mrr3": 0.25
+        },
+        "fifo2": {
+          "hit1": 0,
+          "hit3": 2,
+          "mrr3": 0.25
+        },
+        "frequency": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.375
+        },
+        "last1": {
+          "hit1": 0,
+          "hit3": 2,
+          "mrr3": 0.25
+        }
+      },
+      "projects": 1
+    },
+    "mpmath/mpmath": {
+      "changed_order": 4,
+      "changed_set": 4,
+      "empty_pool": 1,
+      "n": 19,
+      "oracle_hit_after_known": 12,
+      "policy": {
+        "archive": {
+          "hit1": 6,
+          "hit3": 10,
+          "mrr3": 0.4035087719298246
+        },
+        "diverse2": {
+          "hit1": 5,
+          "hit3": 8,
+          "mrr3": 0.3333333333333333
+        },
+        "fifo2": {
+          "hit1": 5,
+          "hit3": 8,
+          "mrr3": 0.3333333333333333
+        },
+        "frequency": {
+          "hit1": 6,
+          "hit3": 10,
+          "mrr3": 0.41228070175438597
+        },
+        "last1": {
+          "hit1": 3,
+          "hit3": 5,
+          "mrr3": 0.2017543859649123
+        }
+      },
+      "projects": 1
+    },
+    "nix-community/nixpkgs-fmt": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 4,
+      "oracle_hit_after_known": 2,
+      "policy": {
+        "archive": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.5
+        },
+        "diverse2": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.5
+        },
+        "fifo2": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.5
+        },
+        "frequency": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.5
+        },
+        "last1": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.5
+        }
+      },
+      "projects": 1
+    },
+    "pallets/click": {
+      "changed_order": 8,
+      "changed_set": 6,
+      "empty_pool": 1,
+      "n": 34,
+      "oracle_hit_after_known": 28,
+      "policy": {
+        "archive": {
+          "hit1": 15,
+          "hit3": 21,
+          "mrr3": 0.5147058823529411
+        },
+        "diverse2": {
+          "hit1": 9,
+          "hit3": 16,
+          "mrr3": 0.34803921568627455
+        },
+        "fifo2": {
+          "hit1": 8,
+          "hit3": 16,
+          "mrr3": 0.33333333333333337
+        },
+        "frequency": {
+          "hit1": 16,
+          "hit3": 17,
+          "mrr3": 0.4852941176470588
+        },
+        "last1": {
+          "hit1": 9,
+          "hit3": 15,
+          "mrr3": 0.3382352941176471
+        }
+      },
+      "projects": 1
+    },
+    "pandas-dev/pandas": {
+      "changed_order": 12,
+      "changed_set": 11,
+      "empty_pool": 1,
+      "n": 99,
+      "oracle_hit_after_known": 45,
+      "policy": {
+        "archive": {
+          "hit1": 7,
+          "hit3": 17,
+          "mrr3": 0.11616161616161616
+        },
+        "diverse2": {
+          "hit1": 5,
+          "hit3": 12,
+          "mrr3": 0.08249158249158249
+        },
+        "fifo2": {
+          "hit1": 5,
+          "hit3": 13,
+          "mrr3": 0.08585858585858586
+        },
+        "frequency": {
+          "hit1": 6,
+          "hit3": 8,
+          "mrr3": 0.06734006734006734
+        },
+        "last1": {
+          "hit1": 5,
+          "hit3": 10,
+          "mrr3": 0.0707070707070707
+        }
+      },
+      "projects": 1
+    },
+    "paustint/soql-parser-js": {
+      "changed_order": 8,
+      "changed_set": 6,
+      "empty_pool": 1,
+      "n": 14,
+      "oracle_hit_after_known": 10,
+      "policy": {
+        "archive": {
+          "hit1": 4,
+          "hit3": 8,
+          "mrr3": 0.40476190476190477
+        },
+        "diverse2": {
+          "hit1": 5,
+          "hit3": 8,
+          "mrr3": 0.4404761904761905
+        },
+        "fifo2": {
+          "hit1": 4,
+          "hit3": 8,
+          "mrr3": 0.40476190476190477
+        },
+        "frequency": {
+          "hit1": 3,
+          "hit3": 6,
+          "mrr3": 0.3095238095238095
+        },
+        "last1": {
+          "hit1": 5,
+          "hit3": 9,
+          "mrr3": 0.4642857142857143
+        }
+      },
+      "projects": 1
+    },
+    "plaid/sanctuary": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 10,
+      "oracle_hit_after_known": 9,
+      "policy": {
+        "archive": {
+          "hit1": 9,
+          "hit3": 9,
+          "mrr3": 0.9
+        },
+        "diverse2": {
+          "hit1": 9,
+          "hit3": 9,
+          "mrr3": 0.9
+        },
+        "fifo2": {
+          "hit1": 9,
+          "hit3": 9,
+          "mrr3": 0.9
+        },
+        "frequency": {
+          "hit1": 9,
+          "hit3": 9,
+          "mrr3": 0.9
+        },
+        "last1": {
+          "hit1": 9,
+          "hit3": 9,
+          "mrr3": 0.9
+        }
+      },
+      "projects": 1
+    },
+    "platers/obsidian-linter": {
+      "changed_order": 12,
+      "changed_set": 6,
+      "empty_pool": 1,
+      "n": 43,
+      "oracle_hit_after_known": 28,
+      "policy": {
+        "archive": {
+          "hit1": 14,
+          "hit3": 26,
+          "mrr3": 0.45348837209302323
+        },
+        "diverse2": {
+          "hit1": 10,
+          "hit3": 27,
+          "mrr3": 0.4069767441860465
+        },
+        "fifo2": {
+          "hit1": 10,
+          "hit3": 27,
+          "mrr3": 0.4069767441860465
+        },
+        "frequency": {
+          "hit1": 12,
+          "hit3": 23,
+          "mrr3": 0.39922480620155043
+        },
+        "last1": {
+          "hit1": 12,
+          "hit3": 25,
+          "mrr3": 0.40310077519379844
+        }
+      },
+      "projects": 1
+    },
+    "pulumi/actions": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 4,
+      "oracle_hit_after_known": 3,
+      "policy": {
+        "archive": {
+          "hit1": 0,
+          "hit3": 3,
+          "mrr3": 0.375
+        },
+        "diverse2": {
+          "hit1": 0,
+          "hit3": 3,
+          "mrr3": 0.375
+        },
+        "fifo2": {
+          "hit1": 0,
+          "hit3": 3,
+          "mrr3": 0.375
+        },
+        "frequency": {
+          "hit1": 0,
+          "hit3": 3,
+          "mrr3": 0.375
+        },
+        "last1": {
+          "hit1": 0,
+          "hit3": 3,
+          "mrr3": 0.375
+        }
+      },
+      "projects": 1
+    },
+    "pybamm-team/PyBaMM": {
+      "changed_order": 22,
+      "changed_set": 22,
+      "empty_pool": 1,
+      "n": 62,
+      "oracle_hit_after_known": 47,
+      "policy": {
+        "archive": {
+          "hit1": 14,
+          "hit3": 17,
+          "mrr3": 0.25
+        },
+        "diverse2": {
+          "hit1": 10,
+          "hit3": 11,
+          "mrr3": 0.16666666666666669
+        },
+        "fifo2": {
+          "hit1": 9,
+          "hit3": 11,
+          "mrr3": 0.1586021505376344
+        },
+        "frequency": {
+          "hit1": 5,
+          "hit3": 18,
+          "mrr3": 0.16129032258064516
+        },
+        "last1": {
+          "hit1": 8,
+          "hit3": 8,
+          "mrr3": 0.12903225806451613
+        }
+      },
+      "projects": 1
+    },
+    "pyccel/pyccel": {
+      "changed_order": 17,
+      "changed_set": 14,
+      "empty_pool": 1,
+      "n": 37,
+      "oracle_hit_after_known": 30,
+      "policy": {
+        "archive": {
+          "hit1": 12,
+          "hit3": 18,
+          "mrr3": 0.3918918918918919
+        },
+        "diverse2": {
+          "hit1": 9,
+          "hit3": 18,
+          "mrr3": 0.34684684684684686
+        },
+        "fifo2": {
+          "hit1": 7,
+          "hit3": 16,
+          "mrr3": 0.2927927927927928
+        },
+        "frequency": {
+          "hit1": 7,
+          "hit3": 17,
+          "mrr3": 0.3018018018018018
+        },
+        "last1": {
+          "hit1": 10,
+          "hit3": 18,
+          "mrr3": 0.35135135135135137
+        }
+      },
+      "projects": 1
+    },
+    "pypa/setuptools": {
+      "changed_order": 10,
+      "changed_set": 7,
+      "empty_pool": 1,
+      "n": 24,
+      "oracle_hit_after_known": 14,
+      "policy": {
+        "archive": {
+          "hit1": 3,
+          "hit3": 9,
+          "mrr3": 0.23611111111111113
+        },
+        "diverse2": {
+          "hit1": 3,
+          "hit3": 7,
+          "mrr3": 0.20138888888888887
+        },
+        "fifo2": {
+          "hit1": 3,
+          "hit3": 8,
+          "mrr3": 0.2222222222222222
+        },
+        "frequency": {
+          "hit1": 3,
+          "hit3": 10,
+          "mrr3": 0.25
+        },
+        "last1": {
+          "hit1": 3,
+          "hit3": 8,
+          "mrr3": 0.22916666666666666
+        }
+      },
+      "projects": 1
+    },
+    "pyqtgraph/pyqtgraph": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 12,
+      "oracle_hit_after_known": 3,
+      "policy": {
+        "archive": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.125
+        },
+        "diverse2": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.125
+        },
+        "fifo2": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.125
+        },
+        "frequency": {
+          "hit1": 2,
+          "hit3": 3,
+          "mrr3": 0.20833333333333334
+        },
+        "last1": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.125
+        }
+      },
+      "projects": 1
+    },
+    "python-attrs/attrs": {
+      "changed_order": 6,
+      "changed_set": 3,
+      "empty_pool": 1,
+      "n": 42,
+      "oracle_hit_after_known": 35,
+      "policy": {
+        "archive": {
+          "hit1": 21,
+          "hit3": 32,
+          "mrr3": 0.6111111111111112
+        },
+        "diverse2": {
+          "hit1": 12,
+          "hit3": 30,
+          "mrr3": 0.47619047619047616
+        },
+        "fifo2": {
+          "hit1": 11,
+          "hit3": 30,
+          "mrr3": 0.4642857142857143
+        },
+        "frequency": {
+          "hit1": 25,
+          "hit3": 32,
+          "mrr3": 0.6587301587301587
+        },
+        "last1": {
+          "hit1": 11,
+          "hit3": 27,
+          "mrr3": 0.4246031746031746
+        }
+      },
+      "projects": 1
+    },
+    "raphlinus/pulldown-cmark": {
+      "changed_order": 18,
+      "changed_set": 16,
+      "empty_pool": 1,
+      "n": 36,
+      "oracle_hit_after_known": 33,
+      "policy": {
+        "archive": {
+          "hit1": 14,
+          "hit3": 27,
+          "mrr3": 0.5555555555555556
+        },
+        "diverse2": {
+          "hit1": 6,
+          "hit3": 24,
+          "mrr3": 0.39814814814814814
+        },
+        "fifo2": {
+          "hit1": 7,
+          "hit3": 24,
+          "mrr3": 0.41203703703703703
+        },
+        "frequency": {
+          "hit1": 20,
+          "hit3": 30,
+          "mrr3": 0.6712962962962963
+        },
+        "last1": {
+          "hit1": 6,
+          "hit3": 27,
+          "mrr3": 0.4212962962962963
+        }
+      },
+      "projects": 1
+    },
+    "rust-phf/rust-phf": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 4,
+      "oracle_hit_after_known": 2,
+      "policy": {
+        "archive": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.5
+        },
+        "diverse2": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.5
+        },
+        "fifo2": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.5
+        },
+        "frequency": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.375
+        },
+        "last1": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.5
+        }
+      },
+      "projects": 1
+    },
+    "s-knibbs/dataclasses-jsonschema": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 6,
+      "oracle_hit_after_known": 5,
+      "policy": {
+        "archive": {
+          "hit1": 5,
+          "hit3": 5,
+          "mrr3": 0.8333333333333334
+        },
+        "diverse2": {
+          "hit1": 5,
+          "hit3": 5,
+          "mrr3": 0.8333333333333334
+        },
+        "fifo2": {
+          "hit1": 5,
+          "hit3": 5,
+          "mrr3": 0.8333333333333334
+        },
+        "frequency": {
+          "hit1": 5,
+          "hit3": 5,
+          "mrr3": 0.8333333333333334
+        },
+        "last1": {
+          "hit1": 5,
+          "hit3": 5,
+          "mrr3": 0.8333333333333334
+        }
+      },
+      "projects": 1
+    },
+    "sanctuary-js/sanctuary": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 23,
+      "oracle_hit_after_known": 22,
+      "policy": {
+        "archive": {
+          "hit1": 22,
+          "hit3": 22,
+          "mrr3": 0.9565217391304348
+        },
+        "diverse2": {
+          "hit1": 22,
+          "hit3": 22,
+          "mrr3": 0.9565217391304348
+        },
+        "fifo2": {
+          "hit1": 22,
+          "hit3": 22,
+          "mrr3": 0.9565217391304348
+        },
+        "frequency": {
+          "hit1": 22,
+          "hit3": 22,
+          "mrr3": 0.9565217391304348
+        },
+        "last1": {
+          "hit1": 22,
+          "hit3": 22,
+          "mrr3": 0.9565217391304348
+        }
+      },
+      "projects": 1
+    },
+    "scikit-build/scikit-build-core": {
+      "changed_order": 4,
+      "changed_set": 4,
+      "empty_pool": 1,
+      "n": 9,
+      "oracle_hit_after_known": 3,
+      "policy": {
+        "archive": {
+          "hit1": 1,
+          "hit3": 3,
+          "mrr3": 0.2222222222222222
+        },
+        "diverse2": {
+          "hit1": 2,
+          "hit3": 3,
+          "mrr3": 0.2777777777777778
+        },
+        "fifo2": {
+          "hit1": 1,
+          "hit3": 3,
+          "mrr3": 0.2222222222222222
+        },
+        "frequency": {
+          "hit1": 1,
+          "hit3": 3,
+          "mrr3": 0.2222222222222222
+        },
+        "last1": {
+          "hit1": 2,
+          "hit3": 3,
+          "mrr3": 0.2777777777777778
+        }
+      },
+      "projects": 1
+    },
+    "sdv-dev/RDT": {
+      "changed_order": 20,
+      "changed_set": 18,
+      "empty_pool": 1,
+      "n": 45,
+      "oracle_hit_after_known": 35,
+      "policy": {
+        "archive": {
+          "hit1": 10,
+          "hit3": 17,
+          "mrr3": 0.2851851851851852
+        },
+        "diverse2": {
+          "hit1": 7,
+          "hit3": 15,
+          "mrr3": 0.22592592592592592
+        },
+        "fifo2": {
+          "hit1": 9,
+          "hit3": 16,
+          "mrr3": 0.26666666666666666
+        },
+        "frequency": {
+          "hit1": 8,
+          "hit3": 14,
+          "mrr3": 0.24444444444444444
+        },
+        "last1": {
+          "hit1": 3,
+          "hit3": 10,
+          "mrr3": 0.13703703703703704
+        }
+      },
+      "projects": 1
+    },
+    "semantic-release/semantic-release": {
+      "changed_order": 2,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 10,
+      "oracle_hit_after_known": 6,
+      "policy": {
+        "archive": {
+          "hit1": 1,
+          "hit3": 5,
+          "mrr3": 0.2833333333333333
+        },
+        "diverse2": {
+          "hit1": 1,
+          "hit3": 5,
+          "mrr3": 0.2833333333333333
+        },
+        "fifo2": {
+          "hit1": 1,
+          "hit3": 5,
+          "mrr3": 0.26666666666666666
+        },
+        "frequency": {
+          "hit1": 4,
+          "hit3": 5,
+          "mrr3": 0.4333333333333333
+        },
+        "last1": {
+          "hit1": 1,
+          "hit3": 6,
+          "mrr3": 0.31666666666666665
+        }
+      },
+      "projects": 1
+    },
+    "stac-utils/pystac": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 11,
+      "oracle_hit_after_known": 1,
+      "policy": {
+        "archive": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "diverse2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "fifo2": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "frequency": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "last1": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        }
+      },
+      "projects": 1
+    },
+    "systemd/mkosi": {
+      "changed_order": 3,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 11,
+      "oracle_hit_after_known": 10,
+      "policy": {
+        "archive": {
+          "hit1": 7,
+          "hit3": 10,
+          "mrr3": 0.7727272727272727
+        },
+        "diverse2": {
+          "hit1": 6,
+          "hit3": 10,
+          "mrr3": 0.7272727272727273
+        },
+        "fifo2": {
+          "hit1": 7,
+          "hit3": 10,
+          "mrr3": 0.7727272727272727
+        },
+        "frequency": {
+          "hit1": 5,
+          "hit3": 10,
+          "mrr3": 0.6818181818181818
+        },
+        "last1": {
+          "hit1": 6,
+          "hit3": 10,
+          "mrr3": 0.7272727272727273
+        }
+      },
+      "projects": 1
+    },
+    "theacodes/nox": {
+      "changed_order": 0,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 7,
+      "oracle_hit_after_known": 3,
+      "policy": {
+        "archive": {
+          "hit1": 0,
+          "hit3": 1,
+          "mrr3": 0.047619047619047616
+        },
+        "diverse2": {
+          "hit1": 0,
+          "hit3": 1,
+          "mrr3": 0.047619047619047616
+        },
+        "fifo2": {
+          "hit1": 0,
+          "hit3": 1,
+          "mrr3": 0.047619047619047616
+        },
+        "frequency": {
+          "hit1": 0,
+          "hit3": 0,
+          "mrr3": 0.0
+        },
+        "last1": {
+          "hit1": 0,
+          "hit3": 1,
+          "mrr3": 0.07142857142857142
+        }
+      },
+      "projects": 1
+    },
+    "vyperlang/vyper": {
+      "changed_order": 3,
+      "changed_set": 3,
+      "empty_pool": 1,
+      "n": 29,
+      "oracle_hit_after_known": 8,
+      "policy": {
+        "archive": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.06896551724137931
+        },
+        "diverse2": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.06896551724137931
+        },
+        "fifo2": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.06896551724137931
+        },
+        "frequency": {
+          "hit1": 2,
+          "hit3": 4,
+          "mrr3": 0.09770114942528736
+        },
+        "last1": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.06896551724137931
+        }
+      },
+      "projects": 1
+    },
+    "xgcm/xgcm": {
+      "changed_order": 1,
+      "changed_set": 0,
+      "empty_pool": 1,
+      "n": 7,
+      "oracle_hit_after_known": 5,
+      "policy": {
+        "archive": {
+          "hit1": 3,
+          "hit3": 5,
+          "mrr3": 0.5714285714285714
+        },
+        "diverse2": {
+          "hit1": 3,
+          "hit3": 5,
+          "mrr3": 0.5714285714285714
+        },
+        "fifo2": {
+          "hit1": 2,
+          "hit3": 5,
+          "mrr3": 0.5
+        },
+        "frequency": {
+          "hit1": 3,
+          "hit3": 5,
+          "mrr3": 0.5714285714285714
+        },
+        "last1": {
+          "hit1": 3,
+          "hit3": 5,
+          "mrr3": 0.5714285714285714
+        }
+      },
+      "projects": 1
+    }
+  },
+  "primary_contrasts": {
+    "archive": {
+      "hit1": {
+        "ci95": [
+          -0.05513126875093551,
+          -0.020667700052994172
+        ],
+        "delta": -0.037178786221979225,
+        "losses": 107,
+        "ties": 1683,
+        "wins": 39
+      },
+      "hit3": {
+        "ci95": [
+          -0.06451612903225806,
+          -0.02487218471642803
+        ],
+        "delta": -0.04428649535265172,
+        "losses": 96,
+        "ties": 1718,
+        "wins": 15
+      },
+      "mrr3": {
+        "ci95": [
+          -0.056476692209450834,
+          -0.026061287622062057
+        ],
+        "delta": -0.041188263167486784,
+        "losses": 154,
+        "ties": 1610,
+        "wins": 65
+      }
+    },
+    "fifo2": {
+      "hit1": {
+        "ci95": [
+          -0.0014503350899019978,
+          0.013843111404087014
+        ],
+        "delta": 0.006014215418261345,
+        "losses": 28,
+        "ties": 1762,
+        "wins": 39
+      },
+      "hit3": {
+        "ci95": [
+          -0.017003754626850737,
+          -0.0005793742757821553
+        ],
+        "delta": -0.008201202843083653,
+        "losses": 37,
+        "ties": 1770,
+        "wins": 22
+      },
+      "mrr3": {
+        "ci95": [
+          -0.005645575753579945,
+          0.004747184522523817
+        ],
+        "delta": -0.0006378713322398395,
+        "losses": 69,
+        "ties": 1694,
+        "wins": 66
+      }
+    },
+    "frequency": {
+      "hit1": {
+        "ci95": [
+          -0.07132176114656563,
+          -0.007968059513430218
+        ],
+        "delta": -0.03827227993439038,
+        "losses": 213,
+        "ties": 1473,
+        "wins": 143
+      },
+      "hit3": {
+        "ci95": [
+          -0.0688165801367801,
+          -0.00651286306346428
+        ],
+        "delta": -0.037178786221979225,
+        "losses": 192,
+        "ties": 1513,
+        "wins": 124
+      },
+      "mrr3": {
+        "ci95": [
+          -0.06613104305943852,
+          -0.010746642414692302
+        ],
+        "delta": -0.03763440860215053,
+        "losses": 316,
+        "ties": 1295,
+        "wins": 218
+      }
+    },
+    "last1": {
+      "hit1": {
+        "ci95": [
+          0.0015739356682307444,
+          0.02722138760486218
+        ],
+        "delta": 0.01366867140513942,
+        "losses": 29,
+        "ties": 1746,
+        "wins": 54
+      },
+      "hit3": {
+        "ci95": [
+          0.0045913214009268895,
+          0.031914893617021274
+        ],
+        "delta": 0.018589393110989613,
+        "losses": 36,
+        "ties": 1723,
+        "wins": 70
+      },
+      "mrr3": {
+        "ci95": [
+          0.005599657583450069,
+          0.02910810253424075
+        ],
+        "delta": 0.017040277018407143,
+        "losses": 81,
+        "ties": 1638,
+        "wins": 110
+      }
+    }
+  },
+  "primary_panel": {
+    "changed_order": 433,
+    "changed_set": 353,
+    "empty_pool": 89,
+    "n": 1829,
+    "oracle_hit_after_known": 1112,
+    "policy": {
+      "archive": {
+        "hit1": 432,
+        "hit3": 710,
+        "mrr3": 0.30344450519409516
+      },
+      "diverse2": {
+        "hit1": 364,
+        "hit3": 629,
+        "mrr3": 0.26225624202660835
+      },
+      "fifo2": {
+        "hit1": 353,
+        "hit3": 644,
+        "mrr3": 0.26289411335884816
+      },
+      "frequency": {
+        "hit1": 434,
+        "hit3": 697,
+        "mrr3": 0.29989065062875886
+      },
+      "last1": {
+        "hit1": 339,
+        "hit3": 595,
+        "mrr3": 0.2452159650082012
+      }
+    },
+    "projects": 89
+  }
+}
