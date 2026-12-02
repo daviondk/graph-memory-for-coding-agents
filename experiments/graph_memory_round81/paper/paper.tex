@@ -1,0 +1,130 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,balance,iftex}
+\usepackage[hidelinks]{hyperref}
+\ifXeTeX
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf]
+\fi
+\hypersetup{pdftitle={Which Searches Must Stay? Protecting the Membership and Order of a File Shortlist},pdfauthor={Working draft, human authorship pending}}
+\title{Which Searches Must Stay? Protecting the\\Membership and Order of a File Shortlist}
+\author{\IEEEauthorblockN{Working draft}\IEEEauthorblockA{Human author names and affiliations pending}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A ranked file shortlist can change when a system drops older search results. Which groups of results must it keep to guarantee the same first file, the same three files, or their exact order? Our SQLite demonstration lets a visitor protect groups, inspect a compatible history that breaks a proposed guarantee, and apply a minimum-cost guarantee. In a recorded example the first file wins with the full history and with only the mandatory source. Keeping one intermediate source makes it lose. In another example four additional file mentions guarantee the original set of three, while preserving their order requires 31. We derive integer covering constraints for each guarantee and check them against exhaustive reranking. Across 435 windows from 106 tasks, preserving order cost an additional 0.617 mentions per window on average when tasks received equal weight, with a 95\% interval of [0.351, 0.928]. A second run yielded 0.530 [0.327, 0.767]. Taking the cheaper of two greedy solutions attained the exact price in every window.
+\end{abstract}
+\begin{IEEEkeywords}ranked provenance, sufficient reasons, top-$k$, source retention, query explanation\end{IEEEkeywords}
+
+\section{A retention decision}
+A database supplies a coding assistant with three file addresses selected from recent searches. One client displays the addresses as a batch. A second reads them in order and may stop early. Both clients see the same full-history ranking. They have different requirements when older searches become optional: the first needs membership to survive, while the second may also need positions to survive. An engineer reviewing the ranking can ask exactly what each promise costs on the recorded evidence.
+
+The distinction matters even with three optional sources. In one trace, two source groups containing four mentions between them suffice to keep the three addresses. A third group adds 27 mentions. Keeping it changes which file is read second. A visitor can take away that group, inspect the tied vote totals, and see the surviving mention that resolves the tie. The example uses real search results with anonymous file identifiers. The ranking is a transparent function computed on those results. Its first file need not be the file the assistant actually opened.
+
+The demonstration supports three contracts with the consumer: keep the original leader, keep the membership of the first three, and keep the exact order of the first three. For every choice of protected groups, SQLite reports how many histories remain possible and how many break the contract. A counterexample is an actual ranking on a permitted subset of the recorded history. A minimum solution gives the cheapest combination of additional groups that excludes every counterexample. Both can be inspected through the same controls~\cite{artifact}.
+
+Our contribution is an implementation of sufficient explanations for a ranked relation, including disappearing files, fractional votes and a tie rule that changes when a source disappears. Translating each contract into additive covering constraints lets us check a proposed guarantee without enumerating every retained history. On the two displayed histories, SQLite enumerates every world, while a separate rational-arithmetic replay tests the larger archive. Both methods let a reviewer trace a guarantee to the recorded mentions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.98\columnwidth]{worlds.pdf}
+\caption{Four compatible histories when the visitor protects no optional source. Each edge adds a group. SQLite returns F1 at both ends and F2 when only G1 joins the fixed history. Protecting G0 restricts the answer to the two left/top worlds containing it. Scores are in units of $1/42$.}
+\label{fig:worlds}
+\end{figure}
+
+\section{From source groups to guarantees}
+Each search event $i$ has an original result width $d_i$ and an ordered list of distinct files. A mention contributes $1/d_i$ to its file. The primary panels take a suffix of at most 16 searches at each search completion. A completed successful read separates one search phase from the next. The latest phase is always available, and earlier phases form the disjoint optional groups $G$. On the separate short-history panels we use their archived group assignments. A group's mention price counts all recorded file occurrences in the group. In particular it charges for files outside the shortlist. The user can also assign one unit per group.
+
+Let $W\subseteq G$ be the optional groups present in a particular history, or \emph{world}. The fixed events always contribute. Each present file is ranked by its total vote, then by its latest retained mention. Within a search, an earlier position has priority. The most recent occurrence positions of different files are distinct, so these rules define a total order. A file with no retained mentions disappears from the result.
+
+Let $Q$ select the leader, top-three set, or top-three sequence, taking all available files when fewer than three exist. Write $Q(W)$ for the answer in world $W$. A protected set $S$ guarantees the full-history answer exactly when
+\begin{equation}
+  \forall W:\quad S\subseteq W\subseteq G \ \Longrightarrow\ Q(W)=Q(G).
+  \label{eq:guarantee}
+\end{equation}
+Selecting $S$ commits to keeping it and leaves every other optional group free. Feasible sets are closed under adding protected groups. Agreement of one world with the full answer need not have this property. Figure~\ref{fig:worlds} shows the failure of testing only $Q(S)=Q(G)$. We minimize $\sum_{g\in S} c_g$ subject to (\ref{eq:guarantee}). The mandatory price can be added to every solution afterward because it is constant within a window.
+
+\subsection{Compiling the worst case for a pair}
+To compare files $p$ and $q$, first multiply all event weights by the least common multiple of the widths. To encode a changing tie order, allocate one distinct bit to each mention. Higher bits denote more recent events and earlier positions within an event. With $B$ mentions in the window, shift the integer votes left by $B$ bits and add the bits of the contributing mentions. The high field preserves vote order. At equal votes, the highest differing bit identifies the most recent surviving mention of either file. All contributions add by group, and an absent file contributes zero.
+
+Let $d_g$ be the difference of these encoded values for $p$ minus $q$ contributed by group $g$, and $d_*$ the difference from mandatory events. For fixed $S$, the smallest attainable difference is
+\begin{equation}
+  d_*+\sum_{g\in G}\min(0,d_g)+\sum_{g\in S}\max(0,d_g).
+  \label{eq:floor}
+\end{equation}
+Every unprotected group with negative difference can remain, and every unprotected group with positive difference can be dropped. This constructs a world attaining the bound. A strict win requires (\ref{eq:floor}) to be at least one. Moving its fixed terms to the right gives a covering constraint with nonnegative integer coefficients. Each pair can have a different worst world. Enforcing every pairwise bound is sufficient because the guarantee quantifies over every world for every required comparison.
+
+\subsection{Membership, order and presence}
+Write the full top three as $p_1,p_2,p_3$, truncating the sequence if necessary. Membership requires that every chosen file survive and each chosen file beat every outsider. Survival adds a covering row if the file lacks a mandatory occurrence: at least one protected group must contain it. This matters when all available files originally fit in the shortlist. Pairwise comparisons with outsiders would then be vacuous even if a selected file vanished.
+
+For exact order we require the adjacent comparisons $p_1>p_2$ and $p_2>p_3$. Comparing only the last selected file against each outsider now suffices by transitivity in each world. Presence is still enforced. Every ordered guarantee is consequently a membership guarantee, and its minimum price is at least as large. The empirical question is how often this inequality is strict and by how much. The single-leader contract compares the full-history winner with every original rival.
+
+The solver clips each coefficient at its threshold, divides out a common factor, and merges equal rows. If the per-threshold coefficients of a second row are all smaller, satisfying that row also satisfies the first, which can be discarded. The comparison uses integer cross-products. The solver takes the cheaper of two feasible bounds: remove dispensable groups from the full set in descending price order, or add groups by normalized deficit reduction per unit price and then prune. Branch-and-bound searches the remaining choices with suffix bounds on achievable gains. A separate fractional-knapsack bound can prove a feasible price $C$ optimal if even a fractional use of groups costing at most $C-1$ cannot meet one of the rows.
+
+\section{What the visitor can do}
+The local service opens two examples selected from the second SWE-rebench run for their distinct counterexamples~\cite{rebench}. A source-to-file view exposes contributions and highlights which groups survive. The user can toggle \emph{Protect} to require a group throughout the guarantee, or \emph{Keep in world} to inspect one compatible completion. A ranking table juxtaposes the full order with the current order. Buttons enumerate the compatible worlds and identify a counterexample if one exists. Cost and verdict update separately. Switching from group counts to file mentions changes the price assigned to a guarantee.
+
+\textbf{Scene 1. Challenge the apparent leader.}
+Open \emph{A leader can change midway} with no optional groups protected. F1 leads both in the full history and in the world with just the six mandatory mentions. Press \emph{Show counterexample}. Keeping only G1 in addition to the fixed phase puts F2 and F3 ahead of F1, with scores 21, 21 and 13. Select \emph{Protect minimum}. The single mention in G0 guarantees that F1 leads whether G1 is present or absent. The verdict now covers both compatible worlds. Removing the protection exposes the failing world again. The figure's four states let a reviewer check both the failure and the minimum directly.
+
+\textbf{Scene 2. Change the consumer's contract.}
+Open \emph{Same three files, different order}, choose \emph{Top-three membership}, then protect the minimum. G0 and G1 cost two mentions each. The two remaining worlds yield the same three files. Select \emph{Exact top-three order} with those groups protected and open the counterexample. With all groups the vote totals of F1, F2 and F3 are 455, 312 and 273, in units of $1/546$. Without G2, F2 loses 39 units. F2 and F3 tie on 273. F3's occurrence tag 30 beats F2's 29 and they swap places. To demand the full order, protect G2 as well (Fig.~\ref{fig:ui}). The additional price rises from 4 to 31, or from 7 to 34 including the three mandatory mentions. These are counts of retained mentions. Questions about token or storage costs would require different prices.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\textwidth]{shortlist.jpg}
+\caption{The English SQLite exhibit on the recorded shortlist example. The visitor can inspect a failing world, compare it with the original ranking, and protect the cheapest sufficient set. The optional G2 costs 27 mentions and changes the relative positions of F2 and F3.}
+\label{fig:ui}
+\end{figure*}
+
+\textbf{Under the controls.}
+The server stores file identifiers, optional group identifiers, integer vote totals and latest mention tags in SQLite. For each of the two small scenes it constructs the ranked relation for every world, using \texttt{SUM(vote)} and \texttt{MAX(latest)} grouped by mask and file. A window function assigns a position in descending score and tag order. The service joins the full-history top rows against each world's ranking, retaining missing files through an outer join. It can thus count memberships lost or positions changed; for the leader it records the fall in rank.
+
+For a protected mask $s$ and retained mask $w$, a bitwise containment join admits the pair when $(w\mathbin{\&}s)=s$. Grouping by $s$ and contract gives the number of compatible worlds and the number that fail. A failure count of zero certifies the protected mask. The service orders feasible masks by the selected price and by mask to return a reproducible minimum. If the guarantee fails, it reports a compatible world with the largest recorded discrepancy, breaking ties by mask. The visitor may inspect any other compatible world. The JSON response exposes the masks, costs and anonymous file identifiers behind the aliases. Startup checks the SQL minima against independently computed archive prices~\cite{artifact}.
+
+\section{How much does requiring order cost?}
+The primary archive contains 435 windows over 106 SWE-rebench tasks in run~3. A separately summarized repeat contains 451 windows over 100 tasks in run~4. We also evaluate 73 short Moatless histories and seven CodeStory histories. The repeated runs can share tasks. Each window contributes an exact additional mention price under both contracts. We average paired differences within a task first, then across tasks. The registered two-sided 95\% percentile interval resamples whole tasks 10,000 times. It describes variation across the measured tasks. Registering the comparison after the preceding leader study fixed $k=3$, source panels, cost and endpoint before computing shortlist answers~\cite{artifact}.
+
+\begin{table}[t]
+\centering
+\caption{Additional protected file mentions. Set and order are sums of exact window minima. The last column is the task-mean difference with a task-bootstrap 95\% interval.}
+\label{tab:cost}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Panel & Strict / all & Set & Order & Order $-$ set\\
+\midrule
+Run 3 & 56 / 435 & 2,442 & 2,818 & 0.617 [0.351, 0.928]\\
+Run 4 & 65 / 451 & 2,216 & 2,588 & 0.530 [0.327, 0.767]\\
+Moatless & 9 / 73 & 539 & 606 & 0.918 [0.247, 1.753]\\
+CodeStory & 0 / 7 & 28 & 28 & 0 [0, 0]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:cost} shows a positive primary difference, also observed on run~4. The contracts have identical optimum prices in most windows. At least one window differs in 33 of the 106 primary tasks and 32 of the 100 repeat tasks. The separate CodeStory sample contains no difference. Adding the mandatory mentions would increase both prices in a window equally. If a client consumes only one file or uses order to truncate the material delivered to a reader, the weaker set contract can change its input.
+
+\textbf{What exactness contributed.}
+We compared all feasible masks with a separate replay that sums rational votes, finds the latest surviving mentions, and literally takes the first three files in each world. A subset pass checks each protected mask against every retained superset. The primary and repeat panels contain 2,699 and 7,268 worlds across their respective windows. The checks include disappearing files and tied vote totals. Across all four panels the less expensive of the two greedy methods always attained the exact price for leader, set and order. The registered comparison of exact versus greedy cost for leader protection therefore produced zero. For leader alone, 268 primary and 281 repeat windows needed no protected optional groups. Even so, testing just the protected mask with all other groups absent would have accepted 40 invalid leader guarantees in 16 primary windows and 203 in 35 repeat windows.
+
+On run~3, reducing set constraints shrank 6,563 rows to 403 across the 435 windows. The ordered formulation began with fewer comparisons and reduced 3,040 rows to 417. The fractional test certified 162 of 247 positive set prices and 151 of 262 positive ordered prices. These counts describe the constraint systems and early proofs. No protection latency benchmark accompanied them. A companion SQL measurement concerns a different query: finding the minimum number of group withdrawals that lets each rival pass the initial leader. On 73 short Moatless histories a prefix plan and a pruned enumeration averaged 55.58 and 65.84 microseconds respectively on prepared relations. A Python packed-key implementation averaged 31.12 microseconds including index construction. These timings apply only to that per-rival query~\cite{artifact}.
+
+\balance
+\section{Related work and scope}
+Relational provenance records how input tuples contribute to derived answers~\cite{green}. Darwiche and Hirth formalize sufficient reasons for a decision, and Ignatiev et al.\ derive minimal explanations through abduction~\cite{darwiche,ignatiev}. Here a feature is a historical group's availability. The fixed values in a sufficient reason are positive retention decisions, and the conclusion is a particular ranked output contract. Minimum total mention cost also distinguishes two protections that retain the same number of groups. Yin et al.\ already studied protection of voter groups against changes to a plurality winner~\cite{yin}. A search result contributes to several files at once, and its withdrawal can change the evidence resolving ties. Our demonstration makes those semantics executable for memberships and sequences and lets a visitor challenge a proposed explanation on real traces.
+
+The computed guarantees cover only group choices in a fixed historical window. Future searches, changed result lists and edits to file contents can alter the ranking function's input. Nor does preserving a shortlist establish the relevance of its members, successful task completion, or savings in developer time. The two illustrative scenes permit direct exhaustive inspection. Larger historical group sets can require exponential search. The complete bounded-panel answers, controls and verifier are available with the exhibit~\cite{artifact}.
+
+\section*{Acknowledgments}
+OpenAI Codex drafted the abstract, Sections I--V, equations, figure captions and table. It assisted with the system, proof, implementation, experiment execution and analysis and generated the SQL-derived diagram and browser capture. Human authorship, originality checks and final approval are pending.
+
+\begin{thebibliography}{6}
+\bibitem{artifact} \emph{Graph memory for coding agents}, round 81 archive, 2026. \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/cd6ff717be9a18e281fc471d54e61f8f6c9e49f7/experiments/graph_memory_round81/protect}{Leader/shortlist protocols and answers}, \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/cd6ff717be9a18e281fc471d54e61f8f6c9e49f7/experiments/graph_memory_round81/sql}{SQL measurements}, \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/dd0c1994bfc51d0fee62d9fefb52ac1a2719870f/experiments/graph_memory_round81/exhibit}{interactive exhibit}.
+\bibitem{rebench} I.~Badertdinov et al., \emph{SWE-rebench: An automated pipeline for task collection and decontaminated evaluation of software engineering agents}, 2025. \href{https://arxiv.org/abs/2505.20411}{arXiv:2505.20411}. \href{https://huggingface.co/datasets/ibragim-bad/swe_rebench_07_2026_trajectories/tree/cdae27cdd16673f0c682871ad55d325f24cc7020}{July 2026 trajectory archive, Claude Code runs 3 and 4}.
+\bibitem{green} T.~J.~Green, G.~Karvounarakis, and V.~Tannen, \emph{Provenance semirings}, in ACM PODS, 2007, pp.~31--40. \href{https://doi.org/10.1145/1265530.1265535}{DOI}.
+\bibitem{darwiche} A.~Darwiche and A.~Hirth, \emph{On the (complete) reasons behind decisions}, J. Logic, Language and Information, vol.~32, pp.~63--88, 2023. \href{https://doi.org/10.1007/s10849-022-09377-8}{DOI}.
+\bibitem{ignatiev} A.~Ignatiev, N.~Narodytska, and J.~Marques-Silva, \emph{Abduction-based explanations for machine learning models}, in AAAI, 2019, pp.~1511--1519. \href{https://ojs.aaai.org/index.php/AAAI/article/view/3964}{Proceedings}.
+\bibitem{yin} Y.~Yin, Y.~Vorobeychik, B.~An, and N.~Hazon, \emph{Optimally protecting elections}, in IJCAI, 2016, pp.~538--544. \href{https://ijcai.org/proceedings/2016/83}{Proceedings}.
+\end{thebibliography}
+\end{document}
