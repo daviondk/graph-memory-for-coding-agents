@@ -1,0 +1,112 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{amsmath,booktabs,graphicx,balance,iftex}
+\usepackage[hidelinks]{hyperref}
+\ifXeTeX
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\fi
+\hypersetup{pdftitle={Cache the Search or Cache the Answer?},pdfauthor={Working draft}}
+\title{Cache the Search or Cache the Answer?\\An Interactive Demonstration of Search Provenance}
+\author{\IEEEauthorblockN{Working draft}\IEEEauthorblockA{Human author names and affiliations pending}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Which earlier searches included a file, and what else did each return? Our demonstration replays observed file opens against an append-only SQLite archive. Visitors spend the same client budget on answers to past queries, complete search lists, or a shared dictionary with sketches for missing lists. On a spring panel of 1,139 opens, complete searches over sketches used 90 SQL queries, query-answer caching used 409, and a paid dictionary used 28. We then froze a hybrid that keeps the dictionary when it fits and demotes individual rows to sketches when it overflows. On 1,112 opens in a new execution of the same spring task panel, the hybrid used four queries and 460 modeled exchange bytes, versus 34 queries and 3,017 bytes for the dictionary alone. All plans recovered identical ordered evidence. In a local end-to-end replay, the hybrid took 212.07 microseconds per open, compared with 90.82 for complete rows over separate sketches. The browser exposes the retained bytes, the actual SQLite response and the source of each saving.
+\end{abstract}
+\begin{IEEEkeywords}client caching, data placement, provenance, query processing, SQLite\end{IEEEkeywords}
+
+\section{A file has several histories}
+In a recorded session, an agent opens two different files that an earlier six-file search returned together. A cached answer for the first file need not help with the second. Retaining the search can help with both. When files recur across searches, a dictionary can reuse their addresses across the cache.
+
+We treat each recorded search as an immutable sequence of distinct file identifiers. The source key identifies the search even when two searches return identical lists. For an opened file $q$, the operator returns all pairs $(s,X_s)$ with $q\in X_s$, in increasing source order, preserving the order inside $X_s$. The prefix ends before the start of the operation block containing the open. Empty answers and repeated opens count. The trace establishes file co-occurrence. Visitors can compare plans for the same open and inspect every returned byte.
+
+Dar et al.\ organize a client cache using descriptions of semantic regions and generate a remainder query for missing tuples~\cite{dar}. In our operator the server receives only the query file. It cannot exclude a client-supplied list of resident sources. Dictionary encoding is established practice~\cite{parquet}. Our artifact compares the placement choices on the same incoming search lists~\cite{artifact}.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth,height=2.65in,keepaspectratio]{view.png}
+\caption{Browser comparison for the same F12 open at step 70. The hybrid stores every search in its paid dictionary and answers locally. PlusBoth needs three SQL rows for the identical ordered result.}
+\label{fig:ui}
+\end{figure*}
+
+\section{What fits in the client?}
+A source with $d$ files contains $\lceil52d/8\rceil$ packed bytes. The base client keeps small sources ($d\le4$) verbatim. Each wider source gets a 26-byte sketch. \emph{UniformParts} distributes the 208 bits across the low bits of the $d$ file addresses. A hit returns the missing parts for the other positions, together with a position among matching tags. \emph{PlusByte} saves tags and a prefix of XOR differences between high parts of addresses. The query supplies the value at a matching position. A position code and the missing suffix recover the list. An incompatible tag proves absence for that source. For five uniformly sampled distinct words in order, an independent uniform probe and a fixed one-byte positive reply, a counting argument gives a lower bound of 1.953125\% (rounded) on the compatible fraction. The tight-budget construction yields 2.045158\%~\cite{theory}. PlusByte permits an extra response byte to hold longer tags.
+
+For cache placement, let $d_s$ be the number of files in search $s$. After $n$ writes the shared ceiling is
+\[
+ 128+\sum_{s=1}^{n}\min(26,\lceil52d_s/8\rceil)\ \text{bytes}.
+\]
+All clients know the same catalog of source keys and widths. The cap covers retained state between actions. Decoding scratch space and the archive are additional.
+
+\emph{Keep complete searches (PlusBoth, UniformBoth).}
+A wide search can replace its 26-byte sketch with a complete packed list when the list is written or recovered on a positive read. The extra charge is the length increase plus a variable-length source key in the least-recently-used (LRU) directory. Eviction restores the original sketch from the list. If any remaining sketch admits $q$, one indexed query returns every matching wide source, including duplicates of locally known records. These duplicates count toward transfer.
+
+\emph{Remember an answer (QueryMemo).}
+The same 128 extra bytes hold LRU entries keyed by the full query file. Each contains the source keys and actual compressed replies sufficient to recover all matching wide sources, including an empty reply set. Entry sizes, keys and lengths are charged. A new wide source containing $q$ invalidates its entry. Small sources are always checked independently. A later control, \emph{QueryMaintain}, updates an affected entry on insertion whenever the revised cache still fits.
+
+\emph{Pool complete searches (RawPool, InternPool).}
+These controls may spend the entire growing ceiling on complete sources. RawPool stores packed words. InternPool chooses the smaller of plain rows and a dictionary representation. The latter pays for every distinct 52-bit word, packed indices in the original sequence, the format tag, lengths and LRU keys. If all sources fit, queries run locally. Once any source is missing, a global archive join returns all matching complete records.
+
+\emph{Combine the two representations (HybridLRU).}
+On writes and matched reads, try to admit the complete row into the shared dictionary pool. On overflow, demote the least-recently-used row to PlusByte (or a small literal) until the state fits. An all-resident state has exactly the InternPool encoding. A mixed state pays a type byte and a variable-length inner-image length, followed by the ordinary pool image and sketches in public source-key order. Thus an eviction can leave enough information to rule out a file locally. Any possible remote match triggers the same single indexed lookup used by PlusBoth.
+
+\section{Three decisions at the browser}
+\textit{Reuse a search across file queries.} Start at step 8 in the first spring session to see F4 in S0. Select step 40 and inspect the first open of F1. The answer consists of S0 $=[\mathrm{F1,F2,F3,F4,F5,F6}]$ and S2 $=[\mathrm{F1}]$. Choose QueryMemo. F1 has no cached answer, so SQLite returns one eight-byte BLOB and one eight-byte source key. The 16-byte request frame brings the modeled exchange to 32 bytes. S2 is already local. Now choose PlusBoth. Its complete source can answer F1 despite the different earlier query. It returns both ordered lists with zero SELECTs. UniformBoth and both complete-row pools also avoid SQL in this example.
+
+\textit{Inspect a missing source.} In a second spring session, step 47 opens F1. PlusBoth returns S0, S1, S5 and S6 locally. InternPool holds eight of nine lists. With one search missing it must ask the archive and receives four full records, including records it already has. Their 99 BLOB bytes, 32 key bytes and 16-byte frame total 147 bytes. Choose HybridLRU. Its 269-byte state keeps the 31-word dictionary and a sketch for S2, the missing full row. The sketch rules out F1, so it avoids the 147-byte transfer under the same 273-byte ceiling.
+
+\textit{See the choice reverse.} At step 70 in this second session, the catalog has eleven searches. InternPool can encode all of them using 35 dictionary words in 285 of the 287 available bytes. Selecting it yields S2, S4 and S5 for F12 without SQL. Selecting PlusBoth reveals that S2 and S5 are incomplete locally. The server returns three records and 168 BLOB bytes, bringing the exchange to 208 bytes. HybridLRU now holds the same 285-byte image as InternPool and returns all three sources locally (Fig.~\ref{fig:ui}). Each browser selection sends a localhost request. Its handler replays the prefix and executes any required in-process SQLite SELECT. A literal scan checks every returned source and position. Aggregate estimates use all eligible sessions.
+
+
+
+\section{Transfer to new repositories}
+We froze the base codecs and tested them on the first two Cursor/Composer 2.5 executions in the spring Python release of SWE-rebench~\cite{spring}. The primary spring stratum excludes all 65 repository names in the prior July archive~\cite{july}. No spring task identifier overlapped the July roster. Forks and renames can share code across names, and run 1 reuses the task panel. We retain only successful, unambiguous file opens after an eligible search. Accepted sources are fully observed, nonempty grep results with at most 20 distinct file identifiers. They expose ordered file-level projections. We collision-check the 52-bit pseudonyms. Archive queries are retrospective.
+
+In run 0, 96 tasks across 73 new repository names supplied 1,139 eligible opens. The archive returned 2,526 source lists. Of the 1,139 opens, 464 had matches exclusively in older searches and 552 had multiple matches. These counts can overlap. Run 1 had 1,185 opens on 98 active tasks from 74 repository names. For the base codecs alone, PlusByte and UniformParts both performed 581 SELECTs in run 0. PlusByte used 46,200 compared with 48,066 modeled bytes. The equally weighted task saving was 1.46 bytes/open (95\% interval 1.18--1.74). Corresponding run 1 totals were 55,704 and 57,856 bytes. A separate prospective protocol covers placement on these spring inputs.
+
+\begin{table}[ht]
+\centering\caption{New spring repositories. Queries and BLOBs are measured on run 0. Exchange totals for both runs include actual keys and the modeled request frame.}\label{tab:cost}
+\small
+\setlength{\tabcolsep}{3.4pt}\begin{tabular}{@{}lrrrr@{}}\toprule
+&\multicolumn{3}{c}{Run 0}&Run 1\\
+Plan&SELECTs&BLOB B&Total B&Total B\\\midrule
+PlusByte, base&581&29,184&46,200&55,704\\
+UniformParts, base&581&31,050&48,066&57,856\\
+QueryMemo&409&22,323&34,355&39,962\\
+PlusBoth&90&8,181&11,293&18,369\\
+UniformBoth&90&8,521&11,633&18,788\\
+RawPool&295&31,134&41,302&60,897\\
+QueryMaintain*&386&21,409&32,753&37,831\\
+InternPool*&28&1,261&1,885&8,315\\\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize *Additional controls evaluated after placement outcomes were known.
+\end{table}
+
+\textit{Where the gains came from.} Table~\ref{tab:cost} counts 16 modeled bytes per actual SELECT, eight returned bytes per source key and the actual SQL BLOB lengths. The registered comparison of PlusBoth with QueryMemo saved 21.45 bytes/open (95\% project-cluster interval 17.20--26.32). We averaged within each active task, weighted tasks equally, and jointly resampled whole projects 10,000 times. All 80 tasks with a difference favored complete searches and 16 tied. With the same complete-source policy, swapping the base format to UniformParts changed aggregate exchange by only 340 bytes. Both returned 209 remote rows, including 99 already resident.
+
+\balance
+\textit{A stronger control changes the winner.} With a paid shared dictionary the entire spring run-0 prefix was resident at 1,111 of 1,139 opens. InternPool used 1,885 modeled bytes, and PlusBoth spent an extra 5.65 bytes/open (95\% interval 1.84--10.29). The implementation rewrote 514,977 client-image bytes while updating its representation. On the July Cursor3 panel, PlusBoth instead used 14,825 modeled bytes versus 19,766 for InternPool. The task-level interval for this difference included zero. This after-outcome comparison shows that giving every source a sketch can consume space that would otherwise keep a whole prefix resident.
+
+\textit{A hybrid on fresh executions of the same tasks.} After the first two spring runs had informed the design, we froze HybridLRU and its two primary comparisons on the next two Cursor executions. Run 2 supplied 1,112 eligible opens on 96 tasks in 72 projects, returning 2,549 ordered source records. HybridLRU and InternPool each had every source resident on 1,078 opens. Across the panel, HybridLRU made four SELECTs carrying 332 BLOB bytes and 460 modeled exchange bytes. InternPool used 34 SELECTs and 3,017 modeled bytes. PlusBoth used 118 and 17,520. The hybrid saved 1.814 bytes/open over InternPool (95\% project interval 0.407--3.617) and 9.620 over PlusBoth (4.157--16.653). Only six tasks distinguished it from InternPool, and all six favored the hybrid. On 1,108 opens in run 3, the same plans used 12/1,428, 89/14,062 and 68/9,396 SELECTs/modeled bytes respectively. Runs 2 and 3 reuse the spring task panel. The gains over InternPool occurred in six projects in each run, with no overlap between the two sets of six. The other 66 and 68 projects tied.
+
+\textit{Local execution time.} The preregistered July replay used no extra cache. Across 1,013 reads on 57 tasks, the complete warm-process query took 36.14~$\mu$s/read for PlusByte, 16.95 for UniformParts and 5.48 for the direct archive join. The paired PlusByte overhead was 18.98~$\mu$s/read (95\% project interval 15.48--22.28). Including writes, setup and close, sessions averaged 1.035, 0.757 and 0.266~ms respectively.
+
+\textit{The cost of maintaining the hybrid.} A second experiment included writes, setup and close on the fresh spring executions. Run 2 cost 212.07~$\mu$s/open for HybridLRU, 206.71 for InternPool and 90.82 for PlusBoth. The paired hybrid excess over PlusBoth was 121.25~$\mu$s/open [97.24, 148.20]. Against InternPool it was 5.36 [$-2.41$, 14.16]. On run 3, the same three costs were 210.62, 207.21 and 87.35~$\mu$s/open. Considering reads with LRU updates alone, the hybrid was 19.57~$\mu$s faster than InternPool and 83.74 slower than PlusBoth on run 2.
+
+\textit{When a lookup has a delay.} A two-process TCP loopback replay included synchronous uploads and acknowledgments. With zero injected wait, HybridLRU took an extra 133.17~$\mu$s/open over PlusBoth in run 2 and 138.71 in run 3. Adding a controlled 4~ms server wait per SELECT reversed the run-2 comparison. HybridLRU saved 85.36~$\mu$s/open against InternPool [8.46, 182.38] and 158.00 against PlusBoth [8.04, 338.39]. In run 3 it saved 173.82 over InternPool [35.83, 347.49]. The PlusBoth comparison was inconclusive (saving 61.46, interval [$-68.70$, 227.48]). Including uploads and control frames, the hybrid exchanged 36,646 application bytes on run 2, compared with 39,501 for InternPool and 55,508 for PlusBoth. Its 460-byte figure above counts modeled read exchange alone.
+
+\section{What changes the choice?}
+With all lists resident, a shared dictionary answers a file query with complete provenance. At the first missing list, the dictionary-only plan must consult the server, even if its other lists already answer the query. A sketch for the missing list can then establish completeness locally. A separate local Qwen repair experiment solved the same three of twelve tasks with full history, latest search, or direct search. The observed exchange reductions concern exact archive service. Whether an agent makes better edits remains a separate empirical question.
+
+\section*{Acknowledgments}
+OpenAI Codex contributed to study design, implementation, proofs, numerical analysis and drafting. Human author names, affiliations and submission approval are pending.
+
+\begin{thebibliography}{6}
+\bibitem{dar} S. Dar, M. J. Franklin, B. T. J\'onsson, D. Srivastava, and M. Tan, \emph{Semantic Data Caching and Replacement}, Proc. VLDB, 1996, pp. 330--341. \href{https://www.vldb.org/conf/1996/P330.PDF}{VLDB proceedings}.
+\bibitem{parquet} Apache Parquet, \emph{Encodings}, File Format Specification. \href{https://parquet.apache.org/docs/file-format/data-pages/encodings/}{Dictionary and plain encodings}.
+\bibitem{theory} \emph{Exact compatibility of a bounded single-source sketch}, companion proof, exhaustive tests and exact occupancy calculation. \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/research/graph-memory-round20/experiments/graph_memory_round84/theory}{Proof and code}.
+\bibitem{spring} I. Badertdinov and A. Golubev, \emph{Interpreting Coding Agents Through Their Behavioral Trajectories}, 2026. \href{https://arxiv.org/abs/2611.17440}{Author manuscript}. Nebius, spring Python split. \href{https://huggingface.co/datasets/nebius/SWE-rebench-leaderboard-trajectories/blob/ed7fa382d5a6bbdd1524a0fde184f76fc88982e8/README.md}{Pinned source}.
+\bibitem{july} \emph{SWE-rebench July coding-agent trajectories}. \href{https://huggingface.co/datasets/ibragim-bad/swe_rebench_07_2026_trajectories/tree/cdae27cdd16673f0c682871ad55d325f24cc7020}{Pinned source}.
+\bibitem{artifact} \emph{Cache placement for ordered search provenance}, interactive SQLite exhibit, data and offline verification. \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/research/graph-memory-round20/experiments/graph_memory_round85}{Research artifact}.
+\end{thebibliography}
+\end{document}
