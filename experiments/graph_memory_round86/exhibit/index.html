@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Search provenance · Archive explorer</title><link rel="stylesheet" href="/style.css"></head>
+<body><main>
+<header><div class="rule"></div><h1>Search provenance</h1><p>Replay a coding agent’s file open. Compare what stays in memory with what travels from SQLite.</p></header>
+<section class="examples" aria-label="Guided comparisons"><span>Guided comparisons</span><button data-scene="filter">Filter redundant rows</button><button data-scene="eviction">Avoid a lookup</button><button data-scene="context">Reuse known rows</button></section>
+<form id="settings"><div class="formrow"><label>Agent session<select id="session"></select></label><label>Observed open<select id="step"></select></label><label>Extra memory<select id="budget"><option value="32">32 bytes</option><option value="128">128 bytes</option></select></label></div>
+<div class="formrow"><label>Memory placement<select id="method"></select></label><label>Source predicate<select id="predicate"></select></label><label>Reply encoding<select id="codec"></select></label></div></form>
+<p class="status" id="status" role="status">Loading the recorded sessions…</p>
+<section class="result"><div class="bar"><h2>Same open, two plans</h2><label>Compare with <select id="contrast"><option value="predicate">Switch source predicate</option><option value="method">Other placement</option><option value="rows">Canonical / all formats</option><option value="control">Without context / all formats</option><option value="standard">Standard / all formats</option></select></label></div>
+<div class="tablewrap"><table><thead><tr><th>Plan</th><th>Client used</th><th>SELECTs</th><th>SQL BLOB</th><th>Request</th><th>Reply</th><th>Exchange</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<p class="note">Exchange counts the request and reply for this open. SQL BLOB counts bodies read inside SQLite, including any rows used only by the encoder.</p></section>
+<div class="cols"><section class="pane"><h2>Ordered search results</h2><p class="meta" id="target"></p><div id="answer"></div><details><summary>52-bit file identifiers</summary><dl id="identifiers"></dl></details></section>
+<section class="pane"><h2>SQLite receipt</h2><p class="meta" id="receipt"></p><dl id="facts"></dl><details id="sqlbox"><summary>Executed SQL and returned BLOBs</summary><pre id="statement"></pre><div id="blobs"></div></details><details><summary>Serialized request and reply</summary><h3>Request · hexadecimal</h3><pre id="request"></pre><h3>Reply · hexadecimal</h3><pre id="response"></pre></details><details id="sizesbox"><summary>Candidate reply sizes</summary><dl id="sizes"></dl></details></section></div>
+<footer>Cursor / Composer 2.5 · SWE-rebench, spring execution 4 · 99 recorded sessions · offline SQLite replay</footer>
+</main><script src="/app.js"></script></body></html>

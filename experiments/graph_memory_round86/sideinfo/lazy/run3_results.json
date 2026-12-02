@@ -1,0 +1,684 @@
+{
+  "active": 98,
+  "answers": 2315,
+  "budgets": {
+    "128": {
+      "HybridLRU": {
+        "contrasts": {
+          "Lazy": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "saving": 0.0,
+            "ties": 98,
+            "wins": 0
+          },
+          "Length": {
+            "ci95": [
+              0.0,
+              0.5088985088985089
+            ],
+            "saving": 0.19484936831875607,
+            "ties": 96,
+            "wins": 2
+          },
+          "Probe": {
+            "ci95": [
+              0.0,
+              0.5088985088985089
+            ],
+            "saving": 0.19484936831875607,
+            "ties": 96,
+            "wins": 2
+          }
+        },
+        "totals": {
+          "Full": {
+            "anchor_blob": 855,
+            "attempts": 12,
+            "blob": 2044,
+            "calls_full": 12,
+            "reads_remote": 12,
+            "reply": 1050,
+            "request": 133,
+            "returned_blob": 1189,
+            "selected_four": 6,
+            "source_key_bytes": 320,
+            "sql": 12
+          },
+          "Lazy": {
+            "anchor_blob": 855,
+            "attempts": 23,
+            "blob": 2044,
+            "calls_anchors": 11,
+            "calls_partition": 12,
+            "early_no_anchors": 1,
+            "materialized": 11,
+            "reads_remote": 12,
+            "reply": 1050,
+            "request": 133,
+            "returned_blob": 1189,
+            "selected_four": 6,
+            "source_key_bytes": 504,
+            "sql": 23,
+            "strict": 6
+          },
+          "Length": {
+            "anchor_blob": 678,
+            "attempts": 35,
+            "blob": 1867,
+            "calls_anchors": 6,
+            "calls_cardinality": 6,
+            "calls_intersection": 11,
+            "calls_partition": 12,
+            "early_disjoint": 5,
+            "early_no_anchors": 1,
+            "materialized": 6,
+            "other_integer_values": 39,
+            "reads_remote": 12,
+            "reply": 1050,
+            "request": 133,
+            "returned_blob": 1189,
+            "selected_four": 6,
+            "source_key_bytes": 448,
+            "sql": 35,
+            "strict": 6
+          },
+          "Probe": {
+            "anchor_blob": 678,
+            "attempts": 29,
+            "blob": 1867,
+            "calls_anchors": 6,
+            "calls_partition": 12,
+            "calls_probe": 11,
+            "early_disjoint": 5,
+            "early_no_anchors": 1,
+            "materialized": 6,
+            "other_integer_values": 6,
+            "reads_remote": 12,
+            "reply": 1050,
+            "request": 133,
+            "returned_blob": 1189,
+            "selected_four": 6,
+            "source_key_bytes": 448,
+            "sql": 29,
+            "strict": 6
+          }
+        }
+      },
+      "InternPool": {
+        "contrasts": {
+          "Lazy": {
+            "ci95": [
+              0.9656488832822347,
+              10.01919583386802
+            ],
+            "saving": 4.834284757460153,
+            "ties": 92,
+            "wins": 6
+          },
+          "Length": {
+            "ci95": [
+              0.970743313951988,
+              10.742381364380345
+            ],
+            "saving": 5.21718077300923,
+            "ties": 92,
+            "wins": 6
+          },
+          "Probe": {
+            "ci95": [
+              0.970743313951988,
+              10.742381364380345
+            ],
+            "saving": 5.21718077300923,
+            "ties": 92,
+            "wins": 6
+          }
+        },
+        "totals": {
+          "Full": {
+            "anchor_blob": 10040,
+            "attempts": 89,
+            "blob": 10374,
+            "calls_full": 89,
+            "reads_remote": 89,
+            "reply": 612,
+            "request": 964,
+            "returned_blob": 334,
+            "selected_four": 4,
+            "source_key_bytes": 2264,
+            "sql": 89
+          },
+          "Lazy": {
+            "anchor_blob": 892,
+            "attempts": 95,
+            "blob": 1226,
+            "calls_anchors": 6,
+            "calls_partition": 89,
+            "early_empty": 81,
+            "early_no_anchors": 1,
+            "early_only_q": 1,
+            "materialized": 6,
+            "reads_remote": 89,
+            "reply": 612,
+            "request": 964,
+            "returned_blob": 334,
+            "selected_four": 4,
+            "source_key_bytes": 2368,
+            "sql": 95,
+            "strict": 4
+          },
+          "Length": {
+            "anchor_blob": 586,
+            "attempts": 103,
+            "blob": 920,
+            "calls_anchors": 4,
+            "calls_cardinality": 4,
+            "calls_intersection": 6,
+            "calls_partition": 89,
+            "early_disjoint": 2,
+            "early_empty": 81,
+            "early_no_anchors": 1,
+            "early_only_q": 1,
+            "materialized": 4,
+            "other_integer_values": 18,
+            "reads_remote": 89,
+            "reply": 612,
+            "request": 964,
+            "returned_blob": 334,
+            "selected_four": 4,
+            "source_key_bytes": 2336,
+            "sql": 103,
+            "strict": 4
+          },
+          "Probe": {
+            "anchor_blob": 586,
+            "attempts": 99,
+            "blob": 920,
+            "calls_anchors": 4,
+            "calls_partition": 89,
+            "calls_probe": 6,
+            "early_disjoint": 2,
+            "early_empty": 81,
+            "early_no_anchors": 1,
+            "early_only_q": 1,
+            "materialized": 4,
+            "other_integer_values": 4,
+            "reads_remote": 89,
+            "reply": 612,
+            "request": 964,
+            "returned_blob": 334,
+            "selected_four": 4,
+            "source_key_bytes": 2336,
+            "sql": 99,
+            "strict": 4
+          }
+        }
+      },
+      "PlusBoth": {
+        "contrasts": {
+          "Lazy": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "saving": 0.0,
+            "ties": 98,
+            "wins": 0
+          },
+          "Length": {
+            "ci95": [
+              0.003721424774056353,
+              0.5285412523609748
+            ],
+            "saving": 0.21289448110071096,
+            "ties": 94,
+            "wins": 4
+          },
+          "Probe": {
+            "ci95": [
+              0.003721424774056353,
+              0.5285412523609748
+            ],
+            "saving": 0.21289448110071096,
+            "ties": 94,
+            "wins": 4
+          }
+        },
+        "totals": {
+          "Full": {
+            "anchor_blob": 6130,
+            "attempts": 68,
+            "blob": 13025,
+            "calls_full": 68,
+            "reads_remote": 68,
+            "reply": 5163,
+            "request": 737,
+            "returned_blob": 6895,
+            "selected_four": 48,
+            "source_key_bytes": 1816,
+            "sql": 68
+          },
+          "Lazy": {
+            "anchor_blob": 6130,
+            "attempts": 123,
+            "blob": 13025,
+            "calls_anchors": 55,
+            "calls_partition": 68,
+            "early_no_anchors": 13,
+            "materialized": 55,
+            "reads_remote": 68,
+            "reply": 5163,
+            "request": 737,
+            "returned_blob": 6895,
+            "selected_four": 48,
+            "source_key_bytes": 2904,
+            "sql": 123,
+            "strict": 48
+          },
+          "Length": {
+            "anchor_blob": 5925,
+            "attempts": 219,
+            "blob": 12820,
+            "calls_anchors": 48,
+            "calls_cardinality": 48,
+            "calls_intersection": 55,
+            "calls_partition": 68,
+            "early_disjoint": 7,
+            "early_no_anchors": 13,
+            "materialized": 48,
+            "other_integer_values": 344,
+            "reads_remote": 68,
+            "reply": 5163,
+            "request": 737,
+            "returned_blob": 6895,
+            "selected_four": 48,
+            "source_key_bytes": 2816,
+            "sql": 219,
+            "strict": 48
+          },
+          "Probe": {
+            "anchor_blob": 5925,
+            "attempts": 171,
+            "blob": 12820,
+            "calls_anchors": 48,
+            "calls_partition": 68,
+            "calls_probe": 55,
+            "early_disjoint": 7,
+            "early_no_anchors": 13,
+            "materialized": 48,
+            "other_integer_values": 48,
+            "reads_remote": 68,
+            "reply": 5163,
+            "request": 737,
+            "returned_blob": 6895,
+            "selected_four": 48,
+            "source_key_bytes": 2816,
+            "sql": 171,
+            "strict": 48
+          }
+        }
+      }
+    },
+    "32": {
+      "HybridLRU": {
+        "contrasts": {
+          "Lazy": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "saving": 0.0,
+            "ties": 98,
+            "wins": 0
+          },
+          "Length": {
+            "ci95": [
+              0.47678993851976464,
+              1.4342705368530204
+            ],
+            "saving": 0.913510916285025,
+            "ties": 75,
+            "wins": 23
+          },
+          "Probe": {
+            "ci95": [
+              0.47678993851976464,
+              1.4342705368530204
+            ],
+            "saving": 0.913510916285025,
+            "ties": 75,
+            "wins": 23
+          }
+        },
+        "totals": {
+          "Full": {
+            "anchor_blob": 7123,
+            "attempts": 309,
+            "blob": 43056,
+            "calls_full": 309,
+            "reads_remote": 309,
+            "reply": 33438,
+            "request": 3276,
+            "returned_blob": 35933,
+            "selected_four": 126,
+            "source_key_bytes": 7368,
+            "sql": 309
+          },
+          "Lazy": {
+            "anchor_blob": 7123,
+            "attempts": 491,
+            "blob": 43056,
+            "calls_anchors": 182,
+            "calls_partition": 309,
+            "early_no_anchors": 127,
+            "materialized": 182,
+            "reads_remote": 309,
+            "reply": 33438,
+            "request": 3276,
+            "returned_blob": 35933,
+            "selected_four": 126,
+            "source_key_bytes": 10944,
+            "sql": 491,
+            "strict": 126
+          },
+          "Length": {
+            "anchor_blob": 6222,
+            "attempts": 743,
+            "blob": 42155,
+            "calls_anchors": 126,
+            "calls_cardinality": 126,
+            "calls_intersection": 182,
+            "calls_partition": 309,
+            "early_disjoint": 56,
+            "early_no_anchors": 127,
+            "materialized": 126,
+            "other_integer_values": 425,
+            "reads_remote": 309,
+            "reply": 33438,
+            "request": 3276,
+            "returned_blob": 35933,
+            "selected_four": 126,
+            "source_key_bytes": 10224,
+            "sql": 743,
+            "strict": 126
+          },
+          "Probe": {
+            "anchor_blob": 6222,
+            "attempts": 617,
+            "blob": 42155,
+            "calls_anchors": 126,
+            "calls_partition": 309,
+            "calls_probe": 182,
+            "early_disjoint": 56,
+            "early_no_anchors": 127,
+            "materialized": 126,
+            "other_integer_values": 126,
+            "reads_remote": 309,
+            "reply": 33438,
+            "request": 3276,
+            "returned_blob": 35933,
+            "selected_four": 126,
+            "source_key_bytes": 10224,
+            "sql": 617,
+            "strict": 126
+          }
+        }
+      },
+      "InternPool": {
+        "contrasts": {
+          "Lazy": {
+            "ci95": [
+              8.466853795248204,
+              22.384714673365963
+            ],
+            "saving": 14.674827534052977,
+            "ties": 54,
+            "wins": 44
+          },
+          "Length": {
+            "ci95": [
+              8.914689241533445,
+              22.937362936642252
+            ],
+            "saving": 15.186621035345041,
+            "ties": 50,
+            "wins": 48
+          },
+          "Probe": {
+            "ci95": [
+              8.914689241533445,
+              22.937362936642252
+            ],
+            "saving": 15.186621035345041,
+            "ties": 50,
+            "wins": 48
+          }
+        },
+        "totals": {
+          "Full": {
+            "anchor_blob": 34742,
+            "attempts": 574,
+            "blob": 48868,
+            "calls_full": 574,
+            "reads_remote": 574,
+            "reply": 14789,
+            "request": 6111,
+            "returned_blob": 14126,
+            "selected_four": 91,
+            "source_key_bytes": 9728,
+            "sql": 574
+          },
+          "Lazy": {
+            "anchor_blob": 8688,
+            "attempts": 684,
+            "blob": 22814,
+            "calls_anchors": 110,
+            "calls_partition": 574,
+            "early_empty": 382,
+            "early_no_anchors": 69,
+            "early_only_q": 13,
+            "materialized": 110,
+            "reads_remote": 574,
+            "reply": 14789,
+            "request": 6111,
+            "returned_blob": 14126,
+            "selected_four": 91,
+            "source_key_bytes": 11432,
+            "sql": 684,
+            "strict": 91
+          },
+          "Length": {
+            "anchor_blob": 8178,
+            "attempts": 866,
+            "blob": 22304,
+            "calls_anchors": 91,
+            "calls_cardinality": 91,
+            "calls_intersection": 110,
+            "calls_partition": 574,
+            "early_disjoint": 19,
+            "early_empty": 382,
+            "early_no_anchors": 69,
+            "early_only_q": 13,
+            "materialized": 91,
+            "other_integer_values": 410,
+            "reads_remote": 574,
+            "reply": 14789,
+            "request": 6111,
+            "returned_blob": 14126,
+            "selected_four": 91,
+            "source_key_bytes": 11192,
+            "sql": 866,
+            "strict": 91
+          },
+          "Probe": {
+            "anchor_blob": 8178,
+            "attempts": 775,
+            "blob": 22304,
+            "calls_anchors": 91,
+            "calls_partition": 574,
+            "calls_probe": 110,
+            "early_disjoint": 19,
+            "early_empty": 382,
+            "early_no_anchors": 69,
+            "early_only_q": 13,
+            "materialized": 91,
+            "other_integer_values": 91,
+            "reads_remote": 574,
+            "reply": 14789,
+            "request": 6111,
+            "returned_blob": 14126,
+            "selected_four": 91,
+            "source_key_bytes": 11192,
+            "sql": 775,
+            "strict": 91
+          }
+        }
+      },
+      "PlusBoth": {
+        "contrasts": {
+          "Lazy": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "saving": 0.0,
+            "ties": 98,
+            "wins": 0
+          },
+          "Length": {
+            "ci95": [
+              0.6996238241059445,
+              3.4630699003885916
+            ],
+            "saving": 1.8621111625289803,
+            "ties": 72,
+            "wins": 26
+          },
+          "Probe": {
+            "ci95": [
+              0.6996238241059445,
+              3.4630699003885916
+            ],
+            "saving": 1.8621111625289803,
+            "ties": 72,
+            "wins": 26
+          }
+        },
+        "totals": {
+          "Full": {
+            "anchor_blob": 16763,
+            "attempts": 438,
+            "blob": 61128,
+            "calls_full": 438,
+            "reads_remote": 438,
+            "reply": 40325,
+            "request": 4696,
+            "returned_blob": 44365,
+            "selected_four": 236,
+            "source_key_bytes": 12488,
+            "sql": 438
+          },
+          "Lazy": {
+            "anchor_blob": 16763,
+            "attempts": 745,
+            "blob": 61128,
+            "calls_anchors": 307,
+            "calls_partition": 438,
+            "early_no_anchors": 131,
+            "materialized": 307,
+            "reads_remote": 438,
+            "reply": 40325,
+            "request": 4696,
+            "returned_blob": 44365,
+            "selected_four": 236,
+            "source_key_bytes": 20224,
+            "sql": 745,
+            "strict": 236
+          },
+          "Length": {
+            "anchor_blob": 13863,
+            "attempts": 1217,
+            "blob": 58228,
+            "calls_anchors": 236,
+            "calls_cardinality": 236,
+            "calls_intersection": 307,
+            "calls_partition": 438,
+            "early_disjoint": 71,
+            "early_no_anchors": 131,
+            "materialized": 236,
+            "other_integer_values": 915,
+            "reads_remote": 438,
+            "reply": 40325,
+            "request": 4696,
+            "returned_blob": 44365,
+            "selected_four": 236,
+            "source_key_bytes": 18448,
+            "sql": 1217,
+            "strict": 236
+          },
+          "Probe": {
+            "anchor_blob": 13863,
+            "attempts": 981,
+            "blob": 58228,
+            "calls_anchors": 236,
+            "calls_partition": 438,
+            "calls_probe": 307,
+            "early_disjoint": 71,
+            "early_no_anchors": 131,
+            "materialized": 236,
+            "other_integer_values": 236,
+            "reads_remote": 438,
+            "reply": 40325,
+            "request": 4696,
+            "returned_blob": 44365,
+            "selected_four": 236,
+            "source_key_bytes": 18448,
+            "sql": 981,
+            "strict": 236
+          }
+        }
+      }
+    }
+  },
+  "projects": 74,
+  "reads": 1108,
+  "sessions": 99,
+  "sql_plans": {
+    "anchors": [
+      [
+        "SEARCH archive USING PRIMARY KEY (source=?)"
+      ]
+    ],
+    "cardinality": [
+      [
+        "SCAN posting"
+      ]
+    ],
+    "full": [
+      [
+        "SEARCH p USING PRIMARY KEY (file=?)",
+        "SEARCH a USING PRIMARY KEY (source=?)"
+      ]
+    ],
+    "intersection": [
+      [
+        "SEARCH posting USING PRIMARY KEY (file=? AND source=?)"
+      ]
+    ],
+    "partition": [
+      [
+        "SEARCH p USING PRIMARY KEY (file=?)",
+        "SEARCH a USING PRIMARY KEY (source=?) LEFT-JOIN"
+      ]
+    ],
+    "probe": [
+      [
+        "SEARCH posting USING PRIMARY KEY (file=? AND source=?)"
+      ]
+    ]
+  },
+  "synthetic_requests": 288
+}

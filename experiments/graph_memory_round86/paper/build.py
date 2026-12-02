@@ -19,7 +19,7 @@ from PIL import Image, ImageOps
 HERE = Path(__file__).resolve().parent
 R86 = HERE.parent
 R85 = R86.parent / "graph_memory_round85"
-CROP = (49, 527, 1082, 851)
+CROP = (40, 390, 1150, 856)
 
 
 def read(path):
@@ -106,23 +106,35 @@ def claims():
         require(np.allclose([-z["mean"],-z["ci95"][1],-z["ci95"][0]],saving,atol=tol),"shared-server latency")
     require([timing["wire"][m]["all_bytes"] for m in ("HybridLRU","InternPool")] == [76947,62737],
             "TCP control and write accounting")
+    link = read(R86 / "link/results.json")
+    for wait, observed in (("0",[241.86,74.52,427.93]),("4",[-584.08,-920.32,-264.01])):
+        cell=link[wait]
+        require(np.allclose([cell["hybrid_minus_intern_us"],*cell["ci95"]], observed, atol=.005),
+                "preregistered response under controlled byte and SELECT prices")
+        require([cell["totals"][m]["bytes_per_panel"] for m in ("HybridLRU","InternPool")] == [76947,62737],
+                "link-study equal serialized transfers")
     t = read(R85 / "hybrid_time/results.json")["Spring2"]["modes"]["session"]["methods"]
     require(np.allclose([t[k]["mean_us"] for k in ("HybridLRU","InternPool","PlusBoth")],
                         [212.07,206.71,90.82],atol=.005),"specialized local time")
     a=read(R85 / "agent/results.json")
     require(set(a["passed"].values()) == {3} and all(v["all"]["n"] == v["all"]["ties"] == 12 for v in a["comparisons"].values()),
             "agent outcomes")
-    sys.path.insert(0, str(R85 / "exhibit"))
+    codecs=read(R86 / "sideinfo/standard/results.json")["Spring4"]["budgets"]["32"]["HybridLRU"]["totals"]
+    require([codecs[k] for k in ("old","token","relative_zlib","union")] == [31369,29834,30194,29780],"codec menus")
+    sys.path.insert(0, str(R86 / "exhibit"))
     from engine import world
-    for case,step,plan,expected in [("memo",40,"QueryMemo",(1,8,32)),("memo",40,"PlusBoth",(0,0,0)),
-                                     ("sketch",47,"InternPool",(1,99,147)),("sketch",47,"HybridLRU",(0,0,0)),
-                                     ("dictionary",70,"PlusBoth",(1,168,208)),("dictionary",70,"HybridLRU",(0,0,0))]:
-        view=world(step,plan,case)
-        require(tuple(view["selected"][k] for k in ("selects","blob","exchange")) == expected, "live query receipts")
-        if plan == "HybridLRU":
-            before=view["selected"]["before"]
-            want = (269,273,31) if step == 47 else (285,287,35)
-            require((before["bytes"],view["cap"],before["dictionary_entries"]) == want, "live retained state")
+    scenes=read(R86 / "exhibit/scenes.json")
+    for case, alternate, paired_cost in (("filter", {"predicate":"Global"}, (131,258)),
+                                         ("context", {"codec":"Control"}, (107,122)),
+                                         ("eviction", {"method":"InternPool"}, (0,52))):
+        config=scenes[case]
+        def live(v):
+            return world(v["session"],v["step"],v["budget"],v["method"],v["predicate"],v["codec"])
+        primary,control=live(config),live(config | alternate)
+        require((primary["used"],control["used"]) == paired_cost and primary["answer"]==control["answer"], "live exhibit contrasts")
+        if case=="context":
+            require(primary["anchors"]==[1,2] and primary["candidate_sizes"]=={"Control":111,"Shared":96,"Standard":96,"Combined":96} and
+                    primary["labels"][str(primary["file"])]=="F15" and primary["decoded"]==[0],"observed receiver context")
 
 
 def render(pdf, preview):
@@ -140,7 +152,7 @@ def render(pdf, preview):
             pages.append(im)
         content=unicodedata.normalize("NFKC"," ".join(p.get_text() for p in doc))
         for needle in ("1,790","4,544","2,344","2,530","35,911","37,972","39,022","22,242","16.37",
-                       "19.76","1,172","76,947","62,737","OpenAI Codex","REFERENCES"):
+                       "19.76","1,172","76,947","62,737","31,369","29,780","241.86","427.93","584.08","920.32","OpenAI Codex","REFERENCES"):
             require(needle in content,"missing printed value " + needle)
         require("??" not in content and "\ufffd" not in content,"broken reference or glyph")
         links = [x.get("uri","") for p in doc for x in p.get_links()]
@@ -161,7 +173,7 @@ def build(preview):
     with tempfile.TemporaryDirectory(dir=HERE) as name:
         work=Path(name)
         shutil.copyfile(HERE / "paper.tex", work / "paper.tex")
-        with Image.open(R85 / "exhibit/snapshot.webp") as image:
+        with Image.open(R86 / "exhibit/snapshot.webp") as image:
             image.crop(CROP).save(work / "view.png")
         subprocess.run(["tectonic","--only-cached","paper.tex"], cwd=work, check=True,
                        env=dict(os.environ,SOURCE_DATE_EPOCH="1"))
