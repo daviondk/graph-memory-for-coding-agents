@@ -1,0 +1,115 @@
+{
+  "bootstrap": {
+    "estimator": "pooled tasks; percentiles linearly interpolated",
+    "reps": 20000,
+    "seed": 7401,
+    "unit": "repository"
+  },
+  "ceiling": {
+    "fixed_first_hit1_tasks": 42,
+    "fixed_first_hit3_tasks": 72,
+    "fixed_first_max_files": 84,
+    "per_task_best_two_modes_hit3": 64,
+    "pool_target_files": 85,
+    "total_pool_paths": 369,
+    "whole_pool_hit_tasks": 72
+  },
+  "changed": {
+    "one_side_only_hit": 0,
+    "order": 7,
+    "sets": 4,
+    "structural_absolute_bound_pp": 3.6036036036036037,
+    "with_gold_in_symmetric_difference": 0,
+    "with_gold_in_symmetric_difference_but_hit_unchanged": 0,
+    "with_shared_gold": 2
+  },
+  "fingerprints": {
+    "parquet": "22238743ca143276e3ff4616f569b3921c42945bfee1a6aa8fa376a02feebb98",
+    "policy": "d885e4f9ed3072867fb62ee33283721f080e671100186b9cd4f1455c51d3e660",
+    "predictions": "fa8b8ba4b8c7ccb5dc0145d97321e295dd661cb9063134fb1c70c05720eee73b",
+    "protocol": "d24f1f52767fe45f5e2f0fc6e2d97c3e1fbb99021dc8a7699ac239b6aad5b8c6"
+  },
+  "methods": {
+    "cards": {
+      "found_files": 75,
+      "hit3": 0.5675675675675675,
+      "hit_tasks": 63,
+      "micro_recall": 0.43352601156069365,
+      "n": 111,
+      "nonempty": 111,
+      "pointers": 279,
+      "total_gold": 173
+    },
+    "fill": {
+      "found_files": 76,
+      "hit3": 0.5765765765765766,
+      "hit_tasks": 64,
+      "micro_recall": 0.4393063583815029,
+      "n": 111,
+      "nonempty": 111,
+      "pointers": 279,
+      "total_gold": 173
+    },
+    "one": {
+      "found_files": 61,
+      "hit3": 0.46846846846846846,
+      "hit_tasks": 52,
+      "micro_recall": 0.35260115606936415,
+      "n": 111,
+      "nonempty": 111,
+      "pointers": 179,
+      "total_gold": 173
+    },
+    "sources": {
+      "found_files": 76,
+      "hit3": 0.5765765765765766,
+      "hit_tasks": 64,
+      "micro_recall": 0.4393063583815029,
+      "n": 111,
+      "nonempty": 111,
+      "pointers": 279,
+      "total_gold": 173
+    }
+  },
+  "multi_source": {
+    "any_path_pool": 33,
+    "any_path_selected_sources": 33,
+    "n": 111
+  },
+  "n": 111,
+  "pairing": {
+    "cards_vs_fill": {
+      "ci95_pp": [
+        -2.912621359223301,
+        0.0
+      ],
+      "delta_pp": -0.9009009009009009,
+      "losses": 1,
+      "ties": 110,
+      "wins": 0
+    },
+    "one_vs_fill": {
+      "ci95_pp": [
+        -17.24137931034483,
+        -5.172413793103448
+      ],
+      "delta_pp": -10.81081081081081,
+      "losses": 12,
+      "ties": 99,
+      "wins": 0
+    },
+    "sources_vs_fill": {
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "delta_pp": 0.0,
+      "losses": 0,
+      "ties": 111,
+      "wins": 0
+    }
+  },
+  "repos": 90,
+  "target_files": 173,
+  "targets_with_labels": 110
+}
