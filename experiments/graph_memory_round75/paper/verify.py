@@ -51,10 +51,36 @@ def evidence(tex):
     for row in load(src/"adaptive-per-window.json.gz"):
         for label,c in row["counts"].items():summed[label].update(c)
     assert summed==fresh
+    rivals=R75/"rivals"
+    rival_runs=load(rivals/"all-queries.json.gz")
+    zero_runs=load(rivals/"zero-queries.json.gz")
+    strata=defaultdict(Counter)
+    signs=Counter()
+    for batch,zero_batch in zip(rival_runs,zero_runs,strict=True):
+        assert batch["window"]==zero_batch["window"]
+        for row,control in zip(batch["rows"],zero_batch["rows"],strict=True):
+            f,d,full_mask,lead_mask,pair_mask,full,leaders,pair=row
+            assert control[0]==f and (None if control[1] is None else control[1].bit_count())==d
+            for mask in [full_mask,lead_mask,pair_mask]:
+                assert (mask is None and d is None) or (mask is not None and mask.bit_count()==d)
+            zero=control[2]
+            for k in ("all","already_second" if d==0 else "unreachable" if d is None else "changeable"):
+                strata[k].update(dict(files=1,full=full,leaders=leaders,zero=zero,pair=pair))
+            signs[(pair>zero)-(pair<zero)]+=1
     for label,title in [("all","All"),("unreachable","Unreachable"),("changeable","Changeable"),("already_second","Already second")]:
-        r=fresh[label];printed(title+" & "+" & ".join(f"{r[v]:,}" for v in ("files","full_bfs","directed_bfs")))
-    for col,name in [("directed_less","15,859"),("equal","14,210"),("directed_more","2")]:
-        assert fresh["all"][col]==int(name.replace(",",""))
+        d=strata[label]
+        assert [d["files"],d["full"],d["leaders"]]==[fresh[label][k] for k in ("files","full_bfs","directed_bfs")]
+        printed(title+" & "+" & ".join(f"{d[k]:,}" for k in ("full","leaders","pair")))
+    assert strata["all"]["zero"]==298700 and dict(signs)=={-1:8089,0:21939,1:43}
+    worst=load(rivals/"examples.json")["largest_gain"]
+    choice=worst["first_strictly_smaller"]
+    assert (worst["target"],choice["rank"],choice["pair"],choice["pair_ranks"],choice["chosen_mask"])==(45,26,[43,44],[24,25],0)
+    assert worst["row"]==[45,None,None,None,None,8192,1984,1]
+    guide=load(R75/"exhibit"/"rivals-verification.json")["api"]["case_checks"]["largest_gain"]
+    assert guide["pair"]==["43","44"] and not guide["from_pair"] and len(guide["from_leaders"])==4
+    assert load(rivals/"examples.json")["largest_loss"]["row"]==[8,None,None,None,None,64,22,35]
+    printed("35 states","visits 22","/rivals")
+    printed("298,700","8,089","21,939","on 43","rank 26","positions 24 and 25","1,984","8,192")
     ex=load(src/"example.json")
     assert (ex["target_raw"],ex["sid"],ex["minimum_withdrawals"])==(8,3,2)
     frames=ex["frames"]
@@ -82,27 +108,53 @@ def evidence(tex):
     assert len(long)==4 and sum(r["scalar_over_bits"]>1 for r in long)==3
     printed("765,952 bytes","20,251 file","166,948 had","7,104","5,958 mentions",
             "93.1","208.1","841.8","1,443.0","three of four long Moatless","thirteen shorter")
-    cold=R75/"cold";panel=load(cold/"results.json")
-    assert [panel[k] for k in ("queries","distinct_tasks","total_oracle_worlds")]==[76,36,53415]
+    cold=R75/"rivals_cold"
+    panel=load(cold/"results.json")
+    cases=load(cold/"correctness.json.gz")
+    assert len(cases)==76 and len({c["task"] for c in cases})==panel["distinct_tasks"]==36
+    assert panel["oracle_worlds"]==53415
+    def aggregate(times):
+        groups=defaultdict(list)
+        for rep,identifier,method,t,*outcome in times:
+            groups[identifier,method].append(Fraction(t,1000))
+        assert all(len(rr)==6 for rr in groups.values())
+        return {key:median(rr) for key,rr in groups.items()}
     times=load(cold/"times.json.gz")["times"]
-    groups=defaultdict(list)
-    for season,identifier,method,t in times:groups[(identifier,method)].append(Fraction(t,1000))
-    assert len(groups)==76*5 and all(len(v)==6 for v in groups.values())
-    for method,title in [("directed","Current-rank BFS"),("cardinality","Incremental cardinality layers"),
-                         ("target_bits","Target-specific bit slices"),("all_bits","All-file bit slices with early checks")]:
-        values=[median(v) for (_,alg),v in groups.items() if alg==method]
-        match=re.search(re.escape(title)+r" & ([\d.]+) & ([\d.]+)",tex)
+    med=aggregate(times)
+    assert len(med)==len(cases)*3
+    for method,title in [("directed","Current top two"),("cardinality","Incremental cardinality layers"),
+                         ("min_pair","Minimum-union pair")]:
+        values=[t for (i,m),t in med.items() if m==method]
+        match=re.search(re.escape(title)+r" & ([0-9.]+) & ([0-9.]+)",tex)
         assert match and all(abs(obs-Fraction(expected))<=Fraction(5,1000) for obs,expected in
                              zip((median(values),percentile95(values)),match.groups()))
-    d=panel["panels"]["all"]["paired_directed_minus_cardinality_us"]
-    assert d["wins"]==44 and round(d["p50"],1)==-.8
-    hard=panel["panels"]["not_resolved_by_shortcut"]
-    assert hard["n"]==21 and panel["panels"]["common_shortcut"]["n"]==55
-    for method,v in [("directed",340.4),("cardinality",1261.8)]: assert abs(hard["timing"][method]["p95_us"]-v)<.051
-    printed("76 queries from 36 tasks","53,415 worlds","44 of 76","-0.8","340.4","1,261.8")
+    ids=[c["sha"] for c in cases]; hard=[c["sha"] for c in cases if not c["shortcut"]]
+    assert len(hard)==21 and sum(med[i,"min_pair"]<med[i,"directed"] for i in ids)==40
+    assert [median([med[i,m] for i in hard]) for m in ["min_pair","directed"]]==[Fraction("65.15"),Fraction("61.55")]
+    deltas=[]
+    for task in {c["task"] for c in cases}:
+        keep=[c["sha"] for c in cases if c["task"]!=task]
+        pair_p95=percentile95([med[i,"min_pair"] for i in keep])
+        lead_p95=percentile95([med[i,"directed"] for i in keep])
+        deltas.append((lead_p95-pair_p95,len(cases)-len(keep)))
+    assert len(deltas)==36 and min(deltas)==(Fraction("1.385"),14)
+    printed("all 36 leave-one-task-out panels","1.39","14 queries")
+    z=load(R75/"optimizer"/"raw.json.gz"); zsummary=load(R75/"optimizer"/"results.json")
+    assert zsummary["version"]=="4.15.4" and zsummary["unconditional_unknown"]==0
+    assert zsummary["raw_sha"]==sha256((R75/"optimizer"/"raw.json.gz").read_bytes()).hexdigest()
+    zmed=aggregate(z["times"])
+    target={c["sha"]:c["distance"] for c in cases}
+    assert len(z["oracle"])==len(target) and set(target)=={c["sha"] for c in z["oracle"]}
+    for c in z["oracle"]:
+        assert c["status"]==("unsat" if target[c["sha"]] is None else "sat") and c["distance"]==target[c["sha"]]
+    for m,t in [("z3","11002.11"),("directed","264.81")]:
+        assert abs(percentile95([zmed[i,m] for i in ids])-Fraction(t))<=Fraction(5,1000)
+    printed("76 queries from 36 tasks","53,415 worlds","40 of 76","65.15","61.55","11,002.11","264.81")
     return {"scope_cases":cnt["files"],"changeable":cnt["changeable"],"strong_misses":cnt["strong_misses"],
-            "bfs_popped":[fresh["all"]["full_bfs"],fresh["all"]["directed_bfs"]],"cold_cases":panel["queries"],
-            "cold_raw_runs":len(times),"case_ranks":[frames[m]["target_rank"] for m in "7645"]}
+            "bfs_popped":dict(strata["all"]),"cold_cases":len(cases),"cold_raw_runs":len(times),
+            "certified_optimizer_cases":len(z["oracle"]),"optimizer_raw_runs":len(z["times"]),
+            "case_ranks":[frames[m]["target_rank"] for m in "7645"]}
+
 
 
 def check(render):
@@ -128,7 +180,7 @@ def check(render):
             pixels=page.get_pixmap(matrix=pymupdf.Matrix(1,1),alpha=False)
             pages.append(dict(words=len(words),lowest=round(max(w[3] for w in words),1),raster_sha256=sha256(pixels.samples).hexdigest()))
     assert links==set(re.findall(r"\\href\{(https://[^}]+)\}",tex)) and len(links)>=12
-    rendered=" ".join(body);assert all(t in rendered for t in ("1,132","5,998,916","519,155","255.06","LineageX","GQBE","Codex"))
+    rendered=" ".join(body);assert all(t in rendered for t in ("1,132","5,998,916","519,155","81,055","160.85","298,700","11,002.11","LineageX","GQBE","Codex"))
     if (HERE/"paper.log").is_file():
         log=(HERE/"paper.log").read_text("utf8",errors="replace")
         assert "Overfull" not in log and "undefined references" not in log and "Citation" not in log
