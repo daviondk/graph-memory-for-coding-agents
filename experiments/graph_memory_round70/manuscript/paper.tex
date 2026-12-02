@@ -1,0 +1,156 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,balance,iftex}
+\usepackage[hidelinks]{hyperref}
+\ifXeTeX
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf]
+\fi
+\hypersetup{pdftitle={Which Files Can or Must Reach the Top k When Search Evidence Is Pinned?},pdfauthor={Working draft, authorship pending}}
+\newcommand{\demo}{\href{https://github.com/daviondk/graph-memory-for-coding-agents/blob/9f87a761a7f998a575023876d7cb9590bbe77da1/experiments/graph_memory_round70/demo/pinned-reachability.html}{download the offline demonstration}}
+\title{Which Files Can or Must Reach the Top \textit{k}\\When Search Evidence Is Pinned?}
+\author{\IEEEauthorblockN{Working draft}\\\IEEEauthorblockA{Author names and affiliations pending}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A coding agent's search history can support several competing file rankings. An operator can pin trusted observations and independently withdraw any subset of the others. We demonstrate exact queries for files that can reach the displayed prefix and files guaranteed to remain in it. Two explicit retained sets witness the best and worst ranks for each admissible latest mention. A score-gap check often avoids further ranking. On 283 historical snapshots with the latest search pinned, 920 file--snapshot incidences could enter the first three and 457 were guaranteed. In a recorded example an earlier witness brings a file from seventh to second. A visitor can pin observations, edit a retained mask and inspect the resulting competitors. We distinguish ranked reachability from the quality of file recommendations. Measurements on durable SQLite updates also show how faster stored-result reads can coexist with a higher median time for the complete workload.
+\end{abstract}
+\begin{IEEEkeywords}ranked query explanation, data provenance, possible answers, necessary answers, agent memory\end{IEEEkeywords}
+
+\section{An operator's question}
+In a recorded coding session an agent obtained four search results before the state shown in our demonstration. An operator pins the last result, E73, because that observation must survive subsequent edits to memory. Candidate F1 appears early in E52 and much later in E70. Keeping both searches with E73 gives F1 rank seven. Can F1 appear in the first three while honoring the pin? With E52 and E73 retained it ranks second. Can it disappear instead? E73 does not mention F1, so keeping only that mandatory observation removes it entirely.
+
+Search receipts commonly contain several files with different within-list positions. An agent memory service may use those receipts again to suggest a next file, reconstruct a prior state or explain how a tool call influenced the answer. The person using such a service can ask three questions. \emph{Replay} returns the ordered prefix for one specified set of retained events. \emph{Possible membership} covers files that can appear in the prefix for at least one choice of optional events. \emph{Guaranteed membership} covers files that appear for every permissible choice. The distinction matters for both storage and explanation. Discarding an impossible file is safe for the stated query. A guarantee supports a stronger promise to the operator about the effect of future withdrawals.
+
+Our system exposes the admissible choices and their actual ranked outputs. A visitor can move a file's latest supporting search backwards, inspect score and tie-break, compare ranked lists and change the pins. It includes a real example in which trying only the most favorable score margins gives the wrong answer about possibility. Readers can \demo{}. The artifact runs locally in a browser using anonymized file identifiers. The demonstration needs no model API or repository checkout.
+
+Three evaluations answer different questions. First, we test both forms of membership against exhaustive replay. Second, we compare computation plans for the same query. Third, we ask whether the resulting set contains the next file the historical agent actually read. An algorithm can be exact for feasible rankings and still omit an important file because the original search missed it or the pinning policy rules out informative alternatives.
+
+\section{The query contract}
+Let a window contain completed searches indexed by \(1,\ldots,h\). Search \(i\) returns an ordered list \(L_i\) of distinct file identifiers and has an original denominator \(d_i>0\). Its vote \(w_i=1/d_i\) is the same for each file in that list. A projection that drops file memberships retains the original denominator and the relative order of the surviving files. Recomputing a weight from a shortened list changes the query.
+
+The operator provides mandatory searches \(M\subseteq[h]\). Every mask \(S\) satisfying \(M\subseteq S\subseteq[h]\) is admissible. Define
+\begin{equation}
+s_S(p)=\sum_{i\in S,\,p\in L_i}w_i .
+\label{eq:score}
+\end{equation}
+Only mentioned files participate. We sort by decreasing score, then by decreasing index of the last retained mention and then by ascending position in that latest list. This specifies the order even for identical scores. Let \(R_k(S)\) be the first \(k\) files. An empty mask has an empty answer. The possible and guaranteed sets are
+\begin{align}
+ A_k(M)&=\bigcup_{M\subseteq S\subseteq[h]} R_k(S),\\
+ G_k(M)&=\bigcap_{M\subseteq S\subseteq[h]} R_k(S).
+\end{align}
+Each additional pin narrows the admissible masks. Consequently \(A_k\) can only shrink, \(G_k\) can only grow, and the rank from keeping all events stays unchanged. With all events free the empty mask makes the guaranteed set empty. Detailed ranks are defined conditional on a file's presence. Absence itself disproves a guarantee.
+
+\subsection{Two witnesses for a chosen latest mention}
+Fix a candidate \(p\) and a supporting event \(j\) with \(p\in L_j\). This latest mention is admissible if no mandatory event later than \(j\) contains \(p\). Define
+\begin{align}
+ B_{p,j}&=M\cup\{i\le j : p\in L_i\},\label{eq:best}\\
+ W_{p,j}&=M\cup\{i\notin M : p\notin L_i\}\cup\{j\}.\label{eq:worst}
+\end{align}
+Among admissible masks whose last mention of \(p\) is \(j\), these masks attain its best and worst rank, respectively. To see the first assertion, start from any such mask. Drop optional events missing \(p\). Competitors can lose score or disappear. Next add every earlier optional event containing \(p\). Each addition increases the gap \(s(p)-s(q)\) by either zero, when it also contains \(q\), or its positive weight. A competitor that enters at an added earlier event cannot win a new latest-mention tie against \(p\) at \(j\). A competitor already tied at the same or at a later event retains its tie key. No operation introduces a new predecessor of \(p\).
+
+For the second assertion, remove earlier optional events containing \(p\) and add all optional events that omit it. No existing predecessor can fall behind. A shared removal leaves the gap unchanged. A competitor tied ahead had its decisive latest mention at \(j\) or later, and that mention survives removal of an earlier event. Removing an event unique to \(p\) reduces its advantage. Adding a competitor's observation can raise its score or improve its tie key. The result is (\ref{eq:worst}), so both extrema are attained by computable masks.
+
+Both masks contain every pin, even compulsory events newer than the proposed latest mention that do not contain the candidate. A mask's other files retain their original event order. Thus a visitor can verify a witness using the same replay operator as a manually selected intervention.
+
+A file is possible if its best rank is at most \(k\) for any admissible \(j\). It is guaranteed precisely when it has a mandatory mention and its worst rank is at most \(k\) for every admissible \(j\). Without a mandatory mention the operator can omit all its supporting sources. When only the chronologically last search is pinned, every file with a compulsory mention has a single admissible last mention. Its worst rank follows from one mask. For arbitrary pins an optional later mention can matter.
+
+When \(M\) is empty, every search in \(B_{p,j}\) contains \(p\). Only a file in their intersection can match its score. Its position at \(j\) then resolves the tie. With pins a competitor can receive additional votes from compulsory searches missing \(p\). Keeping original ordered rows makes both witnesses executable at arbitrary new pin settings.
+
+\subsection{When the final witness settles possibility}
+Let \(j_*\) be the latest event containing \(p\). The final best witness \(B_{p,j_*}\) maximizes \(s(p)-s(q)\) simultaneously for every competitor \(q\) across all admissible masks. All compulsory terms remain fixed. Optional events that would increase a competitor's lead over \(p\) are omitted, and every optional positive contribution to \(p\)'s lead is included. This gives two quick decisions. A rank of at most \(k\) on this witness proves possibility. If at least \(k\) competitors have \emph{strictly} greater scores there, they beat \(p\) on every admissible mask, proving impossibility.
+
+A tie at the boundary needs care. Scores may remain equal while their latest mentions move. For a file outside the prefix with fewer than \(k\) strictly greater scores, we try the remaining admissible latest mentions until a witness succeeds or all have been exhausted. Files with only one admissible latest mention are already decided. An implementation can compare integers by scaling positive rational weights to a common denominator for the window. No floating-point tolerance can change a boundary tie in the reference query.
+
+\section{What the visitor can do}
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{witness.png}
+\caption{The running browser on the recorded four-search window. With E73 pinned, both best witnesses and both worst ranks for F1 are visible. Withdrawing E70 recovers rank two. Identifiers are local to the episode.}
+\label{fig:demo}
+\end{figure}
+
+\emph{Replay a decision.} Start with the four-event episode in Fig.~\ref{fig:demo} and F1 selected. E73 has a single file, F6, and does not mention F1. E52 lists F1 first among 15 files. E70 lists F1 fourteenth among 20. E61 does not mention F1 and stays off in both best witnesses. Choose E70 as the latest supporting event. The retained set becomes \(\{\mathrm{E52},\mathrm{E70},\mathrm{E73}\}\). The first three files are F6, F2 and F8. Six files precede F1. Only one has a strictly greater score. A rejection based solely on its seventh place would discard an attainable result.
+
+\emph{Request an earlier witness.} Select E52. The retained set becomes \(\{\mathrm{E52},\mathrm{E73}\}\). F6 leads on its compulsory vote. F1 now wins the tie against all other candidates from E52, producing F6, F1 and F2. Switching between witnesses exposes the exact counterfactual change. Visitors can also edit the retained mask and compare its ranked answer with the witness. They can pin E70 as well, making the earlier latest mention infeasible, or release E73 and inspect the resulting family of admissible masks.
+
+\emph{Challenge a guarantee.} A visitor can inspect the worst admissible rank or an explicit absence witness before treating a file as an invariant of the view. A file in the all-active top three may lose that position under withdrawal. For example, with E73 pinned only F6 must be present in every admissible replay. F1 can be omitted. Select the preset for a file falling to eighth. This time E52 and E61 are compulsory. F1 is always present. Its best rank is three, but retaining all four events moves it to rank eight. The view produces the adverse witness that refutes a top-three guarantee even though the file passes the favorable check. Browsing the ordered evidence explains both changes in the set and stable results.
+
+\emph{Decide what to store.} A file absent from \(A_k(M)\) can be removed from all lists while retaining original denominators, with every admissible ordered prefix unchanged. For any particular mask the removed file was outside its prefix and did not contribute to any other file's score. This result is scoped to the current \(M\), \(k\), scoring and tie order. A service that allows arbitrary future changes to those settings keeps a reversible copy of the observations.
+
+\section{Evidence and comparison protocols}
+\subsection{Reference implementation and historical panels}
+We use observed search outputs projected to completed file lists with stable within-episode identifiers. SWEContextBench contains Claude Code sessions on software-engineering tasks~\cite{context}. Here, an observation is an individual completed search. Navigation examples are the agent's later recorded file reads. Counts across endpoints may include the same file several times. A 283-window result is not a sample of 283 independent repositories.
+
+We check canonical and incremental computation against independent subset enumeration with exact rational scores, including empty and fully pinned masks, different denominators, competing tie orders and explicit projection of unreachable files. Separate tied and variable-weight test suites for possibility cover 21,206 and 19,298 admissible masks. Every projected ordered prefix agrees with the full rows. This exhaustive reference is practical on small windows. Its cost grows with the number of free events, which motivates candidate-based plans on larger windows. An independent enumerator also checked the shipped browser on 817 windows from four trace panels. It compared 148,767 admissible pin-and-replay pairs and 306,762 conditional best/worst rank pairs, including cases with a possible absence. The exhaustive browser audit covers 9,300 pin sets. Its 1,526,390 status checks span guaranteed, possible and unreachable files at the requested depths. Chrome runs the interactive queries locally and made zero network requests in the offline test.
+
+\begin{table}[t]
+\caption{Possible top-three membership on 283 SWE snapshots. The first three categories in each column sum to 2,619 file--snapshot pairs.}
+\label{tab:bound}\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrr}\toprule
+At the latest mention & Free & Last pinned\\\midrule
+In prefix on final witness & 1,117 & 919\\
+Three or more strictly ahead & 0 & 433\\
+Boundary tie & 1,502 & 1,267\\\midrule
+Reachable after all witnesses & 1,121 & 920\\
+Recovered at earlier mention & 4 & 1\\\bottomrule
+\end{tabular}
+\end{table}
+
+With the latest search pinned at each endpoint, the fast positive and negative checks immediately decide 1,352 of 2,619 pairs. Among the 1,267 boundary cases, 1,256 have a single admissible latest mention. Only 11 need further ranking. One is recovered, the F1 example from the demonstration. These counts quantify why checking only the final witness looks accurate on this trace while still changing the answer. Table~\ref{tab:bound} compares the same underlying windows with all events optional.
+
+For these same latest-pinned windows, the worst-rank query finds 457 guaranteed file--snapshot incidences among 920 possible ones. At least one file is guaranteed in 257 of 283 windows. Of the file positions in the nominal all-active top three, 228 can be lost when optional observations are withdrawn. On mixed windows with pins inferred from prior reads, treating the latest \emph{mandatory} mention as the only possible latest mention produces one false guarantee. The positive and negative claims in the interface therefore each come with a rank witness or, when permitted, an absence witness.
+
+Our CPU controls include brute-force enumeration on small inputs, full ranking on each canonical mask, an incremental score-map algorithm and a pairwise score-margin algorithm. On a generated 32-event window with every fourth event pinned, median times in the same Python microbenchmark were 1,473, 603, 963 and 500 microseconds for canonical ranking, incremental scores, pairwise margins and the final-witness plan respectively. On the equivalent 128-event generator they were 3,306, 1,935, 3,311 and 1,050 microseconds. The generated inputs contained 12 distinct files per event drawn from 50. The longest natural SWE episode in the corpus had nine accepted searches. Synthetic speed differences quantify a computational trade-off under a stated density.
+
+\subsection{How far the feasible set predicts a read}
+We also evaluate a predeclared pinning heuristic on 528 read states. A search becomes mandatory if a previously completed read in its visible history touched a file in that search. The target read is hidden from the rule. The trace projection merges consecutive reads to the same file and omits searches before the first read. A pin reflects this historical heuristic and does not certify trust in a real deployment.
+
+\begin{table}[t]
+\caption{The same 47 read states with both pinned and free searches under the historical-read rule. Counts are summed by state.}
+\label{tab:coverage}\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}\toprule
+Mandatory events & Links & Files & Read hits\\\midrule
+None & 434 & 341 & 25\\
+Confirmed by earlier read & 293 & 205 & 21\\
+Most recent & 280 & 193 & 21\\
+Hash order & 284 & 197 & 20\\
+All & 215 & 136 & 17\\\bottomrule
+\end{tabular}
+\end{table}
+
+The historical rule keeps 293 memberships versus 434 with everything optional. Its feasible sets contain 21 of the 47 next reads versus 25 for free histories. Ranking all retained events produces the same 17 hits in every row. At the historical rule's per-state candidate count, simply selecting that many files from the ordinary full ranking covers 22 next reads. These controls matter because a larger set can include more observed targets regardless of whether its members are useful. Of these 47 next reads, nine are guaranteed, 12 are possible only for some admissible masks, and 26 fall outside the possible set or the observed search pool. These three categories partition the read states. A service can use them to identify where a ranking change alone can help and where another source of candidates would be needed. Stronger assumptions about which events must stay active buy space at a measured cost in next-read eligibility.
+
+\subsection{Warm read savings and durable writes}
+We also measured a separate archive for \emph{free} histories. Ordinary rows store the original ordered events. Rare tagged rows add the free-history membership information needed for fast prefix queries while retaining the source. Three of the 283 SWE events need a tag, adding 17 bytes to a 1,568-byte payload. Arbitrary new pins in the demonstrated query are evaluated from the full source rows. An unpinned tag cannot certify the result for every future pinned mask. The SQLite experiments below time the free-history API, which returns a complete feasible set or tests membership. Tags and dictionary entries are auxiliary data. The system can switch to source replay whenever the operator asks for a different constraint. The complete-witness computation, the free-history query, and updates to a durable archive therefore have separate comparison groups.
+
+\begin{table}[t]
+\caption{Matched SQLite workload on 283 SWE events with eight queries per event. Full-set p95 is in microseconds. Elapsed times are medians of three complete runs.}
+\label{tab:wal}\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}\toprule
+Layout & KiB & p95 ($\mu$s) & Total (ms)\\\midrule
+Source rows & 12 & 53.0 & 146.4\\
+Selective tags & 12 & 47.4 & 147.9\\
+Answers + source & 24 & 54.8 & 156.0\\\bottomrule
+\end{tabular}
+\end{table}
+
+For each event the writer appends the encoded body and a key row in one SQLite WAL transaction with full synchronization. A concurrent reader makes 1,132 full-set and 1,132 membership requests over the complete run. The timed interval spans committed writes, completion of all reads and the final FULL checkpoint. We retain all three repeats because machine scheduling and synchronization move these small differences. For source versus tagged rows the median workload times are 146.4 and 147.9\,ms, while their full-set p95 values are 53.0 and 47.4\,$\mu$s. A stronger control materializes the answers and keeps the original rows. It takes 156.0\,ms and 24\,KiB. Warm reads without concurrent writes are another workload. The same historical panel previously gave 27.7, 7.7 and 4.7\,$\mu$s whole-set p95 for source, tags and materialized answers respectively. Whether to store a derived view therefore depends on the read mix, durability requirement and space budget.
+
+A separate scale test repeats 139 SWE episode templates to form 100,000 stored events across 49,125 derived sessions. For random historical free-set reads with a 128\,KiB SQLite page cache, whole-set p95 was 19.9, 9.6 and 10.4\,$\mu$s for source, tags and materialized answers with source. With a 4\,MiB cache it was 17.3, 5.9 and 4.6\,$\mu$s. File sizes were 2,732,032, 2,736,128 and 4,481,024 bytes. These measurements vary archive size and cache pressure. Repeating the event templates adds no new evidence about natural history diversity or about arbitrary-pin query speed.
+
+\balance
+\section{Scope and related work}
+Positive, source-uniform weights enable the witness construction. File-specific contributions can give a competitor a larger increment when an earlier source is added. A different tie rule can invalidate a boundary shortcut. Probability distributions over masks are also outside our query definition. Probabilistic top-\(k\) databases rank outcomes over possible worlds~\cite{uncertain}. Our operator asks if there exists an admissible world, or whether every admissible world satisfies a membership claim. With all events optional, the intersection in a canonical witness is related to itemset closure~\cite{charm}. With pins, compulsory contributions and temporal positions enter the ranking. Provenance systems such as ProvSQL expose general derivations and evaluate uncertain inputs~\cite{provsql}. Here the narrower ranking contract permits cheap exact tests for a particular file and an interactive explanation in a browser. We make no performance claim against a general provenance engine.
+
+Our tests concern exact file rankings under changes to observed history. They do not measure a gain in the fraction of resolved repository issues. A historical session contains a single realized sequence of reads. Withdrawing evidence in this interface replays the rankings and keeps that sequence fixed. Learning how a coding agent would react calls for fresh, controlled trajectories and execution of its proposed changes. The observed loss of four next-read hits under historical pins illustrates why a storage saving alone is insufficient to motivate a pinning policy. A deployment can retain full events, explain what a pin would rule out, and evaluate task outcomes separately before making that policy the default.
+
+\section*{Acknowledgments}
+OpenAI Codex assisted with implementation, experiments, analysis, figure preparation, and drafting and editing all sections. Author names and affiliations are pending.
+\begin{thebibliography}{5}
+\bibitem{context} J.~Zhu et al., “SWE Context Bench: A benchmark for context learning in coding,” 2026. \href{https://arxiv.org/abs/2602.08316}{Authors' preprint}.
+\bibitem{charm} M.~J. Zaki and C.-J. Hsiao, “Efficient algorithms for mining closed itemsets and their lattice structure,” \emph{IEEE TKDE}, vol.~17, no.~4, pp.~462--478, 2005. \href{https://doi.org/10.1109/TKDE.2005.60}{DOI}.
+\bibitem{uncertain} M.~A. Soliman, I.~F. Ilyas, and K.~C.-C. Chang, “Top-\(k\) query processing in uncertain databases,” in \emph{ICDE}, 2007. \href{https://cs.uwaterloo.ca/~ilyas/papers/SolimanICDE2007.pdf}{Author copy}.
+\bibitem{provsql} A.~Sen, S.~Maniu, and P.~Senellart, “ProvSQL: A general system for keeping track of the provenance and probability of data,” in \emph{ICDE}, 2026, pp.~1252--1265. \href{https://arxiv.org/abs/2504.12058}{Authors' manuscript}.
+\end{thebibliography}
+\end{document}
