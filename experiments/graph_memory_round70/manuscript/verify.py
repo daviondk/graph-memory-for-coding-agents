@@ -12,7 +12,7 @@ from PIL import Image,ImageChops
 HERE=Path(__file__).resolve().parent
 ROUND=HERE.parent
 FILES=("pinned/results.json","pinned/audit.json","boundary/example.json","boundary/results.json","necessary/results.json","order/results.json",
-       "live/results.json","projected/packed-results.json","projected/logical.json","scale/results.json","demo/browser.json","demo/enumeration.json","demo/pinned-reachability.html","demo/preview.png",
+       "live/results.json","projected/packed-results.json","projected/logical.json","dispatch/timing.json","dispatch/verified.json","scale/results.json","demo/browser.json","demo/enumeration.json","demo/pinned-reachability.html","demo/preview.png",
        "../graph_memory_round69/codec/results.json")
 def sha(blob):
     return hashlib.sha256(blob).hexdigest()
@@ -104,6 +104,17 @@ def numerics(tex):
         assert logical[panel]["counts"]["mask_pairs"]==expect[6]
         assert "/".join(format(v,".1f") for v in expect[:2]) in tex
         assert "/".join(format(v,".1f") for v in expect[2:4]) in tex
+    dispatch=read("dispatch/timing.json")
+    endpoints=read("dispatch/verified.json")
+    assert "best and worst ranks conditional on presence, clipped at four, plus possible absence" in tex
+    for panel,mode,printed,total in (("swe","canonical","196.9/100.7",150626),
+                                      ("swe-agent","canonical","50.5/33.3",3242),
+                                      ("swe-agent","exhaustive","41.9/31.6",3242)):
+        modes=dispatch["panels"][panel]["queries"]
+        values=[modes[p+"_"+mode] for p in ("raw","tagged")]
+        assert all(v["count"]==1536 for v in values)
+        assert "/".join(format(v["p95_us"],".1f") for v in values)==printed and printed in tex
+        assert endpoints[panel]["source_counts"]["file_endpoints"]==total
     large=read("scale/results.json")["repeated-swe"]
     systems=[large[k] for k in ("raw","tagged","answers_raw")]
     for sys in systems: assert sys["events"]==100000 and sys["sessions"]==49125
