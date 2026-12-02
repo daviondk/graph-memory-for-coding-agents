@@ -13,7 +13,7 @@ PATH = r"[A-Za-z0-9_@.\-/+]+"
 FILES = re.compile(r"(?:[\w@.+-]+/)*[\w@+-][\w@.+-]*\.[\w+-]{1,14}\Z",re.ASCII)
 BINARY_DIFF = re.compile(r"^diff --git a/("+PATH+r") b/("+PATH+r")$",re.M)
 HEREDOC = re.compile(r"<<\s*['\"]?([A-Za-z_][A-Za-z_0-9]*)['\"]?\s*\n(.*?)\n\1\s*\Z",re.S)
-PIPE = re.compile(r"\s+\|\s+(?=(?:head|tail|sort|uniq|cut)\b)")
+PIPE = re.compile(r"\s+\|\s+(?=(?:head|tail)\b)")
 
 def norm(value, cwd=""):
     if not isinstance(value,str) or not re.fullmatch(PATH,value) or value.startswith("/"):
@@ -47,28 +47,47 @@ def parsed(command):
     except ValueError:
         return []
 
-def paths_in_output(output,cwd):
+def paths_in_output(output,cwd,mode):
     found=set()
     for line in output.splitlines():
         # A complete filename, or a filename at the start of grep output.
-        token=line.rstrip().split(":",1)[0]
+        if mode=="numbered":
+            prefix=re.match(r"^("+PATH+r"):[1-9][0-9]*:",line)
+            if not prefix:
+                continue
+            token=prefix[1]
+        else:
+            token=line.rstrip()
         path=norm(token,cwd)
         if path:
             found.add(path)
     return found
 
-def is_search(cmd):
+def search_mode(cmd):
     if "\n" in cmd or re.search(r"&&|;|\|\||\$\(|`|[<>]",cmd):
         return False
     parts=PIPE.split(cmd)
-    if any("|" in p for p in parts) or any(not re.match(r"^(head|tail|sort|uniq|cut)\b",p) for p in parts[1:]):
+    if any("|" in p for p in parts) or any(not re.fullmatch(r"(?:head|tail)(?:\s+(?:-n\s+|-)[0-9]+)?\s*",p) for p in parts[1:]):
         return False
     args=parsed(parts[0])
     if not args:
         return False
-    if args[0]=="find" and any(v in args for v in ("-exec","-execdir","-delete","-printf","-fprintf")):
-        return False
-    return args[0] in ("find","rg","grep") or args[:2]==["git","grep"]
+    if args[0]=="find":
+        if any(v.startswith(("-exec","-ok","-delete","-printf","-fprintf","-fprint","-ls","-fls","-print0")) for v in args):
+            return None
+        return "paths"
+    if args[:2]==["git","grep"]:
+        args=args[1:]
+    if args[0] not in ("rg","grep"):
+        return None
+    flags={c for opt in args[1:] if re.fullmatch(r"-[a-zA-Z]+",opt) for c in opt[1:]}
+    if flags & set("hZzLABCco") or any(a.startswith(("--no-filename","--files-without-match","--heading","--json","--replace","--no-heading=","--null","--context","--only-matching","--count","--color=always")) for a in args):
+        return None
+    if ("l" in flags or "--files-with-matches" in args or (args[0]=="rg" and "--files" in args)) and all(not p.startswith("cut") for p in parts[1:]):
+        return "paths"
+    if ("H" in flags or "--with-filename" in args) and ("n" in flags or "--line-number" in args) and all(not p.startswith("cut") for p in parts[1:]):
+        return "numbered"
+    return None
 
 def python_writes(body,cwd):
     try:
@@ -118,14 +137,15 @@ def write_paths(cmd,cwd):
         return set()
     if args[0] in ("python","python3") and doc and re.fullmatch(r"python3?\s+-?\s*<<\s*['\"]?\w+['\"]?\s*",head):
         return python_writes(doc[2],cwd)
-    if args[0]=="apply_patch" and doc:
+    if args[0]=="apply_patch" and doc and re.fullmatch(r"apply_patch\s*<<\s*['\"]?\w+['\"]?\s*",head):
         return {p for x in re.findall(r"^\*\*\* (?:Update|Add|Delete) File: (.+?)\s*$",doc[2],re.M) if (p:=norm(x,cwd))}
     if args[0]=="cat" and doc:
         path=re.search(r"(?:^|\s)>{1,2}\s*['\"]?("+PATH+r")['\"]?(?:\s|$)",head)
-        if path and not re.search(r"&&|;|\|",head):
+        exact_cat=re.fullmatch(r"cat\s+(?:(?:>{1,2}\s*['\"]?"+PATH+r"['\"]?\s+<<\s*['\"]?\w+['\"]?)|(?:<<\s*['\"]?\w+['\"]?\s+>{1,2}\s*['\"]?"+PATH+r"['\"]?))\s*",head)
+        if path and exact_cat:
             p=norm(path[1],cwd)
             return {p} if p else set()
-    if "\n" not in cmd and args[0]=="sed" and any(a=="-i" or a.startswith("-i.") for a in args[1:]) and not re.search(r"\&\&|\|\||\s;\s",cmd):
+    if "\n" not in cmd and args[0]=="sed" and any(a=="-i" or a.startswith("-i.") for a in args[1:]) and not re.search(r"[&|;<>`]|\$\(",cmd):
         p=norm(args[-1],cwd)
         return {p} if p else set()
     return set()
@@ -138,13 +158,21 @@ def is_test(cmd):
         args=args[1:]
     if not args:
         return False
-    if any(t in args for t in ("--version","-V","--help","-h","--collect-only","--co","--listTests","--list","--no-run","--if-present","--passWithNoTests","--dry-run","-DskipTests")):
+    if any(t in args for t in ("--version","-V","--help","-h","--collect-only","--co","--setup-plan","--setup-only","--listTests","--list","--no-run","--if-present","--passWithNoTests","--dry-run","-DskipTests")):
         return False
     starts=[("pytest",),("py.test",),("python","-m","pytest"),("python3","-m","pytest"),("python","-m","unittest"),
             ("python3","-m","unittest"),("go","test"),("cargo","test"),("npm","test"),("npm","run","test"),
             ("pnpm","test"),("yarn","test"),("npx","jest"),("npx","vitest","run"),("node","--test"),
             ("mvn","test"),("./mvnw","test"),("./gradlew","test"),("gradle","test"),("bundle","exec","rspec")]
     return any(tuple(args[:len(s)])==s for s in starts)
+
+def has_test_result(output):
+    text=re.sub(r"\x1b\[[0-9;]*m","",output)
+    if re.search(r"^\s*Ran [1-9][0-9]* tests? in [0-9.]+s\s*$",text,re.M) and re.search(r"^OK(?:\s*\(.*\))?\s*$",text,re.M):
+        return True
+    if re.search(r"^ok\s+[^\s]+\s+[0-9]+(?:\.[0-9]+)?s(?:\s+.*)?$",text,re.M) and "[no tests to run]" not in text:
+        return True
+    return bool(re.search(r"(?m)^(?:\s*={2,}\s*)?[1-9][0-9]* passed(?:,| in |\s*=|\s*$)|^\s*[1-9][0-9]* passing(?:\s|$)|^test result: ok\. [1-9][0-9]* passed;|^\s*Tests[:\s]+.*?\b[1-9][0-9]* passed\b|^# pass [1-9][0-9]*\s*$",text))
 
 def pseudonym(repo,path):
     return hashlib.sha256((repo+"\x00"+path).encode()).hexdigest()[:20]
@@ -208,14 +236,17 @@ def project(key,rec):
         if full=="pwd" and len(output.strip().splitlines())==1:
             default=relative_dir(output.strip(),project_name)
         cwd,cmd=scope(full,project_name,default)
+        if cwd is None:
+            continue
         if is_test(cmd):
+            stats["zero_exit_test_command"]+=1
+        if is_test(cmd) and has_test_result(output):
             tests.append(i)
             events.append([i,"t",[]])
             stats["successful_test"]+=1
-        if cwd is None:
-            continue
-        if is_search(cmd):
-            found=paths_in_output(output,cwd)
+        mode=search_mode(cmd)
+        if mode:
+            found=paths_in_output(output,cwd,mode)
             stats["successful_search"]+=1
             if found:
                 stats["search_with_paths"]+=1

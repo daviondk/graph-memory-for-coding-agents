@@ -1,0 +1,998 @@
+{
+  "all_predictions": {
+    "arms": {
+      "archive": {
+        "hit1": 108,
+        "hit3": 160,
+        "mrr3": 0.260106030483764
+      },
+      "fifo2": {
+        "hit1": 81,
+        "hit3": 127,
+        "mrr3": 0.19980119284294234
+      },
+      "frequency": {
+        "hit1": 51,
+        "hit3": 102,
+        "mrr3": 0.145791915175613
+      },
+      "mix_fifo": {
+        "hit1": 51,
+        "hit3": 145,
+        "mrr3": 0.18588469184890655
+      },
+      "mix_recent": {
+        "hit1": 51,
+        "hit3": 123,
+        "mrr3": 0.16302186878727634
+      }
+    },
+    "changed_order": 467,
+    "changed_set": 436,
+    "empty_pool": 0,
+    "n": 503,
+    "oracle": 337,
+    "repos": 11
+  },
+  "bootstrap_reps": 20000,
+  "chain": "f3d0d1a677160556d28bce6f5158589c4d6f1730bf29127beed212afceeaa2b5",
+  "costs": {
+    "archive": {
+      "candidate_path_reads_min": 32512,
+      "query_card_reads": [
+        63294,
+        4509947,
+        44754,
+        3264755
+      ]
+    },
+    "fifo2": {
+      "candidate_path_reads_min": 32512,
+      "query_card_reads": [
+        44712,
+        3170352,
+        32639,
+        2363232
+      ]
+    },
+    "frequency": {
+      "candidate_path_reads_min": 32512,
+      "query_card_reads": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "mix_fifo": {
+      "candidate_path_reads_min": 32512,
+      "query_card_reads": [
+        44712,
+        3170352,
+        32639,
+        2363232
+      ]
+    },
+    "mix_recent": {
+      "candidate_path_reads_min": 32512,
+      "query_card_reads": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "final_storage": {
+    "HTTP-APIs/hydrus": {
+      "cards": {
+        "archive": [
+          17,
+          1360,
+          5,
+          400
+        ],
+        "fifo2": [
+          15,
+          1200,
+          5,
+          400
+        ],
+        "frequency": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "paths": 10
+    },
+    "HypothesisWorks/hypothesis": {
+      "cards": {
+        "archive": [
+          111,
+          8678,
+          82,
+          6358
+        ],
+        "fifo2": [
+          56,
+          4416,
+          40,
+          3136
+        ],
+        "frequency": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "paths": 38
+    },
+    "NeurodataWithoutBorders/pynwb": {
+      "cards": {
+        "archive": [
+          62,
+          3315,
+          31,
+          2200
+        ],
+        "fifo2": [
+          42,
+          2322,
+          25,
+          1742
+        ],
+        "frequency": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "paths": 26
+    },
+    "aio-libs/aiohttp": {
+      "cards": {
+        "archive": [
+          131,
+          10179,
+          108,
+          8431
+        ],
+        "fifo2": [
+          47,
+          3550,
+          41,
+          3160
+        ],
+        "frequency": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "paths": 28
+    },
+    "alteryx/woodwork": {
+      "cards": {
+        "archive": [
+          54,
+          3579,
+          33,
+          2090
+        ],
+        "fifo2": [
+          27,
+          1912,
+          21,
+          1441
+        ],
+        "frequency": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "paths": 17
+    },
+    "analysis-dev/diktat": {
+      "cards": {
+        "archive": [
+          241,
+          14142,
+          131,
+          7419
+        ],
+        "fifo2": [
+          163,
+          9876,
+          86,
+          4799
+        ],
+        "frequency": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "paths": 110
+    },
+    "aws-cloudformation/cfn-lint": {
+      "cards": {
+        "archive": [
+          119,
+          9356,
+          95,
+          7476
+        ],
+        "fifo2": [
+          96,
+          7526,
+          79,
+          6196
+        ],
+        "frequency": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "paths": 77
+    },
+    "dprint/dprint-plugin-typescript": {
+      "cards": {
+        "archive": [
+          61,
+          4457,
+          22,
+          1454
+        ],
+        "fifo2": [
+          40,
+          3067,
+          8,
+          585
+        ],
+        "frequency": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "paths": 36
+    },
+    "ember-cli/eslint-plugin-ember": {
+      "cards": {
+        "archive": [
+          51,
+          3306,
+          29,
+          1760
+        ],
+        "fifo2": [
+          35,
+          2113,
+          29,
+          1760
+        ],
+        "frequency": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "paths": 27
+    },
+    "getmoto/moto": {
+      "cards": {
+        "archive": [
+          354,
+          25595,
+          235,
+          17647
+        ],
+        "fifo2": [
+          243,
+          17510,
+          165,
+          12354
+        ],
+        "frequency": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "paths": 175
+    },
+    "sdv-dev/RDT": {
+      "cards": {
+        "archive": [
+          68,
+          5285,
+          51,
+          3986
+        ],
+        "fifo2": [
+          26,
+          2029,
+          20,
+          1549
+        ],
+        "frequency": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "paths": 15
+    }
+  },
+  "large_project": {
+    "n": 136,
+    "repo": "getmoto/moto",
+    "share": 0.2857142857142857
+  },
+  "late_status": {
+    "no-production": 26,
+    "submitted": 476,
+    "topic-skipped": 9,
+    "unsubmitted": 1
+  },
+  "meta": {
+    "late": 512,
+    "official_excluded": 21,
+    "repos_with_late_metadata": 11,
+    "strictly_before_latest_pre_exclusion": 2470,
+    "warm": 1937
+  },
+  "paired": {
+    "archive": {
+      "hit1": {
+        "ci95": [
+          -0.19554523948704836,
+          -0.05012218045112809
+        ],
+        "delta": -0.11974789915966387,
+        "losses": 80,
+        "negative_projects": 6,
+        "positive_projects": 1,
+        "ties": 373,
+        "wins": 23,
+        "zero_projects": 4
+      },
+      "hit3": {
+        "ci95": [
+          -0.06678124243076675,
+          0.025974025974025976
+        ],
+        "delta": -0.031512605042016806,
+        "losses": 42,
+        "negative_projects": 3,
+        "positive_projects": 2,
+        "ties": 407,
+        "wins": 27,
+        "zero_projects": 6
+      },
+      "mrr3": {
+        "ci95": [
+          -0.12150290246844439,
+          -0.02199326801141325
+        ],
+        "delta": -0.07843137254901959,
+        "losses": 112,
+        "negative_projects": 6,
+        "positive_projects": 2,
+        "ties": 326,
+        "wins": 38,
+        "zero_projects": 3
+      }
+    },
+    "fifo2": {
+      "hit1": {
+        "ci95": [
+          -0.13750046711509717,
+          0.009708737864077669
+        ],
+        "delta": -0.06302521008403361,
+        "losses": 63,
+        "negative_projects": 5,
+        "positive_projects": 4,
+        "ties": 380,
+        "wins": 33,
+        "zero_projects": 2
+      },
+      "hit3": {
+        "ci95": [
+          -0.010025152422603786,
+          0.1053724072273537
+        ],
+        "delta": 0.037815126050420166,
+        "losses": 27,
+        "negative_projects": 2,
+        "positive_projects": 6,
+        "ties": 404,
+        "wins": 45,
+        "zero_projects": 3
+      },
+      "mrr3": {
+        "ci95": [
+          -0.06497744424772432,
+          0.04633814931762497
+        ],
+        "delta": -0.014705882352941176,
+        "losses": 92,
+        "negative_projects": 5,
+        "positive_projects": 5,
+        "ties": 330,
+        "wins": 54,
+        "zero_projects": 1
+      }
+    },
+    "frequency": {
+      "hit1": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "losses": 0,
+        "negative_projects": 0,
+        "positive_projects": 0,
+        "ties": 476,
+        "wins": 0,
+        "zero_projects": 11
+      },
+      "hit3": {
+        "ci95": [
+          0.04150943396226415,
+          0.1666763341067277
+        ],
+        "delta": 0.09033613445378151,
+        "losses": 12,
+        "negative_projects": 0,
+        "positive_projects": 8,
+        "ties": 409,
+        "wins": 55,
+        "zero_projects": 3
+      },
+      "mrr3": {
+        "ci95": [
+          0.014285178035178033,
+          0.08170231729055233
+        ],
+        "delta": 0.04236694677871148,
+        "losses": 37,
+        "negative_projects": 1,
+        "positive_projects": 8,
+        "ties": 379,
+        "wins": 60,
+        "zero_projects": 2
+      }
+    },
+    "mix_recent": {
+      "hit1": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "losses": 0,
+        "negative_projects": 0,
+        "positive_projects": 0,
+        "ties": 476,
+        "wins": 0,
+        "zero_projects": 11
+      },
+      "hit3": {
+        "ci95": [
+          0.0226628895184136,
+          0.06912442396313365
+        ],
+        "delta": 0.046218487394957986,
+        "losses": 15,
+        "negative_projects": 0,
+        "positive_projects": 7,
+        "ties": 424,
+        "wins": 37,
+        "zero_projects": 4
+      },
+      "mrr3": {
+        "ci95": [
+          0.01221246226634158,
+          0.03516068234091489
+        ],
+        "delta": 0.02415966386554622,
+        "losses": 18,
+        "negative_projects": 1,
+        "positive_projects": 7,
+        "ties": 417,
+        "wins": 41,
+        "zero_projects": 3
+      }
+    }
+  },
+  "per_project": {
+    "HTTP-APIs/hydrus": {
+      "arms": {
+        "archive": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.5
+        },
+        "fifo2": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.5
+        },
+        "frequency": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.3333333333333333
+        },
+        "mix_fifo": {
+          "hit1": 1,
+          "hit3": 2,
+          "mrr3": 0.5
+        },
+        "mix_recent": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.3333333333333333
+        }
+      },
+      "changed_order": 1,
+      "changed_set": 1,
+      "empty_pool": 0,
+      "n": 3,
+      "oracle": 3,
+      "repos": 1
+    },
+    "HypothesisWorks/hypothesis": {
+      "arms": {
+        "archive": {
+          "hit1": 16,
+          "hit3": 29,
+          "mrr3": 0.42948717948717946
+        },
+        "fifo2": {
+          "hit1": 10,
+          "hit3": 21,
+          "mrr3": 0.28205128205128205
+        },
+        "frequency": {
+          "hit1": 13,
+          "hit3": 31,
+          "mrr3": 0.40384615384615385
+        },
+        "mix_fifo": {
+          "hit1": 13,
+          "hit3": 33,
+          "mrr3": 0.407051282051282
+        },
+        "mix_recent": {
+          "hit1": 13,
+          "hit3": 29,
+          "mrr3": 0.36217948717948717
+        }
+      },
+      "changed_order": 50,
+      "changed_set": 42,
+      "empty_pool": 0,
+      "n": 52,
+      "oracle": 43,
+      "repos": 1
+    },
+    "NeurodataWithoutBorders/pynwb": {
+      "arms": {
+        "archive": {
+          "hit1": 0,
+          "hit3": 2,
+          "mrr3": 0.13333333333333333
+        },
+        "fifo2": {
+          "hit1": 0,
+          "hit3": 1,
+          "mrr3": 0.1
+        },
+        "frequency": {
+          "hit1": 0,
+          "hit3": 2,
+          "mrr3": 0.16666666666666666
+        },
+        "mix_fifo": {
+          "hit1": 0,
+          "hit3": 2,
+          "mrr3": 0.13333333333333333
+        },
+        "mix_recent": {
+          "hit1": 0,
+          "hit3": 2,
+          "mrr3": 0.16666666666666666
+        }
+      },
+      "changed_order": 4,
+      "changed_set": 3,
+      "empty_pool": 0,
+      "n": 5,
+      "oracle": 5,
+      "repos": 1
+    },
+    "aio-libs/aiohttp": {
+      "arms": {
+        "archive": {
+          "hit1": 35,
+          "hit3": 44,
+          "mrr3": 0.46787148594377503
+        },
+        "fifo2": {
+          "hit1": 30,
+          "hit3": 40,
+          "mrr3": 0.4116465863453815
+        },
+        "frequency": {
+          "hit1": 10,
+          "hit3": 18,
+          "mrr3": 0.16265060240963855
+        },
+        "mix_fifo": {
+          "hit1": 10,
+          "hit3": 38,
+          "mrr3": 0.285140562248996
+        },
+        "mix_recent": {
+          "hit1": 10,
+          "hit3": 36,
+          "mrr3": 0.2690763052208835
+        }
+      },
+      "changed_order": 75,
+      "changed_set": 68,
+      "empty_pool": 0,
+      "n": 83,
+      "oracle": 72,
+      "repos": 1
+    },
+    "alteryx/woodwork": {
+      "arms": {
+        "archive": {
+          "hit1": 9,
+          "hit3": 15,
+          "mrr3": 0.40476190476190477
+        },
+        "fifo2": {
+          "hit1": 9,
+          "hit3": 18,
+          "mrr3": 0.4523809523809524
+        },
+        "frequency": {
+          "hit1": 8,
+          "hit3": 12,
+          "mrr3": 0.35714285714285715
+        },
+        "mix_fifo": {
+          "hit1": 8,
+          "hit3": 15,
+          "mrr3": 0.39880952380952384
+        },
+        "mix_recent": {
+          "hit1": 8,
+          "hit3": 13,
+          "mrr3": 0.36904761904761907
+        }
+      },
+      "changed_order": 18,
+      "changed_set": 14,
+      "empty_pool": 0,
+      "n": 28,
+      "oracle": 24,
+      "repos": 1
+    },
+    "analysis-dev/diktat": {
+      "arms": {
+        "archive": {
+          "hit1": 10,
+          "hit3": 13,
+          "mrr3": 0.17724867724867724
+        },
+        "fifo2": {
+          "hit1": 7,
+          "hit3": 8,
+          "mrr3": 0.1164021164021164
+        },
+        "frequency": {
+          "hit1": 3,
+          "hit3": 4,
+          "mrr3": 0.05555555555555555
+        },
+        "mix_fifo": {
+          "hit1": 3,
+          "hit3": 11,
+          "mrr3": 0.10846560846560846
+        },
+        "mix_recent": {
+          "hit1": 3,
+          "hit3": 9,
+          "mrr3": 0.09259259259259259
+        }
+      },
+      "changed_order": 62,
+      "changed_set": 62,
+      "empty_pool": 0,
+      "n": 63,
+      "oracle": 41,
+      "repos": 1
+    },
+    "aws-cloudformation/cfn-lint": {
+      "arms": {
+        "archive": {
+          "hit1": 7,
+          "hit3": 11,
+          "mrr3": 0.09629629629629631
+        },
+        "fifo2": {
+          "hit1": 5,
+          "hit3": 10,
+          "mrr3": 0.07962962962962962
+        },
+        "frequency": {
+          "hit1": 1,
+          "hit3": 9,
+          "mrr3": 0.05185185185185184
+        },
+        "mix_fifo": {
+          "hit1": 1,
+          "hit3": 11,
+          "mrr3": 0.057407407407407414
+        },
+        "mix_recent": {
+          "hit1": 1,
+          "hit3": 10,
+          "mrr3": 0.04999999999999999
+        }
+      },
+      "changed_order": 85,
+      "changed_set": 77,
+      "empty_pool": 0,
+      "n": 90,
+      "oracle": 37,
+      "repos": 1
+    },
+    "dprint/dprint-plugin-typescript": {
+      "arms": {
+        "archive": {
+          "hit1": 3,
+          "hit3": 4,
+          "mrr3": 0.7
+        },
+        "fifo2": {
+          "hit1": 3,
+          "hit3": 4,
+          "mrr3": 0.7
+        },
+        "frequency": {
+          "hit1": 4,
+          "hit3": 4,
+          "mrr3": 0.8
+        },
+        "mix_fifo": {
+          "hit1": 4,
+          "hit3": 4,
+          "mrr3": 0.8
+        },
+        "mix_recent": {
+          "hit1": 4,
+          "hit3": 4,
+          "mrr3": 0.8
+        }
+      },
+      "changed_order": 4,
+      "changed_set": 4,
+      "empty_pool": 0,
+      "n": 5,
+      "oracle": 4,
+      "repos": 1
+    },
+    "ember-cli/eslint-plugin-ember": {
+      "arms": {
+        "archive": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.4
+        },
+        "fifo2": {
+          "hit1": 1,
+          "hit3": 1,
+          "mrr3": 0.2
+        },
+        "frequency": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.4
+        },
+        "mix_fifo": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.4
+        },
+        "mix_recent": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.4
+        }
+      },
+      "changed_order": 4,
+      "changed_set": 4,
+      "empty_pool": 0,
+      "n": 5,
+      "oracle": 4,
+      "repos": 1
+    },
+    "getmoto/moto": {
+      "arms": {
+        "archive": {
+          "hit1": 23,
+          "hit3": 36,
+          "mrr3": 0.21200980392156862
+        },
+        "fifo2": {
+          "hit1": 14,
+          "hit3": 19,
+          "mrr3": 0.12009803921568626
+        },
+        "frequency": {
+          "hit1": 7,
+          "hit3": 17,
+          "mrr3": 0.07965686274509803
+        },
+        "mix_fifo": {
+          "hit1": 7,
+          "hit3": 24,
+          "mrr3": 0.10906862745098038
+        },
+        "mix_recent": {
+          "hit1": 7,
+          "hit3": 14,
+          "mrr3": 0.07230392156862744
+        }
+      },
+      "changed_order": 133,
+      "changed_set": 131,
+      "empty_pool": 0,
+      "n": 136,
+      "oracle": 98,
+      "repos": 1
+    },
+    "sdv-dev/RDT": {
+      "arms": {
+        "archive": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.3333333333333333
+        },
+        "fifo2": {
+          "hit1": 1,
+          "hit3": 3,
+          "mrr3": 0.27777777777777773
+        },
+        "frequency": {
+          "hit1": 2,
+          "hit3": 2,
+          "mrr3": 0.3333333333333333
+        },
+        "mix_fifo": {
+          "hit1": 2,
+          "hit3": 3,
+          "mrr3": 0.4166666666666667
+        },
+        "mix_recent": {
+          "hit1": 2,
+          "hit3": 3,
+          "mrr3": 0.4166666666666667
+        }
+      },
+      "changed_order": 6,
+      "changed_set": 5,
+      "empty_pool": 0,
+      "n": 6,
+      "oracle": 6,
+      "repos": 1
+    }
+  },
+  "primary": {
+    "arms": {
+      "archive": {
+        "hit1": 108,
+        "hit3": 160,
+        "mrr3": 0.274859943977591
+      },
+      "fifo2": {
+        "hit1": 81,
+        "hit3": 127,
+        "mrr3": 0.2111344537815126
+      },
+      "frequency": {
+        "hit1": 51,
+        "hit3": 102,
+        "mrr3": 0.15406162464985992
+      },
+      "mix_fifo": {
+        "hit1": 51,
+        "hit3": 145,
+        "mrr3": 0.1964285714285714
+      },
+      "mix_recent": {
+        "hit1": 51,
+        "hit3": 123,
+        "mrr3": 0.17226890756302518
+      }
+    },
+    "changed_order": 442,
+    "changed_set": 411,
+    "empty_pool": 0,
+    "n": 476,
+    "oracle": 337,
+    "repos": 11
+  },
+  "seed": 74031,
+  "sha256": {
+    "PROTOCOL_RU.md": "09da4a569627c94f4beb8c94ca7f9404618a977b96f63e8322626b21a3497bbc",
+    "feedback.json.gz": "450617c4c80e25a8c1c567dcbce8fe2d2511b69d97bbe580a6324fc9b6d8d89e",
+    "ledger.json.gz": "2b4ea0554ad3741a1b0fccc1f7995eb3023cf5f5635b9f3da77a47a2169272fc",
+    "predictions.json.gz": "9a494e66e3ac830314d8817bd90f047cc55e5cfbe63b398aa24444d0d10004ec",
+    "run.py": "238e2c10cbfad35a530b200eb8fd4e6a994d701e0bf19a361cf6d75d776df4d5",
+    "storage.json.gz": "a437475d21f58e7fe190789f2aa85a7b7a647c3eedfd44284ff5c7d4d9e62199"
+  },
+  "warm_status": {
+    "no-late-repo": 1575,
+    "no-production": 11,
+    "submitted": 346,
+    "topic-skipped": 4,
+    "unsubmitted": 1
+  },
+  "without_largest": {
+    "arms": {
+      "archive": {
+        "hit1": 85,
+        "hit3": 124,
+        "mrr3": 0.3
+      },
+      "fifo2": {
+        "hit1": 67,
+        "hit3": 108,
+        "mrr3": 0.24754901960784312
+      },
+      "frequency": {
+        "hit1": 44,
+        "hit3": 85,
+        "mrr3": 0.1838235294117647
+      },
+      "mix_fifo": {
+        "hit1": 44,
+        "hit3": 121,
+        "mrr3": 0.23137254901960785
+      },
+      "mix_recent": {
+        "hit1": 44,
+        "hit3": 109,
+        "mrr3": 0.21225490196078428
+      }
+    },
+    "changed_order": 309,
+    "changed_set": 280,
+    "empty_pool": 0,
+    "n": 340,
+    "oracle": 239,
+    "repos": 10
+  }
+}
