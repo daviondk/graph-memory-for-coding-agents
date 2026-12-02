@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Agent Memory Replay</title>
+<style>
+:root{color-scheme:light;--ink:#172e32;--sub:#4c6366;--teal:#08665d;--rule:#bfd0cb;--light:#eff5f1;--paper:#fbfcf9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Inter","Segoe UI",sans-serif}main{max-width:1120px;margin:auto;padding:30px 28px 60px}header{border-top:5px solid var(--teal);padding:23px 0 17px}h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:500;line-height:1.12}h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.042em;margin:0 0 7px}h2{font-size:27px;margin:0 0 12px}p{margin:5px 0 10px;color:var(--sub)}.controls{display:flex;align-items:end;gap:14px;flex-wrap:wrap;border-block:1px solid var(--rule);padding:15px 0}.controls label{color:var(--sub);font-size:13px;font-weight:600;display:grid;gap:4px}select,button{font:inherit;color:var(--ink);background:white;border:1px solid #93ada6;border-radius:4px;padding:7px 10px;cursor:pointer}select:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #217f73;outline-offset:2px}.controls select{min-width:145px;font-size:15px}.scrub{display:flex;align-items:center;gap:8px}.scrub button{padding:5px 11px}input{width:125px;accent-color:var(--teal)}output{min-width:52px;font:14px Consolas,monospace}.grid{display:grid;grid-template-columns: minmax(0,1.52fr) minmax(0,.86fr);gap:30px;margin:26px 0 20px}.panel{min-width:0}.strip{display:flex;flex-wrap:wrap;gap:5px}.tag{font:13px Consolas,monospace;background:#e6eeea;border:1px solid #b6cac3;border-radius:3px;padding:3px 6px}.results{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--rule)}th{font-size:12px;color:var(--sub);font-weight:600}th:first-child,td:first-child{text-align:left}td button{font:600 15px Consolas,monospace;background:transparent;padding:2px 6px;border-color:transparent;color:var(--teal)}td button[aria-pressed=true]{border-color:var(--teal);background:var(--light)}.actual{background:var(--light);padding:13px 15px;border-left:3px solid var(--teal);margin-top:20px;min-height:61px}.actual button{background:var(--teal);color:white;border-color:var(--teal);font-size:14px}.actual strong{display:block;color:var(--teal)}.meta{font-size:14px;color:var(--sub);margin-bottom:10px}.terms{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin-bottom:16px;font-size:14px}.terms span:nth-child(even){font:14px Consolas,monospace;text-align:right}details{border-top:1px solid var(--rule);padding-top:12px}summary{cursor:pointer;color:var(--teal);font-weight:600}pre{font:12px/1.4 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;background:var(--light)}[hidden]{display:none!important}.hint{font-size:13px;color:var(--sub)}
+@media(max-width:720px){main{padding:15px 15px 35px}.grid{grid-template-columns:1fr;gap:20px}.controls{gap:9px}.controls select{min-width:120px}.results th,.results td{padding:6px 3px}input{width:100px}}
+</style></head>
+<body><main><header><h1>Agent Memory Replay</h1><p>Which file will the agent open next? Replay one search at a time and inspect the evidence available when it finished.</p></header>
+<div class="controls"><label>Agent and run<select id="panel"></select></label><label>Recorded session<select id="session"></select></label>
+<label>Completed search<span class="scrub"><button id="prev" aria-label="Previous search">‹</button><input id="step" type="range" min="1" value="1" aria-label="Completed search"><output id="number"></output><button id="next" aria-label="Next search">›</button></span></label>
+<label>Ranking<select id="method"><option value="Flat">Learned history</option><option value="Search">Newest searches first</option></select></label></div>
+<p id="status" role="status"></p><div id="data" hidden><div class="grid"><section class="panel"><h2>Five suggested files</h2><div class="meta" id="state"></div>
+<table class="results"><thead><tr><th>File</th><th>Search rank</th><th>Searches seen</th><th>Prior opens</th><th>Score</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="actual" aria-live="polite"><button id="reveal">Reveal the next file open</button><div id="outcome" hidden></div></div></section>
+<section class="panel"><h2 id="filetitle"></h2><div class="meta" id="termcaption"></div><div class="terms" id="terms"></div><h2>Latest search</h2><div class="strip" id="latest"></div></section></div>
+<details><summary>Inspect the SQLite ranking query</summary><pre id="sql"></pre></details>
+<p class="hint">File identifiers are anonymous and local to each session. A hit matches the first observed successful open before the next completed search.</p></div></main>
+<script>
+const $=id=>document.getElementById(id);
+const names={July3:"Cursor · run 3",July4:"Cursor · run 4",Claude3:"Claude Code · run 3",Claude4:"Claude Code · run 4"};
+const features={current:"In latest search",recency:"Reciprocal recency",log_age:"Log search age",log_count:"Log search frequency",last_position_inverse:"Last result position",best_position_inverse:"Best result position",inverse_last_width:"Result list width",inverse_search_rank:"Search rank",log_confirmed_opens:"Confirmed open count",inverse_distinct_open_rank:"Recent open rank"};
+let sessions=[],ticket=0,current=null;
+const el=(tag,txt)=>{const n=document.createElement(tag);n.textContent=txt;return n};
+const option=(v,t)=>new Option(t,v);
+async function get(path){const r=await fetch(path);if(!r.ok)throw Error("The requested replay is unavailable.");return await r.json()}
+function query(){return new URLSearchParams({session:$("session").value,step:Number($("step").value)-1,method:$("method").value})}
+function detail(i){const r=current.recommendation[i];$("filetitle").textContent="Evidence for F"+r.file;
+$("termcaption").textContent="Contributions to the learned score";$("terms").replaceChildren();
+for(const [key,value] of Object.entries(r.terms)){$("terms").append(el("span",features[key]),el("span",(value>=0?"+":"")+value.toFixed(3)))}
+Array.from($("rows").querySelectorAll("button")).forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)))}
+async function render(){const own=++ticket;document.body.dataset.ready="false";$("data").hidden=true;$("status").textContent="";
+const s=sessions.find(x=>x.id===$("session").value);const n=s.steps;
+$("prev").disabled=!n||Number($("step").value)<=1;$("next").disabled=!n||Number($("step").value)>=n;
+$("step").disabled=!n;$("number").textContent=n?$("step").value+" / "+n:"0 / 0";
+if(!n){$("status").textContent="No qualifying search in this session.";document.body.dataset.ready="true";return}
+try{const d=await get("/api/rank?"+query());if(own!==ticket)return;current=d;$("rows").replaceChildren();
+d.recommendation.forEach((r,i)=>{const tr=document.createElement("tr"),td=document.createElement("td"),b=el("button","F"+r.file);b.onclick=()=>detail(i);td.append(b);tr.append(td,el("td",r.search_rank),el("td",r.occurrences),el("td",r.confirmed),el("td",r.score.toFixed(3)));$("rows").append(tr)});
+$("state").textContent="Event "+d.tick+" · "+d.files+" searchable files · "+d.opens+" confirmed opens since the first search";
+$("latest").replaceChildren(...d.latest.map(f=>{let x=el("span","F"+f);x.className="tag";return x}));
+$("sql").textContent=d.sql;$("reveal").hidden=false;$("outcome").hidden=true;detail(0);$("data").hidden=false;document.body.dataset.ready="true";
+}catch(e){if(own===ticket)$("status").textContent=e.message}}
+function configure(){const s=sessions.find(x=>x.id===$("session").value);$("step").max=Math.max(1,s.steps);$("step").value=1;return render()}
+function changePanel(){const opts=sessions.filter(x=>x.panel===$("panel").value);$("session").replaceChildren(...opts.map((x,i)=>option(x.id,String(i+1).padStart(3,"0")+" · "+x.steps+" searches")));$("session").value=(opts.find(x=>x.steps>=3)||opts[0]).id;return configure()}
+$("prev").onclick=()=>{$("step").stepDown();render()};$("next").onclick=()=>{$("step").stepUp();render()};$("session").onchange=configure;$("panel").onchange=changePanel;$("step").oninput=render;$("method").onchange=render;
+$("reveal").onclick=async()=>{const own=ticket;try{const d=await get("/api/reveal?"+query());if(own!==ticket)return;
+const rank=current.recommendation.findIndex(r=>r.file===d.actual);const msg=d.actual===null?"No qualifying file open in this interval.":(rank<0?"Outside the five suggestions.":"Suggested at rank "+(rank+1)+".");
+$("outcome").replaceChildren(el("strong",d.actual===null?"No observed target":"Observed file F"+d.actual),el("span",msg));$("outcome").hidden=false;$("reveal").hidden=true}catch(e){$("status").textContent=e.message}};
+get("/api/sessions").then(async x=>{sessions=x;$("panel").replaceChildren(...Object.entries(names).map(([v,t])=>option(v,t)));const start=new URLSearchParams(location.search),s=sessions.find(r=>r.id===start.get("session"));$("panel").value=s?s.panel:"July4";await changePanel();if(s&&s.steps){$("session").value=s.id;$("step").max=s.steps;$("step").value=Math.min(s.steps,Math.max(1,Number(start.get("step"))||1));$("method").value=start.get("method")==="Search"?"Search":"Flat";await render()}}).catch(e=>$("status").textContent=e.message);
+</script></body></html>
