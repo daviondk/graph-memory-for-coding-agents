@@ -1,8 +1,8 @@
 """Replay the released experiment without checkout, Docker, GPU or network."""
 from collections import Counter
+import argparse
 import json
 from pathlib import Path
-import tempfile
 from generate import LET
 from grade import summarize
 from source import ARM,HERE,TASKS,h,read,selections,store
@@ -62,7 +62,17 @@ def verify():
     print(f"Verified 12 tasks, {len(calls)} native model calls, {result['validated']} validated, success {result['passed']}.")
 
 if __name__=="__main__":
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--verify",action="store_true",help="default compact offline receipt replay")
+    cli.add_argument("--source-dir",type=Path,help="add independent upstream verification from three local bare checkouts")
+    args=cli.parse_args()
     if not __debug__:
-        raise RuntimeError("run without -O")
+        cli.error("run without -O")
     verify()
+    if args.source_dir:
+        import source,generate,grade,diagnostics
+        source.ROOT=args.source_dir.resolve()
+        generate.verify()
+        grade.verify()
+        store("diagnostics.json.gz",diagnostics.diagnostics(),True)
 

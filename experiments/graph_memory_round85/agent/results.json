@@ -1,0 +1,591 @@
+{
+  "comparisons": {
+    "Direct": {
+      "all": {
+        "delta": 0.0,
+        "losses": 0,
+        "n": 12,
+        "sign_p": 1.0,
+        "ties": 12,
+        "wins": 0
+      },
+      "leave_one_project_out": {
+        "boltons": {
+          "delta": 0.0,
+          "losses": 0,
+          "n": 7,
+          "sign_p": 1.0,
+          "ties": 7,
+          "wins": 0
+        },
+        "more-itertools": {
+          "delta": 0.0,
+          "losses": 0,
+          "n": 6,
+          "sign_p": 1.0,
+          "ties": 6,
+          "wins": 0
+        },
+        "toolz": {
+          "delta": 0.0,
+          "losses": 0,
+          "n": 11,
+          "sign_p": 1.0,
+          "ties": 11,
+          "wins": 0
+        }
+      }
+    },
+    "Latest": {
+      "all": {
+        "delta": 0.0,
+        "losses": 0,
+        "n": 12,
+        "sign_p": 1.0,
+        "ties": 12,
+        "wins": 0
+      },
+      "leave_one_project_out": {
+        "boltons": {
+          "delta": 0.0,
+          "losses": 0,
+          "n": 7,
+          "sign_p": 1.0,
+          "ties": 7,
+          "wins": 0
+        },
+        "more-itertools": {
+          "delta": 0.0,
+          "losses": 0,
+          "n": 6,
+          "sign_p": 1.0,
+          "ties": 6,
+          "wins": 0
+        },
+        "toolz": {
+          "delta": 0.0,
+          "losses": 0,
+          "n": 11,
+          "sign_p": 1.0,
+          "ties": 11,
+          "wins": 0
+        }
+      }
+    }
+  },
+  "different_second": 2,
+  "differing_history": 12,
+  "distinct_edits": 15,
+  "image": "sha256:8b370634e78960e014e6b011059afd6e40511b158e66ee2994230c4e457e233a",
+  "oracle": 3,
+  "passed": {
+    "Direct": 3,
+    "History": 3,
+    "Latest": 3
+  },
+  "registered": 12,
+  "rows": {
+    "boltons-4aa77cdd": {
+      "collected": 44,
+      "f2p_passed": {
+        "Direct": 1,
+        "History": 1,
+        "Latest": 1
+      },
+      "fail_to_pass": [
+        "tests/test_iterutils.py::TestSplit::test_maxsplit_zero_returns_unsplit_values"
+      ],
+      "history_diff": true,
+      "located": {
+        "Direct": true,
+        "History": true,
+        "Latest": true
+      },
+      "nodes": 44,
+      "pass_to_pass": 43,
+      "patch": {
+        "Direct": "valid",
+        "History": "valid",
+        "Latest": "valid"
+      },
+      "regressions": {
+        "Direct": 0,
+        "History": 0,
+        "Latest": 0
+      },
+      "repo": "boltons",
+      "resolved": {
+        "Direct": true,
+        "History": true,
+        "Latest": true
+      },
+      "second": {
+        "Direct": "boltons/iterutils.py:split@109",
+        "History": "boltons/iterutils.py:split@109",
+        "Latest": "boltons/iterutils.py:split@109"
+      },
+      "valid": true
+    },
+    "boltons-d0a284fc": {
+      "collected": 9,
+      "f2p_passed": {
+        "Direct": 0,
+        "History": 0,
+        "Latest": 0
+      },
+      "fail_to_pass": [
+        "tests/test_setutils.py::test_iset_scalar_index_bounds",
+        "tests/test_setutils.py::test_iset_scalar_index_multiple_dead_intervals"
+      ],
+      "history_diff": true,
+      "located": {
+        "Direct": true,
+        "History": true,
+        "Latest": true
+      },
+      "nodes": 9,
+      "pass_to_pass": 7,
+      "patch": {
+        "Direct": "valid",
+        "History": "valid",
+        "Latest": "valid"
+      },
+      "regressions": {
+        "Direct": 2,
+        "History": 2,
+        "Latest": 2
+      },
+      "repo": "boltons",
+      "resolved": {
+        "Direct": false,
+        "History": false,
+        "Latest": false
+      },
+      "second": {
+        "Direct": "boltons/setutils.py:IndexedSet.__getitem__@411",
+        "History": "boltons/setutils.py:IndexedSet.__getitem__@411",
+        "Latest": "boltons/setutils.py:IndexedSet.__getitem__@411"
+      },
+      "valid": true
+    },
+    "boltons-ead236e2": {
+      "collected": 45,
+      "f2p_passed": {
+        "Direct": 0,
+        "History": 0,
+        "Latest": 0
+      },
+      "fail_to_pass": [
+        "tests/test_iterutils.py::test_backoff_constant_factor"
+      ],
+      "history_diff": true,
+      "located": {
+        "Direct": true,
+        "History": true,
+        "Latest": true
+      },
+      "nodes": 45,
+      "pass_to_pass": 44,
+      "patch": {
+        "Direct": "valid",
+        "History": "valid",
+        "Latest": "valid"
+      },
+      "regressions": {
+        "Direct": 0,
+        "History": 0,
+        "Latest": 0
+      },
+      "repo": "boltons",
+      "resolved": {
+        "Direct": false,
+        "History": false,
+        "Latest": false
+      },
+      "second": {
+        "Direct": "boltons/iterutils.py:backoff@566",
+        "History": "boltons/iterutils.py:backoff@566",
+        "Latest": "boltons/iterutils.py:backoff@566"
+      },
+      "valid": true
+    },
+    "boltons-ebc7a8f7": {
+      "collected": 29,
+      "f2p_passed": {
+        "Direct": 0,
+        "History": 0,
+        "Latest": 0
+      },
+      "fail_to_pass": [
+        "tests/test_dictutils.py::test_omd_copy_module"
+      ],
+      "history_diff": true,
+      "located": {
+        "Direct": true,
+        "History": true,
+        "Latest": true
+      },
+      "nodes": 29,
+      "pass_to_pass": 28,
+      "patch": {
+        "Direct": "invalid",
+        "History": "invalid",
+        "Latest": "invalid"
+      },
+      "regressions": {
+        "Direct": 0,
+        "History": 0,
+        "Latest": 0
+      },
+      "repo": "boltons",
+      "resolved": {
+        "Direct": false,
+        "History": false,
+        "Latest": false
+      },
+      "second": {
+        "Direct": "boltons/dictutils.py:OrderedMultiDict.values@598",
+        "History": "boltons/cacheutils.py:LRI.copy@284",
+        "Latest": "boltons/dictutils.py:OrderedMultiDict.values@598"
+      },
+      "valid": true
+    },
+    "boltons-f9c4f305": {
+      "collected": 3,
+      "f2p_passed": {
+        "Direct": 1,
+        "History": 1,
+        "Latest": 1
+      },
+      "fail_to_pass": [
+        "tests/test_listutils.py::test_sort_barrel_list"
+      ],
+      "history_diff": true,
+      "located": {
+        "Direct": true,
+        "History": true,
+        "Latest": true
+      },
+      "nodes": 3,
+      "pass_to_pass": 2,
+      "patch": {
+        "Direct": "valid",
+        "History": "valid",
+        "Latest": "valid"
+      },
+      "regressions": {
+        "Direct": 0,
+        "History": 0,
+        "Latest": 0
+      },
+      "repo": "boltons",
+      "resolved": {
+        "Direct": true,
+        "History": true,
+        "Latest": true
+      },
+      "second": {
+        "Direct": "boltons/listutils.py:BarrelList.sort@301",
+        "History": "boltons/listutils.py:BarrelList.sort@301",
+        "Latest": "boltons/listutils.py:BarrelList.sort@301"
+      },
+      "valid": true
+    },
+    "more-itertools-3ea9b009": {
+      "collected": 612,
+      "f2p_passed": {
+        "Direct": 4,
+        "History": 4,
+        "Latest": 4
+      },
+      "fail_to_pass": [
+        "tests/test_more.py::BucketTests::test_getitem_miss_does_not_add_key",
+        "tests/test_more.py::BucketTests::test_in_does_not_add_key",
+        "tests/test_more.py::BucketTests::test_in_does_not_add_key_with_validator",
+        "tests/test_more.py::BucketTests::test_keys_are_only_those_seen"
+      ],
+      "history_diff": true,
+      "located": {
+        "Direct": true,
+        "History": true,
+        "Latest": true
+      },
+      "nodes": 613,
+      "pass_to_pass": 608,
+      "patch": {
+        "Direct": "valid",
+        "History": "valid",
+        "Latest": "valid"
+      },
+      "regressions": {
+        "Direct": 4,
+        "History": 4,
+        "Latest": 4
+      },
+      "repo": "more-itertools",
+      "resolved": {
+        "Direct": false,
+        "History": false,
+        "Latest": false
+      },
+      "second": {
+        "Direct": "more_itertools/more.py:bucket.__getitem__@1234",
+        "History": "more_itertools/more.py:bucket.__getitem__@1234",
+        "Latest": "more_itertools/more.py:bucket.__getitem__@1234"
+      },
+      "valid": true
+    },
+    "more-itertools-8a930acd": {
+      "collected": 614,
+      "f2p_passed": {
+        "Direct": 0,
+        "History": 0,
+        "Latest": 0
+      },
+      "fail_to_pass": [
+        "tests/test_more.py::NumericRangeTests::test_reversed_datetime_limits",
+        "tests/test_more.py::NumericRangeTests::test_reversed_preserves_float_values"
+      ],
+      "history_diff": true,
+      "located": {
+        "Direct": true,
+        "History": true,
+        "Latest": true
+      },
+      "nodes": 615,
+      "pass_to_pass": 612,
+      "patch": {
+        "Direct": "valid",
+        "History": "valid",
+        "Latest": "unchanged"
+      },
+      "regressions": {
+        "Direct": 0,
+        "History": 0,
+        "Latest": 0
+      },
+      "repo": "more-itertools",
+      "resolved": {
+        "Direct": false,
+        "History": false,
+        "Latest": false
+      },
+      "second": {
+        "Direct": "more_itertools/more.py:numeric_range.__reversed__@2460",
+        "History": "more_itertools/more.py:numeric_range.__reversed__@2460",
+        "Latest": "more_itertools/more.py:numeric_range.__reversed__@2460"
+      },
+      "valid": true
+    },
+    "more-itertools-b2f3aff7": {
+      "collected": 608,
+      "f2p_passed": {
+        "Direct": 0,
+        "History": 0,
+        "Latest": 1
+      },
+      "fail_to_pass": [
+        "tests/test_more.py::OneTests::test_falsy_custom_exception",
+        "tests/test_more.py::OneTests::test_too_long_does_not_evaluate_repr",
+        "tests/test_more.py::OnlyTests::test_falsy_custom_exception",
+        "tests/test_more.py::OnlyTests::test_too_long_does_not_evaluate_repr"
+      ],
+      "history_diff": true,
+      "located": {
+        "Direct": true,
+        "History": true,
+        "Latest": true
+      },
+      "nodes": 609,
+      "pass_to_pass": 604,
+      "patch": {
+        "Direct": "valid",
+        "History": "valid",
+        "Latest": "valid"
+      },
+      "regressions": {
+        "Direct": 0,
+        "History": 0,
+        "Latest": 0
+      },
+      "repo": "more-itertools",
+      "resolved": {
+        "Direct": false,
+        "History": false,
+        "Latest": false
+      },
+      "second": {
+        "Direct": "more_itertools/more.py:raise_@670",
+        "History": "more_itertools/more.py:raise_@670",
+        "Latest": "more_itertools/recipes.py:_running_median_minheap_only@1363"
+      },
+      "valid": true
+    },
+    "more-itertools-b363d6b8": {
+      "collected": 585,
+      "f2p_passed": {
+        "Direct": 0,
+        "History": 0,
+        "Latest": 0
+      },
+      "fail_to_pass": [
+        "tests/test_more.py::InterleaveEvenlyTests::test_no_iterables"
+      ],
+      "history_diff": true,
+      "located": {
+        "Direct": true,
+        "History": true,
+        "Latest": true
+      },
+      "nodes": 586,
+      "pass_to_pass": 584,
+      "patch": {
+        "Direct": "valid",
+        "History": "valid",
+        "Latest": "valid"
+      },
+      "regressions": {
+        "Direct": 0,
+        "History": 0,
+        "Latest": 0
+      },
+      "repo": "more-itertools",
+      "resolved": {
+        "Direct": false,
+        "History": false,
+        "Latest": false
+      },
+      "second": {
+        "Direct": "more_itertools/more.py:interleave@1272",
+        "History": "more_itertools/more.py:interleave@1272",
+        "Latest": "more_itertools/more.py:interleave@1272"
+      },
+      "valid": true
+    },
+    "more-itertools-b5e3886a": {
+      "collected": 616,
+      "f2p_passed": {
+        "Direct": 0,
+        "History": 0,
+        "Latest": 0
+      },
+      "fail_to_pass": [
+        "tests/test_more.py::SeekableTest::test_maxlen_zero_bool_does_not_drop_items",
+        "tests/test_more.py::SeekableTest::test_maxlen_zero_peek_does_not_drop_items"
+      ],
+      "history_diff": true,
+      "located": {
+        "Direct": true,
+        "History": true,
+        "Latest": true
+      },
+      "nodes": 617,
+      "pass_to_pass": 614,
+      "patch": {
+        "Direct": "valid",
+        "History": "valid",
+        "Latest": "valid"
+      },
+      "regressions": {
+        "Direct": 3,
+        "History": 3,
+        "Latest": 3
+      },
+      "repo": "more-itertools",
+      "resolved": {
+        "Direct": false,
+        "History": false,
+        "Latest": false
+      },
+      "second": {
+        "Direct": "more_itertools/more.py:seekable.__bool__@3120",
+        "History": "more_itertools/more.py:seekable.__bool__@3120",
+        "Latest": "more_itertools/more.py:seekable.__bool__@3120"
+      },
+      "valid": true
+    },
+    "more-itertools-c0ede7fc": {
+      "collected": 626,
+      "f2p_passed": {
+        "Direct": 1,
+        "History": 1,
+        "Latest": 1
+      },
+      "fail_to_pass": [
+        "tests/test_more.py::AllUniqueTests::test_falsey_key_is_honoured"
+      ],
+      "history_diff": true,
+      "located": {
+        "Direct": true,
+        "History": true,
+        "Latest": true
+      },
+      "nodes": 627,
+      "pass_to_pass": 625,
+      "patch": {
+        "Direct": "valid",
+        "History": "valid",
+        "Latest": "valid"
+      },
+      "regressions": {
+        "Direct": 0,
+        "History": 0,
+        "Latest": 0
+      },
+      "repo": "more-itertools",
+      "resolved": {
+        "Direct": true,
+        "History": true,
+        "Latest": true
+      },
+      "second": {
+        "Direct": "more_itertools/recipes.py:unique@523",
+        "History": "more_itertools/recipes.py:unique@523",
+        "Latest": "more_itertools/recipes.py:unique@523"
+      },
+      "valid": true
+    },
+    "toolz-d2eba037": {
+      "collected": 51,
+      "f2p_passed": {
+        "Direct": 0,
+        "History": 0,
+        "Latest": 0
+      },
+      "fail_to_pass": [
+        "toolz/tests/test_itertoolz.py::test_interpose_empty"
+      ],
+      "history_diff": true,
+      "located": {
+        "Direct": true,
+        "History": true,
+        "Latest": true
+      },
+      "nodes": 51,
+      "pass_to_pass": 50,
+      "patch": {
+        "Direct": "invalid",
+        "History": "invalid",
+        "Latest": "invalid"
+      },
+      "regressions": {
+        "Direct": 0,
+        "History": 0,
+        "Latest": 0
+      },
+      "repo": "toolz",
+      "resolved": {
+        "Direct": false,
+        "History": false,
+        "Latest": false
+      },
+      "second": {
+        "Direct": "toolz/itertoolz.py:interpose@520",
+        "History": "toolz/itertoolz.py:interpose@520",
+        "Latest": "toolz/itertoolz.py:interpose@520"
+      },
+      "valid": true
+    }
+  },
+  "validated": 12
+}

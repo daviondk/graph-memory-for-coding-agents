@@ -23,7 +23,7 @@ def safe_module(task,path):
     if task["repo"]=="boltons":
         return len(p.parts)==2 and p.stem in (allowed+" __init__").split()
     if task["repo"]=="toolz":
-        return len(p.parts)==2 and p.stem in set((allowed+" _version _signatures").split()) or len(p.parts)==3 and p.parts[1] in ("curried","sandbox") and p.stem in ("__init__","core","operator","parallel")
+        return (len(p.parts)==2 and p.stem in set((allowed+" _version _signatures").split())) or (len(p.parts)==3 and p.parts[1] in ("curried","sandbox") and p.stem in ("__init__","core","operator","parallel","exceptions"))
     return len(p.parts)==2 or (len(p.parts)==3 and p.parts[1]=="_core")
 
 def materials(t,r):
@@ -78,10 +78,17 @@ def checked_seal():
     seal=read("seal.json")
     assert all(h((HERE/f).read_bytes())==v for f,v in seal["files"].items())
 
-def run():
+def run(retry_collection=False):
     checked_seal()
-    assert not (HERE/"native.json.gz").exists()
-    outputs=read(".native.json.gz") if (HERE/".native.json.gz").exists() else {}
+    if retry_collection:
+        outputs=read("native.json.gz")
+        prior={k:v for k,v in outputs.items() if all(not v['runs'][arm]['nodes'] and v['runs'][arm]['collection'] for arm in ('parent','author'))}
+        assert prior, "no failed collection to retry"
+        store("collection-first.json.gz",prior,(HERE/"collection-first.json.gz").exists())
+        outputs={k:v for k,v in outputs.items() if k not in prior}
+    else:
+        assert not (HERE/"native.json.gz").exists()
+        outputs=read(".native.json.gz") if (HERE/".native.json.gz").exists() else {}
     for t,r in zip(TASKS,read("trajectories.json.gz")):
         name=t["id"]
         if name in outputs:
@@ -178,9 +185,10 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     g=cli.add_mutually_exclusive_group(required=True)
     g.add_argument("--measure",action="store_true")
+    g.add_argument("--retry-collection",action="store_true",help="retain and rerun only initial zero-collected base and reference environments")
     g.add_argument("--verify",action="store_true")
     args=cli.parse_args()
     if not __debug__:
         cli.error("requires assertions")
-    run() if args.measure else verify()
+    run(args.retry_collection) if args.measure or args.retry_collection else verify()
 
