@@ -1,0 +1,140 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,balance,iftex}
+\usepackage[hidelinks]{hyperref}
+\ifXeTeX
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf]
+\fi
+\hypersetup{pdftitle={Can This File Rank Second? Exact Position Queries over Coding-Agent Memory},pdfauthor={Working draft, authorship pending}}
+\newcommand{\demo}{\href{https://github.com/daviondk/graph-memory-for-coding-agents/blob/fb40c842/experiments/graph_memory_round72/demo/exact-position.html}{offline demonstration}}
+\title{Can This File Rank Second?\\Exact Position Queries over Coding-Agent Memory}
+\author{\IEEEauthorblockN{Working draft}\\\IEEEauthorblockA{Author names and affiliations pending}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A coding agent's search history can make the same file rank first or third without ever ranking it second. An interface that displays only its best and worst positions invites an operator to replay a state that does not exist. We demonstrate exact position queries over a memory of ordered file lists. A visitor can pin observations, withdraw others, move the memory boundary and replay a witness for any attainable position. The prototype compares complete evidence, a compact exact top-three representation and truncation of each original search. On three recorded runs, intervals falsely included position two for 158, 115 and 118 file--window pairs under independently removable, unpinned observations. We prove that exact second place is NP-complete with lists of width seven and independent withdrawals when the number of sources and required observations may grow. Two SQLite archives answer the same bounded queries on 308 sessions. Reducing the candidate pool lowered the cost of the exact-position query. Packing the same reduced pool more tightly saved another database page at a higher median latency.
+\end{abstract}
+\begin{IEEEkeywords}ranked queries, possible worlds, provenance, source withdrawal, coding agents\end{IEEEkeywords}
+
+\section{An explanation that can be replayed}
+Consider two searches in a recorded coding session. The first returns file F1 alone. A later search returns F2, F3 and F1, in that order. Suppose the later search must be retained. With both observations active, F1 receives the strongest support. With only the later search, all three files receive the same score and F1 ranks third. An operator who sees an interval from first to third may reasonably ask which observation to withdraw to put F1 second. Neither admissible state answers that request.
+
+This distinction matters wherever a downstream operation uses a ranked position. An operator might reserve the second recommendation as an alternative to the file already open, or compare the sources behind two positions in a limited context window. A possible top-three membership does not establish that the alternative is available in that specific slot. The evidence supporting each answer should be the original sequence of retained observations, so that another person can replay it.
+
+In the \demo{}, visitors see attainable positions, replayed top-three results and the ordered observations that produced them. A witness button changes the active history on the screen. An unavailable position reports the number of admissible histories examined. Visitors can change the initial assumptions, including which searches are required. The session data and JavaScript are included in a single HTML file. The accompanying SQLite archives support querying a larger set of sessions by key.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{interface.png}
+\caption{The actual offline interface after a visitor selects the dashed second position. The other position buttons have replay witnesses. The three implementations agree on the active state at right. Visitors may also change the selected file and history start, and pin or withdraw individual searches below these panels.}
+\label{fig:ui}
+\end{figure*}
+
+Our earlier project prototypes studied the best and worst surviving rank, first under independent evidence and later under grouped rollback~\cite{project}. They supplied a way to ask whether a threshold was attainable and to replay an endpoint. This demonstration adds a different operator: determine the \emph{set of attainable positions} and exhibit one retained history for each position in that set. A hole between two witnessed endpoints is a verifiable negative answer. We connect that operator to a restricted hardness result, a positive special case and a physical design with explicit space and latency costs.
+
+\section{From source lists to a rank}
+An event $j$ stores a completed search with distinct file identifiers in order $L_j$ and original width $d_j=|L_j|>0$. A retained event adds $1/d_j$ to every file it mentions. For a history $A$ the score of file $p$ is
+\[
+  s_A(p)=\sum_{j\in A,\,p\in L_j}1/d_j.
+\]
+We omit files with no retained mention. For a tie, the more recent retained mention wins; files sharing that mention retain their order in its original list. Thus withdrawing evidence can affect both scores and the tie order. A file's absence is recorded separately from all numeric ranks. This operator describes the historical search memory. Its scores encode the observations available to the system.
+
+A query specifies an active suffix, a set of required events $M$, and optionally groups of events that share a withdrawal decision. For independent withdrawals, a legal replay is any $A$ inside the suffix that contains $M$. The corresponding answer for file $p$ contains every rank $r_A(p)$ at which $p$ is present, and a flag indicating whether absence is attainable. We retain one mask for each positive answer. For grouped measurements, the between-read blocks and required events come from the trace preparation, and the independent comparison requires the identical constituent events. The interactive examples allow independent checkbox choices and pins. The SQLite service answers two narrower requests: the top three in a submitted mask and \emph{all files} that can rank exactly second with the newest search fixed.
+
+All implementations use integer multiples of the original reciprocal widths. Processing source rows from newest to oldest in their original order gives the desired order among files with equal final score. A stable sort by total weight then returns the requested prefix. The independent database auditor instead scans forward and explicitly stores score, last event and position. Agreement of these implementations is checked on every permitted latest-pinned mask of the two published archives.
+
+\section{When ranks have holes}
+\textbf{Theorem.} Given a target whose presence is required, deciding whether it can rank exactly second is NP-complete under independent withdrawal of optional observations, even when every observation has seven distinct files and the target comes first in the last, required observation.
+
+\emph{Proof.} A mask is a polynomial certificate. For hardness, take an instance $(G,t)$ of Independent Set on a graph of maximum degree three, with $1\le t\le |V|$~\cite{cubic}. Introduce the target $p$, another file $x$, and distinct files $a_e,b_e$ for every edge $e$. For each vertex $v$ create one optional observation mentioning $x$ and both files for every incident edge; it contains at most seven files. After these observations, add a required observation for $x$, then $t-1$ required observations for each edge pair, and $t$ required observations for $p$. Complete each row to width seven with fresh identifiers that occur nowhere else. Put $p$ first in its rows, including the final one.
+
+Scale all scores by seven. The score of $p$ is $t$ in every world and $p$ beats every file tied at $t$, including any filler tied when $t=1$. If $S$ denotes the active vertices, $x$ has score $1+|S|$, and each edge file has score $t-1$ plus the number of selected endpoints. Thus the exact rank is
+\[
+  r(p)=1+\mathbf{1}[|S|\ge t]+2|E(G[S])|.
+\]
+It equals two exactly when $S$ is an independent set of at least $t$ vertices. The construction is polynomial because $t\le |V|$. It allows a growing number of required observations. In particular it does not establish hardness with just one required event or for a horizon capped at sixteen. \hfill$\square$
+
+A verifier independently sorted every ranked list at every mask for 304 constructed instances (12,576 masks), including all simple four-vertex graphs at all four thresholds. The experiment checks the implementation of the construction; the reduction supplies the complexity result. The constant list width distinguishes this result from our project's earlier unbounded-width and variable-position construction.
+
+\textbf{A bounded witness when support is fixed.} Suppose $p$ occurs in required events and no optional event mentions it. Its score and latest mention are fixed. Adding a nonnegative observation cannot make an already higher-scoring or tie-winning competitor fall behind $p$. If $p$ is second in a world with sole leader $q$, remove optional events that do not support $q$. Other scores can only decrease and $q$ retains the mentions it needs. Keep removing events until $q$ has an inclusion-minimal winning coalition. Testing those coalitions, with each resulting order checked against \emph{all} competitors, therefore suffices. Under equal widths and exactly one required mention of $p$, at most two optional mentions suffice for $q$ to strictly exceed $p$; zero or one can suffice through the initial score or the tie rule. The general width-seven reduction uses multiple required mentions.
+
+In the fixed-support subgroup of the three runs, 1,150 of 5,744 file--window pairs had a feasible second-place witness. Once initial comparisons were made, the implementation performed 707 shared rank evaluations. The all-candidate oracle visited 157,477 legal worlds on the same windows. These operations serve different sets of targets and include different preprocessing, so their ratio would not measure runtime speedup. In a separate equal-width check, seven of 500 synthetic histories required two optional observations.
+
+\section{What the visitor does}
+\textbf{Find the missing position.} Start with \emph{A skipped second place} (Fig.~\ref{fig:ui}). Selecting position 1 retains both searches, exposing F1's extra earlier vote. Selecting position 3 withdraws the first search. Selecting position 2 leaves the current replay intact and explains that neither legal world reaches it. Pinning the first search collapses the support to position 1. The visitor can unpin the later search as well and inspect the resulting absence count.
+
+\textbf{Recover a file lost by truncation.} In \emph{A recovered recommendation}, the first observed list has eight files and the second has four. F7 appears seventh and fourth respectively. It ties for the largest total with F2, and their shared last mention puts F2 first. F7 consequently ranks second although it lies outside the first three of \emph{both} lists. The interface displays the source lists, the files retained as local candidates, and three parallel results for the same active mask. A visitor can see exactly which evidence the first-three-per-search baseline dropped.
+
+\textbf{Advance the memory boundary.} In \emph{An expiring candidate}, F2 can appear first with all three searches active and can be absent with the last search alone. Moving the start of the active history removes the first source of its accumulated score. The operator can inspect which remaining positions have witnesses and which earlier candidate entries have expired. Keeping a search changes the displayed replay; pinning it restricts \emph{all} worlds considered by the position query. A visitor can change either independently, making the two semantics observable.
+
+\section{How much evidence must be stored?}
+The browser's exact top-three view stores possible output candidates by their latest active source. A source also retains its original width, and a candidate carries the membership bits needed to recover its full score. A local candidate occupies a position in the original row: for any preceding competitor that has identical earlier support relative to that candidate, their common latest observation resolves their tie in source order. The streaming implementation uses the earlier supporting events that can distinguish the candidate from preceding files to maintain a deadline for when the candidate can still enter the top three. Moving the start beyond that deadline expires the candidate. A file can stop being a candidate of a source yet still need that source's vote when scoring the file elsewhere. The data structure keeps those dependencies explicit.
+
+For example, condition on $j$ being the last active mention of $p$. Keep $j$ and all earlier in-window events containing $p$, and drop all others. This choice simultaneously maximizes $p$'s score difference with every rival: dropping a row containing $p$ cannot improve any such difference, and adding a row without $p$ cannot improve it either. With the last mention fixed, the only files that can precede $p$ in this favorable replay are predecessors $q$ of $p$ in $L_j$ that appear in every retained earlier row containing $p$. Equivalently, if $S(p)$ is the set of earlier events in the suffix containing $p$, the number of these predecessors is
+\[
+  \big|\{q:q\prec_j p,\ S(p)\subseteq S(q)\}\big|.
+\]
+Fewer than three such predecessors certify that $j$ can return $p$ in the top three. For every predecessor, the latest earlier event that mentions $p$ and omits $q$ records the last possible start that distinguishes that pair. The third smallest of these deadlines gives the overall bound when at least three predecessors exist. Keeping membership bits for scoring and the candidate prefix for ordering makes expiry explainable in terms of actual evidence.
+
+The SQLite representation stores one record per complete named \emph{session} (its file identifiers are numeric). For a snapshot, let $U$ be the union of files that can rank in the top three over all masks. Storing only occurrences of $U$ in each row, with the original denominator and relative order, preserves every ordered top three: all original winners remain available with their scores and tie order, and deleting nonwinners cannot displace them. The service can therefore answer exact second place under any pins within that snapshot by running the same replay over the admissible masks. For the browser's demonstrations of positions beyond three, the full replay supplies the position and the witness. The compressed view promises only the ordered top-three prefix.
+
+A variant further separates the local output-candidate prefix from the remaining globally retained files whose relative order is dispensable after that prefix. An enumerative code represents the ordered prefix as a partial permutation and the unordered tail as a subset. For an alphabet of $N$ identifiers, a row of $s$ retained entries with $a$ ordered entries needs at most $(N)_a {N-a\choose s-a}$ combinations, before signalling the mode and lengths. Across 308 real session records the fully ordered exact coding used 18,207 bytes. Allowing each record to choose the shorter representation reduced the total by just \emph{one byte}. The SQLite comparison therefore uses the ordered representation. Its chief space saving comes from deciding which files and occurrences must survive.
+
+\begin{table}[t]
+\centering\small
+\caption{Interior holes for position two. Counts refer to file--window pairs; the last column counts distinct affected windows.}
+\label{tab:holes}
+\setlength{\tabcolsep}{2.8pt}\begin{tabular}{lrrrr}
+\toprule
+Run / withdrawal rule & Windows & Interval admits & Exact & Affected\\\midrule
+2 / independent & 487 & 1,749 & 1,591 & 108\\
+3 / independent & 435 & 1,136 & 1,021 & 83\\
+4 / independent & 451 & 1,225 & 1,107 & 80\\
+3 / grouped & 435 & 1,017 & 900 & 87\\
+4 / grouped & 451 & 1,114 & 976 & 99\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Evidence and physical costs}
+The three SWE-rebench trajectory runs~\cite{rebench} contribute 487, 435 and 451 search-prefix windows with a maximum horizon of sixteen. A decision to keep a recorded search retains all files in it. Table~\ref{tab:holes} compares endpoint interpolation with exact attainable slots. Under independent withdrawals, the difference occurs in 55, 53 and 40 task identifiers respectively. Searches and windows from the same issue overlap. The counts measure how often two query semantics disagree on these traces; they are not independent estimates of a general agent failure rate.
+
+\begin{table}[t]
+\centering\small
+\caption{One-record SQLite queries. Latencies are p50/p95 in $\mu$s across per-session medians. Build includes filtering, encoding and commit.}
+\label{tab:sql}
+\setlength{\tabcolsep}{2.8pt}\begin{tabular}{lrrrr}
+\toprule
+Codec and pool & DB bytes & Build ms & One top 3 & Exact second\\\midrule
+Varint/full & 53,248 & 9.56 & 24.5/83.6 & 82.4/5709\\
+Varint/exact & 40,960 & 16.15 & 19.3/39.6 & 55.9/4320\\
+Ordered/full & 49,152 & 10.38 & 30.8/90.8 & 83.0/5719\\
+Ordered/exact & 36,864 & 16.04 & 23.8/46.5 & 61.1/4314\\\bottomrule
+\end{tabular}
+\end{table}
+
+A single parameterized SQLite lookup retrieves each blob in a warm read transaction. Every method receives the same session key and admissible mask, uses the same ranking code and pays for decoding and result materialization. For each of three runs and four horizon strata, two sessions were selected by hash before timing. Each of the 24 sessions contributed seven repetitions in varied order. Oracle replay on all 308 sessions checked 95,821 legal worlds. The two released databases yielded identical top-three sequences in all of them and identical exact-second sets in all 308 sessions.
+
+In Table~\ref{tab:sql} the raw and filtered varint plans separate the effect of pruning from physical coding. Holding the representation constant, pruning reduced the storage cost and the time to enumerate second-place possibilities. At the same exact pool, the ordered codec saved another 4,096 bytes and cost a median paired 3.35 $\mu$s more per exact-second request (stratified bootstrap 95\% interval 2.50--4.40 $\mu$s). The two p95 values for that comparison were close. An operator who repeatedly queries the same prepared session can amortize the SELECT and decoder. For one concrete top-three query over prepared rows, p50 fell to 2.4 microseconds for full varint and 1.7 for both exact formats. The dominant cost of the second-place set at longer horizons remained the enumeration of admissible masks. These warmed measurements use one CPU core on one shared Windows host, with query-specific enumeration and short histories. They do not measure write contention, a cold cache or production throughput.
+
+A separate accounting puts back real path names. For the 206 sessions of runs 3 and 4, self-contained records with front-coded UTF-8 paths occupied 78,172 bytes for the full pool and 50,370 for the exact pool. When a common catalog was already stored and charged to both formats, the totals were 78,378 and 78,143 bytes. The fixed path dictionary absorbed most of the extra saving. These figures describe serialized named records, separate from the page counts of the numeric SQLite databases.
+
+A separate experiment posed the binary query for \emph{one specified file}. Forty queries from 38 sessions and 31 issues produced 35 attainable and five unavailable second positions. Each implementation first checked the same endpoint conditions. End-to-end p50/p95 latencies were 23.25/125.51 $\mu$s for lazy Gray-code enumeration, 35.20/91.70 $\mu$s for the minimal-coalition search, and 584.05/1501.91 $\mu$s for a general Z3 4.15.4 encoding. The Gray-code baseline had the lowest median. On the 24 queries left unresolved by the endpoint check, the two specialized p95s were close (135.27 and 133.38 $\mu$s respectively). These timings include construction of the requested instance. The SQLite results above answer the larger set-valued query and use their own specified repeated-measurement protocol.
+
+\balance
+\section{Related work and scope}
+Feng, Glavic and Kennedy develop bounds-preserving approximations to certain and possible results for ranking and window operations on uncertain data~\cite{feng}. Their treatment motivates distinguishing a safe bound from a witnessed exact position. Imber and Kimelfeld study winners under uncertain voter participation~\cite{turnout}. Retaining a search is a shared positive contribution to every mentioned file. Our deterministic tie rule also depends on which sources remain. The demo exposes both the joint evidence and the attainable interior positions under that rule. Its restricted reduction and materialized query plans refine our project's earlier endpoint and rollback prototypes; possible-world rankings and uncertain participation themselves have substantial prior art.
+
+The resulting guarantees concern replay of observed evidence. If the ultimate target is a better file choice or a correct code change, the unit of evaluation must be an agent action or an executable task. The demonstration preserves the ranking required by its query contracts; it does not establish that the underlying ranking policy solves more coding issues.
+
+\section*{Acknowledgments}
+OpenAI Codex assisted with the implementation, mathematical checks, experiments, interface figure and writing of all sections. Author names and affiliations are pending.
+\begin{thebibliography}{5}
+\bibitem{project} Project technical artifacts, \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/fb40c842/experiments/graph_memory_round69}{source-local reachability} and \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/fb40c842/experiments/graph_memory_round71}{group rollback and rank extrema}. Public research repository.
+\bibitem{feng} S.~Feng, B.~Glavic, and O.~Kennedy, “Efficient approximation of certain and possible answers for ranking and window queries over uncertain data,” \emph{PVLDB}, vol.~16, no.~6, pp.~1346--1358, 2023. \href{https://www.vldb.org/pvldb/vol16/p1346-feng.pdf}{Proceedings}.
+\bibitem{turnout} A.~Imber and B.~Kimelfeld, “Probabilistic inference of winners in elections by independent random voters,” in \emph{AAMAS}, 2021. \href{https://archive.illc.uva.nl/AAMAS-2021/pdfs/p647.pdf}{Proceedings}.
+\bibitem{cubic} P.~Alimonti and V.~Kann, “Some APX-completeness results for cubic graphs,” \emph{Theoretical Computer Science}, vol.~237, pp.~123--134, 2000. \href{https://doi.org/10.1016/S0304-3975(98)00158-3}{Publisher}.
+\bibitem{rebench} I.~Badertdinov et al., “SWE-rebench: An automated pipeline for task collection and decontaminated evaluation of software engineering agents,” 2025. \href{https://arxiv.org/abs/2505.20411}{Preprint} and \href{https://huggingface.co/datasets/ibragim-bad/swe_rebench_07_2026_trajectories/tree/cdae27cdd16673f0c682871ad55d325f24cc7020}{trajectory release}.
+\end{thebibliography}
+\end{document}
