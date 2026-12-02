@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost of a rank change · Graph memory</title>
+<style>
+:root {color-scheme:light;--ink:#152e32;--muted:#486166;--border:#cbd6cc;--green:#006756;--light:#e9f4e9;--paper:#fbfaf4;--mono:"Cascadia Mono",Consolas,monospace}
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+main {max-width:1080px;margin:auto;padding:44px 26px 52px}
+header {display:flex;align-items:flex-start;justify-content:space-between;gap:40px;border-bottom:1px solid var(--ink);padding-bottom:20px}
+h1,h2,h3,p {margin:0} h1 {font:600 clamp(2rem,4.2vw,3.8rem)/1.04 Georgia,serif;letter-spacing:-.043em}
+h2 {font:600 1.65rem/1.15 Georgia,serif} h3 {font-size:1.04rem}
+header p {max-width:42rem;margin-top:12px;color:var(--muted)}
+.case {font:13px/1.65 var(--mono);color:var(--muted);white-space:nowrap;margin-top:6px}
+.grid {display:grid;grid-template-columns:1fr 1.15fr;gap:36px;margin-top:27px}
+.controls,.answer {padding:20px;border:1px solid var(--border);border-radius:8px}
+.answer {background:var(--light);border-color:#a1c9b0}
+.options {display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+button {background:transparent;color:var(--ink);border:1px solid #aeb9af;border-radius:4px;padding:8px 10px;font:600 13px "Segoe UI",sans-serif;cursor:pointer}
+button[aria-pressed=true] {background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible {outline:3px solid #ab5906;outline-offset:3px}
+label.price {display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:10px;font-size:.94rem}
+label output {font:600 .96rem var(--mono);color:var(--green)}
+input[type=range] {width:100%;margin:7px 0 0;accent-color:var(--green)}
+#formula,.hint {font-size:.86rem;color:var(--muted);margin-top:12px}
+.figure {font:600 clamp(2rem,3.2vw,3.4rem)/1.14 var(--mono);letter-spacing:-.07em}
+.numbers {display:flex;gap:26px;margin:17px 0}.numbers p {font-size:.88rem;color:var(--muted)}
+#attained {font-weight:600}.section {margin-top:28px}.section h2 {margin-bottom:9px}
+table {border-collapse:collapse;width:100%;font-size:.94rem}
+th,td {padding:7px 9px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th {font-size:.81rem;color:var(--muted);font-weight:600}tbody th {color:var(--ink)}
+.mono {font-family:var(--mono)} .status {font-size:.86rem}
+.out {font-weight:700;color:#923f1e}.keep {color:#315d4d}
+summary {cursor:pointer;color:var(--green);font-weight:600}
+.events {margin-top:5px;color:var(--muted);font-size:.83rem;overflow-wrap:anywhere}
+.bottom {display:grid;grid-template-columns:1.15fr 1fr;gap:36px}
+@media (max-width:750px) {main{padding:26px 15px} header{display:block}.grid,.bottom{grid-template-columns:1fr;gap:14px}.controls,.answer{padding:15px}.case{margin-top:8px}.numbers{gap:20px}th,td{padding:6px 5px}}
+</style>
+</head>
+<body><main>
+<header><div><h1>The cost of a rank change</h1>
+<p>Which historical searches would you have to withdraw to place <strong id="target"></strong> second in a coding agent’s memory? Inspect two exact explanations or set your own review costs.</p></div>
+<div class="case">Claude Code replay<br>10 searches · 7 optional groups</div></header>
+<div class="grid">
+<section class="controls"><h2>Review cost</h2>
+<div class="options" aria-label="Cost presets"><button type="button" id="short">Fewest groups</button><button type="button" id="cheap">Fewest file mentions</button></div>
+<label class="price" for="gprice">Cost per group <output id="gout" for="gprice"></output></label>
+<input id="gprice" type="range" min="0" max="24" value="0" step="1">
+<label class="price" for="mprice">Cost per file mention <output id="mout" for="mprice"></output></label>
+<input id="mprice" type="range" min="0" max="5" value="1" step="1">
+<p id="formula" aria-live="polite"></p></section>
+<section class="answer" aria-live="polite"><h2>Selected explanation</h2>
+<div class="numbers"><div><div class="figure" id="ng"></div><p>groups withdrawn</p></div>
+<div><div class="figure" id="nm"></div><p>file mentions to review</p></div></div>
+<p id="attained"></p><p id="witness"></p><p id="coverage" class="hint"></p></section></div>
+<div class="bottom">
+<section class="section"><h2>Historical evidence</h2><p class="hint">Open a group for the file order in each search. Search 10 stays pinned.</p>
+<table><thead><tr><th>Group</th><th>Mentions</th><th>Selected action</th></tr></thead><tbody id="sources"></tbody></table></section>
+<div><section class="section"><h2>Rank verification</h2>
+<table><thead><tr><th>Position</th><th>Original</th><th>After withdrawals</th></tr></thead><tbody id="ranks"></tbody></table>
+<p class="hint">Each search splits one vote equally across its results. Ties follow the most recent surviving search and the original order within it.</p></section>
+<section class="section"><h2>Two exact objectives</h2>
+<table><thead><tr><th>Optimize</th><th>Groups</th><th>Mentions</th></tr></thead><tbody id="compare"></tbody></table>
+<p class="hint">The fifth group saves 17 file mentions. It pays off whenever checking one group costs less than checking 17 mentions.</p>
+<p class="hint">Equal review costs are resolved by fewer groups, then fewer mentions, then the numerical group mask. File aliases only identify files within this case.</p></section></div></div>
+</main>
+<script type="application/json" id="case">{"events":[[8,[17,63,18,56,31,21,54,43]],[17,[5,11,27,18,2,8,26,60,50,31,49,22,29,16,41,33,32]],[18,[61,19,28,66,3,25,11,62,53,1,13,24,22,18,51,4,65,14]],[1,[35]],[9,[48,36,6,32,23,40,15,4,45]],[5,[18,31,46,49,16]],[1,[42]],[14,[34,33,30,52,16,58,38,10,41,39,24,31,47,57]],[4,[20,7,37,12]],[7,[9,67,55,28,59,44,64]]],"optional":[1,2,4,8,16,96,384],"fixed":512,"target":9}</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("case").textContent);
+const el = id => document.getElementById(id);
+const show = (id, value) => { el(id).textContent = String(value); };
+const fname = n => "F" + String(n).padStart(2, "0");
+const gcd = (a,b) => b === 0 ? a : gcd(b,a % b);
+const scale = data.events.reduce((s,[width]) => s / gcd(s,width) * width, 1);
+const fullMask = (1 << data.events.length) - 1;
+function rank(mask) {
+  const keys = new Map();
+  data.events.forEach(([width,files],i) => {
+    if ((mask & (1 << i)) === 0) return;
+    files.forEach((f,j) => {
+      const prev = keys.get(f);
+      keys.set(f,[(prev ? prev[0] : 0) + scale / width,i,-j]);
+    });
+  });
+  return [...keys].sort((a,b) => b[1][0] - a[1][0] || b[1][1] - a[1][1] || b[1][2] - a[1][2]).map(row => row[0]);
+}
+function eventsOf(bits) { return data.events.map((row,i) => i).filter(i => bits & (1 << i)); }
+const options = data.optional.map((bits,i) => ({
+  bits, name:"G"+(i+1), events:eventsOf(bits), cost:eventsOf(bits).reduce((s,j) => s+data.events[j][1].length,0)
+}));
+const worlds = [];
+for (let mask=0; mask < (1 << options.length); mask++) {
+  let active=fullMask, mentions=0;
+  const groups=[];
+  options.forEach((g,i) => { if (mask & (1 << i)) {active &= ~g.bits; mentions+=g.cost; groups.push(g.name);} });
+  const ordering=rank(active);
+  if (ordering[1] === data.target) worlds.push({mask,active,mentions,groups,ordering});
+}
+const preferred = (x,y,g,m) => g*(x.groups.length-y.groups.length) + m*(x.mentions-y.mentions)
+  || x.groups.length-y.groups.length || x.mentions-y.mentions || x.mask-y.mask;
+function optimal(g,m) { return worlds.reduce((a,b) => preferred(a,b,g,m) <= 0 ? a : b); }
+function appendRow(body,values) {
+  const tr=document.createElement("tr");
+  for (const value of values) {
+    const td=document.createElement("td");
+    if (typeof value === "object") td.append(value); else td.textContent=value;
+    tr.append(td);
+  }
+  body.append(tr);
+  return tr;
+}
+const baseline=rank(fullMask);
+show("target",fname(data.target));
+for (const [label,w] of [["Groups",optimal(1,0)],["Mentions",optimal(0,1)]]) {
+  appendRow(el("compare"),[label,String(w.groups.length),String(w.mentions)]);
+}
+const fixedEvents=eventsOf(data.fixed);
+const groups=[...options,{name:"Pinned",bits:data.fixed,events:fixedEvents,
+  cost:fixedEvents.reduce((n,i)=>n+data.events[i][1].length,0)}];
+groups.forEach((g,i) => {
+  const details=document.createElement("details"), title=document.createElement("summary");
+  title.textContent=g.name; details.append(title);
+  for (const j of g.events) {
+    const p=document.createElement("p"); p.className="events";
+    p.textContent="Search "+(j+1)+" · "+data.events[j][1].map(fname).join(", ");
+    details.append(p);
+  }
+  const status=document.createElement("span"); status.id="action"+i;
+  appendRow(el("sources"),[details,String(g.cost),status]);
+});
+function render() {
+  const g=Number(el("gprice").value),m=Number(el("mprice").value),chosen=optimal(g,m);
+  const actual=rank(chosen.active);
+  if (actual[1] !== data.target) throw new Error("Rank recomputation failed");
+  show("gout",g);show("mout",m); show("ng",chosen.groups.length);show("nm",chosen.mentions);
+  show("formula",g+" × "+chosen.groups.length+" groups + "+m+" × "+chosen.mentions+" mentions = "+
+    (g*chosen.groups.length + m*chosen.mentions)+" cost units");
+  show("attained",fname(data.target)+" moves from rank "+(baseline.indexOf(data.target)+1)+" to rank "+(actual.indexOf(data.target)+1)+".");
+  show("witness","Withdraw "+chosen.groups.join(", ")+".");
+  show("coverage","All "+(1 << options.length)+" possible subsets checked. "+worlds.length+" reach the requested rank.");
+  el("witness").dataset.mask=String(chosen.mask);
+  el("short").setAttribute("aria-pressed",String(g>0 && m===0));
+  el("cheap").setAttribute("aria-pressed",String(g===0 && m>0));
+  el("ranks").replaceChildren();
+  for(let i=0;i<3;i++) appendRow(el("ranks"),[String(i+1),fname(baseline[i]),actual[i] ? fname(actual[i]) : "—"]);
+  groups.forEach((grp,i) => {
+    const s=el("action"+i), pinned = i===options.length, removed=Boolean(chosen.mask & (1<<i));
+    s.textContent=pinned ? "Always retained" : removed ? "Withdraw" : "Retain";
+    s.className=removed ? "out status" : "keep status";
+  });
+}
+function setPrices(g,m) {el("gprice").value=g; el("mprice").value=m; render();}
+el("short").addEventListener("click",()=>setPrices(1,0));
+el("cheap").addEventListener("click",()=>setPrices(0,1));
+el("gprice").addEventListener("input",render); el("mprice").addEventListener("input",render);
+render();
+</script></body></html>
