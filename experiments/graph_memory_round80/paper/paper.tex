@@ -1,0 +1,142 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,balance,iftex}
+\usepackage[hidelinks]{hyperref}
+\ifXeTeX
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf]
+\fi
+\hypersetup{pdftitle={Which Searches Keep a File in First Place? An Interactive SQL Audit of Ranked Agent Memory},pdfauthor={Working draft, human authorship pending}}
+\title{Which Searches Keep a File in First Place?\\An Interactive SQL Audit of Ranked Agent Memory}
+\author{\IEEEauthorblockN{Working draft}\IEEEauthorblockA{Human author names and affiliations pending}}
+\begin{document}
+\maketitle
+\begin{abstract}
+An agent found a file in three searches. How many of those sources would have to be withdrawn for a particular rival to overtake it? Our SQLite demonstration returns a minimum set of source groups for each rival of the original leader and lets a visitor replay the resulting ranking. Withdrawing evidence can also change the most recent mention that breaks a score tie. An exact integer representation makes both the votes and this changing tie order additive. For equal-cost groups, the first sufficient prefix of beneficial withdrawals gives a minimum witness. On 73 recorded Moatless tasks, computing answers for every rival took a task mean of 30.02 microseconds using the packed representation and 63.65 using an independent algorithm that conditions on the surviving tie witness. Enumeration agreed on all 2,168 rival distances. A matched sparse implementation averaged 31.07 microseconds in a separate comparison. A second scenario prices groups by their recorded file mentions. The visitor can compare removing one group of 20 mentions with removing two smaller groups totaling 16.
+\end{abstract}
+\begin{IEEEkeywords}ranked provenance, counterfactual explanation, top-$k$, query processing, agent memory\end{IEEEkeywords}
+
+\section{A question about the reliability of a ranking}
+A reviewer wants to know why an agent kept returning to one file. Its lead could come from a single narrow search, several broad searches, or the order in which tied files appeared. Each possibility suggests a different way to inspect the trace. A count of mentions alone cannot tell the reviewer which combination of sources matters.
+
+The opening example uses five recorded search results with 33 distinct files. F18 begins in first place with 273 integer vote units. F6 begins in third with 65. Two search groups, G1 and G2, supplied respectively 65 and 195 units to the leader. A visitor can take away either group and see F18 retain the lead. Taking away both moves F18 down to seventeenth. F6 keeps its 65 units and overtakes F18. Yet another file, F32, wins. The full ranked table makes the distinction between overtaking the initial leader and taking first place visible.
+
+The demonstration fixes the original leader, returns a minimum for every rival and retains a concrete source mask for every finite answer. The visitor can challenge that mask or ask about a rival for which the answer is unattainable. The demonstrator and the underlying records are available together~\cite{artifact}. Short histories support an exhaustive online SQL check. For longer histories an operator computes the same minimum without enumerating all subsets. The mathematical component of the demo is an additive encoding of the tie order that survives source withdrawal. The interface exposes the actual group contributions and the full result of applying the witness. The same trace can also support a different cost objective when a reviewer cares about the amount of evidence withdrawn.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{witness.pdf}
+\caption{A replay of the opening SQLite query. Scores are in units of $1/195$. The center shows the groups the minimum witness removes. F6 and F32 keep equal scores throughout. The surviving mention order puts F32 first after the withdrawal. Ranks and group contributions are drawn directly from the SQL response.}
+\label{fig:walk}
+\end{figure*}
+
+\section{Sources, scores, and the answer relation}
+An event $i$ has an observed result width $d_i$ and an ordered list of distinct file identifiers. The width can exceed the number of retained mentions. An occurrence contributes $1/d_i$ to its file's score. Each event belongs to a mandatory set or one of $g$ disjoint optional groups. Withdrawing a group removes all its events together. The final observation is mandatory. Labels such as F6 are local identifiers for this window. A visitor can compare occurrences without displaying the source repository's contents.
+
+For retained events $I(f)$ containing file $f$, the database orders present files by the descending lexicographic key
+\begin{equation}
+K(f)=\left(\sum_{i\in I(f)}1/d_i,\
+            \max_{i\in I(f)}(i,-\mathrm{pos}_i(f))\right).
+\label{eq:key}
+\end{equation}
+The later mention wins a score tie. Within the same event, the earlier result position wins. Distinct present files have different latest occurrence tags. An absent file ranks below all present files. For the original leader $p$ and each rival $r$, the query returns the minimum $|D|$ over subsets $D$ of optional groups such that $r$ is present and ranks above $p$ after withdrawing $D$. It also returns one minimizing $D$, or an explicit unreachable value. Two correct plans can return different masks of equal minimum size. The smallest finite distance across rivals is the number of withdrawals sufficient to displace the leader.
+
+\textbf{Storage and independent replay.}
+The local service loads a relation of window, group, event sequence, within-result position, file, vote and tie tag. Integer votes multiply Eq.~\ref{eq:key}'s first component by the least common multiple of the widths in a window. The monotonically ordered tie tag reverses position within an event. SQLite then switches to query-only mode. For a selected withdrawal mask, a parameterized query filters out withdrawn groups, groups the surviving rows by file, and orders them by \texttt{SUM(vote) DESC, MAX(tag) DESC}. Missing files have no aggregate row. The same relation supplies the before and after results and a breakdown of the original pair's votes by source.
+
+On the first visit to a short window, the service ranks every mask in SQL and checks every rival's minimum against the operator archive. It caches the distances for subsequent interactions on that window. For a selected rival it replays the archived Packed witness and checks its cardinality and the resulting order. The visitor can thus inspect a specific explanation while the service tests minimality independently of the encoded comparison. The response carries the two ranked lists, group contributions, mask, witness, minimum and whether the rival has overtaken the original leader.
+
+\section{Encoding a tie that can change}
+Let $M$ be the number of recorded mentions and let $q_i$ be the integer vote at event $i$. Give each occurrence its own bit index $j$ in ascending order of tie priority. The most recent event receives the highest indices, with the highest index in an event going to its first file. The contribution of a mention to its file and group is
+\begin{equation}
+          w_{i,j}=2^M q_i + 2^j.
+\label{eq:pack}
+\end{equation}
+The sum of all possible low bits is less than $2^M$. Thus a one-unit vote lead dominates every tie digit. At equal scores the highest differing retained bit determines which of two files has the latest surviving mention. No occurrence belongs to two files and a bit cannot be counted twice. Summing the encoded contributions of surviving groups therefore gives exactly the order in Eq.~\ref{eq:key}. Zero represents absence because each retained mention contributes a positive value.
+
+Write $A_h(f)$ for file $f$'s contribution from group $h$. Initialize $z$ to the full packed key of $r$ minus that of $p$. Withdrawing optional group $h$ adds $a_h=A_h(p)-A_h(r)$ to $z$. A winning mask must give a strictly positive result. For a unit withdrawal cost it suffices to sort the positive $a_h$ from largest to smallest. The first prefix with sum greater than $-z$ is a minimum witness. For any budget $k$, its $k$ largest positive gains give the largest feasible improvement using at most $k$ groups. If that sum does not suffice, no other mask of cardinality at most $k$ can win. If the total of all positive gains falls short or equals $-z$, the answer is unreachable.
+
+The leader and per-file group totals are shared across rivals. Only optional groups contributing to the leader can provide a positive improvement. For a rival with $s$ such gains, sorting takes $O(s\log s)$ comparisons. The encoded integer uses $M$ low bits and enough high bits for the scaled score. Integer addition, comparison and storage therefore carry a bit-width cost.
+
+\textbf{Physical controls.}
+Pair uses one signed bit per relevant group in each pair. A group's bit records which file owns its latest mention, and the ordering of these group bits recovers the latest surviving witness. Conditional avoids digit encoding. It first tests for a strict score win, then considers each possible surviving latest rival mention. It retains that mention's group, forces withdrawal of groups containing higher-priority leader mentions, and tests whether the remaining best gains suffice for a score tie. A mandatory higher-priority leader mention blocks that branch. Worlds recomputes scalar scores for every allowed subset and accumulates the first attainable cardinality for each rival.
+
+\textbf{Charging for withdrawn mentions.} A group of three broad searches can cost more to withdraw than two narrow searches together. With positive prices $c_h$, the optimization becomes a minimum-cost subset whose additive gain exceeds $-z$. The number of beneficial groups in a cardinality-optimal witness, $k$, is also a lower bound on the number in any cost-optimal solution. Thus the sum of the $k$ cheapest beneficial group prices bounds the cost from below. If a valid witness attains that bound, its price is certified. Otherwise a 0/1 budget-indexed dynamic program maximizes attainable gain at each budget and returns an exact cost and witness. This fallback is pseudo-polynomial in the price budget. An independent branch-and-bound solver and exhaustive enumeration on the priced short windows validate the results.
+
+\section{What the visitor does}
+\textbf{Apply a witness.} The visitor opens the default Moatless window and selects F6. The screen reports five events, four optional groups, and a minimum of two. Applying the witness sets the withdrawal mask to six, with bits for zero-indexed G1 and G2. Fig.~\ref{fig:walk} shows the values returned by SQLite. The mandatory group continues to supply all 65 units for F6. The visitor can restore G1 while G2 stays withdrawn. F18 recovers to 78 units and returns to first place. Restoring G2 alone would give F18 208 units. These two reversals test the necessity of each member of this witness. The exhaustive query across 16 masks also rules out every other singleton.
+
+\textbf{Ask about an unreachable rival.} Restoring all sources reopens the initial ranking. Selecting F16 produces an unreachable value. A visitor can try individual checkboxes and read the actual votes and surviving ranks after each choice. Switching the window changes the number and membership of optional groups and may yield a one-group reversal. The \texttt{/api/catalog} endpoint lists windows. The \texttt{/api/world} endpoint takes the window ID, rival ID and withdrawal mask. Requesting the default ID with \texttt{rival=6} and \texttt{mask=6} yields the figure's second ranking and the group's vote contributions.
+
+\textbf{Change the objective.} In the priced scene, searches between observed reads form a phase. A phase's price counts retained file mentions, including repeated mentions in different searches. The visitor starts from a real Claude Code run-4 window. The least-cost single-phase witness, G1, removes 20 mentions. The minimum-price witness instead withdraws G0 and G2, two phases of eight mentions each. With this choice F24 drops from 5,949 to 2,400 integer units, while F2 keeps its 3,640. F2 moves from sixth to second and F3 takes first place. The two masks answer different questions about the same observed order. The per-phase amounts let the visitor recover the four-mention difference directly. The price measures recorded file mentions. The controls and result in Fig.~\ref{fig:phase} also expose the witness as a machine-readable query with \texttt{objective=mentions}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{phase.jpg}
+\caption{Actual exhibit after choosing the minimum-price witness. The banner reports 16 mentions across G0 and G2, against a minimum of 20 mentions for a one-group solution. The left panel shows the surviving and withdrawn sources. The right panel shows the original and new ranks of F24 and F2 and identifies F3 as the new leader. The scale is $1/10{,}920$ vote units.}
+\label{fig:phase}
+\end{figure*}
+
+\section{How far the results extend}
+\begin{table}[t]
+\centering
+\caption{Unit-cost minimum for all rivals. Task-level mean elapsed time in microseconds, including construction and witness return.}
+\label{tab:time}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Panel (windows) & Packed & Pair & Conditional & Worlds\\
+\midrule
+Short Moatless (73) & 30.02 & 76.01 & 63.65 & 53.41\\
+Short CodeStory (7) & 24.62 & 57.21 & 47.46 & 25.29\\
+Long Moatless (8) & 96.72 & 228.66 & 204.83 & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+The short panel has one previously selected history per task from public coding-agent traces. These windows were used in earlier runner-up experiments. The all-rival minimum and its comparisons were registered before measuring this query. The 73 Moatless windows contain 2,168 rival comparisons and up to eight optional groups. Withdrawing one group could displace the leader in 21 windows. Four required two groups. In the remaining 48, the leader could never be displaced, including any window with no rival. Treating every score tie as a rival win changes 283 pair distances. Requiring a strict vote win changes 29. Inspecting the tie tag has consequences even for this coarse count of sources.
+
+Table~\ref{tab:time} compares cold operator structures in a running process on a pinned logical CPU. Each short task supplied a median over eight order-balanced executions. Timings include processing parsed events and constructing all witnesses. File decoding, SQL, HTTP, reference validation and UI drawing were excluded. On Moatless, Packed was faster than Conditional on all 73 task medians. The paired mean difference was $-33.63\,\mu$s, with a 95\% interval of $[-37.98,-29.29]$ from 5,000 task resamples. Worlds had a lower median across these short tasks, 17.15 versus 25.80 microseconds for Packed. Its mean was higher. On seven CodeStory windows all 126 distances also agreed with enumeration.
+
+A subsequent matched control removes the long integer. Sparse sorts beneficial groups by their vote gains and signed latest-mention tags. Because each occurrence belongs to just one group, this ordering is the same as the packed gain ordering. On a prefix with equal ordinary votes it directly inspects the latest surviving mention of each file. Both implementations return the same distances. On the same 73 tasks a fresh comparison~\cite{artifact} gave means of 30.02 microseconds for Packed and 31.07 for Sparse. The paired Sparse-minus-Packed difference was $+1.05$ microseconds, 95\% interval $[-0.38,2.66]$. Peak traced allocation at the 95th percentile favored Sparse, 17,896 versus 22,708 bytes. A controlled synthetic stress with 2,048 optional sources favored Sparse in both time and allocation (5.95 versus 20.04 milliseconds and 1.45 versus 13.54 decimal MB at peak p95). Long binary keys are an implementation choice with a measurable scaling cost.
+
+We also selected the longest observed chain of nonempty search results per task and trace family from a separate branch archive. The long Moatless subset contains eight chains with at least ten searches and up to 21 optional groups. The three polynomial plans agreed on all 368 rival distances. All returned witnesses were checked against raw rational votes. For each longer chain, the last eight optional groups were also exhaustively checked with the earlier groups retained. The full long histories have no exhaustive reference. These data describe recorded trajectories, with repeated tasks possible across families.
+
+\begin{table}[t]
+\centering
+\caption{Priced read phases on two SWE-rebench repeats. Certified and Budget are mean query times in microseconds, averaged within task.}
+\label{tab:price}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Run 3 & Run 4\\
+\midrule
+Windows / tasks & 435 / 106 & 451 / 100\\
+Reachable pairs & 1,593 & 1,713\\
+Certified before dynamic programming & 1,569 & 1,671\\
+Unit witness cost exceeds optimum & 8 & 12\\
+Certified / Budget ($\mu$s) & 16.42 / 18.79 & 17.40 / 20.95\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the first priced check, the unit witness was already price-optimal in all 439 attainable pairs of the short Moatless panel. We subsequently registered a check on two complete bounded-window archives of SWE-rebench agent histories~\cite{rebench}. A window retains at most 16 historical searches and treats the last phase as mandatory. Each archive contains many windows from the same task. The cost summary first averages within task. In run~3, eight unit witnesses cost more than necessary. All eight could be improved by another equally small set. Run~4 had 12 such witnesses. Only one required more groups to reach its minimum price, the scene in Section~IV. Each repeat's differences arose in four distinct tasks. Table~\ref{tab:price} shows the number receiving an exact early certificate and the total measured cost including the fallback. The two repeats can share tasks.
+
+\textbf{A second query in the same archive.} Sometimes the object of review is the set of files in the latest observed result. A companion benchmark computes exact runner-up membership over all retained worlds for such a batch. It can materialize shared top-two keys, compare absolute keys per target, or compare target-relative vote differences. A trained dispatcher selects one physical plan from window and batch features. Including dispatch, its mean on 73 Moatless tasks was 183.57 microseconds versus 219.73 for a size-threshold rule (paired difference $-36.16$, 95\% interval $[-59.18,-15.73]$). It accelerated 29 of 73 tasks. The median paired difference was $+1.35$ microseconds. The incremental improvement over a model trained on batch size alone had an interval spanning zero. This is a separate offline query with different outputs. It provides context for choosing a physical plan without attributing its timing to the interactive minimum query~\cite{artifact}.
+
+\balance
+\section{Related work and scope}
+Hemaspaandra et al.\ studied destructive control across voting systems~\cite{hemas}. Yin et al.\ already give a per-rival sorted group-margin algorithm for destructive control by deleting voter groups in plurality~\cite{yin}. Here the stored object is an ordered multi-file search result with fractional votes and a tie witness that can itself be withdrawn. Encoding that witness makes the known prefix argument apply to the exact database order. Why-not queries explain how expected data disappear during query evaluation~\cite{whynot}. PRINCE gives minimum historical interventions that change a top recommendation for a random-walk model~\cite{prince}. Our exhibit explains a pairwise rank change in a recorded search window and lets the visitor recover the full SQL ranking under that intervention.
+
+The measurements concern calculation of a defined explanation. A small minimum can arise from a genuine narrow search or an uninformative repeated source. It does not estimate whether the leading file needs editing, whether a repair succeeds, or how much time a human review saves. Those outcomes require separate evaluation. The archive, preregistered controls and individual timing records make it possible to test other cost models on the same recorded inputs~\cite{artifact}.
+
+\section*{Acknowledgments}
+OpenAI Codex assisted with the system, proof, implementation, experiment execution and data analysis. It drafted the abstract, Sections I--VI and both tables, generated the SQL-based diagram and captured the exhibit. Human authorship, verification of originality and approval of the manuscript are pending.
+
+\begin{thebibliography}{6}
+\bibitem{artifact} \emph{Graph memory for coding agents}, round 80 research archive, 2026. \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/8becbf8490c6dc6d268e06d1f5b2ed4718fd25b3/experiments/graph_memory_round80/margin}{Unit, priced and sparse controls}, \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/8becbf8490c6dc6d268e06d1f5b2ed4718fd25b3/experiments/graph_memory_round80/exhibit}{interactive exhibit}, \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/fe6d14396bcfe3fa174d6914195277008955dbfb/experiments/graph_memory_round80/planner}{query-planner measurements}.
+\bibitem{rebench} I.~Badertdinov et al., \emph{SWE-rebench: An automated pipeline for task collection and decontaminated evaluation of software engineering agents}, arXiv:2505.20411, 2025. \href{https://arxiv.org/abs/2505.20411}{Author copy}.
+\bibitem{hemas} E.~Hemaspaandra, L.~A. Hemaspaandra, and J.~Rothe, ``Anyone but him: The complexity of precluding an alternative,'' \emph{Artificial Intelligence}, vol.~171, pp.~255--285, 2007. \href{https://doi.org/10.1016/j.artint.2007.01.005}{DOI}.
+\bibitem{yin} Y.~Yin, Y.~Vorobeychik, B.~An, and N.~Hazon, ``Optimally protecting elections,'' in \emph{IJCAI}, 2016, pp.~538--544. \href{https://ijcai.org/proceedings/2016/83}{Proceedings}.
+\bibitem{whynot} A.~Chapman and H.~V. Jagadish, ``Why not?'' in \emph{ACM SIGMOD}, 2009, pp.~523--534. \href{https://doi.org/10.1145/1559845.1559901}{DOI}.
+\bibitem{prince} A.~Ghazimatin, O.~Balalau, R.~Saha Roy, and G.~Weikum, ``PRINCE: Provider-side interpretability with counterfactual explanations in recommender systems,'' in \emph{ACM WSDM}, 2020, pp.~196--204. \href{https://doi.org/10.1145/3336191.3371824}{DOI}.
+\end{thebibliography}
+\end{document}
