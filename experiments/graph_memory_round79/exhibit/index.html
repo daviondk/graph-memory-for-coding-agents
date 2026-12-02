@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rank memory · Query plans</title>
+<style>
+:root{color-scheme:light;--ink:#172a2b;--green:#006756;--muted:#516565;--line:#c8d6d1;--mono:"IBM Plex Mono",Consolas,monospace;font:16px/1.5 Inter,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f6f8f5}main{max-width:1120px;padding:36px 36px 48px;margin:0 auto}header{border-top:5px solid var(--green);padding:24px 0 15px}h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.05em;line-height:1.04;margin:0 0 12px}h2{font-size:22px;letter-spacing:-.035em;margin:0 0 12px}p{margin:0 0 12px;color:var(--muted);max-width:82ch}.layout{margin:18px 0;display:grid;grid-template-columns: minmax(0,.95fr) minmax(0,1.3fr);gap:18px}.box{padding:21px 24px;border:1px solid var(--line);border-radius:8px;background:white;min-width:0}label{display:block;font-weight:650;margin-bottom:4px}select,button,input{font:inherit}select{width:100%;margin-bottom:13px;border:1px solid #8a9e97;border-radius:4px;background:white;color:var(--ink);padding:7px}.groups{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}.groups label{font:14px var(--mono);background:#f0f5f2;padding:6px 8px;border-radius:4px;cursor:pointer}.groups input{accent-color:var(--green)}button{cursor:pointer;background:var(--green);color:white;border:0;border-radius:4px;padding:9px 14px;font-weight:650}.note{font-size:13px;color:var(--muted)}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:7px 4px;border-bottom:1px solid #dfe7e2;font-size:14px}th{font-weight:550;color:var(--muted)}.track{display:flex;align-items:center;gap:9px;margin:6px 0}.track b{width:66px;font-size:14px}.scale{display:block;flex:1;background:#edf2ee;border-radius:2px;overflow:hidden}.bar{height:8px;display:block;background:var(--green)}.value{min-width:85px;text-align:right;font:14px var(--mono)}code{font:13px var(--mono);overflow-wrap:anywhere}#proof{border-left:3px solid var(--green);padding-left:12px;margin:15px 0 12px}.sources{max-height:300px;overflow:auto}#status{min-height:20px;margin-top:8px}#rank{margin-top:16px}.box-wide{margin-top:18px}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #bb760e;outline-offset:3px}a{color:var(--green)}
+@media(max-width:700px){main{padding:16px 13px}.layout{grid-template-columns:1fr;gap:12px}.box{padding:15px}.value{min-width:78px}header{padding-top:16px}.box-wide{margin-top:12px}}
+</style></head>
+<body><main><header><h1>Rank memory</h1><p>Which files can reach second place when selected groups of search results are withdrawn? Compare three exact query plans on a recorded coding-agent window.</p></header>
+<div class="layout"><section class="box"><h2>Query</h2>
+<label for="window">Recorded window</label><select id="window"></select>
+<label for="batch">Requested files</label><select id="batch"><option value="single">One target file</option><option value="all">All files in the window</option></select>
+<label for="target">Target file</label><select id="target"></select>
+<label>Retained source groups</label><div class="groups" id="groups" role="group" aria-label="Retained source groups"></div>
+<button id="run" type="button">Measure again</button><div class="note" role="status" id="status"></div>
+</section><section class="box"><h2>Physical query plans</h2><p class="note">Each bar shows the median of six local executions from the same decoded events. The order of the plans is balanced.</p>
+<div id="bars"></div><div id="proof"></div><p id="cost" class="note"></p>
+<h2 id="rank">SQLite ranking</h2><table><thead><tr><th>Place</th><th>Archive file ID</th><th>Score units</th></tr></thead><tbody id="top"></tbody></table>
+</section></div><section class="box box-wide"><h2>Runner-up maps</h2><p class="note">A world is one combination of retained groups. Each map records the worlds in which its file ranks second. The selected world is independently ranked by SQLite.</p>
+<div class="sources"><table><thead><tr><th>Archive file ID</th><th>Worlds in second place</th><th>Second in selected world</th></tr></thead><tbody id="files"></tbody></table></div>
+<p style="margin-top:12px;margin-bottom:0"><a id="raw" href="/api/catalog">Open raw response</a></p></section></main>
+<script>
+const at=id=>document.getElementById(id);
+const node=(tag,value)=>{const n=document.createElement(tag);if(value!==undefined)n.textContent=value;return n};
+const option=(id,label)=>{const n=node('option',label);n.value=id;return n};
+const pretty=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+let catalog=[],serial=0;
+function current(){return catalog.find(x=>x.id===at('window').value)}
+function setWindow(){
+ const item=current();
+ at('target').replaceChildren(...item.paths.map(p=>option(p,p)));
+ at('target').value=item.target;
+ const groups=Array.from({length:item.groups},(_,i)=>{
+   const label=node('label'), box=node('input');box.type='checkbox';box.checked=true;box.value=String(i);
+   box.addEventListener('change',execute);label.append(box,' G'+(i+1));return label
+ });
+ at('groups').replaceChildren(...groups);
+ execute()
+}
+function lines(id,matrix){at(id).replaceChildren(...matrix.map(row=>{const tr=node('tr');for(const v of row)tr.append(node('td',v));return tr}))}
+async function execute(){
+ const item=current();if(!item)return;
+ const request=++serial,batch=at('batch').value;
+ at('target').disabled=batch==='all';
+ const world=[...at('groups').querySelectorAll('input:checked')].reduce((m,v)=>m|1<<Number(v.value),0);
+ const params=new URLSearchParams({id:item.id,target:at('target').value,batch,world:String(world)});
+ const url='/api/compare?'+params;
+ at('status').textContent='Measuring…';at('run').disabled=true;
+ try{
+  const http=await fetch(url,{cache:'no-store'});const d=await http.json();if(!http.ok)throw Error(d.error);
+  if(serial!==request)return;
+  const max=Math.max(...Object.values(d.plans).map(p=>p.median_us));
+  at('bars').replaceChildren(...Object.entries(d.plans).map(([m,p])=>{
+    const row=node('div');row.className='track';
+    const scale=node('span');scale.className='scale';const bar=node('span');bar.className='bar';bar.style.width=(100*p.median_us/max)+'%';scale.append(bar);
+    const val=node('span',pretty(p.median_us)+' µs');val.className='value';row.append(node('b',m),scale,val);return row
+  }));
+  const proof=at('proof');proof.replaceChildren(node('strong','Identical maps across all three plans'),node('br'),node('code',d.plans.Relative.digest));
+  at('cost').textContent='SQLite read and decoding: '+pretty(d.sql.read_us)+' µs for '+pretty(d.sql.rows)+' mentions. SQLite ranking: '+pretty(d.sql.rank_us)+' µs.';
+  lines('top',d.sql.top.map((p,i)=>[i+1,p.id,pretty(p.score)]));
+  lines('files',d.files.map(p=>[p.id,pretty(p.worlds)+' / '+pretty(d.worlds),p.second?'Yes':'No']));
+  at('raw').href=url;at('status').textContent=pretty(d.files.length)+' requested · '+pretty(d.worlds)+' possible worlds'
+ }catch(e){if(serial===request)at('status').textContent=String(e)}
+ finally{if(serial===request)at('run').disabled=false}
+}
+async function init(){
+ const response=await fetch('/api/catalog');const c=await response.json();catalog=c.windows;
+ at('window').replaceChildren(...catalog.map(v=>option(v.id,v.family+' · '+v.task+' · '+v.events+' events')));
+ at('window').value=c.default;at('window').addEventListener('change',setWindow);
+ for(const id of ['batch','target'])at(id).addEventListener('change',execute);
+ at('run').addEventListener('click',execute);setWindow()
+}
+init().catch(e=>{at('status').textContent=String(e)});
+</script></body></html>
