@@ -1,0 +1,162 @@
+{
+  "file_sha256": "b3c46bf6454c573e827e661bc563a6f0808613607711ee66393e8fb710be799c",
+  "captions_sha256": "b0173965f1103592de94430ccc391a2d37bfd7f87460b1791c5c6f7a75bf1efd",
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 816,
+        "pix_fmt": "yuv420p",
+        "nb_frames": "1026"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "22050",
+        "channels": 1,
+        "nb_frames": "885"
+      }
+    ],
+    "format": {
+      "duration": "41.040000",
+      "size": "687023"
+    }
+  },
+  "decoded_full_file": true,
+  "verified_scenes": [
+    {
+      "id": "start",
+      "rgb_mean_absolute_error": 2.257,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 2979.2
+    },
+    {
+      "id": "first",
+      "rgb_mean_absolute_error": 2.191,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 2876.9
+    },
+    {
+      "id": "source",
+      "rgb_mean_absolute_error": 2.178,
+      "decoded_to_speech_pcm_correlation": 0.99999,
+      "decoded_audio_rms_s16": 3277.8
+    },
+    {
+      "id": "second",
+      "rgb_mean_absolute_error": 2.15,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 2907.2
+    }
+  ],
+  "ui": {
+    "start": {
+      "mask": 7,
+      "rank": 8,
+      "score": "1/5",
+      "leaders": [
+        [
+          1,
+          "1/2"
+        ],
+        [
+          2,
+          "1/2"
+        ]
+      ],
+      "hint": "Searches touching a current leader: E1."
+    },
+    "first": {
+      "mask": 6,
+      "rank": 6,
+      "score": "1/5",
+      "leaders": [
+        [
+          3,
+          "9/20"
+        ],
+        [
+          4,
+          "9/20"
+        ]
+      ],
+      "hint": "F3 now leads. Searches touching a current leader: E2."
+    },
+    "source": {
+      "mask": 6,
+      "rank": 6,
+      "score": "1/5",
+      "leaders": [
+        [
+          3,
+          "9/20"
+        ],
+        [
+          4,
+          "9/20"
+        ]
+      ],
+      "hint": "F3 now leads. Searches touching a current leader: E2."
+    },
+    "second": {
+      "mask": 4,
+      "rank": 2,
+      "score": "1/5",
+      "leaders": [
+        [
+          7,
+          "1/5"
+        ],
+        [
+          8,
+          "1/5"
+        ]
+      ],
+      "hint": "F7 leads. F8 keeps its score and now ranks second."
+    }
+  },
+  "voice": "Microsoft Zira Desktop",
+  "timeline": [
+    {
+      "id": "start",
+      "chapter": "F8 with all searches retained",
+      "text": "F8 appears only in pinned search E3. With all three searches on, F1 and F2 lead. F8 ranks eighth at one fifth.",
+      "start_frame": 0,
+      "frames": 259,
+      "steady_frames": 259,
+      "render_sha256": "53d38892d818fa679883590342e2d1c614fed0e8739e17767d31c3980e221e5b"
+    },
+    {
+      "id": "first",
+      "chapter": "Withdraw E1",
+      "text": "Withdraw E1. F1 and F2 disappear. F3 takes the lead, and F8 moves to sixth without gaining a vote.",
+      "start_frame": 259,
+      "frames": 242,
+      "steady_frames": 230,
+      "render_sha256": "dd81101940dfae2e3bc6b5a498840502ab992cc4a12e2fd79f72582231c58987"
+    },
+    {
+      "id": "source",
+      "chapter": "Why E2 matters",
+      "text": "E2 contains the new leader, F3. It contributes one quarter to F3's score of nine twentieths. Removing E2 can now change the leaders.",
+      "start_frame": 501,
+      "frames": 292,
+      "steady_frames": 292,
+      "render_sha256": "2fd3b8d1c976bc3abb4e5ca45ebf03d0458cde31c47776da7b74847f1ef59734"
+    },
+    {
+      "id": "second",
+      "chapter": "Withdraw E2",
+      "text": "Withdraw E2. E3 alone gives each file one fifth. Its original order puts F7 first and F8 second.",
+      "start_frame": 793,
+      "frames": 233,
+      "steady_frames": 221,
+      "render_sha256": "31132733f8a41ee76e43835b9652a5f0be4d720264eab5cf3585ad6ce9d28f5c"
+    }
+  ],
+  "html_sha256": "9a1f9e2acfd65d66dae0bfc4cbc68f0b4749ec52d9ed2a245437ab17f373a7f0"
+}
