@@ -4,4 +4,6 @@ Download [the standalone HTML](grouped-replay.html) and open it in a browser. Th
 
 In the first case F4 can fall to eighth if E98 is retained alone alongside the required E104. Requiring E95 and E98 to move together makes the worst attainable rank two. The second case exhibits a file that cannot return to the top three under the grouped policy. [Original file lists and witnesses](../groups/results.json) · [Full event-pair study](../groups/REPORT_RU.md) · [Screenshot](preview.png)
 
+For F4 the exact independent positions are 1, 2 and 8. Intermediate positions 3 through 7 cannot occur. Under grouped withdrawals the attainable positions are 1 and 2. [Exact positions in all three scenes](../rank_support/REPORT_RU.md) · [Narrated walkthrough](../demo_video/walkthrough.mp4)
+
 The three-event browser cases enumerate every legal mask. The research implementation in [Python](../groups/group_rank.py) supports longer histories and exact reductions in the number of masks. From this directory use `python -B make.py --verify` to reproduce the HTML. With Playwright and native Chrome, `python -B check.py --verify` checks all 520 file, pin-set and grouping combinations against a rational-arithmetic oracle and tests the UI at two viewport widths with networking disabled. [Verification receipt](verification.json)
