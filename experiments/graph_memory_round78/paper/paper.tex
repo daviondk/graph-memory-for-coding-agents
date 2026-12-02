@@ -1,0 +1,152 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,balance,iftex}
+\usepackage[hidelinks]{hyperref}
+\ifXeTeX
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf]
+\fi
+\hypersetup{pdftitle={Which Searches Can Stay? Diagnosing Conflicts in Ranked Agent Memory},pdfauthor={Working draft, authorship pending}}
+\newcommand{\artifact}{\href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/8efbce79938099619d2b26f52d7f1239d81f9809/experiments/graph_memory_round78/exhibit}{SQLite exhibit}}
+\title{Which Searches Can Stay?\\Diagnosing Conflicts in Ranked Agent Memory}
+\author{\IEEEauthorblockN{Working draft}\\\IEEEauthorblockA{Author names and affiliations pending}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A coding agent's search history can explain a file's rank. When a reviewer protects some searches from withdrawal, the requested rank may become impossible. We demonstrate a SQLite exhibit that identifies inclusion-minimal conflicting combinations, offers a minimum number of switches to release, and replays the resulting rank. In one recorded history any two of three protected sources allow a file to reach second place. Keeping all three rules it out. Among 83,154 protection choices on Claude Code histories, singleton and pairwise constraints marked 5,953 choices feasible. Eight were impossible. Six minimal triples caused these errors in three tasks. A second experiment asks how to serve successive rank queries as new evidence arrives. On 501 prefixes from 122 tasks, maintaining the observed mentions and rebuilding an equivalent compact index on demand returned identical optimal witnesses or infeasibility. With a query after each update, maintenance reduced the 95th percentile of per-task time per query from 53.77 to 41.54 microseconds on Claude Code and from 50.38 to 37.74 on Moatless. Reading only at the end removed the consistent advantage. These measures concern exact operations on recorded evidence.
+\end{abstract}
+\begin{IEEEkeywords}ranked provenance, counterfactual queries, agent memory, hitting sets, incremental maintenance\end{IEEEkeywords}
+
+\section{A rank explanation with protected evidence}
+A reviewer examines a file that a coding agent has repeatedly encountered. Some searches can later lose credibility, for example when their scope was overly broad. The reviewer wants to know whether a file could occupy a particular place if whole groups of search results were withdrawn. A minimum-cost withdrawal gives one answer. But the reviewer may want to keep specific sources. Which of those choices conflict? Which switches would have to change to restore a feasible explanation?
+
+Consider file F5 in a seven-search window of a recorded session. With every search present it ranks fifth. The cheapest way to make it exactly second withdraws G1, G4, G5 and G6, containing ten file mentions in all. A reviewer protects G1 and G4. Rank two remains possible at a cost of 16. Protecting G1 and G5 costs 18, as does protecting G4 and G5. Yet protecting G1, G4 and G5 leaves no feasible history at any price. The visitor can inspect all three successful pairwise witnesses, identify the minimal conflict, release one switch, and verify the resulting top files in SQLite.
+
+The \artifact{} operates on a bipartite graph of ordered searches and the file addresses they returned. It exposes exact reachability, the historical price of a change, minimal incompatible subsets of the reviewer's pins and a nearest feasible pin selection. Our second experiment considers the physical cost of asking for a single optimum each time a fresh search becomes the mandatory evidence. Interactive diagnosis on a fixed window and query maintenance on a growing window have different precomputation costs. We evaluate them separately.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth,height=.31\textheight,keepaspectratio]{conflict.png}
+\caption{Live conflict view with G1, G4 and G5 protected. Each release button removes one member of the conflict. The SQL result on the right previews the cheapest withdrawal after releasing G1.}
+\label{fig:scene}
+\end{figure*}
+
+\section{Stored evidence and rank semantics}
+A source event $i$ has an original result width $d_i$ and an ordered list of visible file addresses $L_i$. Its weight is $1/d_i$. Filtering the original output can leave fewer than $d_i$ recorded addresses. One file occurs at most once in an event. Mandatory events always remain active. Optional groups partition the other events. The grouped policy treats searches in a block as a unit, while the independent policy assigns each optional event its own group. Group costs sum the observed mentions. In the chronological study every nonempty event has price $|L_i|$.
+
+For a withdrawal mask $D$, let $A(D)$ denote the remaining events. A file $f$ is present if any event in $A(D)$ contains it. For each present file compute
+\[
+\begin{aligned}
+s_D(f)&=\sum_{i\in A(D):\, f\in L_i}1/d_i,\\
+t_D(f)&=\max_{i\in A(D):\, f\in L_i}(i,-j_i(f)),
+\end{aligned}
+\]
+where $j_i(f)$ is its within-list position. Descending order of $(s_D,t_D)$ defines rank. The most recent event breaks a score tie, and its earlier-listed file wins a tie within that event. A withdrawal can move a file by changing its competitors even when none of its own mentions disappears. Hence a log of that file's own sources is insufficient to certify its position.
+
+For a target $p$ and a desired rank of exactly two, a witness is any withdrawal yielding that rank. We minimize the tuple (sum of group costs, number of withdrawn groups, numerical mask) lexicographically. This gives a canonical answer $D_0$ when the rank is reachable. The reviewer may protect $P\subseteq D_0$. An optional cost cap restricts the admissible witnesses. The archives record naturally occurring tool outputs. The withdrawal policy and pin requests are constructed for replay. The prices count archived evidence volume.
+
+\section{From feasible witnesses to conflict diagnoses}
+The point solver searches for one cheapest witness from the current state. Its branches exploit the ordering. If the target is below second, any two files above it cannot both remain above it in a successful history. At least one of their supporting groups must be touched. The search chooses the pair exposing the fewest optional groups. When the target leads, it must lose support to become second. Removing groups can only lower a file's score-and-time key. Thus at least one successor drawn from a successful withdrawal is offered. Positive costs allow Dijkstra's algorithm to return a minimum-cost witness with the chosen tie order.
+
+For repeated diagnoses on a short window, enumerate its feasible withdrawals $D$ within the selected cost cap. For each, retain the projected set $E=D\cap D_0$ of original witness groups that this alternative still withdraws. The protected choice $P$ admits the alternative precisely when $P\cap E=\varnothing$. A trace containing another trace is redundant for this feasibility test. Let $\mathcal{E}$ be the inclusion-minimal traces. Then
+\[
+P\ \text{is infeasible}\ \Longleftrightarrow\
+(\forall E\in\mathcal{E})\ P\cap E\ne\varnothing .
+\]
+An inclusion-minimal infeasible selection is a minimal hitting set of $\mathcal{E}$, a classical duality used in diagnosis~\cite{reiter}. We process one trace at a time. Each current candidate hitting it survives. Each candidate missing it is extended by one of its members. Supersets of other candidates are discarded. At the end, a forbidden $P$ contains at least one reported conflict. Both the candidate sets and the number of primary withdrawal masks can grow exponentially. The exhibit uses short, bounded windows.
+
+\textbf{From storage to an answer.} Search observations, ordered mentions, file aliases and window boundaries are stored in SQLite. A cache entry for a window, grouping and target contains the feasible withdrawals sorted by the three-component objective. A second entry for a budget contains the affordable withdrawals, minimal traces and conflicts. The server tests which conflicts a pin selection contains. It previews a feasible outcome by finding the first affordable withdrawal disjoint from the remaining pins and reranking that retained history in SQLite. Changing the budget can reuse the same window and replaces the set of affordable withdrawals. DB opens for source preparation and positive replays are read-only.
+
+\textbf{A nearest feasible selection.} For a fixed trace $E$, releasing the protected groups in $P\cap E$ admits its witness. No smaller release can admit that particular witness. The fewest necessary switches are therefore $\min_{E\in\mathcal{E}} |P\cap E|$. Ties are settled by numeric release mask. Once the visitor applies a release, a separate exact cost query determines the cheapest witness under the remaining pins. This order of decisions matters. The cheapest one-switch correction and the one chosen by mask may differ in price.
+
+\begin{table}[t]
+\centering
+\caption{Exact outcomes in the F5 example. Prices count historical file mentions withdrawn. Protecting a third group can rule out every witness.}
+\label{tab:example}
+\begin{tabular}{lll}\toprule
+Groups protected & Cheapest withdrawal & Price\\\midrule
+None & G1, G4, G5, G6 & 10\\
+G1, G4 & G3, G5, G6 & 16\\
+G1, G5 & G3, G4 & 18\\
+G4, G5 & G1, G3 & 18\\
+G1, G4, G5 & Infeasible & ---\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{What the visitor can do}
+\textbf{Follow a conflict.} Open \texttt{/diagnose} in the \artifact{}. A \href{https://github.com/daviondk/graph-memory-for-coding-agents/blob/3742f6214242cfa0e582fa42b7e252d343c8a755/experiments/graph_memory_round78/video/walkthrough.mp4}{captioned 33-second walkthrough} follows a single file through the chronological and conflict views. In the archived F5 example the newest of seven searches is mandatory, leaving $2^6=64$ legal withdrawals. Select two of G1, G4 and G5 in turn (Table~\ref{tab:example}), then protect all three. Every feasible history withdraws G1, withdraws G4, or withdraws both G5 and G6. The two minimal incompatible choices are $\{\mathrm{G1},\mathrm{G4},\mathrm{G5}\}$ and $\{\mathrm{G1},\mathrm{G4},\mathrm{G6}\}$ (Fig.~\ref{fig:scene}). Protecting all four contains both conflicts. With the first triple selected, the first one-switch recommendation releases G1. The retained G4 and G5 admit a withdrawal costing 18. Releasing G5 instead gives the alternative costing 16. A reviewer can compare both decisions using the rank replay. Selecting the original minimum or the minimum plus one changes which withdrawals can act as witnesses. The display recomputes its diagnosis for that budget.
+
+
+
+\textbf{Vary the reviewer's question.} On the \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/afed2383245adcbde3e4562c571c555c8d670356/experiments/graph_memory_round77/exhibit}{protected-source view} at \texttt{/pins}, file F14 starts sixteenth. Protect G4 and an alternative withdrawal still moves it to second for 19 mentions. Protect G6 alone and the same price is possible. Protect both and second place becomes impossible. In contrast, keeping only G7 raises the minimum to 25. This gives a direct visual distinction between feasibility, higher cost and a different witness at unchanged cost.
+
+\textbf{Advance the search history.} On \texttt{/stream}, step through the same recorded session. The target F5 already occupies second place after the third search. The minimum withdrawal then costs 4, 18, 18 and 10 mentions at steps four through seven. Each newly revealed search updates the retained index. Moving the slider back returns the stored snapshot of that prefix. SQLite retrieves the new search and its mentions, and an independent replay computes the displayed ranks. The raw archive never changes. The session-view target stays fixed even at prefixes where it has not appeared; the evaluation stream instead selects a visible target at each prefix.
+
+\textbf{Inspect the evidence behind the ranking.} On the guided search-history view, two optional searches and the latest mandatory search determine F8's rank. With both optional searches retained, F8 ranks eighth at score $1/5$. Removing the first makes F3 and F4 the leaders, while F8 rises to sixth. Removing the second as well leaves F7 and F8 tied at $1/5$. The surviving result placed F7 first. The same evidence-weight calculation is available for each competitor. The viewer can restore the switches and inspect all four possible outcomes.
+\section{Evaluation}
+\textbf{Conflict census.} Our \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/9c73d91ddd26a1ed646d65535c90fa50c746601f/experiments/graph_memory_round78/conflicts}{conflict census} uses a Claude Code archive projecting searches from three SWE-rebench agent runs~\cite{rebench}. A source's recorded width and within-list ordering are preserved. In 3,434 file--window--policy cases over 97 tasks, a file can reach second from a different initial position. We studied every subset of each canonical minimum-cost witness. They give 83,154 pin choices. Overlapping windows and repeated files make these descriptive archive counts. An independent enumerator filtered legal withdrawals for feasibility and iterated over all subsets of each requested pin set to verify the minimum release size and tie-breaking mask.
+
+\begin{table}[t]
+\centering
+\caption{Minimal conflicts by size on the same 83,154 protection choices. False approvals count infeasible choices admitted by checking only conflicts of size one or two.}
+\label{tab:census}
+\begin{tabular}{lrrrr}\toprule
+Withdrawal budget & Singles & Pairs & Triples & False / approved\\\midrule
+Minimum & 7,638 & 132 & 0 & 0 / 3,895\\
+Minimum $+1$ & 7,359 & 199 & 0 & 0 / 4,207\\
+Unlimited & 6,186 & 688 & 6 & 8 / 5,953\\\bottomrule
+\end{tabular}
+\end{table}
+
+With unlimited cost, 122,576 feasible withdrawals projected to 3,885 minimal traces across the cases. Their duals contained 6,880 minimal conflicts. The six triples were distributed across three cases from three distinct tasks. Pairwise rules wrongly admitted eight selections, because different supersets can contain the same triple. Their 5,953 approvals include 5,945 genuinely feasible selections. At minimum cost and at one extra mention, singleton and pairwise conflicts covered every infeasible selection (Table~\ref{tab:census}). The Moatless and CodeStory transfer panels furnished a further 18 and eight pin choices, respectively, all explained by singleton conflicts. Only six attainable-change cases contributed those external choices. These data identify a failure of a pairwise rule and bound its observed frequency. Larger conflicts on other histories remain possible.
+
+\textbf{Maintaining a point query after a search.} A second workload draws one stream per family and task from \href{https://github.com/daviondk/graph-memory-for-coding-agents/blob/9c73d91ddd26a1ed646d65535c90fa50c746601f/experiments/graph_memory_round78/incremental/PROTOCOL_RU.md}{the three archived panels}. Moatless and CodeStory come from the public SWE-bench submissions archive. We selected the longest available window per task with a deterministic tie break and took up to its first ten events. At each prefix of length two or more, the latest event is mandatory, every prior event is independently withdrawable, and a predetermined hash picks a target among files already seen. A source may therefore become optional and the target may change on the next query. These are replay queries over real search results with constructed targets.
+
+The maintained index appends the file identifiers, scores and mention positions. A new denominator extends the current least common multiple. Earlier integer votes and source weights are rescaled when needed. The previous last event becomes optional. Within an event of length $m$, the next $m$ bit positions are assigned in reverse file order. The highest remaining bit of a file gives its latest surviving mention and breaks score ties exactly. A new read reconstructs query-specific keys, mandatory lower bounds and the rival order. The Dijkstra search changes scores and toggles mention bits when traversing a withdrawal and resets its working mask before the next update. Maintaining these statistics leaves the optimal witness to be recomputed at each query.
+
+\begin{table}[t]
+\centering
+\caption{Repeated-read latency by task. All times are microseconds per query from a fresh stream, including its initial build and all writes. Values are p95 over task averages.}
+\label{tab:stream}
+\begin{tabular}{lrrrr}\toprule
+Agent traces & Tasks & Prefixes & Fresh batch & Maintained\\\midrule
+Claude Code & 36 & 187 & 53.77 & 41.54\\
+Moatless & 78 & 294 & 50.38 & 37.74\\
+CodeStory & 8 & 20 & 32.35 & 24.61\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{stream.pdf}
+\caption{Paired mean time saved per query by maintenance relative to fresh compact batch construction. Intervals use 5,000 task bootstrap resamples within each agent family. The final-read schedule still charges all intervening updates.}
+\label{fig:time}
+\end{figure}
+
+\textbf{Matched construction control.} All four physical plans in the \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/5fa33702e83fa0e5f477113ac0edbd3caf1bc986/experiments/graph_memory_round78/incremental/ablation}{archived comparison} use the same exact search. A fresh sparse builder uses rectangular event-position coordinates. Fresh replay of the maintained builder at every read isolates the effect of sharing a prefix. A stronger, representation-matched batch control builds the compact index from all events currently available, knows their final common denominator and avoids intermediate rescaling. The maintained index uses only information available at each append. For each task and read schedule we ran eight balanced orders of the four plans on one pinned logical CPU. Each timing starts from a new stream and includes all writes, query preparation, search and restoration. Archive decoding, common target selection, reference checks, SQLite and HTTP fall outside the timer. The paired comparison across schedules charges the full run even if an index is built before its first read.
+
+For example, the 36 Claude Code streams contained 1,039 original file mentions. Rebuilding at every read inserted 4,453 mentions across overlapping prefixes. The maintained plan inserted 1,039 mentions, also promoting 926 previous mentions from mandatory to withdrawable support and rescaling 1,087 accumulated file scores as new denominators arrived. Counting only first insertions would understate the actual update work.
+
+Across 122 tasks, all four plans returned the same canonical answers or infeasibility on 501 prefixes. A separate exact rational oracle ranked all 17,480 allowed worlds. Of these prefix queries, 36 already had the required rank, 52 could reach it by withdrawal, and 413 were infeasible. Table~\ref{tab:stream} summarizes per-task elapsed time divided by the number of answered queries, taking the median across repeats before the nearest-rank p95 across tasks. Maintenance beat compact batch on this measure for every task. Figure~\ref{fig:time} compares two read schedules. Mean paired savings were 5.49, 7.07 and 2.99 microseconds per query, respectively. The 95\% task bootstrap intervals were [4.40, 6.62], [6.18, 8.05] and [1.81, 4.57]. CodeStory had only eight tasks and p95 Python allocations rose from 13,716 to 16,372 bytes. When only the final prefix was queried, maintenance minus batch mean latency changed to $+0.58$, $+0.90$ and $-0.29$ microseconds, respectively. The CodeStory interval contained zero. The single-read schedule therefore changes which physical plan to prefer on these archives.
+
+\textbf{An independent optimizer.} In an earlier \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/afed2383245adcbde3e4562c571c555c8d670356/experiments/graph_memory_round77/external_solver}{single-query comparison}, we encoded the weighted rank constraint in Z3 Optimize 4.15.4. The full encoding and the sparse point solver both agreed with exhaustive sorting on all 224 requests, including 189 infeasible cases. With the same preparation and initial checks, p95 latency was 0.145\,ms for sparse search and 5.254\,ms for Z3 on Claude Code. This separate experiment started each query from parsed events. The repeated-query result concerns the cost of retaining index state over a series, using the same Dijkstra search in every plan.
+
+\balance
+\section{Related work and scope}
+Reiter characterizes diagnoses by minimal hitting sets~\cite{reiter}. Roy and Suciu explain aggregate query results with interventions on their inputs~\cite{roy}. PRINCE finds a minimum number of historical interaction edges to remove to change the leading PageRank recommendation~\cite{prince}. Our visitor selects historical groups to protect and can inspect all inclusion-minimal conflicting subsets at a given cost cap. The desired output is one exact rank under a fixed rule with mutable tie keys.
+
+Maintenance of materialized top-$k$ views~\cite{topk} and FaDE's compiled batch evaluation of hypothetical interventions~\cite{fade} provide alternatives for processing changes. A direct timing comparison to FaDE would require the same masks and a final exact-rank and price-selection step. Our measured control shares the compact representation and identical solver. Short histories keep exhaustive validation and interactive explanations tractable. Whether the evidence changes which issue a coding agent can solve requires a separate agent-level experiment.
+
+\section*{Acknowledgments}
+OpenAI Codex assisted with system design, proofs, code, experiments, data processing, exhibit figures, and drafting the abstract and Sections~I--VI. Human authorship and review are pending.
+
+\begin{thebibliography}{7}
+\bibitem{reiter} R.~Reiter, “A theory of diagnosis from first principles,” \emph{Artificial Intelligence}, 32(1), pp.~57--95, 1987. \href{https://www.cs.ru.nl/~peterl/teaching/KeR/reiter.pdf}{Paper}.
+\bibitem{rebench} I.~Badertdinov et al., “SWE-rebench: An automated pipeline for task collection and decontaminated evaluation of software engineering agents,” 2025. \href{https://arxiv.org/abs/2505.20411}{Preprint} and \href{https://huggingface.co/datasets/ibragim-bad/swe_rebench_07_2026_trajectories/tree/cdae27cdd16673f0c682871ad55d325f24cc7020}{trajectory release}.
+\bibitem{roy} S.~Roy and D.~Suciu, “A formal approach to finding explanations for database queries,” \emph{SIGMOD}, pp.~1579--1590, 2014. \href{https://homes.cs.washington.edu/~suciu/main_explanation.pdf}{Author copy}.
+\bibitem{prince} A.~Ghazimatin, O.~Balalau, R.~Saha Roy, and G.~Weikum, “PRINCE: Provider-side interpretability with counterfactual explanations in recommender systems,” \emph{WSDM}, pp.~196--204, 2020. \href{https://arxiv.org/abs/1911.08378}{Author copy}.
+\bibitem{topk} E.~Baikousi and P.~Vassiliadis, “Maintenance of top-$k$ materialized views,” \emph{Distributed and Parallel Databases}, vol.~27, pp.~95--137, 2010. \href{https://doi.org/10.1007/s10619-009-7057-4}{Journal}.
+\bibitem{fade} H.~Mohammed et al., “FaDE: More than a million what-ifs per second,” \emph{PVLDB}, 18(4), pp.~943--955, 2024. \href{https://www.vldb.org/pvldb/vol18/p943-mohammed.pdf}{Proceedings}.
+\end{thebibliography}
+\end{document}
