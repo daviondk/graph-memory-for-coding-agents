@@ -45,6 +45,8 @@ def crosscheck():
         file="decision-seal.json" if name in ("replication","solver") else "seal.json"
         for p,h in rec(name+"/"+file).items():
             assert archive.digest(HERE/name/p)==h,(name,p)
+    paired=rec("comparisons/paired/results.json.gz")["panel"]["hybrid_fusion"]["counts"]
+    assert (paired["same_id"],paired["different_id"],paired["new_solver_equal_bytes"])==(83,16,83)
     new=rec("expansion/results.json")["all"]["contrast"]
     assert (new["graph-direct"]["wins"],new["graph-direct"]["losses"],new["graph-direct"]["ties"])==(2,2,35)
     assert round(new["direct-native"]["delta"]*100,2)==11.43
@@ -66,10 +68,10 @@ CHECKS=[
     ("reachability","bench.py"),("suffix","audit.py"),("suffix","bench.py"),("packed","bench.py"),
     ("witness","run.py"),("witness","audit.py"),("witness","independent.cjs"),("archive","bench.py"),
     ("archive","bench.py","--pinned-reader"),("lossless","run.py"),("lossless","audit.py"),
-    ("codec","bench.py"),("codec","edge_cases.py"),("transfer","benchmark.py"),("transfer","check.py"),("external","audit.py"),("quality","forecast.py"),("quality/multi","build.py"),
+    ("codec","bench.py"),("codec","edge_cases.py"),("codec","repeats.py"),("transfer","benchmark.py"),("transfer","check.py"),("external","audit.py"),("quality","forecast.py"),("quality/multi","build.py"),
     ("quality","grade.py"),("quality","audit.py"),("quality","diagnostics.py"),("expansion","expand.py"),
     ("expansion","score_release.py"),("expansion","recheck.py"),("demo","build.py"),("demo","check.js"),
-    ("manuscript","verify.py")
+    ("manuscript","verify.py"),("comparisons/paired","audit.py")
 ]
 CONTROLLED_SOLVER=[
     ("solver","grade69.py"),("solver","audit69.py"),("solver","recheck69.py"),
@@ -80,7 +82,8 @@ CONTROLLED_SOLVER=[
 def replay(items):
     for folder,script,*flags in items:
         cli=["node"] if script.endswith((".js",".cjs")) else [sys.executable,"-B","-X","utf8"]
-        done=subprocess.run([*cli,script,"--verify",*flags],cwd=HERE/folder,capture_output=True,encoding="utf-8",errors="replace")
+        args=[] if folder=="comparisons/paired" else ["--verify"]
+        done=subprocess.run([*cli,script,*args,*flags],cwd=HERE/folder,capture_output=True,encoding="utf-8",errors="replace")
         if done.returncode:
             raise RuntimeError(f"{folder}/{script}: {done.stderr}{done.stdout}")
         print(f"PASS {folder}/{script} {' '.join(flags)}",flush=True)
