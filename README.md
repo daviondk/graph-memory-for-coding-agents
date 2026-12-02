@@ -2,6 +2,8 @@
 
 Исследование того, какие наблюдения из работы с кодом стоит сохранять, как обновлять их после правок и когда показывать агенту.
 
+**Что нужно помнить после удаления старой выдачи.** Точная граница для обращения к архиву, интерактивный SQLite-пример и проверка поточного индекса на 3 750 поисках Claude Code и Cursor. В отдельном тесте при бюджете двух прошлых сессий BM25 нашёл все источники на 12/15 вопросах, графовый сосед — на 11/15. [Краткий отчёт](docs/progress-report-r82.md) · [Рукопись ICDE](experiments/graph_memory_round82/paper/paper.pdf) · [Демо](experiments/graph_memory_round82/exhibit/README.md) · [Видео](experiments/graph_memory_round82/video/walkthrough.mp4).
+
 **Какие поиски необходимо сохранить, чтобы гарантировать состав или порядок тройки.** На одной трассе защита состава стоит четыре файловых упоминания, защита порядка — 31. После добавления нового поиска проверена точность выборочного чтения по четырём страницам памяти. [Краткий отчёт](docs/progress-report-r81.md) · [Рукопись ICDE](experiments/graph_memory_round81/paper/paper.pdf) · [SQLite-демо](experiments/graph_memory_round81/exhibit/README.md) · [Видео](experiments/graph_memory_round81/video/walkthrough.mp4).
 
 **Какие наблюдения удерживают файл на первом месте.** На реальной трассе отзыв одной группы поисков стоит 20 файловых упоминаний, а двух других вместе — 16. Для 73 задач реализован точный запрос об устойчивости лидера. Проверена и связь со следующим чтением агента. [Краткий отчёт](docs/progress-report-r80.md) · [Рукопись ICDE](experiments/graph_memory_round80/paper/paper.pdf) · [SQLite-демо](experiments/graph_memory_round80/exhibit/README.md) · [Видео](experiments/graph_memory_round80/video/walkthrough.mp4).

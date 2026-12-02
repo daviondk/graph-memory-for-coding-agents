@@ -1,0 +1,131 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,balance,iftex}
+\usepackage[hidelinks]{hyperref}
+\ifXeTeX
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\fi
+\hypersetup{pdftitle={What Survives a Memory Release?},pdfauthor={Working draft, human authorship pending}}
+\title{What Survives a Memory Release?\\An Interactive Archive for Coding-Agent File Rankings}
+\author{\IEEEauthorblockN{Working draft}\IEEEauthorblockA{Human author names and affiliations pending}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A coding assistant can release an old search result and still return the same three files. What must it retain to update that answer after the next search? Our demonstration lets a visitor issue identical updates to two search histories, choose a metadata budget, and inspect both the file ranking and the SQLite reads needed to produce it. We construct histories with identical earlier top-three rankings whose next result reveals a chosen bit of the released source. Under independent uniform history bits and a known distribution of next queries, we derive the minimum probability of consulting the archive. A SQLite reader attains the bound. A second view follows retention decisions across real coding-agent sessions. On two panels with 435 and 451 updates, perfect advance knowledge could save 3.0\% and 4.4\% of a causal policy's placement cost under the specified tariff. Forecasting another search from recent results increased cost on both panels.
+\end{abstract}
+\begin{IEEEkeywords}ranked provenance, agent memory, archive access, incremental view maintenance\end{IEEEkeywords}
+
+\section{A question after eviction}
+A database logs the file lists returned by a coding assistant's searches. It uses this evidence to maintain a shortlist for a client with room to read three files. A compact set of old searches can suffice to protect the current output against source withdrawals. There is a second decision when a new search arrives. Can the database tell whether the old source may \emph{stay} released? Keeping previous answers and group sizes does not always determine this decision.
+
+Our first exhibit offers two controls: the number of bits the database may keep about the released source, and the file probed by the next search. Both displayed histories have the same earlier outputs. For a probe outside the cache, their visible memories are identical. Running exactly the same new search yields different third files and different decisions about restoring the released source. The UI shows the number of statements traced by SQLite. Moving the probe inside the cache removes the database query while preserving both correct answers.
+
+Our second exhibit makes the price of retention inspectable on actual file-search traces. The visitor can switch between two agent executions and follow a session with a large hindsight saving. Each row shows the groups the online and hindsight policies hold, the rent they pay, and the observations they admit. Both views include an independent literal ranker or preverified trace decisions and runnable checks~\cite{artifact}. They expose two costs: discovering what must be kept and placing the evidence once that decision is known.
+
+\section{Which histories are compatible?}
+A search returns an ordered list of $d$ distinct files. Each edge from the search to a file contributes $1/d$ to its score. Files are ranked by total score. Ties favor the most recent mention, then the earlier position in that search. Successful file reads delimit groups of searches. The latest group is compulsory. Any subset of the other groups may disappear. A protected set is sufficient when every compatible retained history gives the same top-three membership as the complete prefix.
+
+\subsection{An archive question that encodes membership}
+Let the old search begin with files $A,B,C$, followed by one file from each of $m$ public pairs. In pair $i$ the file named $q_i$ is present exactly when $X_i=1$. The old list has length $m+3$ in every history. Start a new compulsory group with the search $(A,B,C)$. At both prefixes the initial ordered result is $(A,B,C)$, and releasing the entire old search now preserves this result.
+
+Append $(A,B,q_i)$ to the compulsory group. With both groups present the scores of $A$ and $B$ are $2/3+1/(m+3)$. The scores of the two candidates for third place are
+\begin{align*}
+s(C)&=1/3+1/(m+3),\\
+s(q_i)&=1/3+X_i/(m+3).
+\end{align*}
+When they tie, $q_i$ wins by recency. When the old group is absent, $q_i$ always takes third. Hence the full-history answer and the decision to restore the old group each recover $X_i$. If $X_i=0$, protecting the old group costs $m+3$ mentions. If $X_i=1$, the current group alone already protects the set.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{decision.png}
+\caption{Browser results for a probe outside a two-bit cache. The same visible cache and new search yield different third files. An archive query resolves each case. Increasing the budget to four removes both lookups for the fourth probe.}
+\label{fig:screen}
+\end{figure}
+
+\subsection{An attainable bound on archive accesses}
+Suppose the $m$ bits are independent and uniform. The next probe index $i$ is independent of the history and has known probability $p_i$. After release, the online reader has at most $2^b$ distinct history-dependent states for integer $0\le b\le m$. This budget covers addresses or handles if they convey information about the history. The reader must answer with zero error; it may consult an external archive. Write $p_{(1)}\ge\cdots\ge p_{(m)}$. The minimum probability of an archive contact for the next decision is
+\begin{equation}
+  1-\sum_{j=1}^b p_{(j)}.
+\label{eq:bound}
+\end{equation}
+
+Condition on the cache state $Z$. Any coordinate still admitting both bit values requires a lookup: the same query and visible state would otherwise have to produce both answers. The conditional binary entropy $H(X_i\mid Z)$ is at most the probability that coordinate $i$ is ambiguous, since an unambiguous bit has entropy zero. Entropy subadditivity and the budget give
+\[
+ m-b \ \le\ H(X\mid Z)\ \le\ \sum_i H(X_i\mid Z).
+\]
+Thus the sum of the probabilities that coordinates are unambiguous is at most $b$. Their probability-weighted sum is maximized by assigning the whole budget to the $b$ highest-probability coordinates. Storing precisely those bits attains (\ref{eq:bound}); every other index needs one membership query. Physically copying the old group after a decision to restore it incurs a separate cost.
+
+The construction embeds the classical one-way INDEX problem~\cite{index} in the order and protection price of a ranked database view. Correlated observations, queries correlated with the history, and a tolerated error probability can change the best cache. The displayed probabilities describe a constructed family.
+
+\section{The working demonstration}
+The archive uses an in-memory SQLite table keyed by file address. The reader receives only the budget, the retained bit payload, the probe coordinate and access to a membership query on that table. SQLite's trace callback counts the actual SELECT statements. The validation path reconstructs both lists of search edges and ranks them independently with rational arithmetic. The UI lets visitors inspect the original source after reading the verdict.
+
+In Fig.~\ref{fig:screen}, the cache contains the first two bits and the visitor probes $q_4$. One history admits $q_4$ at third rank. The other requires restoring the released search to keep $C$. Choose four retained bits and replay that probe: both decisions now use zero archive queries. At the same four-bit budget, selecting $q_8$ again requires a query. To examine query skew, the runner enumerates all histories under descending probe weights $8,7,\ldots,1$. Four bits yield a weighted lookup rate of $2{,}560/9{,}216=27.78\%$, compared with $50\%$ for uniform probes.
+
+For $m=1,\ldots,8$, literal ranking verified all 3,586 history--probe combinations. For $m=3$ we enumerated all 4,140 partitions of the eight histories, including every deterministic encoder up to a renaming of its states. With query weights $(4,2,1)$, the best weighted numbers of lookups at budgets zero through three were $56,24,8,0$ out of 56. For $m=8$ the reader executed 18,432 decisions over nine budgets and traced 9,216 SELECT statements. These are counts of archive contacts.
+
+\subsection{Rolling placement in real agent sessions}
+The trace view uses archived SWE-rebench agent searches~\cite{rebench}. A session starts with an empty protected store. At each completed search $t$, the choice $S_t$ contains the compulsory phase and enough other groups to protect the current top three against arbitrary independent group withdrawals. Let $E_t$ be the physical file occurrences in $S_t$. The placement tariff at a step is
+\[
+ |E_t| + 4\,|E_t\setminus E_{t-1}|.
+\]
+Occurrences already protected while a compulsory phase grows remain in place. The archive is immutable and can service readmission. Planning in this view may inspect the entire observed prefix to determine feasible sets. Its metadata access is outside the placement tariff.
+
+The online policy minimizes the current charge. The hindsight policy minimizes the sum over the session by dynamic programming. For every candidate state it adds rent to the best prior path plus the directed cost of newly resident groups. A transform over the group bits obtains this minimum one coordinate at a time; an independent implementation checks every predecessor. Literal ranking verifies safety in each admissible world. The exhibit displays the session with the greatest absolute hindsight saving in each panel. In the first seven-search example, the online policy pays 312 units and hindsight pays 258. Switching to the second panel displays eleven searches costing 489 and 411 units. Table~\ref{tab:cost} covers every nonempty session.
+
+\begin{table}[t]
+\caption{Placement charges on two complete panels. Rent and new admissions both include compulsory observations.}
+\label{tab:cost}
+\centering\begin{tabular}{lrr}\toprule
+Policy & Run 3 & Run 4\\\midrule
+Searches / tasks & 435 / 106 & 451 / 100\\
+Minimum rent, prefer held groups on ties & 13,404 & 13,456\\
+Immediate rent and admission (online) & 13,402 & 13,444\\
+Forecast next search from recent results & 13,521 & 13,512\\
+Hindsight minimum & 12,997 & 12,855\\\bottomrule
+\end{tabular}
+\end{table}
+
+Relative to immediate cost minimization, perfect hindsight reduced total cost by 3.0\% and 4.4\%. The paired savings per query, averaging tasks equally, were 0.57 [0.25, 0.96] and 0.84 [0.47, 1.24] placement units under a 10,000-resample task bootstrap. An exploratory policy evaluated up to four recent lists as potential successors under both possibilities for a phase boundary. Its charge increased on both panels. The two executions share 99 tasks. None of these counterfactual placements was shown to the agents that generated the traces.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{session.png}
+\caption{Cumulative charge after each actual search in the second trace example. The future-aware path pays to retain evidence while it is inexpensive to keep. This selected session has the largest absolute saving in its panel.}
+\label{fig:session}
+\end{figure}
+
+\subsection{Maintaining a live ranked view}
+The archive and possible-world verifier serve different requests from a live client that only asks for the first three files under positive appends. For that client the scores of every file still need to be recoverable. Only updated files can displace an old winner. A table of exact accumulated scores and three winner records therefore suffice: update the changed row, compare it with the lowest winner, and move it upward if necessary. A fully indexed alternative updates a max-heap and an address-to-slot map. Both implementations use the same chronological tie key.
+
+We compared these physical plans from cold initialization through the last search, with all outputs checked against a literal full-prefix ranker. Both use a scale of 720,720, the least common multiple of the widths 1 through 16. A vote is an integer when its denominator divides the scale. Other widths fall back to an exact fraction. An additional factorial experiment kept every vote as a fraction to distinguish numeric representation from order maintenance. Earlier experiments that constructed a fresh candidate list from the old winners and all changed rows actually lost to the dynamically maintained heap. Updating the three winner records in the same pass as the changed rows avoided that extra selection.
+
+\begin{table}[t]
+\caption{Same-process comparison at matched exact arithmetic. Mean microseconds per search with equal task weight. Intervals are paired task bootstrap intervals for the difference.}
+\centering\begin{tabular}{lrrrr}\toprule
+Trace & Searches & Three & Heap & Difference [95\% CI]\\\midrule
+Claude Code 3 & 435 & 1.50 & 2.19 & $-0.69$ [$-0.85,-0.56$]\\
+Claude Code 4 & 451 & 1.34 & 1.97 & $-0.63$ [$-0.76,-0.52$]\\
+Cursor 1 & 1,395 & 1.36 & 1.97 & $-0.61$ [$-0.69,-0.53$]\\
+Cursor 2 & 1,469 & 1.37 & 2.00 & $-0.63$ [$-0.71,-0.55$]\\\bottomrule
+\end{tabular}
+\end{table}
+
+The latter panels use anonymized native searches from Cursor / Composer 2.5. They contain the same 109 task identifiers across runs; 105 also occur in the first Claude Code panel. The recorded executions differ, and the Cursor comparison was registered after the earlier result and before scoring its transfer. Across all four panels the order matched at 3,750 updates. This is a resident Python operator for positive updates at fixed $k=3$. Retractions and evidence restoration in the demonstration still require provenance or access to the archive.
+
+\section{Related systems and limits}
+Yi et al.~\cite{topk} study when a materialized top-$k$ view requires a refill and how much extra ranked data to retain. Our exhibit asks which part of an archived source can distinguish two otherwise identical prefixes after an append. Index tuning also uses work functions to trade a physical configuration's service cost against its transition cost~\cite{tune}. Our rolling experiment applies a directed admission cost to per-step feasible sets constrained by grouped provenance. The proof and demonstrations concern a small, precisely specified query. They do not establish better issue resolution or a competitive ratio on arbitrary workloads.
+
+The two measured costs belong to different operations. Improving the latency of a full-history ranking does not supply the missing provenance bit. The first demonstration isolates the archive access that this bit can force.
+
+\balance
+\section*{Acknowledgments}
+OpenAI Codex drafted the text and proof, developed the software, conducted and analyzed the experiments, and produced the browser capture. Human authorship, originality checks and final approval are pending.
+
+\begin{thebibliography}{5}
+\bibitem{artifact} \emph{Graph memory for coding agents}, reproducibility archive. \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/da765083903158292c8de738d71183abe7c97d23/experiments/graph_memory_round82}{SQLite exhibit, proofs, session evidence, baselines and source.}
+\bibitem{index} T.~Roughgarden, \emph{Communication Complexity (for Algorithm Designers)}, 2015. \href{https://arxiv.org/abs/1509.06257}{arXiv:1509.06257}.
+\bibitem{rebench} I.~Badertdinov et al., \emph{SWE-rebench: An Automated Pipeline for Task Collection and Decontaminated Evaluation of Software Engineering Agents}, 2025. \href{https://arxiv.org/abs/2505.20411}{arXiv:2505.20411}.
+\bibitem{topk} K.~Yi, H.~Yu, J.~Yang, G.~Xia, and Y.~Chen, \emph{Efficient Maintenance of Materialized Top-$k$ Views}, ICDE, 2003, pp.~189--200. \href{https://cse.hkust.edu.hk/~yike/topk/}{Authors' project page}.
+\bibitem{tune} K.~Schnaitter and N.~Polyzotis, \emph{Semi-Automatic Index Tuning: Keeping DBAs in the Loop}, Proc. VLDB Endow., vol.~5, 2012. \href{https://www.vldb.org/pvldb/vol5/p478_karlschnaitter_vldb2012.pdf}{Paper}.
+\end{thebibliography}
+\end{document}

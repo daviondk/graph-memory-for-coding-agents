@@ -1,0 +1,389 @@
+{
+  "caption_bounds": {
+    "cache": [
+      149,
+      28,
+      971,
+      93
+    ],
+    "choice": [
+      129,
+      28,
+      991,
+      93
+    ],
+    "cost": [
+      159,
+      28,
+      960,
+      93
+    ],
+    "four": [
+      179,
+      28,
+      939,
+      93
+    ],
+    "order": [
+      155,
+      28,
+      963,
+      93
+    ],
+    "rate": [
+      204,
+      28,
+      916,
+      93
+    ]
+  },
+  "capture": {
+    "distinct_consecutive_frames": 11,
+    "viewport_samples": 309
+  },
+  "crop_errors": {
+    "cache": [
+      0.743,
+      0.774,
+      4.995,
+      4.94,
+      2.716,
+      2.287
+    ],
+    "choice": [
+      0.853,
+      1.274,
+      4.23
+    ],
+    "cost": [
+      0.929,
+      1.184,
+      4.998
+    ],
+    "four": [
+      0.983,
+      1.071,
+      5.237,
+      5.116,
+      2.831,
+      2.424
+    ],
+    "order": [
+      0.623,
+      0.625,
+      4.7,
+      4.716,
+      2.588,
+      2.09,
+      3.722,
+      3.625
+    ],
+    "rate": [
+      0.839,
+      0.928,
+      4.708,
+      4.562,
+      2.659,
+      2.223,
+      7.134
+    ]
+  },
+  "ffprobe": {
+    "format": {
+      "duration": "32.840000",
+      "size": "614248"
+    },
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "height": 854,
+        "pix_fmt": "yuv420p",
+        "width": 1120
+      }
+    ]
+  },
+  "full_decode": true,
+  "sha256": {
+    "captions.srt": "0e557a7a65c1b9809b18c85074315bbc63ff6dbbc9124777f56b55b90bf911ed",
+    "poster.jpg": "080272ba4045eb9d2eb7a1baca288e23d18744d3493a82605de1411955f187d6",
+    "timeline.json": "1d59fee4fd5fcbf5fd4ee135f9f5e87a835ab8604df4d108fd304f2fd9debcc5",
+    "walkthrough.mp4": "cc698261454345fdc58b28cdc477308c49eb14bd0d758b9bcb1f6cc512c96eb8"
+  },
+  "states": {
+    "cache": {
+      "budget": 2,
+      "cards": [
+        {
+          "archive_selects": 1,
+          "bits": "10\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7",
+          "evidence": [
+            "A",
+            "B",
+            "C",
+            "q1",
+            "r2",
+            "q3",
+            "q4",
+            "r5",
+            "r6",
+            "r7",
+            "q8"
+          ],
+          "output": [
+            "A",
+            "B",
+            "q4"
+          ],
+          "restore": false
+        },
+        {
+          "archive_selects": 1,
+          "bits": "10\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7",
+          "evidence": [
+            "A",
+            "B",
+            "C",
+            "q1",
+            "r2",
+            "q3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "q8"
+          ],
+          "output": [
+            "A",
+            "B",
+            "C"
+          ],
+          "restore": true
+        }
+      ],
+      "probe": "q4",
+      "uniform_lookup_rate": "75%"
+    },
+    "choice": {
+      "fifth": [
+        [
+          6,
+          10,
+          1
+        ],
+        [
+          7,
+          36,
+          1
+        ]
+      ],
+      "hindsight": 411,
+      "online": 489,
+      "searches": 11,
+      "session": "4/56abc68dbaf41a44a4c0",
+      "sixth": [
+        [
+          13,
+          30,
+          28
+        ],
+        [
+          13,
+          30,
+          2
+        ]
+      ]
+    },
+    "cost": {
+      "fifth": [
+        [
+          6,
+          10,
+          1
+        ],
+        [
+          7,
+          36,
+          1
+        ]
+      ],
+      "hindsight": 411,
+      "online": 489,
+      "searches": 11,
+      "session": "4/56abc68dbaf41a44a4c0",
+      "sixth": [
+        [
+          13,
+          30,
+          28
+        ],
+        [
+          13,
+          30,
+          2
+        ]
+      ]
+    },
+    "four": {
+      "budget": 4,
+      "cards": [
+        {
+          "archive_selects": 0,
+          "bits": "1011\u00b7\u00b7\u00b7\u00b7",
+          "evidence": [
+            "A",
+            "B",
+            "C",
+            "q1",
+            "r2",
+            "q3",
+            "q4",
+            "r5",
+            "r6",
+            "r7",
+            "q8"
+          ],
+          "output": [
+            "A",
+            "B",
+            "q4"
+          ],
+          "restore": false
+        },
+        {
+          "archive_selects": 0,
+          "bits": "1010\u00b7\u00b7\u00b7\u00b7",
+          "evidence": [
+            "A",
+            "B",
+            "C",
+            "q1",
+            "r2",
+            "q3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "q8"
+          ],
+          "output": [
+            "A",
+            "B",
+            "C"
+          ],
+          "restore": true
+        }
+      ],
+      "probe": "q4",
+      "uniform_lookup_rate": "50%"
+    },
+    "order": {
+      "budget": 2,
+      "cards": [
+        {
+          "archive_selects": 1,
+          "bits": "10\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7",
+          "evidence": [
+            "A",
+            "B",
+            "C",
+            "q1",
+            "r2",
+            "q3",
+            "q4",
+            "r5",
+            "r6",
+            "r7",
+            "q8"
+          ],
+          "output": [
+            "A",
+            "B",
+            "q4"
+          ],
+          "restore": false
+        },
+        {
+          "archive_selects": 1,
+          "bits": "10\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7",
+          "evidence": [
+            "A",
+            "B",
+            "C",
+            "q1",
+            "r2",
+            "q3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "q8"
+          ],
+          "output": [
+            "A",
+            "B",
+            "C"
+          ],
+          "restore": true
+        }
+      ],
+      "probe": "q4",
+      "uniform_lookup_rate": "75%"
+    },
+    "rate": {
+      "budget": 4,
+      "cards": [
+        {
+          "archive_selects": 0,
+          "bits": "1011\u00b7\u00b7\u00b7\u00b7",
+          "evidence": [
+            "A",
+            "B",
+            "C",
+            "q1",
+            "r2",
+            "q3",
+            "q4",
+            "r5",
+            "r6",
+            "r7",
+            "q8"
+          ],
+          "output": [
+            "A",
+            "B",
+            "q4"
+          ],
+          "restore": false
+        },
+        {
+          "archive_selects": 0,
+          "bits": "1010\u00b7\u00b7\u00b7\u00b7",
+          "evidence": [
+            "A",
+            "B",
+            "C",
+            "q1",
+            "r2",
+            "q3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "q8"
+          ],
+          "output": [
+            "A",
+            "B",
+            "C"
+          ],
+          "restore": true
+        }
+      ],
+      "probe": "q4",
+      "uniform_lookup_rate": "50%"
+    }
+  }
+}
