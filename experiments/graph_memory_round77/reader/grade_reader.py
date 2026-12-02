@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/"deploc"))
 from replay import digest, lexical, load as edge_rows, pack
 
-POLICIES = ("ACTIVE","BLANK","DIRECT","BASE4","LEXICAL","ORACLE")
+POLICIES = ("ACTIVE","BLANK","DIRECT","BASE4","LEXICAL","ORACLE","ORACLE_BASE_LENGTH","ORACLE_ABSTAIN")
 BOOT_SEED = 77143
 
 
@@ -79,13 +79,19 @@ def estimate(rows, layout):
 
 def changes(rows, layout, alternative, control):
     c = Counter()
+    win_ids, loss_ids = set(), set()
     for r in rows:
         a,b = (r["layouts"][layout][m] for m in (alternative,control))
         c["changed_choice"] += a["choice"] != b["choice"]
         c["gained"] += a["tp"]>b["tp"]
         c["lost"] += a["tp"]<b["tp"]
         c["tied"] += a["tp"]==b["tp"]
-    return dict(c)
+        c["changed_but_tied"] += a["choice"] != b["choice"] and a["tp"]==b["tp"]
+        if a["tp"]>b["tp"]:
+            win_ids.add(r["id"])
+        if a["tp"]<b["tp"]:
+            loss_ids.add(r["id"])
+    return dict(c, unique_gain_tasks=len(win_ids), unique_loss_tasks=len(loss_ids))
 
 
 def grade(verify):
@@ -114,7 +120,10 @@ def grade(verify):
             assert source is None or r["cards"][source]
             can_read = len(menu)>=2 and any(r["cards"].values())
             choices={"ACTIVE":pkt["active"],"BLANK":pkt["blank"],"DIRECT":pkt["direct"],
-                     "BASE4":r["original4"],"LEXICAL":lex,"ORACLE":oracle}
+                     "BASE4":r["original4"],"LEXICAL":lex,"ORACLE":oracle,
+                     # Descriptive upper bounds added after the confirmatory comparison.
+                     "ORACLE_BASE_LENGTH":oracle if r["original4"] is not None else None,
+                     "ORACLE_ABSTAIN":oracle if oracle in gold else None}
             cc=counters[layout]
             cc["rows"]+=1
             cc["callable_menus"]+=len(menu)>=2
@@ -182,6 +191,7 @@ def grade(verify):
                                              mean_micro_f1_delta=primary,bootstrap_95=estimate(rows,layout)),
             "paired_active_minus_direct":changes(rows,layout,"ACTIVE","DIRECT"),
             "paired_active_minus_base4":changes(rows,layout,"ACTIVE","BASE4"),
+            "paired_oracle_minus_base4":changes(rows,layout,"ORACLE","BASE4"),
             "per_project_delta":{repo:tally([(r["run"],r["layouts"][layout]["ACTIVE"]["tp"],
                                     r["layouts"][layout]["ACTIVE"]["n"],r["ngold"]) for r in rows if r["repo"]==repo])["mean_micro_f1"]
                               -tally([(r["run"],r["layouts"][layout]["BLANK"]["tp"],

@@ -1,0 +1,1116 @@
+{
+  "actual_experiment_cost": {
+    "calls": 470,
+    "elapsed_s": 205.730371,
+    "input_tokens": 122526,
+    "no_timing": 0,
+    "output_tokens": 940,
+    "reported_transport_errors": 0
+  },
+  "bootstrap_seed": 77143,
+  "eligible_task_runs": 84,
+  "eligible_tasks": 28,
+  "files_sha256": {
+    "calls.json.gz": "3ff5f5cecade87d30fab668322a7e24dfc0ceedcaa6eb10e0edf2bdf733accd9",
+    "decisions.json.gz": "e3655b2f0e512efd77112ae5ffc00bf8035649fa9448038da5e0ddf7a3e00f98",
+    "inputs.json.gz": "f1341507e844bd230ba6fc211dd156a741f9c3b79c2a00450d64740618b64fac"
+  },
+  "input_task_runs": 87,
+  "layout_disagreement_on_eligible_rows": {
+    "ACTIVE": 11,
+    "BASE4": 0,
+    "BLANK": 11,
+    "DIRECT": 8,
+    "LEXICAL": 0,
+    "ORACLE": 0,
+    "ORACLE_ABSTAIN": 0,
+    "ORACLE_BASE_LENGTH": 0
+  },
+  "layouts": {
+    "A": {
+      "all_input_reads": {
+        "available_card_offers": 126,
+        "callable_menus": 72,
+        "read_a": 47,
+        "read_available": 72,
+        "read_c": 10,
+        "requested": 57,
+        "rows": 87
+      },
+      "eligible_read_available": 69,
+      "eligible_read_requests": 54,
+      "eligible_unique_cases_with_changed_choices": 11,
+      "eligible_unique_cases_with_reads": 24,
+      "metrics": {
+        "ACTIVE": {
+          "by_run": [
+            {
+              "F1": 0.47107438016528924,
+              "FN": 84,
+              "FP": 44,
+              "P": 0.5643564356435643,
+              "R": 0.40425531914893614,
+              "TP": 57,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.4344262295081967,
+              "FN": 88,
+              "FP": 50,
+              "P": 0.5145631067961165,
+              "R": 0.375886524822695,
+              "TP": 53,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.4444444444444444,
+              "FN": 87,
+              "FP": 48,
+              "P": 0.5294117647058824,
+              "R": 0.3829787234042553,
+              "TP": 54,
+              "all_gold": 1,
+              "n": 28
+            }
+          ],
+          "cost_on_all_inputs": {
+            "logical_all_references": {
+              "calls": 129,
+              "elapsed_s": 57.209001,
+              "input_tokens": 34714,
+              "no_timing": 0,
+              "output_tokens": 258,
+              "reported_transport_errors": 0
+            },
+            "unique_calls_for_policy": {
+              "calls": 120,
+              "elapsed_s": 53.353806,
+              "input_tokens": 32422,
+              "no_timing": 0,
+              "output_tokens": 240,
+              "reported_transport_errors": 0
+            }
+          },
+          "extra_slots_used": 71,
+          "hits_from_extra_slot": 13,
+          "macro_f1": 0.44572702429845285,
+          "macro_recall": 0.4294294990723562,
+          "mean_micro_f1": 0.44998168470597677,
+          "mean_micro_precision": 0.5361104357151877,
+          "mean_micro_recall": 0.3877068557919622,
+          "slots": 306
+        },
+        "BASE4": {
+          "by_run": [
+            {
+              "F1": 0.5042016806722689,
+              "FN": 81,
+              "FP": 37,
+              "P": 0.6185567010309279,
+              "R": 0.425531914893617,
+              "TP": 60,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.46473029045643155,
+              "FN": 85,
+              "FP": 44,
+              "P": 0.56,
+              "R": 0.3971631205673759,
+              "TP": 56,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.46473029045643155,
+              "FN": 85,
+              "FP": 44,
+              "P": 0.56,
+              "R": 0.3971631205673759,
+              "TP": 56,
+              "all_gold": 1,
+              "n": 28
+            }
+          ],
+          "cost_on_all_inputs": {
+            "logical_all_references": {
+              "calls": 0,
+              "elapsed_s": 0,
+              "input_tokens": 0,
+              "no_timing": 0,
+              "output_tokens": 0,
+              "reported_transport_errors": 0
+            },
+            "unique_calls_for_policy": {
+              "calls": 0,
+              "elapsed_s": 0,
+              "input_tokens": 0,
+              "no_timing": 0,
+              "output_tokens": 0,
+              "reported_transport_errors": 0
+            }
+          },
+          "extra_slots_used": 62,
+          "hits_from_extra_slot": 21,
+          "macro_f1": 0.46966195180480896,
+          "macro_recall": 0.44683312719027,
+          "mean_micro_f1": 0.47788742052837735,
+          "mean_micro_precision": 0.5795189003436426,
+          "mean_micro_recall": 0.40661938534278963,
+          "slots": 297
+        },
+        "BLANK": {
+          "by_run": [
+            {
+              "F1": 0.47107438016528924,
+              "FN": 84,
+              "FP": 44,
+              "P": 0.5643564356435643,
+              "R": 0.40425531914893614,
+              "TP": 57,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.4426229508196721,
+              "FN": 87,
+              "FP": 49,
+              "P": 0.5242718446601942,
+              "R": 0.3829787234042553,
+              "TP": 54,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.4609053497942387,
+              "FN": 85,
+              "FP": 46,
+              "P": 0.5490196078431373,
+              "R": 0.3971631205673759,
+              "TP": 56,
+              "all_gold": 1,
+              "n": 28
+            }
+          ],
+          "cost_on_all_inputs": {
+            "logical_all_references": {
+              "calls": 129,
+              "elapsed_s": 57.306101,
+              "input_tokens": 34714,
+              "no_timing": 0,
+              "output_tokens": 258,
+              "reported_transport_errors": 0
+            },
+            "unique_calls_for_policy": {
+              "calls": 120,
+              "elapsed_s": 53.418641,
+              "input_tokens": 32422,
+              "no_timing": 0,
+              "output_tokens": 240,
+              "reported_transport_errors": 0
+            }
+          },
+          "extra_slots_used": 71,
+          "hits_from_extra_slot": 16,
+          "macro_f1": 0.45389028960457534,
+          "macro_recall": 0.43736600700886413,
+          "mean_micro_f1": 0.4582008935930667,
+          "mean_micro_precision": 0.5458826293822986,
+          "mean_micro_recall": 0.3947990543735225,
+          "slots": 306
+        },
+        "DIRECT": {
+          "by_run": [
+            {
+              "F1": 0.47107438016528924,
+              "FN": 84,
+              "FP": 44,
+              "P": 0.5643564356435643,
+              "R": 0.40425531914893614,
+              "TP": 57,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.4426229508196721,
+              "FN": 87,
+              "FP": 49,
+              "P": 0.5242718446601942,
+              "R": 0.3829787234042553,
+              "TP": 54,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.4609053497942387,
+              "FN": 85,
+              "FP": 46,
+              "P": 0.5490196078431373,
+              "R": 0.3971631205673759,
+              "TP": 56,
+              "all_gold": 1,
+              "n": 28
+            }
+          ],
+          "cost_on_all_inputs": {
+            "logical_all_references": {
+              "calls": 72,
+              "elapsed_s": 30.358806,
+              "input_tokens": 17286,
+              "no_timing": 0,
+              "output_tokens": 144,
+              "reported_transport_errors": 0
+            },
+            "unique_calls_for_policy": {
+              "calls": 67,
+              "elapsed_s": 28.37905,
+              "input_tokens": 16146,
+              "no_timing": 0,
+              "output_tokens": 134,
+              "reported_transport_errors": 0
+            }
+          },
+          "extra_slots_used": 71,
+          "hits_from_extra_slot": 16,
+          "macro_f1": 0.45389028960457534,
+          "macro_recall": 0.43736600700886413,
+          "mean_micro_f1": 0.4582008935930667,
+          "mean_micro_precision": 0.5458826293822986,
+          "mean_micro_recall": 0.3947990543735225,
+          "slots": 306
+        },
+        "LEXICAL": {
+          "by_run": [
+            {
+              "F1": 0.4793388429752066,
+              "FN": 83,
+              "FP": 43,
+              "P": 0.5742574257425742,
+              "R": 0.41134751773049644,
+              "TP": 58,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.4426229508196721,
+              "FN": 87,
+              "FP": 49,
+              "P": 0.5242718446601942,
+              "R": 0.3829787234042553,
+              "TP": 54,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.4444444444444444,
+              "FN": 87,
+              "FP": 48,
+              "P": 0.5294117647058824,
+              "R": 0.3829787234042553,
+              "TP": 54,
+              "all_gold": 1,
+              "n": 28
+            }
+          ],
+          "cost_on_all_inputs": {
+            "logical_all_references": {
+              "calls": 0,
+              "elapsed_s": 0,
+              "input_tokens": 0,
+              "no_timing": 0,
+              "output_tokens": 0,
+              "reported_transport_errors": 0
+            },
+            "unique_calls_for_policy": {
+              "calls": 0,
+              "elapsed_s": 0,
+              "input_tokens": 0,
+              "no_timing": 0,
+              "output_tokens": 0,
+              "reported_transport_errors": 0
+            }
+          },
+          "extra_slots_used": 71,
+          "hits_from_extra_slot": 15,
+          "macro_f1": 0.45048892906035765,
+          "macro_recall": 0.4333977530406102,
+          "mean_micro_f1": 0.4554687460797744,
+          "mean_micro_precision": 0.5426470117028835,
+          "mean_micro_recall": 0.39243498817966904,
+          "slots": 306
+        },
+        "ORACLE": {
+          "by_run": [
+            {
+              "F1": 0.49586776859504134,
+              "FN": 81,
+              "FP": 41,
+              "P": 0.594059405940594,
+              "R": 0.425531914893617,
+              "TP": 60,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.4672131147540984,
+              "FN": 84,
+              "FP": 46,
+              "P": 0.5533980582524272,
+              "R": 0.40425531914893614,
+              "TP": 57,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.4691358024691358,
+              "FN": 84,
+              "FP": 45,
+              "P": 0.5588235294117647,
+              "R": 0.40425531914893614,
+              "TP": 57,
+              "all_gold": 1,
+              "n": 28
+            }
+          ],
+          "cost_on_all_inputs": {
+            "logical_all_references": {
+              "calls": 0,
+              "elapsed_s": 0,
+              "input_tokens": 0,
+              "no_timing": 0,
+              "output_tokens": 0,
+              "reported_transport_errors": 0
+            },
+            "unique_calls_for_policy": {
+              "calls": 0,
+              "elapsed_s": 0,
+              "input_tokens": 0,
+              "no_timing": 0,
+              "output_tokens": 0,
+              "reported_transport_errors": 0
+            }
+          },
+          "extra_slots_used": 71,
+          "hits_from_extra_slot": 23,
+          "macro_f1": 0.4707012564155421,
+          "macro_recall": 0.4515950319521748,
+          "mean_micro_f1": 0.4774055619394252,
+          "mean_micro_precision": 0.5687603312015953,
+          "mean_micro_recall": 0.41134751773049644,
+          "slots": 306
+        },
+        "ORACLE_ABSTAIN": {
+          "by_run": [
+            {
+              "F1": 0.5263157894736842,
+              "FN": 81,
+              "FP": 27,
+              "P": 0.6896551724137931,
+              "R": 0.425531914893617,
+              "TP": 60,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.5022026431718062,
+              "FN": 84,
+              "FP": 29,
+              "P": 0.6627906976744186,
+              "R": 0.40425531914893614,
+              "TP": 57,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.504424778761062,
+              "FN": 84,
+              "FP": 28,
+              "P": 0.6705882352941176,
+              "R": 0.40425531914893614,
+              "TP": 57,
+              "all_gold": 1,
+              "n": 28
+            }
+          ],
+          "cost_on_all_inputs": {
+            "logical_all_references": {
+              "calls": 0,
+              "elapsed_s": 0,
+              "input_tokens": 0,
+              "no_timing": 0,
+              "output_tokens": 0,
+              "reported_transport_errors": 0
+            },
+            "unique_calls_for_policy": {
+              "calls": 0,
+              "elapsed_s": 0,
+              "input_tokens": 0,
+              "no_timing": 0,
+              "output_tokens": 0,
+              "reported_transport_errors": 0
+            }
+          },
+          "extra_slots_used": 23,
+          "hits_from_extra_slot": 23,
+          "macro_f1": 0.5040062450776737,
+          "macro_recall": 0.4515950319521748,
+          "mean_micro_f1": 0.5109810704688508,
+          "mean_micro_precision": 0.6743447017941098,
+          "mean_micro_recall": 0.41134751773049644,
+          "slots": 258
+        },
+        "ORACLE_BASE_LENGTH": {
+          "by_run": [
+            {
+              "F1": 0.5042016806722689,
+              "FN": 81,
+              "FP": 37,
+              "P": 0.6185567010309279,
+              "R": 0.425531914893617,
+              "TP": 60,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.4730290456431535,
+              "FN": 84,
+              "FP": 43,
+              "P": 0.57,
+              "R": 0.40425531914893614,
+              "TP": 57,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.46473029045643155,
+              "FN": 85,
+              "FP": 44,
+              "P": 0.56,
+              "R": 0.3971631205673759,
+              "TP": 56,
+              "all_gold": 1,
+              "n": 28
+            }
+          ],
+          "cost_on_all_inputs": {
+            "logical_all_references": {
+              "calls": 0,
+              "elapsed_s": 0,
+              "input_tokens": 0,
+              "no_timing": 0,
+              "output_tokens": 0,
+              "reported_transport_errors": 0
+            },
+            "unique_calls_for_policy": {
+              "calls": 0,
+              "elapsed_s": 0,
+              "input_tokens": 0,
+              "no_timing": 0,
+              "output_tokens": 0,
+              "reported_transport_errors": 0
+            }
+          },
+          "extra_slots_used": 62,
+          "hits_from_extra_slot": 22,
+          "macro_f1": 0.4723074544503116,
+          "macro_recall": 0.4492140795712224,
+          "mean_micro_f1": 0.48065367225728467,
+          "mean_micro_precision": 0.5828522336769759,
+          "mean_micro_recall": 0.408983451536643,
+          "slots": 297
+        }
+      },
+      "paired_active_minus_base4": {
+        "changed_but_tied": 28,
+        "changed_choice": 36,
+        "gained": 0,
+        "lost": 8,
+        "tied": 76,
+        "unique_gain_tasks": 0,
+        "unique_loss_tasks": 6
+      },
+      "paired_active_minus_blank": {
+        "bootstrap_95": [
+          -0.021780588176252114,
+          0.0
+        ],
+        "changed_but_tied": 11,
+        "changed_choice": 14,
+        "gained": 0,
+        "lost": 3,
+        "mean_micro_f1_delta": -0.008219208887089935,
+        "tied": 81,
+        "unique_gain_tasks": 0,
+        "unique_loss_tasks": 2
+      },
+      "paired_active_minus_direct": {
+        "changed_but_tied": 7,
+        "changed_choice": 10,
+        "gained": 0,
+        "lost": 3,
+        "tied": 81,
+        "unique_gain_tasks": 0,
+        "unique_loss_tasks": 2
+      },
+      "paired_oracle_minus_base4": {
+        "changed_but_tied": 8,
+        "changed_choice": 10,
+        "gained": 2,
+        "lost": 0,
+        "tied": 82,
+        "unique_gain_tasks": 1,
+        "unique_loss_tasks": 0
+      },
+      "per_project_delta": {
+        "internetarchive/openlibrary": -0.005747126436781602,
+        "qutebrowser/qutebrowser": -0.01041730248835171
+      }
+    },
+    "B": {
+      "all_input_reads": {
+        "available_card_offers": 126,
+        "callable_menus": 72,
+        "read_a": 43,
+        "read_available": 72,
+        "read_c": 8,
+        "requested": 51,
+        "rows": 87
+      },
+      "eligible_read_available": 69,
+      "eligible_read_requests": 49,
+      "eligible_unique_cases_with_changed_choices": 9,
+      "eligible_unique_cases_with_reads": 23,
+      "metrics": {
+        "ACTIVE": {
+          "by_run": [
+            {
+              "F1": 0.47107438016528924,
+              "FN": 84,
+              "FP": 44,
+              "P": 0.5643564356435643,
+              "R": 0.40425531914893614,
+              "TP": 57,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.4426229508196721,
+              "FN": 87,
+              "FP": 49,
+              "P": 0.5242718446601942,
+              "R": 0.3829787234042553,
+              "TP": 54,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.4609053497942387,
+              "FN": 85,
+              "FP": 46,
+              "P": 0.5490196078431373,
+              "R": 0.3971631205673759,
+              "TP": 56,
+              "all_gold": 1,
+              "n": 28
+            }
+          ],
+          "cost_on_all_inputs": {
+            "logical_all_references": {
+              "calls": 123,
+              "elapsed_s": 54.856305,
+              "input_tokens": 33127,
+              "no_timing": 0,
+              "output_tokens": 246,
+              "reported_transport_errors": 0
+            },
+            "unique_calls_for_policy": {
+              "calls": 115,
+              "elapsed_s": 51.428356,
+              "input_tokens": 31092,
+              "no_timing": 0,
+              "output_tokens": 230,
+              "reported_transport_errors": 0
+            }
+          },
+          "extra_slots_used": 71,
+          "hits_from_extra_slot": 16,
+          "macro_f1": 0.4541548398691256,
+          "macro_recall": 0.43776283240568953,
+          "mean_micro_f1": 0.4582008935930667,
+          "mean_micro_precision": 0.5458826293822986,
+          "mean_micro_recall": 0.3947990543735225,
+          "slots": 306
+        },
+        "BASE4": {
+          "by_run": [
+            {
+              "F1": 0.5042016806722689,
+              "FN": 81,
+              "FP": 37,
+              "P": 0.6185567010309279,
+              "R": 0.425531914893617,
+              "TP": 60,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.46473029045643155,
+              "FN": 85,
+              "FP": 44,
+              "P": 0.56,
+              "R": 0.3971631205673759,
+              "TP": 56,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.46473029045643155,
+              "FN": 85,
+              "FP": 44,
+              "P": 0.56,
+              "R": 0.3971631205673759,
+              "TP": 56,
+              "all_gold": 1,
+              "n": 28
+            }
+          ],
+          "cost_on_all_inputs": {
+            "logical_all_references": {
+              "calls": 0,
+              "elapsed_s": 0,
+              "input_tokens": 0,
+              "no_timing": 0,
+              "output_tokens": 0,
+              "reported_transport_errors": 0
+            },
+            "unique_calls_for_policy": {
+              "calls": 0,
+              "elapsed_s": 0,
+              "input_tokens": 0,
+              "no_timing": 0,
+              "output_tokens": 0,
+              "reported_transport_errors": 0
+            }
+          },
+          "extra_slots_used": 62,
+          "hits_from_extra_slot": 21,
+          "macro_f1": 0.46966195180480896,
+          "macro_recall": 0.44683312719027,
+          "mean_micro_f1": 0.47788742052837735,
+          "mean_micro_precision": 0.5795189003436426,
+          "mean_micro_recall": 0.40661938534278963,
+          "slots": 297
+        },
+        "BLANK": {
+          "by_run": [
+            {
+              "F1": 0.47107438016528924,
+              "FN": 84,
+              "FP": 44,
+              "P": 0.5643564356435643,
+              "R": 0.40425531914893614,
+              "TP": 57,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.45081967213114754,
+              "FN": 86,
+              "FP": 48,
+              "P": 0.5339805825242718,
+              "R": 0.3900709219858156,
+              "TP": 55,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.4691358024691358,
+              "FN": 84,
+              "FP": 45,
+              "P": 0.5588235294117647,
+              "R": 0.40425531914893614,
+              "TP": 57,
+              "all_gold": 1,
+              "n": 28
+            }
+          ],
+          "cost_on_all_inputs": {
+            "logical_all_references": {
+              "calls": 123,
+              "elapsed_s": 55.168907,
+              "input_tokens": 33127,
+              "no_timing": 0,
+              "output_tokens": 246,
+              "reported_transport_errors": 0
+            },
+            "unique_calls_for_policy": {
+              "calls": 115,
+              "elapsed_s": 51.638824,
+              "input_tokens": 31092,
+              "no_timing": 0,
+              "output_tokens": 230,
+              "reported_transport_errors": 0
+            }
+          },
+          "extra_slots_used": 71,
+          "hits_from_extra_slot": 18,
+          "macro_f1": 0.4591812948955806,
+          "macro_recall": 0.4421279117707689,
+          "mean_micro_f1": 0.46367661825519085,
+          "mean_micro_precision": 0.5523868491932002,
+          "mean_micro_recall": 0.3995271867612293,
+          "slots": 306
+        },
+        "DIRECT": {
+          "by_run": [
+            {
+              "F1": 0.47107438016528924,
+              "FN": 84,
+              "FP": 44,
+              "P": 0.5643564356435643,
+              "R": 0.40425531914893614,
+              "TP": 57,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.45081967213114754,
+              "FN": 86,
+              "FP": 48,
+              "P": 0.5339805825242718,
+              "R": 0.3900709219858156,
+              "TP": 55,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.4691358024691358,
+              "FN": 84,
+              "FP": 45,
+              "P": 0.5588235294117647,
+              "R": 0.40425531914893614,
+              "TP": 57,
+              "all_gold": 1,
+              "n": 28
+            }
+          ],
+          "cost_on_all_inputs": {
+            "logical_all_references": {
+              "calls": 72,
+              "elapsed_s": 29.885057,
+              "input_tokens": 17286,
+              "no_timing": 0,
+              "output_tokens": 144,
+              "reported_transport_errors": 0
+            },
+            "unique_calls_for_policy": {
+              "calls": 67,
+              "elapsed_s": 27.874634,
+              "input_tokens": 16146,
+              "no_timing": 0,
+              "output_tokens": 134,
+              "reported_transport_errors": 0
+            }
+          },
+          "extra_slots_used": 71,
+          "hits_from_extra_slot": 18,
+          "macro_f1": 0.4591812948955806,
+          "macro_recall": 0.4421279117707689,
+          "mean_micro_f1": 0.46367661825519085,
+          "mean_micro_precision": 0.5523868491932002,
+          "mean_micro_recall": 0.3995271867612293,
+          "slots": 306
+        },
+        "LEXICAL": {
+          "by_run": [
+            {
+              "F1": 0.4793388429752066,
+              "FN": 83,
+              "FP": 43,
+              "P": 0.5742574257425742,
+              "R": 0.41134751773049644,
+              "TP": 58,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.4426229508196721,
+              "FN": 87,
+              "FP": 49,
+              "P": 0.5242718446601942,
+              "R": 0.3829787234042553,
+              "TP": 54,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.4444444444444444,
+              "FN": 87,
+              "FP": 48,
+              "P": 0.5294117647058824,
+              "R": 0.3829787234042553,
+              "TP": 54,
+              "all_gold": 1,
+              "n": 28
+            }
+          ],
+          "cost_on_all_inputs": {
+            "logical_all_references": {
+              "calls": 0,
+              "elapsed_s": 0,
+              "input_tokens": 0,
+              "no_timing": 0,
+              "output_tokens": 0,
+              "reported_transport_errors": 0
+            },
+            "unique_calls_for_policy": {
+              "calls": 0,
+              "elapsed_s": 0,
+              "input_tokens": 0,
+              "no_timing": 0,
+              "output_tokens": 0,
+              "reported_transport_errors": 0
+            }
+          },
+          "extra_slots_used": 71,
+          "hits_from_extra_slot": 15,
+          "macro_f1": 0.45048892906035765,
+          "macro_recall": 0.4333977530406102,
+          "mean_micro_f1": 0.4554687460797744,
+          "mean_micro_precision": 0.5426470117028835,
+          "mean_micro_recall": 0.39243498817966904,
+          "slots": 306
+        },
+        "ORACLE": {
+          "by_run": [
+            {
+              "F1": 0.49586776859504134,
+              "FN": 81,
+              "FP": 41,
+              "P": 0.594059405940594,
+              "R": 0.425531914893617,
+              "TP": 60,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.4672131147540984,
+              "FN": 84,
+              "FP": 46,
+              "P": 0.5533980582524272,
+              "R": 0.40425531914893614,
+              "TP": 57,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.4691358024691358,
+              "FN": 84,
+              "FP": 45,
+              "P": 0.5588235294117647,
+              "R": 0.40425531914893614,
+              "TP": 57,
+              "all_gold": 1,
+              "n": 28
+            }
+          ],
+          "cost_on_all_inputs": {
+            "logical_all_references": {
+              "calls": 0,
+              "elapsed_s": 0,
+              "input_tokens": 0,
+              "no_timing": 0,
+              "output_tokens": 0,
+              "reported_transport_errors": 0
+            },
+            "unique_calls_for_policy": {
+              "calls": 0,
+              "elapsed_s": 0,
+              "input_tokens": 0,
+              "no_timing": 0,
+              "output_tokens": 0,
+              "reported_transport_errors": 0
+            }
+          },
+          "extra_slots_used": 71,
+          "hits_from_extra_slot": 23,
+          "macro_f1": 0.4707012564155421,
+          "macro_recall": 0.4515950319521748,
+          "mean_micro_f1": 0.4774055619394252,
+          "mean_micro_precision": 0.5687603312015953,
+          "mean_micro_recall": 0.41134751773049644,
+          "slots": 306
+        },
+        "ORACLE_ABSTAIN": {
+          "by_run": [
+            {
+              "F1": 0.5263157894736842,
+              "FN": 81,
+              "FP": 27,
+              "P": 0.6896551724137931,
+              "R": 0.425531914893617,
+              "TP": 60,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.5022026431718062,
+              "FN": 84,
+              "FP": 29,
+              "P": 0.6627906976744186,
+              "R": 0.40425531914893614,
+              "TP": 57,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.504424778761062,
+              "FN": 84,
+              "FP": 28,
+              "P": 0.6705882352941176,
+              "R": 0.40425531914893614,
+              "TP": 57,
+              "all_gold": 1,
+              "n": 28
+            }
+          ],
+          "cost_on_all_inputs": {
+            "logical_all_references": {
+              "calls": 0,
+              "elapsed_s": 0,
+              "input_tokens": 0,
+              "no_timing": 0,
+              "output_tokens": 0,
+              "reported_transport_errors": 0
+            },
+            "unique_calls_for_policy": {
+              "calls": 0,
+              "elapsed_s": 0,
+              "input_tokens": 0,
+              "no_timing": 0,
+              "output_tokens": 0,
+              "reported_transport_errors": 0
+            }
+          },
+          "extra_slots_used": 23,
+          "hits_from_extra_slot": 23,
+          "macro_f1": 0.5040062450776737,
+          "macro_recall": 0.4515950319521748,
+          "mean_micro_f1": 0.5109810704688508,
+          "mean_micro_precision": 0.6743447017941098,
+          "mean_micro_recall": 0.41134751773049644,
+          "slots": 258
+        },
+        "ORACLE_BASE_LENGTH": {
+          "by_run": [
+            {
+              "F1": 0.5042016806722689,
+              "FN": 81,
+              "FP": 37,
+              "P": 0.6185567010309279,
+              "R": 0.425531914893617,
+              "TP": 60,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.4730290456431535,
+              "FN": 84,
+              "FP": 43,
+              "P": 0.57,
+              "R": 0.40425531914893614,
+              "TP": 57,
+              "all_gold": 1,
+              "n": 28
+            },
+            {
+              "F1": 0.46473029045643155,
+              "FN": 85,
+              "FP": 44,
+              "P": 0.56,
+              "R": 0.3971631205673759,
+              "TP": 56,
+              "all_gold": 1,
+              "n": 28
+            }
+          ],
+          "cost_on_all_inputs": {
+            "logical_all_references": {
+              "calls": 0,
+              "elapsed_s": 0,
+              "input_tokens": 0,
+              "no_timing": 0,
+              "output_tokens": 0,
+              "reported_transport_errors": 0
+            },
+            "unique_calls_for_policy": {
+              "calls": 0,
+              "elapsed_s": 0,
+              "input_tokens": 0,
+              "no_timing": 0,
+              "output_tokens": 0,
+              "reported_transport_errors": 0
+            }
+          },
+          "extra_slots_used": 62,
+          "hits_from_extra_slot": 22,
+          "macro_f1": 0.4723074544503116,
+          "macro_recall": 0.4492140795712224,
+          "mean_micro_f1": 0.48065367225728467,
+          "mean_micro_precision": 0.5828522336769759,
+          "mean_micro_recall": 0.408983451536643,
+          "slots": 297
+        }
+      },
+      "paired_active_minus_base4": {
+        "changed_but_tied": 28,
+        "changed_choice": 35,
+        "gained": 1,
+        "lost": 6,
+        "tied": 77,
+        "unique_gain_tasks": 1,
+        "unique_loss_tasks": 5
+      },
+      "paired_active_minus_blank": {
+        "bootstrap_95": [
+          -0.013496172397008732,
+          0.0
+        ],
+        "changed_but_tied": 9,
+        "changed_choice": 11,
+        "gained": 0,
+        "lost": 2,
+        "mean_micro_f1_delta": -0.0054757246621241484,
+        "tied": 82,
+        "unique_gain_tasks": 0,
+        "unique_loss_tasks": 2
+      },
+      "paired_active_minus_direct": {
+        "changed_but_tied": 7,
+        "changed_choice": 9,
+        "gained": 0,
+        "lost": 2,
+        "tied": 82,
+        "unique_gain_tasks": 0,
+        "unique_loss_tasks": 2
+      },
+      "paired_oracle_minus_base4": {
+        "changed_but_tied": 8,
+        "changed_choice": 10,
+        "gained": 2,
+        "lost": 0,
+        "tied": 82,
+        "unique_gain_tasks": 1,
+        "unique_loss_tasks": 0
+      },
+      "per_project_delta": {
+        "internetarchive/openlibrary": 0.0,
+        "qutebrowser/qutebrowser": -0.010417302488351765
+      }
+    }
+  },
+  "paired_sha256": "f226ce0a1735c63397569c8749631877ed73f846d4e7eb0d768e6b09553901ee"
+}
