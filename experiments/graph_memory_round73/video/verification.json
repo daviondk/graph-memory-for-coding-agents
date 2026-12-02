@@ -1,0 +1,142 @@
+{
+  "file_sha256": "d6218e60b5c20e62c38a61ee1ede4031bfb327c998acc44643b769f85c73c924",
+  "captions_sha256": "d2bfb893426ca1611441ce500c8f0755b8da29ebd85bd2eff1d478fbb0849198",
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 816,
+        "pix_fmt": "yuv420p",
+        "nb_frames": "1605"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "22050",
+        "channels": 1,
+        "nb_frames": "1384"
+      }
+    ],
+    "format": {
+      "duration": "64.200000",
+      "size": "1373280"
+    }
+  },
+  "decoded_full_file": true,
+  "verified_scenes": [
+    {
+      "id": "catalog",
+      "rgb_mean_absolute_error": 2.253,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3040.7
+    },
+    {
+      "id": "grouped",
+      "rgb_mean_absolute_error": 2.34,
+      "decoded_to_speech_pcm_correlation": 0.99999,
+      "decoded_audio_rms_s16": 3219.9
+    },
+    {
+      "id": "closest",
+      "rgb_mean_absolute_error": 1.699,
+      "decoded_to_speech_pcm_correlation": 0.99999,
+      "decoded_audio_rms_s16": 3133.0
+    },
+    {
+      "id": "locks",
+      "rgb_mean_absolute_error": 1.695,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 2932.4
+    },
+    {
+      "id": "replay",
+      "rgb_mean_absolute_error": 1.776,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3034.8
+    }
+  ],
+  "ui": {
+    "catalog": {
+      "catalog": "308 recorded sessions · 1,373 windows · SQLite replay",
+      "now": "4",
+      "full": "4",
+      "worlds": "4"
+    },
+    "grouped": {
+      "now": "2",
+      "mask": "Mask 11 of 15",
+      "rankings": "1\tF5\t3\t13/36\n2\tF4\t4\t13/36\n3\tF10\t5\t1/4\n4\tF11\t6\t1/4\n5\tF12\t7\t1/7\n6\tF13\t8\t1/7\n7\tF14\t9\t1/7\n8\tF15\t10\t1/7"
+    },
+    "closest": {
+      "source": "Run 2 · Session 05c022e2bc903633c081 · Through event E16 · F40 (archived ID 40)",
+      "world-count": "7,104 / 32,768",
+      "distance": "Change 1 group",
+      "arbitrary": "The first witness from the reference solver changes 10 groups.",
+      "rank": "#3"
+    },
+    "locks": {
+      "lock-count": "Hold 4 groups",
+      "lock-list": "E4 ON\nE5 ON\nE10 ON\nE11 ON",
+      "greedy": "The greedy blocking set holds 14 groups."
+    },
+    "replay": {
+      "rank": "#2",
+      "distance": "Already at rank #2",
+      "lock-count": "No blocking certificate",
+      "world-count": "7,104 / 32,768"
+    }
+  },
+  "voice": "Microsoft Zira Desktop",
+  "timeline": [
+    {
+      "id": "catalog",
+      "chapter": "Browse a recorded history",
+      "text": "The SQLite archive contains 308 coding-agent sessions. In this grouped history, file four starts in fourth place. The first two search events share a switch.",
+      "start_frame": 0,
+      "frames": 327,
+      "steady_frames": 327,
+      "render_sha256": "3dc28ae0c06c780a5a9c78e2ecdd23d04e32f05eb8b5a39f290b754d3e325a0c"
+    },
+    {
+      "id": "grouped",
+      "chapter": "Replay a grouped witness",
+      "text": "Replaying the witness withdraws search three. File four now ties the leader on score and ranks second. Events one, two, and four remain active.",
+      "start_frame": 327,
+      "frames": 273,
+      "steady_frames": 255,
+      "render_sha256": "5eaf3d9d71c93abf3d2f1b0737834bc3d74fb89fd03f41d2a4967da7353ac3f1"
+    },
+    {
+      "id": "closest",
+      "chapter": "Find the closest change",
+      "text": "In the independent example, file forty is second in 7,104 of 32,768 assignments. The first witness differs in ten groups. The closest differs in just one.",
+      "start_frame": 600,
+      "frames": 388,
+      "steady_frames": 388,
+      "render_sha256": "de554fc5ac92151401f0165b5b220d4316b3bd98cbe6fdc8de1735994f5f40c1"
+    },
+    {
+      "id": "locks",
+      "chapter": "Rule out every witness",
+      "text": "To keep second place impossible, hold four searches on. Their event numbers are four, five, ten, and eleven. The greedy method locks fourteen groups.",
+      "start_frame": 988,
+      "frames": 300,
+      "steady_frames": 300,
+      "render_sha256": "c2f7980d0e2b35b6c5b1ad542bf2f1b7cdc4d0f0a1dbee62e3751a8f3a731248"
+    },
+    {
+      "id": "replay",
+      "chapter": "Check the proposed change",
+      "text": "Replay the nearest witness. Only event eleven switches off, and the SQLite rank changes from third to second. This explains a recorded ranking under alternative evidence.",
+      "start_frame": 1288,
+      "frames": 317,
+      "steady_frames": 299,
+      "render_sha256": "e6c1238916ba07eb8082fb934f3f493b4e73d27f5ba1cbf42dbfc51cc5a77aca"
+    }
+  ],
+  "html_sha256": "8f3fd53c7e375b4b4d01822615873b1824aa9707ec295f9ee5af79ef5bb344da"
+}
