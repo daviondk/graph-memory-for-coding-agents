@@ -1,0 +1,139 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,balance,iftex,graphicx}
+\usepackage[hidelinks]{hyperref}
+\ifXeTeX
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf]
+\fi
+\hypersetup{pdftitle={Which File Could Be Second? Query Plans for Ranked Agent Memory},pdfauthor={Working draft, authorship pending}}
+\newcommand{\artifact}{\href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/581fb44dd31b10a0391d9b24289f7ff573dd97cb/experiments/graph_memory_round79}{reproduction package}}
+\title{Which File Could Be Second?\\Query Plans for Ranked Agent Memory}
+\author{\IEEEauthorblockN{Working draft}\\\IEEEauthorblockA{Author names and affiliations pending}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A coding agent's searches leave a small, ordered record of which files it encountered. Removing one search can change a file's rank through its effect on a competing file. We demonstrate a SQLite-backed system that shows exactly which combinations of recorded sources place a file second. A visitor can withdraw evidence, inspect the resulting SQL ranking and change the number of files requested in one query. Three physical plans compute identical maps. One plan compares a target directly with each rival by compiling their sparse differences in historical votes. On 97 task-balanced Claude Code windows, this reduces single-target p95 map-construction time from 299.75 to 189.65 microseconds relative to a target-specific absolute-key baseline. Requesting every visible file reverses the plan choice. Computing the shared top two once takes 634.35 microseconds at p95, compared with 2,369.90 for the relative plan. Across 73 separate Moatless tasks, a size-based dispatcher reduced mean time by 29.5\% on an equal mix of single-file and all-file requests. An independent scalar ranking checks the maps. The exhibit lets visitors reproduce a change of rank and inspect why two exact implementations can have different costs.
+\end{abstract}
+\begin{IEEEkeywords}ranked provenance, counterfactual query, agent memory, bitmap processing, query plans\end{IEEEkeywords}
+
+\section{An evidence source changes the runner-up}
+Repeated searches for a symbol or a path can make a file seem central to a coding task. A reviewer examining an agent trace may discover that a search was too broad or depended on an assumption that no longer holds. Reopening the trace should make it possible to withdraw that source, see who moves ahead and identify which other choices would have the same effect. The necessary evidence already exists in the ordered search returns. An episode can be indexed as it occurs without scanning the code repository.
+
+Our demonstration opens on six real search events containing 39 file mentions from a Claude Code session. Five groups are optional. Leaving all groups enabled puts one file second. Turning off G2 keeps the leader and puts the reviewer's target second. Across all 32 possible settings the target takes second place eight times. A lookup for a single world answers the reviewer's immediate question. A map over all worlds also answers whether the change is possible at all and supplies inputs to a cheapest-withdrawal or protected-source query. A visitor can inspect the difference between selecting a world to display and changing which files the database is asked to explain.
+
+The database question is how much of the ranked view to materialize. A reviewer following one file needs comparisons with its rivals. An explorer examining every file needs the top two in each world only once. The exhibit exposes both query shapes, an intermediate absolute-key control and the cost of constructing their outputs under the same ranking rule. It addresses a bounded counterfactual over recorded evidence. A system that substitutes an approximate rank may change whether an explanation exists, even when its highest-ranked file stays the same.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.90\textwidth,height=.285\textheight,keepaspectratio]{exhibit.jpg}
+\caption{The live exhibit after clearing G2. On the left the visitor chooses a window, batch and retained groups. On the right each plan reports its latency and agrees on a single output digest. The SQL rows below the timing bars rank the selected world independently. Times shown here belong to this interaction. Table~\ref{tab:cost} compares task distributions.}
+\label{fig:screen}
+\end{figure*}
+\section{The query and the stored evidence}
+Each event $i$ has a recorded result width $d_i$ and an ordered list $L_i$ of observed file identifiers. The width can exceed the number of retained mentions after normalization. An event contributes $1/d_i$ to each of its files. The collection of events is partitioned into mandatory observations and $g$ optional groups. A world $x\in\{0,1\}^g$ keeps the mandatory observations and each optional group with $x_j=1$. The group is the unit of intervention, so two events assigned to the same group always move together.
+
+Let $I_x(f)$ contain the active events mentioning $f$ and $k_i(f)$ its position within event $i$. For a file with at least one active mention, its ranking key is
+\begin{equation}
+K_x(f)=\left(\sum_{i\in I_x(f)}1/d_i,\ 
+            \max_{i\in I_x(f)}(i,-k_i(f))\right).
+\label{eq:key}
+\end{equation}
+The descending lexicographic order prefers greater total score, then the latest retained mention, then the file that appeared earlier in that event. A file has at most one position in an event. This defines a strict ordering of the present files and resolves a score tie even when the source that formerly broke it disappears. A world containing fewer than two present files has no runner-up.
+
+For a requested set of files $B$, the query returns one bitmap $M_p$ of $2^g$ bits for each $p\in B$. Its bit for $x$ is one precisely when $p$ occupies position two in that world. The database never promotes a file with no surviving mention to fill an empty position. Knowing the number of set bits alone would discard which groups produced them. Exact bit identity is therefore part of the interface between the operator and its consumers.
+
+\textbf{Storage.} On startup the service projects normalized histories into SQLite relations \texttt{event} and \texttt{mention}. The event key is (window, sequence). Mentions are keyed by (window, sequence, position). Event rows carry original widths and group identifiers. Mention rows carry file IDs, integer votes and chronological tie tags. Multiplying all scores by the least common multiple of the widths in a window preserves their order without floating-point ties. The tie tag packs the event sequence and reversed within-event position into an integer. The database switches to read-only mode after loading. Window and target controls replay recorded evidence without rewriting the original history.
+
+A group toggle produces an independent SQL aggregation over just its selected world. The query groups active rows by file, sums their votes, takes the maximum tie tag, orders by both components and returns the first two files. The server verifies that the SQL runner-up matches the selected bit for each requested target. The operator path fetches events and mentions for the same window and computes the full maps separately. Comparing the complete values catches disagreement anywhere in the window, while the independent SQL result exposes the selected world's witnesses to the visitor.
+
+\section{Three physical plans}
+\textbf{All.} The shared plan evaluates the best and second-best keys across all files in parallel over a bitmap of worlds. Each bit position encodes a different choice of optional groups. Bit slices encode the absolute scores and tie tags of one file across those worlds. The plan updates the leading two keys while scanning the file universe, then projects the resulting maps onto $B$. Every batch in the experiment performs this work once, including a batch containing every file.
+
+\textbf{One.} The absolute target-specific plan builds the same kind of absolute keys. For each requested target it compares every other file's key to that target. As it consumes competitors, it maintains two bitmaps indicating at least one and at least two greater keys. A world with a present target, at least one and fewer than two greater keys belongs to its answer. Key construction is shared across targets in the batch. This control separates the benefit of specializing to a target from the benefit of the representation used in the comparison itself.
+
+\textbf{Relative.} For rival $r$ and target $p$, let $c_j(f)$ be the sum of integer vote weights for $f$ in optional group $j$. Write $b$ for the mandatory score of $r$ minus that of $p$ and $a_j=c_j(r)-c_j(p)$. The score comparison depends on
+\[
+\Delta(x)=b+\sum_j a_j x_j.
+\]
+Only groups touching either file can contribute. Lower and upper bounds are $L=b+\sum_j\min(0,a_j)$ and $U=b+\sum_j\max(0,a_j)$. If $L>0$, the rival wins in every world. If $U<0$, it loses throughout. In each remaining pair, a negative term becomes a positive weight on the indicator that the group is withdrawn, plus its constant contribution to $L$. This turns the sign test into a weighted Boolean threshold over selectors for retained or withdrawn groups.
+
+For positive weights $v_j$ and corresponding selectors $z_j$, the condition that the suffix reaches a residual threshold $h$ has two branches. If $z_j$ is set we test the suffix against $h-v_j$. Otherwise we test it against $h$. The implementation memoizes by suffix index and residual threshold. A nonpositive threshold accepts every remaining world, and a threshold above the sum of remaining weights rejects them all. Evaluating adjacent integer thresholds gives bitmaps for positive and zero score difference. In zero-score-difference worlds, the latest selected distinguishing mention determines which file leads. Presence at the final target and reversal of pair orientation for a second requested endpoint are accounted for explicitly. The same two-bit accumulation as in One then yields $M_p$.
+
+This construction implements Eq.~\ref{eq:key} for every world. An induction over threshold terms establishes the score predicates. In a score tie, decoding the most recent active tag implements exactly the second key component. The number of rivals above a target determines its rank, so counting only up to two suffices. For a batch of $b_q$ targets among $F$ files, the relative plan considers at most $b_q(F-1)-b_q(b_q-1)/2$ different unordered pairs. Some require only the interval test. At $b_q=F$ the pair count is quadratic, while All still scans the same $F$ files once. Each fully materialized answer contains $2^g$ bits per target. Bounding the history window keeps the interaction tractable.
+
+\section{The visitor's investigation}
+\begin{figure}[t]
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Default recorded window & All groups on & G2 off\\
+\midrule
+Retained-group mask (decimal) & 31 & 29\\
+Leading file (ID suffix) & 42131 & 42131\\
+Leading score (integer units) & 2,821 & 2,821\\
+Second file (ID suffix) & 28650 & \textbf{87878}\\
+Second score & 2,106 & 1,365\\
+Target 87878 second here? & No & Yes\\
+Worlds where target is second & 8/32 & 8/32\\
+\bottomrule
+\end{tabular}
+\caption{A replay of the actual default window before and after the visitor clears G2. Values are from the SQL response. File IDs are abbreviated to their last five digits. The bitmaps describe all 32 worlds, so choosing a different world leaves their contents unchanged.}
+\label{fig:ui}
+\end{figure}
+\textbf{Start with an observed change.} From the \artifact{}, open \emph{Rank memory}. Keep the default target ending in 87878 and select a single target. Figure~\ref{fig:screen} shows the window selector, request controls and execution costs. The group checkboxes determine the world shown under \emph{SQLite ranking}. With every group retained, the leader ends in 42131 and the runner-up ends in 28650. Clear just G2. The leader stays first, but 87878 now appears in the second row (Fig.~\ref{fig:ui}). A reviewer can restore G2, count how many worlds support the same conclusion and examine the raw response to see the file IDs, scores, tie tags and full result digests.
+
+\textbf{Change the query shape.} Leave G2 off and switch to \emph{All files in the window}. The response now contains 32 maps. Its SQL top two for this world stay fixed. The visitor can compare the time bars for the three exact plans, choose another target and try the same controls on windows from Moatless or CodeStory. Each response measures all six plan orders on the current machine and displays medians. A live timing can differ from the study's distribution across tasks. The visitor can open the JSON to inspect six durations per plan and the output checksum for each implementation. Agreement is tested before a response is served. Selecting another world changes the SQL check, while the digest for the same file set remains stable.
+
+\textbf{Ask which groups must change.} The \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/8efbce79938099619d2b26f52d7f1239d81f9809/experiments/graph_memory_round78/exhibit}{companion protected-source exhibit} opens a complementary historical window. F5 ranks fifth with all groups present. Its cheapest move to exactly second withdraws G1, G4, G5 and G6 for ten file mentions. Pinning any pair of G1, G4 and G5 still allows it to move. Pinning all three makes that outcome impossible. Releasing G5 restores a feasible withdrawal costing 16 mentions. A separate stream view steps through successive searches and exhibits the changing price for the same target. These controls illustrate downstream uses of exact rank information. Their previous conflict and incremental operators run in the companion exhibit; the displayed map-construction timings in the main view use a separate query boundary.
+
+\section{Workload and observed plan choice}
+\textbf{Input selection and correctness.} The principal panel projects public Claude Code search histories from SWE-rebench agent trajectories~\cite{rebench}. A deterministic hash selects one previously identified attainable change per task in 97 distinct tasks. Selected targets all start outside second place and can reach it under a legal withdrawal. Consequently this panel measures query work within explainable windows. A separate panel has five Moatless tasks and one CodeStory task from the SWE-bench submissions archive. Every plan receives the same events, group membership, file order and request set.
+
+The independent reference sorts scalar keys in every world and assigns the runner-up a bit. For the main panel it validates all 1,560 visible file maps across 20,062 world/window combinations, including files that never become second. The three timed shapes request one file, every file that can move into second from a different initial position, or every visible file. The middle shape is an offline workload with known membership from the scalar oracle. The benchmark times building maps for that given batch. A production query that also discovers the cohort would incur additional work.
+
+\begin{table}[t]
+\centering
+\caption{Task p95 for a cold map build, in microseconds, on the same 97 Claude Code windows. The file count sums requested maps summed over windows. Each row times one complete batch per window.}
+\label{tab:cost}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Requested files & Files & All & One & Relative\\
+\midrule
+One selected & 97 & 643.20 & 299.75 & \textbf{189.65}\\
+All attainable changes & 289 & \textbf{621.65} & 764.25 & 911.15\\
+All visible & 1,560 & \textbf{634.35} & 2,912.75 & 2,369.90\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Timing design.} A fresh operator instance builds all of its structures in a running Python 3.14.4 process on one pinned logical CPU. Each window and query shape is measured once under each of the six possible plan orders. We take each task's median across those repetitions, and report the nearest-rank 95th percentile across tasks. Timing includes building the representation and returning the batch. Archive decoding, SQLite reads, result checks, HTTP and the allocation profiler are outside the timed interval. Peak allocations are measured in a separate run. The bootstrap resamples whole tasks, pairing plans within task. Sampled worlds from the same window would give artificially narrow intervals.
+
+For a single target, Relative lowers p95 by 36.7\% against One and wins 85/97 task medians. The paired mean time difference is $-42.93\,\mu$s, with a 95\% interval of $[-77.30,-23.33]$ from 2,000 task resamples. Python peak tracked allocations at p95 are 32,584 bytes for All, 28,324 for One and 14,796 for Relative. In 1,463 single-target comparisons, the interval settles the winner for 416 pairs before threshold evaluation. Across unresolved comparisons the threshold recurrence visits 7,782 memoized states. These operation counts explain a possible source of savings, but independently enabling only the interval short circuit would be needed to isolate its contribution.
+
+As Table~\ref{tab:cost} shows, All has the lowest p95 on both broader workloads. Even in the middle row the median across tasks favors One at 90.15 microseconds, followed by Relative at 108.70 and All at 123.85. Thus the preferred plan also depends on which part of the latency distribution matters. Windows differ in group count, overlap and file count. Comparing three workload shapes locates an observed change in plan ordering; it does not identify a universal numerical batch-size threshold. On the five Moatless tasks the single-file p95 is 309.15 for One and 192.15 for Relative, but the paired mean interval includes zero. The one CodeStory task provides an additional exactness check.
+
+\textbf{Does a size-based rule transfer?} The preceding panel suggested using Relative for one requested file and All for two or more. Before collecting new timings we fixed this threshold and tested it on 73 Moatless and seven CodeStory tasks outside the earlier R79 panel. We retained at most eight optional groups per window, excluded the previously identified overlaps with the principal corpus, verified the maps against the scalar reference and executed a fourth, routed plan. Eight balanced repetitions charged the dispatch and query together. The primary workload gives each task one single-file request and one all-file request with equal weight. This controlled mix lets a policy benefit from both types. The frequency of either request in deployment is unknown.
+
+On Moatless the routed plan took a task mean of 187.31 microseconds per request versus 265.57 for All, the best fixed plan. One took 798.79 and Relative 1,094.80 microseconds. The paired mean advantage over All was 78.25 microseconds (95\% interval 60.63--99.87), with a lower mean for the routed plan on all 73 tasks. CodeStory's corresponding means were 124.77 and 183.07 across seven tasks. These task means measure a different workload and summary from the main panel's p95 values.
+
+A separate workload requested the file set in the latest observed source. On Moatless, the routed mean was 210.53 microseconds versus 163.51 for a post-hoc minimum across three separately timed fixed plans. The rule picked a slower fixed plan on 23/73 requests. On CodeStory a fixed Relative plan took 127.59 microseconds against 139.19 for routing. The latest-observation batch is grounded in an actual source, although the request to explain that batch remains a replay decision. A visitor can use the main exhibit to examine windows where a particular physical choice is expensive. The routing experiment runs in the archived benchmark harness and does not change the live display of all three alternatives.
+\balance
+\section{Related systems and limits}
+Bit-sliced arithmetic supports score aggregation and top-$k$ term matching~\cite{bsi}. FaDE compiles many lineage-based interventions for database operators~\cite{fade}. Here the bitmap variable encodes a retained history and the consumer can request one or many exact runner-up maps. Absolute bit-sliced keys and shared top-two construction are explicit controls. Roy and Suciu explain aggregate query outputs through interventions on their inputs~\cite{roy}. PRINCE finds a minimal historical intervention to change a top recommendation~\cite{prince}. Our intervention removes ordered search groups, and the score tie key depends on which group survives. Comparisons with generic provenance systems would require identical ordering, grouping, tie semantics, output materialization and timing boundaries.
+
+A rank map can help a reviewer check dependence on historical evidence without claiming that the indicated file fixes a bug. A separate pilot used three familiar VibeMemBench tasks~\cite{vibe}, a fixed local model and the authors' native test grader. Reading a call-graph neighbor or a second BM25-ranked method gave equal accepted outcomes, with zero fully resolved tasks in each arm. The operator comparison here holds every answer fixed, so its contribution concerns computing explanations faster. Learnable retrieval utility, human review time and choosing a physical plan on new workloads remain open questions.
+
+\section*{Acknowledgments}
+OpenAI Codex assisted with system design, proofs, implementation, experiment execution and data analysis. It drafted the abstract, Sections I--VI, the exhibit capture, replay diagram and tables. The auxiliary coding pilot used a local quantized Qwen3.8-27B solver. Human authorship and review are pending.
+
+\begin{thebibliography}{6}
+\bibitem{rebench} I.~Badertdinov et al., ``SWE-rebench: An automated pipeline for task collection and decontaminated evaluation of software engineering agents,'' arXiv:2505.20411, 2025. \href{https://arxiv.org/abs/2505.20411}{Paper}.
+\bibitem{bsi} D.~Rinfret, P.~O'Neil, and E.~O'Neil, ``Bit-sliced index arithmetic,'' \emph{ACM SIGMOD}, 2001. \href{https://www.cs.umb.edu/~poneil/SIGBSTMH.pdf}{Author copy}.
+\bibitem{fade} H.~Mohammed et al., ``FaDE: More than a million what-ifs per second,'' \emph{PVLDB}, 18(4), pp.~943--955, 2024. \href{https://www.vldb.org/pvldb/vol18/p943-mohammed.pdf}{Paper}.
+\bibitem{roy} S.~Roy and D.~Suciu, ``A formal approach to finding explanations for database queries,'' \emph{ACM SIGMOD}, 2014. \href{https://homes.cs.washington.edu/~suciu/main_explanation.pdf}{Author copy}.
+\bibitem{prince} A.~Ghazimatin et al., ``PRINCE: Provider-side interpretability with counterfactual explanations in recommender systems,'' \emph{ACM WSDM}, 2020. \href{https://arxiv.org/abs/1911.08378}{Author copy}.
+\bibitem{vibe} L.~Fan et al., ``VibeMemBench: Evaluating memory systems for coding agents on real repository coding tasks,'' arXiv:2609.23570, 2026. \href{https://arxiv.org/abs/2609.23570}{Paper}.
+\end{thebibliography}
+\end{document}
