@@ -1,0 +1,82 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,balance,iftex}
+\usepackage[hidelinks]{hyperref}
+\ifXeTeX
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\fi
+\hypersetup{pdftitle={Can One Byte Restore Five Addresses?},pdfauthor={Working draft, human authorship pending}}
+\title{Can One Byte Restore Five Addresses?\\A SQLite Demonstration of Ordered Provenance}
+\author{\IEEEauthorblockN{Working draft}\IEEEauthorblockA{Human author names and affiliations pending}}
+\begin{document}
+\maketitle
+\begin{abstract}
+An archive client knows the file it is asking about. How much of an old search must SQLite return for the client to recover the entire ordered result? Visitors can replay three recorded file opens against a five-address Cursor search and inspect the SQL rows, returned bytes and decoded lists. Given four cached 52-bit words, a covering index can answer a hit with the file's position. Three payload bits are sufficient and necessary in the worst case, and SQLite returns them in a one-byte BLOB. A literal cache can sometimes match the omitted file with an empty BLOB. Across 1,023 recorded opens, the two schemes returned 9,906 and 10,079 bytes, respectively, in 359 statements each. The ordinal scheme writes extra postings. With the original dense identifiers, every complete source on both Cursor panels fits in the same 26-byte payload budget and can answer locally.
+\end{abstract}
+\begin{IEEEkeywords}ordered provenance, covering indexes, side information, coded caching, SQLite\end{IEEEkeywords}
+
+\section{The query}
+A coding assistant opened file F8 after a search returned five files. A provenance client asks the archive to return the search's entire ordered list if F8 occurs in it, or an empty list otherwise. Returning a membership flag would lose the four other files and their order. Returning all five addresses transfers 33 bytes when each address occupies 52 bits. The client already possesses part of the answer in its query file.
+
+The exhibit~\cite{exhibit} pairs this query with the source that preceded the open. It preserves the native file order and all three showcased query targets. The historical agent opened files. The provenance requests are a retrospective replay. We selected one search with recorded opens of a retained file, an omitted file, and a file outside the result. Visitors can see a one-byte zero, a successful zero-byte result and an absent SQL row in the same database example.
+
+\section{Three physical plans}
+The server stores an immutable packed list $X=(x_0,\ldots,x_{d-1})$ of distinct file IDs. Every client knows the source key, its length $d$, and its requested ID $q$. Each call starts from the saved per-source placement with earlier answers discarded.
+
+\textbf{XOR and ordinal.} At $d=5$ the client saves four differences $\Delta_i=x_0\mathbin{\oplus}x_i$ for $1\leq i\leq4$. Take $\Delta_0=0$. A SQLite table keyed by (source, file) covers the query by storing the position $j$ alongside the key~\cite{sqlite}. On a hit, the client calculates
+\begin{equation*}
+  x_0=q\mathbin{\oplus}\Delta_j,\qquad x_i=x_0\mathbin{\oplus}\Delta_i .
+\end{equation*}
+An absent row yields the empty list. The lookup can serve the ordinal from the covering index alone.
+
+\textbf{Literal with one omission.} With the same four-word allowance, this client keeps four addresses in source order. The omission position was trained on separate Claude projects and is zero for width five. If $q$ is held locally, the client still needs the missing address. SQL returns the seven bytes spanning the 52-bit field. Otherwise the server compares $q$ to the omitted field and returns an empty BLOB on equality or no row on a miss. The client inserts $q$ on success. This plan needs zero posting entries for a five-file source.
+
+\textbf{Fused archive.} This client stores zero address words. One SQL statement tests a membership posting and returns the complete packed list on a hit. For the selected source each indexed plan writes five posting keys. Only XOR writes five additional one-byte ordinals. The visitor can expand the SQL, parameter bindings, returned hex, and query plan for every action.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.86\textwidth]{query.png}
+\caption{Browser view of the omitted-address probe. The highlighted control replays the historical open of F8. XOR returns a one-byte ordinal and literal returns an empty BLOB. Both produce the identical 33-byte ordered caller output. The interface also shows an explicit per-statement status and a modeled round trip.}
+\label{fig:exhibit}
+\end{figure*}
+
+\section{Why three bits suffice and two cannot}
+Consider all ordered five-tuples of distinct 52-bit IDs. The client holds at most $b=208$ bits, sees $q$, and receives a deterministic fixed-length positive reply of $r$ bits. Set $N=2^{52}$. At any fixed $q$ there are $M=5(N-1)(N-2)(N-3)(N-4)$ possible positive sources. Distinct sources must give distinct (cache, reply) pairs, since the decoder has to reproduce the complete order. Thus $2^{b+r}\ge M$. Dividing by $2^b=N^4$ gives
+\begin{equation*}
+  2^r \ge 5\prod_{i=1}^{4}(1-i/N) \ge 5(1-10/N)>4 .
+\end{equation*}
+Therefore $r\ge3$. The five possible ordinals attain this bound with three fixed bits, carried in a single SQLite BLOB byte.
+
+The ambiguity can also be seen from the decoder. Fix $q$ and the four differences. For any proposed position $j$, the anchor $q\mathbin{\oplus}\Delta_j$ gives a compatible positive source; all five anchors are different. If the reply must also encode a miss in the same fixed slot, this placement requires six distinguishable symbols. The exhibit exposes the row status alongside the ordinal.
+
+This counting argument concerns one positive response and a known width. Miss status, a variable-length channel with external framing, the request and server storage have separate costs. Earlier work treats the request as side information in cache placement and delivery~\cite{wang}, and studies zero-error function recovery with decoder side information~\cite{charpenay}. Our artifact specializes these ideas to the ordered-source query and checks the construction exhaustively on small alphabets~\cite{proof}.
+
+\balance
+\section{What the visitor does}
+The browser opens on source~12 of held-out CursorRead1 session \texttt{81ea4630c7ee6cf51d8c}. Its five original anonymous IDs are $[8,13,32,29,19]$. Each probe below occurred before the next search. Figure~\ref{fig:exhibit} shows the middle case.
+
+\textit{Select Retained address.} Read~96 opened F32, at position 2. XOR returns \texttt{02}, literal returns the omitted seven-byte span and fused returns 33 bytes. All three decode the five original files in order.
+
+\textit{Select Omitted address.} Read~103 opened F8, at position 0. XOR returns \texttt{X'00'}. Literal's SQL returns one row containing \texttt{X''}. The first client reads a position. The second already has the missing address in its query.
+
+\textit{Select Miss.} Read~112 opened F33. All three calls now return no SQL row. Raw returned bytes are zero again, but the caller sees an empty result. Expanding the SQL shows how the driver distinguishes absence from a successful empty BLOB.
+
+\section{Evidence across the held-out panel}
+The registered replay~\cite{implementation} maps session-local IDs through the same public bijection into a 52-bit address space for every plan. With a fixed budget of four words, XOR and literal both keep the full list locally when $d\le4$ and both use fused for $d>5$. Only 85 of the 1,023 requests were at width five, with 37 hits. On the full panel, the returned BLOBs total 9,906 bytes for XOR and 10,079 for trained literal, a 173-byte reduction at an equal 359 statements. Across 57 paired tasks the mean difference per request, weighting tasks equally, was $-0.252$ bytes (95\% paired task-bootstrap interval $[-0.424,-0.108]$). The plans wrote 7,082 client bytes each. XOR also wrote 245 additional posting keys and 245 bytes of ordinals across these sessions.
+
+At width five, XOR returned 37 bytes and literal returned 210, accounting for the entire panel difference. The extra keys cost 3,675 logical bytes at 15 bytes each. Across these 85 calls, scanning the packed source versus using an ordinal index took 38.32 versus 43.15\,$\mu$s per call including per-session database setup, and 12.57 versus 3.97\,$\mu$s for reads alone, weighting the 25 active tasks equally~\cite{implementation}.
+
+\textbf{Changing the representation changes the decision.} Applying unsigned variable-length integer costs to the original dense IDs while keeping routing fixed gives 1,551 bytes for XOR and 1,544 for literal. A stronger physical control stores complete native lists within the actual 26-byte budget. Their largest packed payload is only 20 bytes in each Cursor panel. Every one of the 1,023 and 1,075 requests can therefore be answered locally with zero SQL statements. Public lengths and source keys are common inputs throughout. These observations concern the cost of serving provenance queries on recorded opens. Network latency, task success and future agent behavior require separate evaluation.
+
+\section*{Acknowledgments}
+OpenAI Codex drafted the manuscript and proof, implemented and checked the software, analyzed the archived measurements, and produced the browser capture. Human authorship, originality review and approval remain pending.
+
+\begin{thebibliography}{6}
+\bibitem{exhibit} \emph{Graph memory for coding agents}, R83. \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/7e971e6cf31d552a0e98c042645a36e62d3bde28/experiments/graph_memory_round83/exhibit}{Interactive SQLite exhibit, source fixture and browser checks}.
+\bibitem{sqlite} SQLite, \href{https://www.sqlite.org/queryplanner.html#covidx}{\emph{Query Planning}, Sec.~1.7, Covering Indexes}.
+\bibitem{wang} C.-Y. Wang, S.~H. Lim, and M. Gastpar, \emph{Information-Theoretic Caching: Sequential Coding for Computing}, IEEE Trans. Inf. Theory, 62(11), 2016, pp.~6393--6406. \href{https://arxiv.org/abs/1504.00553}{Author manuscript}.
+\bibitem{charpenay} N. Charpenay, M. Le Treust, and A. Roumy, \emph{Side Information Design in Zero-Error Coding for Computing}, Entropy, 26(4), 2024, Art.~338. \href{https://doi.org/10.3390/e26040338}{Publisher}.
+\bibitem{proof} R83. \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/68483664038bdb35e63f313d767df826d2b50cfa/experiments/graph_memory_round83/codec_theory}{Counting bound, decoding proof and exhaustive tests}.
+\bibitem{implementation} R83. \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/ec46f17e711de9446eebd4e36e5a0868ecc202cc/experiments/graph_memory_round83/codec}{Preregistered codec replay, native cache control and scan/index timings}.
+\end{thebibliography}
+\end{document}
