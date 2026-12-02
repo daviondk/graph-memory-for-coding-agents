@@ -45,8 +45,16 @@ class Solution:
 
 
 def solve(events,width,limit=200000):
-    targets=all_answers(events,width)
-    members=sorted({p for target in targets for p in target})
+    return solve_family(events,width,range(1<<len(events)),limit)
+
+
+def solve_family(events,width,active_masks,limit=200000):
+    """Preserve the ranked prefix for precisely the declared family of active sources."""
+    masks=sorted(set(active_masks))
+    if any(mask<0 or mask>=(1<<len(events)) for mask in masks):
+        raise ValueError("An active source is outside the graph")
+    targets={mask:oracle(events,mask,width) for mask in masks}
+    members=sorted({p for target in targets.values() for p in target})
     if not members:
         empty=keep_paths(events,set())
         return Solution(empty,0,0,True,0,0)
@@ -62,9 +70,9 @@ def solve(events,width,limit=200000):
         for selection in range(1,1<<len(events)):
             if selection & ~atoms[p]:
                 continue
-            keys[p,selection]=[]
+            keys[p,selection]={}
             allowed=True
-            for active,winners in enumerate(targets):
+            for active,winners in targets.items():
                 used=selection&active
                 if used:
                     newest=used.bit_length()-1
@@ -72,7 +80,7 @@ def solve(events,width,limit=200000):
                     key=(-score,-newest,positions[newest][p])
                 else:
                     key=(0,0,0)
-                keys[p,selection].append(key)
+                keys[p,selection][active]=key
                 if (p in winners and not used) or (p not in winners and len(winners)<width and used):
                     allowed=False
             if allowed:
@@ -83,7 +91,7 @@ def solve(events,width,limit=200000):
     # Requiring only adjacent winners, and the final winner against all outside candidates,
     # yields exactly the observed prefix. A zero score always sorts after a positive one.
     comparisons={}
-    for active,won in enumerate(targets):
+    for active,won in targets.items():
         if not won:
             continue
         required=list(zip(won[:-1],won[1:]))
@@ -131,6 +139,7 @@ def solve(events,width,limit=200000):
                 return
     explore({},domains,0)
     output=remove_edges(events,best)
-    assert total_edges(output)==bound and all_answers(output,width)==targets
+    assert total_edges(output)==bound
+    assert all(oracle(output,mask,width)==answer for mask,answer in targets.items())
     exact=(not capped) or bound==lower
     return Solution(output,bound if exact else lower,bound,exact,visits,len(members))
