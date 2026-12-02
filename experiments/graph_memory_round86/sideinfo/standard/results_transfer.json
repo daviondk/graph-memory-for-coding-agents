@@ -1,0 +1,3079 @@
+{
+  "Claude3": {
+    "active": 56,
+    "answers": 447,
+    "budgets": {
+      "128": {
+        "HybridLRU": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -0.12261806289640591,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.04258928571428571,
+              "ties": 54,
+              "wins": 2
+            },
+            "token-old": {
+              "ci95": [
+                -0.20634615384615385,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.06758928571428571,
+              "ties": 54,
+              "wins": 2
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                -0.06,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.017142857142857144,
+              "ties": 55,
+              "wins": 1
+            },
+            "token-zlib": {
+              "ci95": [
+                -0.18096153846153845,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.05973214285714286,
+              "ties": 54,
+              "wins": 2
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.06,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.017142857142857144,
+              "ties": 55,
+              "wins": 1
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -0.0275,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.007857142857142858,
+              "ties": 55,
+              "wins": 1
+            }
+          },
+          "totals": {
+            "choice_old_1": 11,
+            "choice_old_2": 3,
+            "choice_relative_zlib_1": 8,
+            "choice_relative_zlib_17": 6,
+            "choice_token_1": 8,
+            "choice_token_4": 6,
+            "choice_union_1": 8,
+            "choice_union_4": 6,
+            "choice_zlib_1": 10,
+            "choice_zlib_15": 1,
+            "choice_zlib_2": 3,
+            "choice_zlib_no_preset_1": 11,
+            "choice_zlib_no_preset_2": 3,
+            "excluded": 10,
+            "fixed_0": 1885,
+            "fixed_1": 1785,
+            "fixed_10": 1943,
+            "fixed_11": 1854,
+            "fixed_12": 1850,
+            "fixed_13": 1847,
+            "fixed_14": 1958,
+            "fixed_15": 1883,
+            "fixed_16": 1883,
+            "fixed_17": 1711,
+            "fixed_2": 1795,
+            "fixed_3": 1855,
+            "fixed_4": 1700,
+            "fixed_5": 2049,
+            "fixed_6": 1937,
+            "fixed_7": 1974,
+            "fixed_8": 1954,
+            "fixed_9": 1933,
+            "old": 1776,
+            "queries_relative_zlib_shorter_zlib": 6,
+            "queries_token_shorter_old": 6,
+            "queries_token_shorter_relative_zlib": 4,
+            "queries_token_shorter_zlib": 6,
+            "queries_union_shorter_relative_zlib": 4,
+            "queries_zlib_shorter_zlib_no_preset": 1,
+            "relative_zlib": 1711,
+            "request": 147,
+            "returned": 17,
+            "returned_blob": 1532,
+            "selects": 14,
+            "sql_blob": 2282,
+            "token": 1687,
+            "union": 1687,
+            "zlib": 1765,
+            "zlib_no_preset": 1776
+          }
+        },
+        "InternPool": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -0.10983246527777776,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.039017857142857146,
+              "ties": 54,
+              "wins": 2
+            },
+            "token-old": {
+              "ci95": [
+                -0.14102454429165334,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.04830357142857143,
+              "ties": 54,
+              "wins": 2
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                -0.0325,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.009285714285714286,
+              "ties": 55,
+              "wins": 1
+            },
+            "token-zlib": {
+              "ci95": [
+                -0.14102454429165334,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.04830357142857143,
+              "ties": 54,
+              "wins": 2
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.0325,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.009285714285714286,
+              "ties": 55,
+              "wins": 1
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "losses": 0,
+              "mean": 0.0,
+              "ties": 56,
+              "wins": 0
+            }
+          },
+          "totals": {
+            "choice_old_1": 6,
+            "choice_old_2": 3,
+            "choice_old_empty": 31,
+            "choice_relative_zlib_1": 4,
+            "choice_relative_zlib_17": 5,
+            "choice_relative_zlib_empty": 31,
+            "choice_token_1": 4,
+            "choice_token_4": 5,
+            "choice_token_empty": 31,
+            "choice_union_1": 4,
+            "choice_union_4": 5,
+            "choice_union_empty": 31,
+            "choice_zlib_1": 6,
+            "choice_zlib_2": 3,
+            "choice_zlib_empty": 31,
+            "choice_zlib_no_preset_1": 6,
+            "choice_zlib_no_preset_2": 3,
+            "choice_zlib_no_preset_empty": 31,
+            "excluded": 35,
+            "fixed_0": 1722,
+            "fixed_1": 1651,
+            "fixed_10": 1762,
+            "fixed_11": 1695,
+            "fixed_12": 1691,
+            "fixed_13": 1688,
+            "fixed_14": 1764,
+            "fixed_15": 1713,
+            "fixed_16": 1713,
+            "fixed_17": 1593,
+            "fixed_2": 1652,
+            "fixed_3": 1696,
+            "fixed_4": 1586,
+            "fixed_5": 1825,
+            "fixed_6": 1741,
+            "fixed_7": 1773,
+            "fixed_8": 1767,
+            "fixed_9": 1752,
+            "old": 1642,
+            "queries_relative_zlib_shorter_zlib": 5,
+            "queries_token_shorter_old": 5,
+            "queries_token_shorter_relative_zlib": 3,
+            "queries_token_shorter_zlib": 5,
+            "queries_union_shorter_relative_zlib": 3,
+            "relative_zlib": 1593,
+            "request": 427,
+            "returned": 12,
+            "returned_blob": 1030,
+            "selects": 40,
+            "sql_blob": 3921,
+            "token": 1580,
+            "union": 1580,
+            "zlib": 1642,
+            "zlib_no_preset": 1642
+          }
+        },
+        "PlusBoth": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -0.12261806289640591,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.04258928571428571,
+              "ties": 54,
+              "wins": 2
+            },
+            "token-old": {
+              "ci95": [
+                -0.20634615384615385,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.06758928571428571,
+              "ties": 54,
+              "wins": 2
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                -0.06,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.017142857142857144,
+              "ties": 55,
+              "wins": 1
+            },
+            "token-zlib": {
+              "ci95": [
+                -0.18096153846153845,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.05973214285714286,
+              "ties": 54,
+              "wins": 2
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.06,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.017142857142857144,
+              "ties": 55,
+              "wins": 1
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -0.0275,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.007857142857142858,
+              "ties": 55,
+              "wins": 1
+            }
+          },
+          "totals": {
+            "choice_old_1": 12,
+            "choice_old_2": 3,
+            "choice_relative_zlib_1": 9,
+            "choice_relative_zlib_17": 6,
+            "choice_token_1": 9,
+            "choice_token_4": 6,
+            "choice_union_1": 9,
+            "choice_union_4": 6,
+            "choice_zlib_1": 11,
+            "choice_zlib_15": 1,
+            "choice_zlib_2": 3,
+            "choice_zlib_no_preset_1": 12,
+            "choice_zlib_no_preset_2": 3,
+            "excluded": 13,
+            "fixed_0": 1981,
+            "fixed_1": 1875,
+            "fixed_10": 2044,
+            "fixed_11": 1949,
+            "fixed_12": 1945,
+            "fixed_13": 1942,
+            "fixed_14": 2058,
+            "fixed_15": 1983,
+            "fixed_16": 1983,
+            "fixed_17": 1801,
+            "fixed_2": 1886,
+            "fixed_3": 1950,
+            "fixed_4": 1791,
+            "fixed_5": 2155,
+            "fixed_6": 2038,
+            "fixed_7": 2080,
+            "fixed_8": 2055,
+            "fixed_9": 2031,
+            "old": 1866,
+            "queries_relative_zlib_shorter_zlib": 6,
+            "queries_token_shorter_old": 6,
+            "queries_token_shorter_relative_zlib": 4,
+            "queries_token_shorter_zlib": 6,
+            "queries_union_shorter_relative_zlib": 4,
+            "queries_zlib_shorter_zlib_no_preset": 1,
+            "relative_zlib": 1801,
+            "request": 158,
+            "returned": 18,
+            "returned_blob": 1604,
+            "selects": 15,
+            "sql_blob": 2524,
+            "token": 1777,
+            "union": 1777,
+            "zlib": 1855,
+            "zlib_no_preset": 1866
+          }
+        }
+      },
+      "32": {
+        "HybridLRU": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -0.3477544667193476,
+                -0.04585108763069293
+              ],
+              "losses": 0,
+              "mean": -0.18224457586064727,
+              "ties": 46,
+              "wins": 10
+            },
+            "token-old": {
+              "ci95": [
+                -0.4367562330509529,
+                -0.03547529165749505
+              ],
+              "losses": 0,
+              "mean": -0.20779014636157495,
+              "ties": 48,
+              "wins": 8
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                0.006365991216275306,
+                0.04893833413967151
+              ],
+              "losses": 8,
+              "mean": 0.025496096165739023,
+              "ties": 47,
+              "wins": 1
+            },
+            "token-zlib": {
+              "ci95": [
+                -0.30606615525588,
+                -0.034831003533789935
+              ],
+              "losses": 0,
+              "mean": -0.15674847969490827,
+              "ties": 48,
+              "wins": 8
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.005145797598627787,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.0016233766233766235,
+              "ties": 55,
+              "wins": 1
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -0.13765286291755507,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.051041666666666666,
+              "ties": 53,
+              "wins": 3
+            }
+          },
+          "totals": {
+            "choice_old_1": 102,
+            "choice_old_2": 15,
+            "choice_relative_zlib_1": 93,
+            "choice_relative_zlib_17": 21,
+            "choice_relative_zlib_2": 3,
+            "choice_token_1": 93,
+            "choice_token_2": 11,
+            "choice_token_4": 13,
+            "choice_union_1": 93,
+            "choice_union_17": 12,
+            "choice_union_2": 3,
+            "choice_union_4": 9,
+            "choice_zlib_1": 100,
+            "choice_zlib_13": 1,
+            "choice_zlib_15": 1,
+            "choice_zlib_2": 13,
+            "choice_zlib_6": 2,
+            "choice_zlib_no_preset_1": 102,
+            "choice_zlib_no_preset_2": 15,
+            "excluded": 26,
+            "fixed_0": 14043,
+            "fixed_1": 13233,
+            "fixed_10": 14399,
+            "fixed_11": 13704,
+            "fixed_12": 13685,
+            "fixed_13": 13686,
+            "fixed_14": 14327,
+            "fixed_15": 14172,
+            "fixed_16": 14173,
+            "fixed_17": 12733,
+            "fixed_2": 13067,
+            "fixed_3": 13716,
+            "fixed_4": 12886,
+            "fixed_5": 15054,
+            "fixed_6": 14775,
+            "fixed_7": 14902,
+            "fixed_8": 14451,
+            "fixed_9": 14347,
+            "old": 12913,
+            "queries_relative_zlib_shorter_zlib": 21,
+            "queries_token_longer_relative_zlib": 12,
+            "queries_token_shorter_old": 13,
+            "queries_token_shorter_relative_zlib": 1,
+            "queries_token_shorter_zlib": 13,
+            "queries_union_shorter_relative_zlib": 1,
+            "queries_zlib_shorter_zlib_no_preset": 4,
+            "relative_zlib": 12727,
+            "request": 1194,
+            "returned": 136,
+            "returned_blob": 11180,
+            "selects": 117,
+            "sql_blob": 11913,
+            "token": 12744,
+            "union": 12726,
+            "zlib": 12872,
+            "zlib_no_preset": 12913
+          }
+        },
+        "InternPool": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -0.5158667277297393,
+                -0.07977734841487537
+              ],
+              "losses": 0,
+              "mean": -0.25093009173366315,
+              "ties": 46,
+              "wins": 10
+            },
+            "token-old": {
+              "ci95": [
+                -0.921331056096681,
+                -0.13756968050065896
+              ],
+              "losses": 0,
+              "mean": -0.47145369511440943,
+              "ties": 46,
+              "wins": 10
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                -0.03716160841187694,
+                0.004009126466753578
+              ],
+              "losses": 2,
+              "mean": -0.012689136260564834,
+              "ties": 49,
+              "wins": 5
+            },
+            "token-zlib": {
+              "ci95": [
+                -0.5357899958228906,
+                -0.08501165352504639
+              ],
+              "losses": 0,
+              "mean": -0.26361922799422793,
+              "ties": 46,
+              "wins": 10
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.038372777777777776,
+                -0.0028010655672927485
+              ],
+              "losses": 0,
+              "mean": -0.016430632859204288,
+              "ties": 51,
+              "wins": 5
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -0.4392249922191098,
+                -0.0371912832929782
+              ],
+              "losses": 0,
+              "mean": -0.20783446712018142,
+              "ties": 51,
+              "wins": 5
+            }
+          },
+          "totals": {
+            "choice_old_1": 82,
+            "choice_old_2": 3,
+            "choice_old_empty": 130,
+            "choice_relative_zlib_1": 65,
+            "choice_relative_zlib_17": 20,
+            "choice_relative_zlib_empty": 130,
+            "choice_token_1": 65,
+            "choice_token_2": 1,
+            "choice_token_4": 19,
+            "choice_token_empty": 130,
+            "choice_union_1": 65,
+            "choice_union_17": 2,
+            "choice_union_4": 18,
+            "choice_union_empty": 130,
+            "choice_zlib_1": 74,
+            "choice_zlib_15": 8,
+            "choice_zlib_2": 3,
+            "choice_zlib_empty": 130,
+            "choice_zlib_no_preset_1": 82,
+            "choice_zlib_no_preset_2": 3,
+            "choice_zlib_no_preset_empty": 130,
+            "excluded": 124,
+            "fixed_0": 11435,
+            "fixed_1": 10911,
+            "fixed_10": 11763,
+            "fixed_11": 11316,
+            "fixed_12": 11275,
+            "fixed_13": 11285,
+            "fixed_14": 11842,
+            "fixed_15": 11579,
+            "fixed_16": 11579,
+            "fixed_17": 10619,
+            "fixed_2": 11017,
+            "fixed_3": 11323,
+            "fixed_4": 10698,
+            "fixed_5": 12361,
+            "fixed_6": 11939,
+            "fixed_7": 12100,
+            "fixed_8": 11847,
+            "fixed_9": 11726,
+            "old": 10892,
+            "queries_relative_zlib_shorter_zlib": 20,
+            "queries_token_longer_relative_zlib": 2,
+            "queries_token_shorter_old": 19,
+            "queries_token_shorter_relative_zlib": 6,
+            "queries_token_shorter_zlib": 19,
+            "queries_union_shorter_relative_zlib": 6,
+            "queries_zlib_shorter_zlib_no_preset": 8,
+            "relative_zlib": 10614,
+            "request": 2260,
+            "returned": 88,
+            "returned_blob": 7526,
+            "selects": 215,
+            "sql_blob": 13040,
+            "token": 10600,
+            "union": 10598,
+            "zlib": 10780,
+            "zlib_no_preset": 10892
+          }
+        },
+        "PlusBoth": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -0.6933460525086007,
+                -0.12934389395691026
+              ],
+              "losses": 0,
+              "mean": -0.3951477371251531,
+              "ties": 44,
+              "wins": 12
+            },
+            "token-old": {
+              "ci95": [
+                -1.042000075372085,
+                -0.18074536481259185
+              ],
+              "losses": 0,
+              "mean": -0.5749216656359514,
+              "ties": 45,
+              "wins": 11
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                0.001296748306041784,
+                0.03103452076957681
+              ],
+              "losses": 6,
+              "mean": 0.01568883992991136,
+              "ties": 48,
+              "wins": 2
+            },
+            "token-zlib": {
+              "ci95": [
+                -0.6710778711484594,
+                -0.12303331888310885
+              ],
+              "losses": 0,
+              "mean": -0.37945889719524173,
+              "ties": 45,
+              "wins": 11
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.006936245572609209,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.002898886827458256,
+              "ties": 54,
+              "wins": 2
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -0.41094667894039333,
+                -0.02705593125861111
+              ],
+              "losses": 0,
+              "mean": -0.19546276844070962,
+              "ties": 49,
+              "wins": 7
+            }
+          },
+          "totals": {
+            "choice_old_1": 119,
+            "choice_old_2": 13,
+            "choice_relative_zlib_1": 92,
+            "choice_relative_zlib_17": 39,
+            "choice_relative_zlib_2": 1,
+            "choice_token_1": 92,
+            "choice_token_2": 6,
+            "choice_token_4": 34,
+            "choice_union_1": 92,
+            "choice_union_17": 11,
+            "choice_union_2": 1,
+            "choice_union_4": 28,
+            "choice_zlib_1": 108,
+            "choice_zlib_13": 3,
+            "choice_zlib_15": 8,
+            "choice_zlib_2": 10,
+            "choice_zlib_6": 3,
+            "choice_zlib_no_preset_1": 119,
+            "choice_zlib_no_preset_2": 13,
+            "excluded": 55,
+            "fixed_0": 15113,
+            "fixed_1": 14237,
+            "fixed_10": 15516,
+            "fixed_11": 14772,
+            "fixed_12": 14732,
+            "fixed_13": 14696,
+            "fixed_14": 15501,
+            "fixed_15": 15110,
+            "fixed_16": 15110,
+            "fixed_17": 13575,
+            "fixed_2": 14174,
+            "fixed_3": 14795,
+            "fixed_4": 13726,
+            "fixed_5": 16324,
+            "fixed_6": 15675,
+            "fixed_7": 15926,
+            "fixed_8": 15630,
+            "fixed_9": 15370,
+            "old": 13994,
+            "queries_relative_zlib_shorter_zlib": 39,
+            "queries_token_longer_relative_zlib": 11,
+            "queries_token_shorter_old": 34,
+            "queries_token_shorter_relative_zlib": 2,
+            "queries_token_shorter_zlib": 34,
+            "queries_union_shorter_relative_zlib": 2,
+            "queries_zlib_shorter_zlib_no_preset": 14,
+            "relative_zlib": 13567,
+            "request": 1368,
+            "returned": 147,
+            "returned_blob": 11913,
+            "selects": 132,
+            "sql_blob": 13448,
+            "token": 13580,
+            "union": 13565,
+            "zlib": 13863,
+            "zlib_no_preset": 13994
+          }
+        }
+      }
+    },
+    "projects": 34,
+    "reads": 486,
+    "sessions": 57
+  },
+  "Claude4": {
+    "active": 50,
+    "answers": 469,
+    "budgets": {
+      "128": {
+        "HybridLRU": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -0.08509317222186681,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.037568472906403944,
+              "ties": 47,
+              "wins": 3
+            },
+            "token-old": {
+              "ci95": [
+                -0.09271137026239067,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.038285714285714284,
+              "ties": 47,
+              "wins": 3
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                -0.001951854261548471,
+                0.01594226142742582
+              ],
+              "losses": 1,
+              "mean": 0.004110344827586206,
+              "ties": 48,
+              "wins": 1
+            },
+            "token-zlib": {
+              "ci95": [
+                -0.07877752086056097,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.033458128078817734,
+              "ties": 47,
+              "wins": 3
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.0024057738572574178,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.000689655172413793,
+              "ties": 49,
+              "wins": 1
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -0.016840417000801924,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.004827586206896552,
+              "ties": 49,
+              "wins": 1
+            }
+          },
+          "totals": {
+            "choice_old_1": 12,
+            "choice_old_2": 3,
+            "choice_old_empty": 1,
+            "choice_relative_zlib_1": 8,
+            "choice_relative_zlib_17": 7,
+            "choice_relative_zlib_empty": 1,
+            "choice_token_1": 8,
+            "choice_token_2": 2,
+            "choice_token_4": 5,
+            "choice_token_empty": 1,
+            "choice_union_1": 8,
+            "choice_union_17": 2,
+            "choice_union_4": 5,
+            "choice_union_empty": 1,
+            "choice_zlib_1": 10,
+            "choice_zlib_12": 1,
+            "choice_zlib_2": 3,
+            "choice_zlib_9": 1,
+            "choice_zlib_empty": 1,
+            "choice_zlib_no_preset_1": 12,
+            "choice_zlib_no_preset_2": 3,
+            "choice_zlib_no_preset_empty": 1,
+            "excluded": 12,
+            "fixed_0": 1896,
+            "fixed_1": 1793,
+            "fixed_10": 1956,
+            "fixed_11": 1861,
+            "fixed_12": 1847,
+            "fixed_13": 1861,
+            "fixed_14": 1910,
+            "fixed_15": 1866,
+            "fixed_16": 1867,
+            "fixed_17": 1677,
+            "fixed_2": 1743,
+            "fixed_3": 1864,
+            "fixed_4": 1695,
+            "fixed_5": 2004,
+            "fixed_6": 1922,
+            "fixed_7": 1964,
+            "fixed_8": 1968,
+            "fixed_9": 1925,
+            "old": 1726,
+            "queries_relative_zlib_shorter_zlib": 7,
+            "queries_token_longer_relative_zlib": 2,
+            "queries_token_shorter_old": 5,
+            "queries_token_shorter_relative_zlib": 1,
+            "queries_token_shorter_zlib": 5,
+            "queries_union_shorter_relative_zlib": 1,
+            "queries_zlib_shorter_zlib_no_preset": 2,
+            "relative_zlib": 1677,
+            "request": 169,
+            "returned": 18,
+            "returned_blob": 1506,
+            "selects": 16,
+            "sql_blob": 1963,
+            "token": 1682,
+            "union": 1676,
+            "zlib": 1719,
+            "zlib_no_preset": 1726
+          }
+        },
+        "InternPool": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -0.09025487256371814,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.029517241379310343,
+              "ties": 48,
+              "wins": 2
+            },
+            "token-old": {
+              "ci95": [
+                -0.206158781074579,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.06369655172413793,
+              "ties": 48,
+              "wins": 2
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "losses": 0,
+              "mean": 0.0,
+              "ties": 50,
+              "wins": 0
+            },
+            "token-zlib": {
+              "ci95": [
+                -0.09025487256371814,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.029517241379310343,
+              "ties": 48,
+              "wins": 2
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "losses": 0,
+              "mean": 0.0,
+              "ties": 50,
+              "wins": 0
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -0.11495297805642632,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.03417931034482758,
+              "ties": 48,
+              "wins": 2
+            }
+          },
+          "totals": {
+            "choice_old_1": 12,
+            "choice_old_empty": 34,
+            "choice_relative_zlib_1": 7,
+            "choice_relative_zlib_17": 5,
+            "choice_relative_zlib_empty": 34,
+            "choice_token_1": 7,
+            "choice_token_4": 5,
+            "choice_token_empty": 34,
+            "choice_union_1": 7,
+            "choice_union_4": 5,
+            "choice_union_empty": 34,
+            "choice_zlib_1": 8,
+            "choice_zlib_12": 1,
+            "choice_zlib_6": 1,
+            "choice_zlib_9": 2,
+            "choice_zlib_empty": 34,
+            "choice_zlib_no_preset_1": 12,
+            "choice_zlib_no_preset_empty": 34,
+            "excluded": 43,
+            "fixed_0": 1636,
+            "fixed_1": 1564,
+            "fixed_10": 1663,
+            "fixed_11": 1615,
+            "fixed_12": 1558,
+            "fixed_13": 1615,
+            "fixed_14": 1679,
+            "fixed_15": 1594,
+            "fixed_16": 1595,
+            "fixed_17": 1484,
+            "fixed_2": 1580,
+            "fixed_3": 1619,
+            "fixed_4": 1492,
+            "fixed_5": 1752,
+            "fixed_6": 1629,
+            "fixed_7": 1671,
+            "fixed_8": 1691,
+            "fixed_9": 1607,
+            "old": 1564,
+            "queries_relative_zlib_shorter_zlib": 5,
+            "queries_token_shorter_old": 5,
+            "queries_token_shorter_zlib": 5,
+            "queries_zlib_shorter_zlib_no_preset": 4,
+            "relative_zlib": 1483,
+            "request": 490,
+            "returned": 12,
+            "returned_blob": 854,
+            "selects": 46,
+            "sql_blob": 3104,
+            "token": 1483,
+            "union": 1483,
+            "zlib": 1521,
+            "zlib_no_preset": 1564
+          }
+        },
+        "PlusBoth": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -0.17951084117032393,
+                -0.009852216748768473
+              ],
+              "losses": 0,
+              "mean": -0.08156157635467981,
+              "ties": 46,
+              "wins": 4
+            },
+            "token-old": {
+              "ci95": [
+                -0.44979179331306995,
+                -0.01202886928628709
+              ],
+              "losses": 0,
+              "mean": -0.1790305418719212,
+              "ties": 46,
+              "wins": 4
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                -0.017333333333333333,
+                0.007058823529411764
+              ],
+              "losses": 1,
+              "mean": -0.0036,
+              "ties": 48,
+              "wins": 1
+            },
+            "token-zlib": {
+              "ci95": [
+                -0.19301052395879983,
+                -0.009852216748768473
+              ],
+              "losses": 0,
+              "mean": -0.0851615763546798,
+              "ties": 46,
+              "wins": 4
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.01875744047619047,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.006,
+              "ties": 49,
+              "wins": 1
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -0.25758620689655176,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.09386896551724139,
+              "ties": 47,
+              "wins": 3
+            }
+          },
+          "totals": {
+            "choice_old_1": 18,
+            "choice_old_2": 1,
+            "choice_old_empty": 1,
+            "choice_relative_zlib_1": 7,
+            "choice_relative_zlib_17": 12,
+            "choice_relative_zlib_empty": 1,
+            "choice_token_1": 7,
+            "choice_token_2": 1,
+            "choice_token_4": 11,
+            "choice_token_empty": 1,
+            "choice_union_1": 7,
+            "choice_union_17": 1,
+            "choice_union_4": 11,
+            "choice_union_empty": 1,
+            "choice_zlib_1": 10,
+            "choice_zlib_12": 1,
+            "choice_zlib_15": 4,
+            "choice_zlib_2": 1,
+            "choice_zlib_9": 3,
+            "choice_zlib_empty": 1,
+            "choice_zlib_no_preset_1": 18,
+            "choice_zlib_no_preset_2": 1,
+            "choice_zlib_no_preset_empty": 1,
+            "excluded": 22,
+            "fixed_0": 2049,
+            "fixed_1": 1932,
+            "fixed_10": 2076,
+            "fixed_11": 2020,
+            "fixed_12": 1980,
+            "fixed_13": 2003,
+            "fixed_14": 2107,
+            "fixed_15": 1922,
+            "fixed_16": 1927,
+            "fixed_17": 1717,
+            "fixed_2": 1925,
+            "fixed_3": 2025,
+            "fixed_4": 1725,
+            "fixed_5": 2225,
+            "fixed_6": 1971,
+            "fixed_7": 2047,
+            "fixed_8": 2139,
+            "fixed_9": 1998,
+            "old": 1901,
+            "queries_relative_zlib_shorter_zlib": 12,
+            "queries_token_longer_relative_zlib": 1,
+            "queries_token_shorter_old": 11,
+            "queries_token_shorter_relative_zlib": 2,
+            "queries_token_shorter_zlib": 11,
+            "queries_union_shorter_relative_zlib": 2,
+            "queries_zlib_shorter_zlib_no_preset": 8,
+            "relative_zlib": 1717,
+            "request": 214,
+            "returned": 20,
+            "returned_blob": 1577,
+            "selects": 20,
+            "sql_blob": 2766,
+            "token": 1714,
+            "union": 1711,
+            "zlib": 1802,
+            "zlib_no_preset": 1901
+          }
+        }
+      },
+      "32": {
+        "HybridLRU": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -0.5559773090842087,
+                -0.11361414463789024
+              ],
+              "losses": 0,
+              "mean": -0.31261918615766165,
+              "ties": 36,
+              "wins": 14
+            },
+            "token-old": {
+              "ci95": [
+                -1.1086324778073824,
+                -0.12239819488836988
+              ],
+              "losses": 0,
+              "mean": -0.524793809235733,
+              "ties": 37,
+              "wins": 13
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                -6.972432309454374e-05,
+                0.04421354100702854
+              ],
+              "losses": 6,
+              "mean": 0.019211341834209347,
+              "ties": 43,
+              "wins": 1
+            },
+            "token-zlib": {
+              "ci95": [
+                -0.527326269053782,
+                -0.10253347163627492
+              ],
+              "losses": 0,
+              "mean": -0.2934078443234523,
+              "ties": 37,
+              "wins": 13
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.014822134387351778,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.004545454545454545,
+              "ties": 49,
+              "wins": 1
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -0.6010424644867766,
+                -0.0011441647597254005
+              ],
+              "losses": 0,
+              "mean": -0.23138596491228067,
+              "ties": 46,
+              "wins": 4
+            }
+          },
+          "totals": {
+            "choice_old_1": 97,
+            "choice_old_2": 15,
+            "choice_old_empty": 3,
+            "choice_relative_zlib_1": 75,
+            "choice_relative_zlib_17": 34,
+            "choice_relative_zlib_2": 3,
+            "choice_relative_zlib_empty": 3,
+            "choice_token_1": 75,
+            "choice_token_2": 13,
+            "choice_token_4": 24,
+            "choice_token_empty": 3,
+            "choice_union_1": 75,
+            "choice_union_17": 14,
+            "choice_union_2": 3,
+            "choice_union_4": 20,
+            "choice_union_empty": 3,
+            "choice_zlib_1": 90,
+            "choice_zlib_13": 1,
+            "choice_zlib_15": 2,
+            "choice_zlib_2": 15,
+            "choice_zlib_6": 2,
+            "choice_zlib_9": 2,
+            "choice_zlib_empty": 3,
+            "choice_zlib_no_preset_1": 97,
+            "choice_zlib_no_preset_2": 15,
+            "choice_zlib_no_preset_empty": 3,
+            "excluded": 42,
+            "fixed_0": 12874,
+            "fixed_1": 12087,
+            "fixed_10": 13150,
+            "fixed_11": 12500,
+            "fixed_12": 12500,
+            "fixed_13": 12431,
+            "fixed_14": 12971,
+            "fixed_15": 12735,
+            "fixed_16": 12738,
+            "fixed_17": 11421,
+            "fixed_2": 11804,
+            "fixed_3": 12520,
+            "fixed_4": 11545,
+            "fixed_5": 13692,
+            "fixed_6": 13283,
+            "fixed_7": 13461,
+            "fixed_8": 13246,
+            "fixed_9": 13068,
+            "old": 11661,
+            "queries_relative_zlib_shorter_zlib": 34,
+            "queries_token_longer_relative_zlib": 14,
+            "queries_token_shorter_old": 24,
+            "queries_token_shorter_relative_zlib": 1,
+            "queries_token_shorter_zlib": 24,
+            "queries_union_shorter_relative_zlib": 1,
+            "queries_zlib_shorter_zlib_no_preset": 7,
+            "relative_zlib": 11416,
+            "request": 1187,
+            "returned": 133,
+            "returned_blob": 10057,
+            "selects": 115,
+            "sql_blob": 11008,
+            "token": 11431,
+            "union": 11411,
+            "zlib": 11584,
+            "zlib_no_preset": 11661
+          }
+        },
+        "InternPool": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -0.3916325,
+                -0.046372602963347095
+              ],
+              "losses": 0,
+              "mean": -0.1991007878892634,
+              "ties": 39,
+              "wins": 11
+            },
+            "token-old": {
+              "ci95": [
+                -0.8303913684983822,
+                -0.05882290866183792
+              ],
+              "losses": 0,
+              "mean": -0.39316442425289977,
+              "ties": 39,
+              "wins": 11
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                -0.019610781660799187,
+                0.013389479914157882
+              ],
+              "losses": 3,
+              "mean": -0.003003167794093384,
+              "ties": 45,
+              "wins": 2
+            },
+            "token-zlib": {
+              "ci95": [
+                -0.40081992414298034,
+                -0.04256868594887039
+              ],
+              "losses": 0,
+              "mean": -0.20210395568335676,
+              "ties": 39,
+              "wins": 11
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.02403811564354244,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.010235109717868339,
+              "ties": 47,
+              "wins": 3
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -0.4296361331057973,
+                -0.013958746706627738
+              ],
+              "losses": 0,
+              "mean": -0.19106046856954298,
+              "ties": 43,
+              "wins": 7
+            }
+          },
+          "totals": {
+            "choice_old_1": 79,
+            "choice_old_2": 5,
+            "choice_old_empty": 139,
+            "choice_relative_zlib_1": 62,
+            "choice_relative_zlib_17": 22,
+            "choice_relative_zlib_empty": 139,
+            "choice_token_1": 62,
+            "choice_token_2": 4,
+            "choice_token_4": 18,
+            "choice_token_empty": 139,
+            "choice_union_1": 62,
+            "choice_union_17": 5,
+            "choice_union_4": 17,
+            "choice_union_empty": 139,
+            "choice_zlib_1": 70,
+            "choice_zlib_13": 1,
+            "choice_zlib_15": 3,
+            "choice_zlib_16": 1,
+            "choice_zlib_2": 5,
+            "choice_zlib_6": 2,
+            "choice_zlib_9": 2,
+            "choice_zlib_empty": 139,
+            "choice_zlib_no_preset_1": 79,
+            "choice_zlib_no_preset_2": 5,
+            "choice_zlib_no_preset_empty": 139,
+            "excluded": 145,
+            "fixed_0": 10842,
+            "fixed_1": 10283,
+            "fixed_10": 11112,
+            "fixed_11": 10659,
+            "fixed_12": 10646,
+            "fixed_13": 10596,
+            "fixed_14": 11069,
+            "fixed_15": 10828,
+            "fixed_16": 10831,
+            "fixed_17": 9948,
+            "fixed_2": 10303,
+            "fixed_3": 10673,
+            "fixed_4": 10033,
+            "fixed_5": 11606,
+            "fixed_6": 11227,
+            "fixed_7": 11369,
+            "fixed_8": 11210,
+            "fixed_9": 11059,
+            "old": 10189,
+            "queries_relative_zlib_shorter_zlib": 22,
+            "queries_token_longer_relative_zlib": 5,
+            "queries_token_shorter_old": 18,
+            "queries_token_shorter_relative_zlib": 3,
+            "queries_token_shorter_zlib": 18,
+            "queries_union_shorter_relative_zlib": 3,
+            "queries_zlib_shorter_zlib_no_preset": 9,
+            "relative_zlib": 9943,
+            "request": 2346,
+            "returned": 94,
+            "returned_blob": 6770,
+            "selects": 223,
+            "sql_blob": 12608,
+            "token": 9941,
+            "union": 9932,
+            "zlib": 10072,
+            "zlib_no_preset": 10189
+          }
+        },
+        "PlusBoth": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -0.8542393196080921,
+                -0.26682946153752163
+              ],
+              "losses": 0,
+              "mean": -0.5595106401984431,
+              "ties": 33,
+              "wins": 17
+            },
+            "token-old": {
+              "ci95": [
+                -1.5787870840322462,
+                -0.3865184345014601
+              ],
+              "losses": 0,
+              "mean": -0.9383140665219506,
+              "ties": 34,
+              "wins": 16
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                -0.004317100864284157,
+                0.0422078898279875
+              ],
+              "losses": 7,
+              "mean": 0.017417004740630234,
+              "ties": 40,
+              "wins": 3
+            },
+            "token-zlib": {
+              "ci95": [
+                -0.8313700386648781,
+                -0.2561053451146237
+              ],
+              "losses": 0,
+              "mean": -0.5420936354578129,
+              "ties": 34,
+              "wins": 16
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.02713030786916247,
+                -0.0007836990595611285
+              ],
+              "losses": 0,
+              "mean": -0.011411580306103633,
+              "ties": 46,
+              "wins": 4
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -0.8096500691188462,
+                -0.0820717217961316
+              ],
+              "losses": 0,
+              "mean": -0.3962204310641376,
+              "ties": 40,
+              "wins": 10
+            }
+          },
+          "totals": {
+            "choice_old_1": 124,
+            "choice_old_2": 11,
+            "choice_old_empty": 4,
+            "choice_relative_zlib_1": 84,
+            "choice_relative_zlib_17": 51,
+            "choice_relative_zlib_empty": 4,
+            "choice_token_1": 84,
+            "choice_token_2": 5,
+            "choice_token_4": 46,
+            "choice_token_empty": 4,
+            "choice_union_1": 84,
+            "choice_union_17": 14,
+            "choice_union_4": 37,
+            "choice_union_empty": 4,
+            "choice_zlib_1": 104,
+            "choice_zlib_12": 1,
+            "choice_zlib_13": 4,
+            "choice_zlib_15": 10,
+            "choice_zlib_2": 8,
+            "choice_zlib_6": 5,
+            "choice_zlib_9": 3,
+            "choice_zlib_empty": 4,
+            "choice_zlib_no_preset_1": 124,
+            "choice_zlib_no_preset_2": 11,
+            "choice_zlib_no_preset_empty": 4,
+            "excluded": 71,
+            "fixed_0": 14250,
+            "fixed_1": 13379,
+            "fixed_10": 14574,
+            "fixed_11": 13937,
+            "fixed_12": 13882,
+            "fixed_13": 13784,
+            "fixed_14": 14559,
+            "fixed_15": 14029,
+            "fixed_16": 14034,
+            "fixed_17": 12579,
+            "fixed_2": 13282,
+            "fixed_3": 13960,
+            "fixed_4": 12707,
+            "fixed_5": 15407,
+            "fixed_6": 14586,
+            "fixed_7": 14896,
+            "fixed_8": 14793,
+            "fixed_9": 14429,
+            "old": 13114,
+            "queries_relative_zlib_shorter_zlib": 51,
+            "queries_token_longer_relative_zlib": 14,
+            "queries_token_shorter_old": 46,
+            "queries_token_shorter_relative_zlib": 6,
+            "queries_token_shorter_zlib": 46,
+            "queries_union_shorter_relative_zlib": 6,
+            "queries_zlib_shorter_zlib_no_preset": 23,
+            "relative_zlib": 12574,
+            "request": 1450,
+            "returned": 147,
+            "returned_blob": 10939,
+            "selects": 139,
+            "sql_blob": 12803,
+            "token": 12584,
+            "union": 12564,
+            "zlib": 12925,
+            "zlib_no_preset": 13114
+          }
+        }
+      }
+    },
+    "projects": 32,
+    "reads": 506,
+    "sessions": 57
+  },
+  "Cursor3": {
+    "active": 57,
+    "answers": 1866,
+    "budgets": {
+      "128": {
+        "HybridLRU": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -0.33085920658628964,
+                -0.040608248293221606
+              ],
+              "losses": 0,
+              "mean": -0.16345566237171683,
+              "ties": 49,
+              "wins": 8
+            },
+            "token-old": {
+              "ci95": [
+                -0.5997889616739731,
+                -0.06669326241134753
+              ],
+              "losses": 0,
+              "mean": -0.29396031469077355,
+              "ties": 49,
+              "wins": 8
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                -0.009373812115557397,
+                0.008417976056864939
+              ],
+              "losses": 2,
+              "mean": -0.000593542260208927,
+              "ties": 52,
+              "wins": 3
+            },
+            "token-zlib": {
+              "ci95": [
+                -0.33096792763814176,
+                -0.04132488580965054
+              ],
+              "losses": 0,
+              "mean": -0.16404920463192577,
+              "ties": 49,
+              "wins": 8
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.015117528223997223,
+                -0.0014055790700527567
+              ],
+              "losses": 0,
+              "mean": -0.007091268056180337,
+              "ties": 52,
+              "wins": 5
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -0.29946108861898335,
+                -0.013203869211813601
+              ],
+              "losses": 0,
+              "mean": -0.1299111100588478,
+              "ties": 52,
+              "wins": 5
+            }
+          },
+          "totals": {
+            "choice_old_1": 35,
+            "choice_old_2": 6,
+            "choice_old_empty": 1,
+            "choice_relative_zlib_1": 22,
+            "choice_relative_zlib_17": 19,
+            "choice_relative_zlib_empty": 1,
+            "choice_token_1": 22,
+            "choice_token_2": 3,
+            "choice_token_4": 16,
+            "choice_token_empty": 1,
+            "choice_union_1": 22,
+            "choice_union_17": 4,
+            "choice_union_4": 15,
+            "choice_union_empty": 1,
+            "choice_zlib_1": 27,
+            "choice_zlib_15": 7,
+            "choice_zlib_16": 1,
+            "choice_zlib_2": 4,
+            "choice_zlib_6": 2,
+            "choice_zlib_empty": 1,
+            "choice_zlib_no_preset_1": 35,
+            "choice_zlib_no_preset_2": 6,
+            "choice_zlib_no_preset_empty": 1,
+            "excluded": 43,
+            "fixed_0": 5167,
+            "fixed_1": 4876,
+            "fixed_10": 5191,
+            "fixed_11": 5038,
+            "fixed_12": 4981,
+            "fixed_13": 4972,
+            "fixed_14": 5179,
+            "fixed_15": 4860,
+            "fixed_16": 4862,
+            "fixed_17": 4333,
+            "fixed_2": 4705,
+            "fixed_3": 5042,
+            "fixed_4": 4370,
+            "fixed_5": 5436,
+            "fixed_6": 5025,
+            "fixed_7": 5121,
+            "fixed_8": 5309,
+            "fixed_9": 5105,
+            "old": 4648,
+            "queries_relative_zlib_shorter_zlib": 19,
+            "queries_token_longer_relative_zlib": 4,
+            "queries_token_shorter_old": 16,
+            "queries_token_shorter_relative_zlib": 7,
+            "queries_token_shorter_zlib": 16,
+            "queries_union_shorter_relative_zlib": 7,
+            "queries_zlib_shorter_zlib_no_preset": 10,
+            "relative_zlib": 4333,
+            "request": 442,
+            "returned": 49,
+            "returned_blob": 4127,
+            "selects": 42,
+            "sql_blob": 5504,
+            "token": 4332,
+            "union": 4326,
+            "zlib": 4503,
+            "zlib_no_preset": 4648
+          }
+        },
+        "InternPool": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -0.12627056701462547,
+                -0.0037697541703248607
+              ],
+              "losses": 0,
+              "mean": -0.04796446243814665,
+              "ties": 53,
+              "wins": 4
+            },
+            "token-old": {
+              "ci95": [
+                -0.4122467320261438,
+                -0.005555555555555556
+              ],
+              "losses": 0,
+              "mean": -0.14977507872244714,
+              "ties": 53,
+              "wins": 4
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                -0.003365384615384615,
+                0.00917800453514739
+              ],
+              "losses": 1,
+              "mean": 0.0013720197930724245,
+              "ties": 54,
+              "wins": 2
+            },
+            "token-zlib": {
+              "ci95": [
+                -0.11764069570135746,
+                -0.004523705004389833
+              ],
+              "losses": 0,
+              "mean": -0.04659244264507422,
+              "ties": 53,
+              "wins": 4
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.0040521978021978025,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.0015519568151147098,
+              "ties": 55,
+              "wins": 2
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -0.2953703703703704,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.10318263607737294,
+              "ties": 54,
+              "wins": 3
+            }
+          },
+          "totals": {
+            "choice_old_1": 18,
+            "choice_old_2": 1,
+            "choice_old_empty": 182,
+            "choice_relative_zlib_1": 14,
+            "choice_relative_zlib_17": 5,
+            "choice_relative_zlib_empty": 182,
+            "choice_token_1": 14,
+            "choice_token_4": 5,
+            "choice_token_empty": 182,
+            "choice_union_1": 14,
+            "choice_union_17": 2,
+            "choice_union_4": 3,
+            "choice_union_empty": 182,
+            "choice_zlib_1": 15,
+            "choice_zlib_15": 1,
+            "choice_zlib_16": 1,
+            "choice_zlib_2": 1,
+            "choice_zlib_6": 1,
+            "choice_zlib_empty": 182,
+            "choice_zlib_no_preset_1": 18,
+            "choice_zlib_no_preset_2": 1,
+            "choice_zlib_no_preset_empty": 182,
+            "excluded": 286,
+            "fixed_0": 4362,
+            "fixed_1": 4242,
+            "fixed_10": 4378,
+            "fixed_11": 4319,
+            "fixed_12": 4315,
+            "fixed_13": 4293,
+            "fixed_14": 4407,
+            "fixed_15": 4274,
+            "fixed_16": 4273,
+            "fixed_17": 4099,
+            "fixed_2": 4262,
+            "fixed_3": 4321,
+            "fixed_4": 4118,
+            "fixed_5": 4525,
+            "fixed_6": 4351,
+            "fixed_7": 4393,
+            "fixed_8": 4440,
+            "fixed_9": 4353,
+            "old": 4237,
+            "queries_relative_zlib_shorter_zlib": 5,
+            "queries_token_longer_relative_zlib": 2,
+            "queries_token_shorter_old": 5,
+            "queries_token_shorter_relative_zlib": 2,
+            "queries_token_shorter_zlib": 5,
+            "queries_union_shorter_relative_zlib": 2,
+            "queries_zlib_shorter_zlib_no_preset": 3,
+            "relative_zlib": 4099,
+            "request": 2134,
+            "returned": 20,
+            "returned_blob": 1245,
+            "selects": 201,
+            "sql_blob": 14102,
+            "token": 4099,
+            "union": 4097,
+            "zlib": 4144,
+            "zlib_no_preset": 4237
+          }
+        },
+        "PlusBoth": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -1.1801642229331084,
+                -0.24001913333063413
+              ],
+              "losses": 0,
+              "mean": -0.6085404589119401,
+              "ties": 41,
+              "wins": 16
+            },
+            "token-old": {
+              "ci95": [
+                -3.14739313998067,
+                -0.6321942086767479
+              ],
+              "losses": 0,
+              "mean": -1.646872746301441,
+              "ties": 41,
+              "wins": 16
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                -0.4203159064118165,
+                -0.019071649034888574
+              ],
+              "losses": 0,
+              "mean": -0.16916948175713953,
+              "ties": 48,
+              "wins": 9
+            },
+            "token-zlib": {
+              "ci95": [
+                -1.5965544314997624,
+                -0.27502023644879897
+              ],
+              "losses": 0,
+              "mean": -0.7777099406690797,
+              "ties": 41,
+              "wins": 16
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.4246859180709292,
+                -0.022415367987911185
+              ],
+              "losses": 0,
+              "mean": -0.17330916190134715,
+              "ties": 46,
+              "wins": 11
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -1.5991566101656203,
+                -0.34021698408744117
+              ],
+              "losses": 0,
+              "mean": -0.8691628056323614,
+              "ties": 44,
+              "wins": 13
+            }
+          },
+          "totals": {
+            "choice_old_1": 64,
+            "choice_old_2": 40,
+            "choice_old_empty": 1,
+            "choice_relative_zlib_1": 29,
+            "choice_relative_zlib_15": 1,
+            "choice_relative_zlib_17": 69,
+            "choice_relative_zlib_2": 4,
+            "choice_relative_zlib_6": 1,
+            "choice_relative_zlib_empty": 1,
+            "choice_token_1": 29,
+            "choice_token_2": 5,
+            "choice_token_4": 70,
+            "choice_token_empty": 1,
+            "choice_union_1": 29,
+            "choice_union_17": 4,
+            "choice_union_2": 3,
+            "choice_union_4": 68,
+            "choice_union_empty": 1,
+            "choice_zlib_1": 39,
+            "choice_zlib_15": 35,
+            "choice_zlib_16": 4,
+            "choice_zlib_2": 11,
+            "choice_zlib_6": 15,
+            "choice_zlib_empty": 1,
+            "choice_zlib_no_preset_1": 64,
+            "choice_zlib_no_preset_2": 40,
+            "choice_zlib_no_preset_empty": 1,
+            "excluded": 218,
+            "fixed_0": 15597,
+            "fixed_1": 14538,
+            "fixed_10": 14584,
+            "fixed_11": 14974,
+            "fixed_12": 14645,
+            "fixed_13": 14665,
+            "fixed_14": 14855,
+            "fixed_15": 12629,
+            "fixed_16": 12656,
+            "fixed_17": 11235,
+            "fixed_2": 13351,
+            "fixed_3": 14984,
+            "fixed_4": 10953,
+            "fixed_5": 15556,
+            "fixed_6": 12896,
+            "fixed_7": 13367,
+            "fixed_8": 15493,
+            "fixed_9": 14013,
+            "old": 13248,
+            "queries_relative_zlib_shorter_zlib": 69,
+            "queries_token_longer_relative_zlib": 4,
+            "queries_token_shorter_old": 70,
+            "queries_token_shorter_relative_zlib": 39,
+            "queries_token_shorter_zlib": 70,
+            "queries_union_shorter_relative_zlib": 39,
+            "queries_zlib_shorter_zlib_no_preset": 54,
+            "relative_zlib": 11193,
+            "request": 1147,
+            "returned": 177,
+            "returned_blob": 12526,
+            "selects": 105,
+            "sql_blob": 20887,
+            "token": 10904,
+            "union": 10899,
+            "zlib": 12040,
+            "zlib_no_preset": 13248
+          }
+        }
+      },
+      "32": {
+        "HybridLRU": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -0.9842176111811184,
+                -0.4349266138525037
+              ],
+              "losses": 0,
+              "mean": -0.6761344514311858,
+              "ties": 27,
+              "wins": 30
+            },
+            "token-old": {
+              "ci95": [
+                -1.5893565574939152,
+                -0.6692232495584686
+              ],
+              "losses": 0,
+              "mean": -1.0788912886645174,
+              "ties": 31,
+              "wins": 26
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                -0.35810736282174654,
+                -0.02898260440183994
+              ],
+              "losses": 11,
+              "mean": -0.16768575755866919,
+              "ties": 34,
+              "wins": 12
+            },
+            "token-zlib": {
+              "ci95": [
+                -1.2696230983696046,
+                -0.5011168881156479
+              ],
+              "losses": 0,
+              "mean": -0.8438202089898549,
+              "ties": 31,
+              "wins": 26
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.4273356803811684,
+                -0.09500874381803238
+              ],
+              "losses": 0,
+              "mean": -0.2325761375587905,
+              "ties": 42,
+              "wins": 15
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -0.3834769528618249,
+                -0.10405981577005081
+              ],
+              "losses": 0,
+              "mean": -0.23507107967466248,
+              "ties": 43,
+              "wins": 14
+            }
+          },
+          "totals": {
+            "choice_old_1": 233,
+            "choice_old_2": 122,
+            "choice_old_empty": 1,
+            "choice_relative_zlib_1": 176,
+            "choice_relative_zlib_17": 133,
+            "choice_relative_zlib_2": 46,
+            "choice_relative_zlib_empty": 1,
+            "choice_token_1": 176,
+            "choice_token_2": 74,
+            "choice_token_4": 105,
+            "choice_token_empty": 1,
+            "choice_union_1": 176,
+            "choice_union_17": 43,
+            "choice_union_2": 35,
+            "choice_union_4": 101,
+            "choice_union_empty": 1,
+            "choice_zlib_1": 211,
+            "choice_zlib_12": 2,
+            "choice_zlib_13": 6,
+            "choice_zlib_15": 13,
+            "choice_zlib_2": 115,
+            "choice_zlib_6": 3,
+            "choice_zlib_9": 5,
+            "choice_zlib_empty": 1,
+            "choice_zlib_no_preset_1": 233,
+            "choice_zlib_no_preset_2": 122,
+            "choice_zlib_no_preset_empty": 1,
+            "excluded": 312,
+            "fixed_0": 51812,
+            "fixed_1": 48436,
+            "fixed_10": 51239,
+            "fixed_11": 49509,
+            "fixed_12": 49453,
+            "fixed_13": 49296,
+            "fixed_14": 49574,
+            "fixed_15": 48424,
+            "fixed_16": 48454,
+            "fixed_17": 43445,
+            "fixed_2": 44589,
+            "fixed_3": 49553,
+            "fixed_4": 43296,
+            "fixed_5": 51995,
+            "fixed_6": 49925,
+            "fixed_7": 50881,
+            "fixed_8": 51717,
+            "fixed_9": 50524,
+            "old": 44213,
+            "queries_relative_zlib_shorter_zlib": 133,
+            "queries_token_longer_relative_zlib": 43,
+            "queries_token_shorter_old": 105,
+            "queries_token_shorter_relative_zlib": 58,
+            "queries_token_shorter_zlib": 105,
+            "queries_union_shorter_relative_zlib": 58,
+            "queries_zlib_shorter_zlib_no_preset": 29,
+            "relative_zlib": 43285,
+            "request": 3758,
+            "returned": 566,
+            "returned_blob": 41798,
+            "selects": 356,
+            "sql_blob": 46955,
+            "token": 43012,
+            "union": 42955,
+            "zlib": 43954,
+            "zlib_no_preset": 44213
+          }
+        },
+        "InternPool": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -1.0100114836745622,
+                -0.4208411660201474
+              ],
+              "losses": 0,
+              "mean": -0.6878816166305298,
+              "ties": 29,
+              "wins": 28
+            },
+            "token-old": {
+              "ci95": [
+                -2.1727149274268163,
+                -0.7525743190839151
+              ],
+              "losses": 0,
+              "mean": -1.3743094006994696,
+              "ties": 29,
+              "wins": 28
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                -0.11811432808074832,
+                -0.00368654298126236
+              ],
+              "losses": 6,
+              "mean": -0.05016929963658637,
+              "ties": 37,
+              "wins": 14
+            },
+            "token-zlib": {
+              "ci95": [
+                -1.109816833272536,
+                -0.4355899593497185
+              ],
+              "losses": 0,
+              "mean": -0.738050916267116,
+              "ties": 29,
+              "wins": 28
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.138612926699863,
+                -0.025285100698465447
+              ],
+              "losses": 0,
+              "mean": -0.07141579193571025,
+              "ties": 40,
+              "wins": 17
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -1.1057164883210118,
+                -0.2719853863163905
+              ],
+              "losses": 0,
+              "mean": -0.6362584844323534,
+              "ties": 38,
+              "wins": 19
+            }
+          },
+          "totals": {
+            "choice_old_1": 181,
+            "choice_old_2": 27,
+            "choice_old_empty": 474,
+            "choice_relative_zlib_1": 112,
+            "choice_relative_zlib_17": 91,
+            "choice_relative_zlib_2": 5,
+            "choice_relative_zlib_empty": 474,
+            "choice_token_1": 112,
+            "choice_token_2": 10,
+            "choice_token_4": 86,
+            "choice_token_empty": 474,
+            "choice_union_1": 112,
+            "choice_union_17": 13,
+            "choice_union_2": 5,
+            "choice_union_4": 78,
+            "choice_union_empty": 474,
+            "choice_zlib_1": 130,
+            "choice_zlib_12": 6,
+            "choice_zlib_13": 1,
+            "choice_zlib_15": 34,
+            "choice_zlib_16": 5,
+            "choice_zlib_2": 19,
+            "choice_zlib_6": 11,
+            "choice_zlib_9": 2,
+            "choice_zlib_empty": 474,
+            "choice_zlib_no_preset_1": 181,
+            "choice_zlib_no_preset_2": 27,
+            "choice_zlib_no_preset_empty": 474,
+            "excluded": 891,
+            "fixed_0": 28885,
+            "fixed_1": 27365,
+            "fixed_10": 29071,
+            "fixed_11": 28241,
+            "fixed_12": 28061,
+            "fixed_13": 28021,
+            "fixed_14": 29071,
+            "fixed_15": 27625,
+            "fixed_16": 27633,
+            "fixed_17": 25482,
+            "fixed_2": 27142,
+            "fixed_3": 28277,
+            "fixed_4": 25573,
+            "fixed_5": 30395,
+            "fixed_6": 28343,
+            "fixed_7": 28973,
+            "fixed_8": 29613,
+            "fixed_9": 28610,
+            "old": 26889,
+            "queries_relative_zlib_shorter_zlib": 91,
+            "queries_token_longer_relative_zlib": 13,
+            "queries_token_shorter_old": 86,
+            "queries_token_shorter_relative_zlib": 32,
+            "queries_token_shorter_zlib": 86,
+            "queries_union_shorter_relative_zlib": 32,
+            "queries_zlib_shorter_zlib_no_preset": 59,
+            "relative_zlib": 25474,
+            "request": 7274,
+            "returned": 253,
+            "returned_blob": 16659,
+            "selects": 682,
+            "sql_blob": 53265,
+            "token": 25413,
+            "union": 25397,
+            "zlib": 26163,
+            "zlib_no_preset": 26889
+          }
+        },
+        "PlusBoth": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -1.8431705472357212,
+                -0.8368868977028567
+              ],
+              "losses": 0,
+              "mean": -1.3274998554226325,
+              "ties": 22,
+              "wins": 35
+            },
+            "token-old": {
+              "ci95": [
+                -3.462098723370877,
+                -1.4807109161434637
+              ],
+              "losses": 0,
+              "mean": -2.405773268425363,
+              "ties": 26,
+              "wins": 31
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                -0.6307095526559537,
+                -0.05485581548560592
+              ],
+              "losses": 11,
+              "mean": -0.28517586603017575,
+              "ties": 32,
+              "wins": 14
+            },
+            "token-zlib": {
+              "ci95": [
+                -2.355618801944242,
+                -0.9661549753235718
+              ],
+              "losses": 0,
+              "mean": -1.6126757214528082,
+              "ties": 26,
+              "wins": 31
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.6948482907021774,
+                -0.11671204550345089
+              ],
+              "losses": 0,
+              "mean": -0.3470894736986861,
+              "ties": 41,
+              "wins": 16
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -1.233638864149721,
+                -0.4342854342459878
+              ],
+              "losses": 0,
+              "mean": -0.7930975469725552,
+              "ties": 36,
+              "wins": 21
+            }
+          },
+          "totals": {
+            "choice_old_1": 316,
+            "choice_old_2": 121,
+            "choice_old_empty": 1,
+            "choice_relative_zlib_1": 177,
+            "choice_relative_zlib_17": 229,
+            "choice_relative_zlib_2": 31,
+            "choice_relative_zlib_empty": 1,
+            "choice_token_1": 177,
+            "choice_token_2": 58,
+            "choice_token_4": 202,
+            "choice_token_empty": 1,
+            "choice_union_1": 177,
+            "choice_union_17": 45,
+            "choice_union_2": 24,
+            "choice_union_4": 191,
+            "choice_union_empty": 1,
+            "choice_zlib_1": 225,
+            "choice_zlib_12": 4,
+            "choice_zlib_13": 14,
+            "choice_zlib_15": 48,
+            "choice_zlib_16": 1,
+            "choice_zlib_2": 96,
+            "choice_zlib_6": 24,
+            "choice_zlib_9": 25,
+            "choice_zlib_empty": 1,
+            "choice_zlib_no_preset_1": 316,
+            "choice_zlib_no_preset_2": 121,
+            "choice_zlib_no_preset_empty": 1,
+            "excluded": 643,
+            "fixed_0": 59301,
+            "fixed_1": 55501,
+            "fixed_10": 58081,
+            "fixed_11": 56646,
+            "fixed_12": 56389,
+            "fixed_13": 56007,
+            "fixed_14": 56922,
+            "fixed_15": 54010,
+            "fixed_16": 54052,
+            "fixed_17": 48305,
+            "fixed_2": 51294,
+            "fixed_3": 56705,
+            "fixed_4": 48069,
+            "fixed_5": 59858,
+            "fixed_6": 55413,
+            "fixed_7": 56978,
+            "fixed_8": 59489,
+            "fixed_9": 57084,
+            "old": 50806,
+            "queries_relative_zlib_shorter_zlib": 229,
+            "queries_token_longer_relative_zlib": 45,
+            "queries_token_shorter_old": 202,
+            "queries_token_shorter_relative_zlib": 88,
+            "queries_token_shorter_zlib": 202,
+            "queries_union_shorter_relative_zlib": 88,
+            "queries_zlib_shorter_zlib_no_preset": 116,
+            "relative_zlib": 48254,
+            "request": 4679,
+            "returned": 639,
+            "returned_blob": 47374,
+            "selects": 438,
+            "sql_blob": 59995,
+            "token": 47776,
+            "union": 47718,
+            "zlib": 49861,
+            "zlib_no_preset": 50806
+          }
+        }
+      }
+    },
+    "projects": 34,
+    "reads": 1013,
+    "sessions": 57
+  },
+  "Cursor4": {
+    "active": 57,
+    "answers": 2145,
+    "budgets": {
+      "128": {
+        "HybridLRU": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -0.399957997667508,
+                -0.07625330446566887
+              ],
+              "losses": 0,
+              "mean": -0.2138033799950764,
+              "ties": 46,
+              "wins": 11
+            },
+            "token-old": {
+              "ci95": [
+                -0.9203790668461621,
+                -0.15658848474553824
+              ],
+              "losses": 0,
+              "mean": -0.4823465350383332,
+              "ties": 46,
+              "wins": 11
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                -0.1371947990747401,
+                0.007903000270137453
+              ],
+              "losses": 2,
+              "mean": -0.051338548287303824,
+              "ties": 51,
+              "wins": 4
+            },
+            "token-zlib": {
+              "ci95": [
+                -0.5129486350203102,
+                -0.08403296339806107
+              ],
+              "losses": 0,
+              "mean": -0.2651419282823802,
+              "ties": 46,
+              "wins": 11
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.14531228298668047,
+                -0.002043215405284371
+              ],
+              "losses": 0,
+              "mean": -0.0601002851653842,
+              "ties": 52,
+              "wins": 5
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -0.41397124575730915,
+                -0.07086601688267603
+              ],
+              "losses": 0,
+              "mean": -0.21720460675595296,
+              "ties": 48,
+              "wins": 9
+            }
+          },
+          "totals": {
+            "choice_old_1": 41,
+            "choice_old_2": 7,
+            "choice_old_empty": 2,
+            "choice_relative_zlib_1": 20,
+            "choice_relative_zlib_17": 28,
+            "choice_relative_zlib_empty": 2,
+            "choice_token_1": 20,
+            "choice_token_2": 2,
+            "choice_token_4": 26,
+            "choice_token_empty": 2,
+            "choice_union_1": 20,
+            "choice_union_17": 4,
+            "choice_union_4": 24,
+            "choice_union_empty": 2,
+            "choice_zlib_1": 27,
+            "choice_zlib_15": 8,
+            "choice_zlib_16": 1,
+            "choice_zlib_2": 4,
+            "choice_zlib_6": 4,
+            "choice_zlib_9": 4,
+            "choice_zlib_empty": 2,
+            "choice_zlib_no_preset_1": 41,
+            "choice_zlib_no_preset_2": 7,
+            "choice_zlib_no_preset_empty": 2,
+            "excluded": 82,
+            "fixed_0": 5920,
+            "fixed_1": 5573,
+            "fixed_10": 5889,
+            "fixed_11": 5796,
+            "fixed_12": 5776,
+            "fixed_13": 5757,
+            "fixed_14": 6008,
+            "fixed_15": 5534,
+            "fixed_16": 5539,
+            "fixed_17": 4968,
+            "fixed_2": 5482,
+            "fixed_3": 5799,
+            "fixed_4": 4943,
+            "fixed_5": 6321,
+            "fixed_6": 5667,
+            "fixed_7": 5855,
+            "fixed_8": 6078,
+            "fixed_9": 5725,
+            "old": 5417,
+            "queries_relative_zlib_shorter_zlib": 28,
+            "queries_token_longer_relative_zlib": 4,
+            "queries_token_shorter_old": 26,
+            "queries_token_shorter_relative_zlib": 11,
+            "queries_token_shorter_zlib": 26,
+            "queries_union_shorter_relative_zlib": 11,
+            "queries_zlib_shorter_zlib_no_preset": 17,
+            "relative_zlib": 4965,
+            "request": 534,
+            "returned": 58,
+            "returned_blob": 4675,
+            "selects": 50,
+            "sql_blob": 8093,
+            "token": 4912,
+            "union": 4905,
+            "zlib": 5193,
+            "zlib_no_preset": 5417
+          }
+        },
+        "InternPool": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -0.19647957854753018,
+                -0.03492145325793719
+              ],
+              "losses": 0,
+              "mean": -0.10384293169576428,
+              "ties": 49,
+              "wins": 8
+            },
+            "token-old": {
+              "ci95": [
+                -0.4012585813697102,
+                -0.06753641785667869
+              ],
+              "losses": 0,
+              "mean": -0.2125315336759476,
+              "ties": 49,
+              "wins": 8
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                -0.040153452685421996,
+                0.014519079464988155
+              ],
+              "losses": 1,
+              "mean": -0.008466819221967964,
+              "ties": 55,
+              "wins": 1
+            },
+            "token-zlib": {
+              "ci95": [
+                -0.21812150480365525,
+                -0.033002095204639016
+              ],
+              "losses": 0,
+              "mean": -0.11230975091773225,
+              "ties": 49,
+              "wins": 8
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.044298605414274,
+                0.0
+              ],
+              "losses": 0,
+              "mean": -0.013729977116704806,
+              "ties": 56,
+              "wins": 1
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -0.19460863703213557,
+                -0.025400497426679974
+              ],
+              "losses": 0,
+              "mean": -0.10022178275821537,
+              "ties": 50,
+              "wins": 7
+            }
+          },
+          "totals": {
+            "choice_old_1": 33,
+            "choice_old_empty": 184,
+            "choice_relative_zlib_1": 18,
+            "choice_relative_zlib_13": 1,
+            "choice_relative_zlib_17": 14,
+            "choice_relative_zlib_empty": 184,
+            "choice_token_1": 18,
+            "choice_token_4": 15,
+            "choice_token_empty": 184,
+            "choice_union_1": 18,
+            "choice_union_17": 1,
+            "choice_union_4": 14,
+            "choice_union_empty": 184,
+            "choice_zlib_1": 22,
+            "choice_zlib_13": 1,
+            "choice_zlib_15": 5,
+            "choice_zlib_16": 2,
+            "choice_zlib_6": 2,
+            "choice_zlib_9": 1,
+            "choice_zlib_empty": 184,
+            "choice_zlib_no_preset_1": 33,
+            "choice_zlib_no_preset_empty": 184,
+            "excluded": 340,
+            "fixed_0": 5739,
+            "fixed_1": 5522,
+            "fixed_10": 5793,
+            "fixed_11": 5660,
+            "fixed_12": 5635,
+            "fixed_13": 5626,
+            "fixed_14": 5821,
+            "fixed_15": 5604,
+            "fixed_16": 5607,
+            "fixed_17": 5318,
+            "fixed_2": 5563,
+            "fixed_3": 5663,
+            "fixed_4": 5313,
+            "fixed_5": 6029,
+            "fixed_6": 5690,
+            "fixed_7": 5816,
+            "fixed_8": 5878,
+            "fixed_9": 5698,
+            "old": 5522,
+            "queries_relative_zlib_shorter_zlib": 14,
+            "queries_token_longer_relative_zlib": 1,
+            "queries_token_shorter_old": 15,
+            "queries_token_shorter_relative_zlib": 5,
+            "queries_token_shorter_zlib": 15,
+            "queries_union_shorter_relative_zlib": 5,
+            "queries_zlib_shorter_zlib_no_preset": 11,
+            "relative_zlib": 5311,
+            "request": 2324,
+            "returned": 35,
+            "returned_blob": 2235,
+            "selects": 217,
+            "sql_blob": 18954,
+            "token": 5296,
+            "union": 5293,
+            "zlib": 5414,
+            "zlib_no_preset": 5522
+          }
+        },
+        "PlusBoth": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -1.3839033018319353,
+                -0.47345845309555884
+              ],
+              "losses": 0,
+              "mean": -0.8776288627352783,
+              "ties": 35,
+              "wins": 22
+            },
+            "token-old": {
+              "ci95": [
+                -3.7817986505700185,
+                -1.367009390505993
+              ],
+              "losses": 0,
+              "mean": -2.458326071680839,
+              "ties": 35,
+              "wins": 22
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                -0.39946334186766524,
+                -0.100160432200093
+              ],
+              "losses": 2,
+              "mean": -0.23060728245777548,
+              "ties": 41,
+              "wins": 14
+            },
+            "token-zlib": {
+              "ci95": [
+                -1.7019732793138835,
+                -0.6224703702136039
+              ],
+              "losses": 0,
+              "mean": -1.1082361451930538,
+              "ties": 35,
+              "wins": 22
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.4100436455862004,
+                -0.11149127386401415
+              ],
+              "losses": 0,
+              "mean": -0.24073031731765246,
+              "ties": 42,
+              "wins": 15
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -2.1547205477900486,
+                -0.6955795744247136
+              ],
+              "losses": 0,
+              "mean": -1.3500899264877855,
+              "ties": 37,
+              "wins": 20
+            }
+          },
+          "totals": {
+            "choice_old_1": 111,
+            "choice_old_2": 36,
+            "choice_old_empty": 2,
+            "choice_relative_zlib_1": 41,
+            "choice_relative_zlib_15": 2,
+            "choice_relative_zlib_17": 97,
+            "choice_relative_zlib_2": 6,
+            "choice_relative_zlib_6": 1,
+            "choice_relative_zlib_empty": 2,
+            "choice_token_1": 41,
+            "choice_token_2": 7,
+            "choice_token_4": 99,
+            "choice_token_empty": 2,
+            "choice_union_1": 41,
+            "choice_union_17": 6,
+            "choice_union_2": 6,
+            "choice_union_4": 94,
+            "choice_union_empty": 2,
+            "choice_zlib_1": 51,
+            "choice_zlib_12": 2,
+            "choice_zlib_15": 57,
+            "choice_zlib_2": 13,
+            "choice_zlib_6": 19,
+            "choice_zlib_9": 5,
+            "choice_zlib_empty": 2,
+            "choice_zlib_no_preset_1": 111,
+            "choice_zlib_no_preset_2": 36,
+            "choice_zlib_no_preset_empty": 2,
+            "excluded": 431,
+            "fixed_0": 17946,
+            "fixed_1": 16719,
+            "fixed_10": 17024,
+            "fixed_11": 17191,
+            "fixed_12": 16711,
+            "fixed_13": 16759,
+            "fixed_14": 17572,
+            "fixed_15": 14743,
+            "fixed_16": 14806,
+            "fixed_17": 13105,
+            "fixed_2": 15907,
+            "fixed_3": 17225,
+            "fixed_4": 12824,
+            "fixed_5": 18564,
+            "fixed_6": 15074,
+            "fixed_7": 15798,
+            "fixed_8": 18215,
+            "fixed_9": 16250,
+            "old": 15761,
+            "queries_relative_zlib_shorter_zlib": 97,
+            "queries_token_longer_relative_zlib": 6,
+            "queries_token_shorter_old": 99,
+            "queries_token_shorter_relative_zlib": 57,
+            "queries_token_shorter_zlib": 99,
+            "queries_union_shorter_relative_zlib": 57,
+            "queries_zlib_shorter_zlib_no_preset": 83,
+            "relative_zlib": 13086,
+            "request": 1624,
+            "returned": 205,
+            "returned_blob": 13951,
+            "selects": 149,
+            "sql_blob": 29166,
+            "token": 12769,
+            "union": 12761,
+            "zlib": 14071,
+            "zlib_no_preset": 15761
+          }
+        }
+      },
+      "32": {
+        "HybridLRU": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -1.5912015581347296,
+                -0.5871047885856624
+              ],
+              "losses": 0,
+              "mean": -1.0262225715963171,
+              "ties": 28,
+              "wins": 29
+            },
+            "token-old": {
+              "ci95": [
+                -2.2842383770394847,
+                -0.8469804337493647
+              ],
+              "losses": 0,
+              "mean": -1.4836214792259947,
+              "ties": 31,
+              "wins": 26
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                -0.2601853843032154,
+                0.015508540920521808
+              ],
+              "losses": 12,
+              "mean": -0.10075698074048539,
+              "ties": 34,
+              "wins": 11
+            },
+            "token-zlib": {
+              "ci95": [
+                -1.7549859354780961,
+                -0.6419175311447974
+              ],
+              "losses": 0,
+              "mean": -1.1269795523368025,
+              "ties": 31,
+              "wins": 26
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.3312424900007677,
+                -0.06099410847896449
+              ],
+              "losses": 0,
+              "mean": -0.17273141706055767,
+              "ties": 42,
+              "wins": 15
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -0.5816505832285952,
+                -0.15856194387572606
+              ],
+              "losses": 0,
+              "mean": -0.35664192688919233,
+              "ties": 39,
+              "wins": 18
+            }
+          },
+          "totals": {
+            "choice_old_1": 258,
+            "choice_old_2": 116,
+            "choice_old_empty": 1,
+            "choice_relative_zlib_1": 178,
+            "choice_relative_zlib_15": 1,
+            "choice_relative_zlib_16": 2,
+            "choice_relative_zlib_17": 155,
+            "choice_relative_zlib_2": 38,
+            "choice_relative_zlib_empty": 1,
+            "choice_token_1": 178,
+            "choice_token_2": 73,
+            "choice_token_4": 123,
+            "choice_token_empty": 1,
+            "choice_union_1": 178,
+            "choice_union_17": 50,
+            "choice_union_2": 34,
+            "choice_union_4": 112,
+            "choice_union_empty": 1,
+            "choice_zlib_1": 220,
+            "choice_zlib_12": 1,
+            "choice_zlib_13": 2,
+            "choice_zlib_15": 35,
+            "choice_zlib_16": 2,
+            "choice_zlib_2": 101,
+            "choice_zlib_6": 3,
+            "choice_zlib_9": 10,
+            "choice_zlib_empty": 1,
+            "choice_zlib_no_preset_1": 258,
+            "choice_zlib_no_preset_2": 116,
+            "choice_zlib_no_preset_empty": 1,
+            "excluded": 425,
+            "fixed_0": 52412,
+            "fixed_1": 48998,
+            "fixed_10": 51805,
+            "fixed_11": 50062,
+            "fixed_12": 49903,
+            "fixed_13": 49784,
+            "fixed_14": 50396,
+            "fixed_15": 48666,
+            "fixed_16": 48712,
+            "fixed_17": 43401,
+            "fixed_2": 45331,
+            "fixed_3": 50098,
+            "fixed_4": 43409,
+            "fixed_5": 52929,
+            "fixed_6": 50172,
+            "fixed_7": 51277,
+            "fixed_8": 52582,
+            "fixed_9": 50903,
+            "old": 44928,
+            "queries_relative_zlib_shorter_zlib": 155,
+            "queries_token_longer_relative_zlib": 50,
+            "queries_token_shorter_old": 123,
+            "queries_token_shorter_relative_zlib": 46,
+            "queries_token_shorter_zlib": 123,
+            "queries_union_shorter_relative_zlib": 46,
+            "queries_zlib_shorter_zlib_no_preset": 53,
+            "relative_zlib": 43330,
+            "request": 3975,
+            "returned": 570,
+            "returned_blob": 42043,
+            "selects": 375,
+            "sql_blob": 50523,
+            "token": 43139,
+            "union": 43067,
+            "zlib": 44434,
+            "zlib_no_preset": 44928
+          }
+        },
+        "InternPool": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -1.282290072210115,
+                -0.45903270614292974
+              ],
+              "losses": 0,
+              "mean": -0.8029769442524283,
+              "ties": 31,
+              "wins": 26
+            },
+            "token-old": {
+              "ci95": [
+                -2.109229037061929,
+                -0.7812891869045636
+              ],
+              "losses": 0,
+              "mean": -1.347563135156049,
+              "ties": 31,
+              "wins": 26
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                -0.16364182124571805,
+                0.017257906185048712
+              ],
+              "losses": 3,
+              "mean": -0.055186266895412325,
+              "ties": 44,
+              "wins": 10
+            },
+            "token-zlib": {
+              "ci95": [
+                -1.3621625722255917,
+                -0.4845026653429432
+              ],
+              "losses": 0,
+              "mean": -0.8581632111478408,
+              "ties": 31,
+              "wins": 26
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.18406082148364353,
+                -0.016676956036760674
+              ],
+              "losses": 0,
+              "mean": -0.07877047995330959,
+              "ties": 47,
+              "wins": 10
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -0.8224490844220254,
+                -0.24207016100665477
+              ],
+              "losses": 0,
+              "mean": -0.48939992400820853,
+              "ties": 36,
+              "wins": 21
+            }
+          },
+          "totals": {
+            "choice_old_1": 163,
+            "choice_old_2": 18,
+            "choice_old_empty": 489,
+            "choice_relative_zlib_1": 91,
+            "choice_relative_zlib_17": 87,
+            "choice_relative_zlib_2": 3,
+            "choice_relative_zlib_empty": 489,
+            "choice_token_1": 91,
+            "choice_token_2": 6,
+            "choice_token_4": 84,
+            "choice_token_empty": 489,
+            "choice_union_1": 91,
+            "choice_union_17": 8,
+            "choice_union_2": 3,
+            "choice_union_4": 79,
+            "choice_union_empty": 489,
+            "choice_zlib_1": 120,
+            "choice_zlib_12": 7,
+            "choice_zlib_15": 31,
+            "choice_zlib_2": 10,
+            "choice_zlib_6": 6,
+            "choice_zlib_9": 7,
+            "choice_zlib_empty": 489,
+            "choice_zlib_no_preset_1": 163,
+            "choice_zlib_no_preset_2": 18,
+            "choice_zlib_no_preset_empty": 489,
+            "excluded": 1039,
+            "fixed_0": 25869,
+            "fixed_1": 24479,
+            "fixed_10": 26007,
+            "fixed_11": 25245,
+            "fixed_12": 25075,
+            "fixed_13": 25107,
+            "fixed_14": 26031,
+            "fixed_15": 24862,
+            "fixed_16": 24875,
+            "fixed_17": 23050,
+            "fixed_2": 24389,
+            "fixed_3": 25261,
+            "fixed_4": 23066,
+            "fixed_5": 27204,
+            "fixed_6": 25423,
+            "fixed_7": 26056,
+            "fixed_8": 26489,
+            "fixed_9": 25459,
+            "old": 24172,
+            "queries_relative_zlib_shorter_zlib": 87,
+            "queries_token_longer_relative_zlib": 8,
+            "queries_token_shorter_old": 84,
+            "queries_token_shorter_relative_zlib": 28,
+            "queries_token_shorter_zlib": 84,
+            "queries_union_shorter_relative_zlib": 28,
+            "queries_zlib_shorter_zlib_no_preset": 51,
+            "relative_zlib": 23028,
+            "request": 7179,
+            "returned": 228,
+            "returned_blob": 14012,
+            "selects": 670,
+            "sql_blob": 57200,
+            "token": 22953,
+            "union": 22939,
+            "zlib": 23675,
+            "zlib_no_preset": 24172
+          }
+        },
+        "PlusBoth": {
+          "contrasts": {
+            "relative_zlib-zlib": {
+              "ci95": [
+                -2.402317416196437,
+                -1.0827012186695175
+              ],
+              "losses": 0,
+              "mean": -1.6716672039663727,
+              "ties": 21,
+              "wins": 36
+            },
+            "token-old": {
+              "ci95": [
+                -4.315272279451398,
+                -1.802349940388267
+              ],
+              "losses": 0,
+              "mean": -3.037163749134171,
+              "ties": 22,
+              "wins": 35
+            },
+            "token-relative_zlib": {
+              "ci95": [
+                -0.8723338022499685,
+                -0.08522296815830221
+              ],
+              "losses": 12,
+              "mean": -0.43649141616439263,
+              "ties": 28,
+              "wins": 17
+            },
+            "token-zlib": {
+              "ci95": [
+                -2.967394132840984,
+                -1.3197092380342266
+              ],
+              "losses": 0,
+              "mean": -2.1081586201307654,
+              "ties": 22,
+              "wins": 35
+            },
+            "union-relative_zlib": {
+              "ci95": [
+                -0.9314915952840565,
+                -0.1619740758890125
+              ],
+              "losses": 0,
+              "mean": -0.5038040331804043,
+              "ties": 38,
+              "wins": 19
+            },
+            "zlib-zlib_no_preset": {
+              "ci95": [
+                -1.5146995414010231,
+                -0.42073876089187107
+              ],
+              "losses": 0,
+              "mean": -0.9290051290034059,
+              "ties": 31,
+              "wins": 26
+            }
+          },
+          "totals": {
+            "choice_old_1": 336,
+            "choice_old_2": 135,
+            "choice_old_empty": 1,
+            "choice_relative_zlib_1": 181,
+            "choice_relative_zlib_15": 13,
+            "choice_relative_zlib_16": 3,
+            "choice_relative_zlib_17": 228,
+            "choice_relative_zlib_2": 32,
+            "choice_relative_zlib_6": 14,
+            "choice_relative_zlib_empty": 1,
+            "choice_token_1": 181,
+            "choice_token_2": 58,
+            "choice_token_4": 232,
+            "choice_token_empty": 1,
+            "choice_union_1": 181,
+            "choice_union_17": 48,
+            "choice_union_2": 31,
+            "choice_union_4": 211,
+            "choice_union_empty": 1,
+            "choice_zlib_1": 240,
+            "choice_zlib_12": 5,
+            "choice_zlib_13": 4,
+            "choice_zlib_15": 64,
+            "choice_zlib_16": 5,
+            "choice_zlib_2": 95,
+            "choice_zlib_6": 46,
+            "choice_zlib_9": 12,
+            "choice_zlib_empty": 1,
+            "choice_zlib_no_preset_1": 336,
+            "choice_zlib_no_preset_2": 135,
+            "choice_zlib_no_preset_empty": 1,
+            "excluded": 902,
+            "fixed_0": 62843,
+            "fixed_1": 58626,
+            "fixed_10": 61356,
+            "fixed_11": 60100,
+            "fixed_12": 59582,
+            "fixed_13": 59173,
+            "fixed_14": 60305,
+            "fixed_15": 56378,
+            "fixed_16": 56448,
+            "fixed_17": 50538,
+            "fixed_2": 54285,
+            "fixed_3": 60187,
+            "fixed_4": 49906,
+            "fixed_5": 63496,
+            "fixed_6": 57819,
+            "fixed_7": 59626,
+            "fixed_8": 63087,
+            "fixed_9": 59727,
+            "old": 53784,
+            "queries_relative_zlib_shorter_zlib": 228,
+            "queries_token_longer_relative_zlib": 48,
+            "queries_token_shorter_old": 232,
+            "queries_token_shorter_relative_zlib": 104,
+            "queries_token_shorter_zlib": 232,
+            "queries_union_shorter_relative_zlib": 104,
+            "queries_zlib_shorter_zlib_no_preset": 136,
+            "relative_zlib": 50408,
+            "request": 5065,
+            "returned": 704,
+            "returned_blob": 49829,
+            "selects": 472,
+            "sql_blob": 67587,
+            "token": 49634,
+            "union": 49570,
+            "zlib": 52388,
+            "zlib_no_preset": 53784
+          }
+        }
+      }
+    },
+    "projects": 34,
+    "reads": 1087,
+    "sessions": 57
+  },
+  "property_roundtrips": 2358,
+  "zlib_version": "1.3.1.zlib-ng"
+}

@@ -1,0 +1,401 @@
+{
+  "128": {
+    "active": 99,
+    "answers": 2344,
+    "contrasts": {
+      "AliasGraph-AliasLRU": {
+        "global": {
+          "ci95": [
+            -2.0982456140350876,
+            0.0
+          ],
+          "losses": 0,
+          "mean": -0.6711560044893378,
+          "ties": 98,
+          "wins": 1
+        },
+        "pushdown": {
+          "ci95": [
+            -0.8947368421052632,
+            0.0
+          ],
+          "losses": 0,
+          "mean": -0.28619528619528617,
+          "ties": 98,
+          "wins": 1
+        }
+      },
+      "AliasGraph-GraphLRU": {
+        "global": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "mean": 0.0,
+          "ties": 99,
+          "wins": 0
+        },
+        "pushdown": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "mean": 0.0,
+          "ties": 99,
+          "wins": 0
+        }
+      },
+      "AliasLRU-HybridLRU": {
+        "global": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "mean": 0.0,
+          "ties": 99,
+          "wins": 0
+        },
+        "pushdown": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "mean": 0.0,
+          "ties": 99,
+          "wins": 0
+        }
+      }
+    },
+    "projects": 75,
+    "reads": 1121,
+    "sessions": 99,
+    "states": {
+      "AliasGraph": {
+        "final_aliases": 189,
+        "final_header": 488,
+        "peak_bytes": 438,
+        "peak_header": 36,
+        "sessions_with_alias": 55,
+        "states": 2098,
+        "states_referencing_evicted_wide": 0,
+        "states_with_alias": 935,
+        "written_state_bytes": 205923
+      },
+      "AliasLRU": {
+        "final_aliases": 189,
+        "final_header": 488,
+        "peak_bytes": 438,
+        "peak_header": 36,
+        "sessions_with_alias": 55,
+        "states": 2098,
+        "states_referencing_evicted_wide": 0,
+        "states_with_alias": 935,
+        "written_state_bytes": 206330
+      }
+    },
+    "totals": {
+      "AliasGraph": {
+        "global": {
+          "blob": 3417,
+          "extra_request": 0,
+          "remote_aliases": 0,
+          "request": 130,
+          "response": 3889,
+          "rows": 35,
+          "sql": 13,
+          "wire": 4019
+        },
+        "pushdown": {
+          "blob": 1700,
+          "extra_request": 10,
+          "remote_aliases": 0,
+          "request": 140,
+          "response": 1932,
+          "rows": 15,
+          "sql": 13,
+          "wire": 2072
+        }
+      },
+      "AliasLRU": {
+        "global": {
+          "blob": 3855,
+          "extra_request": 0,
+          "remote_aliases": 1,
+          "request": 150,
+          "response": 4467,
+          "rows": 46,
+          "sql": 15,
+          "wire": 4617
+        },
+        "pushdown": {
+          "blob": 1889,
+          "extra_request": 12,
+          "remote_aliases": 0,
+          "request": 162,
+          "response": 2165,
+          "rows": 18,
+          "sql": 15,
+          "wire": 2327
+        }
+      },
+      "GraphLRU": {
+        "global": {
+          "blob": 3417,
+          "duplicates": 20,
+          "extra_request": 0,
+          "mode_0": 13,
+          "request": 130,
+          "response": 3889,
+          "rows": 35,
+          "sql": 13,
+          "wire": 4019
+        },
+        "pushdown": {
+          "blob": 1700,
+          "duplicates": 0,
+          "extra_request": 10,
+          "mode_0": 3,
+          "mode_1": 8,
+          "mode_2": 2,
+          "request": 140,
+          "response": 1932,
+          "rows": 15,
+          "sql": 13,
+          "wire": 2072
+        }
+      },
+      "HybridLRU": {
+        "global": {
+          "blob": 3855,
+          "duplicates": 28,
+          "extra_request": 0,
+          "mode_0": 15,
+          "request": 150,
+          "response": 4467,
+          "rows": 46,
+          "sql": 15,
+          "wire": 4617
+        },
+        "pushdown": {
+          "blob": 1889,
+          "duplicates": 0,
+          "extra_request": 12,
+          "mode_0": 3,
+          "mode_1": 9,
+          "mode_2": 2,
+          "mode_3": 1,
+          "request": 162,
+          "response": 2165,
+          "rows": 18,
+          "sql": 15,
+          "wire": 2327
+        }
+      }
+    }
+  },
+  "32": {
+    "active": 99,
+    "answers": 2344,
+    "contrasts": {
+      "AliasGraph-AliasLRU": {
+        "global": {
+          "ci95": [
+            -1.4647363743154096,
+            0.0
+          ],
+          "losses": 0,
+          "mean": -0.5775964775964776,
+          "ties": 96,
+          "wins": 3
+        },
+        "pushdown": {
+          "ci95": [
+            -1.0329822211076498,
+            -0.09037800687285222
+          ],
+          "losses": 0,
+          "mean": -0.4863506863506863,
+          "ties": 94,
+          "wins": 5
+        }
+      },
+      "AliasGraph-GraphLRU": {
+        "global": {
+          "ci95": [
+            -3.8506666666666667,
+            0.0
+          ],
+          "losses": 0,
+          "mean": -1.486195286195286,
+          "ties": 97,
+          "wins": 2
+        },
+        "pushdown": {
+          "ci95": [
+            -3.3640701754385964,
+            0.0
+          ],
+          "losses": 0,
+          "mean": -1.4364309764309766,
+          "ties": 96,
+          "wins": 3
+        }
+      },
+      "AliasLRU-HybridLRU": {
+        "global": {
+          "ci95": [
+            -3.706251069214668,
+            0.4277864992150706
+          ],
+          "losses": 1,
+          "mean": -1.2744625744625744,
+          "ties": 96,
+          "wins": 2
+        },
+        "pushdown": {
+          "ci95": [
+            -3.4370611932938853,
+            0.11263736263736264
+          ],
+          "losses": 1,
+          "mean": -1.377052577052577,
+          "ties": 95,
+          "wins": 3
+        }
+      }
+    },
+    "projects": 75,
+    "reads": 1121,
+    "sessions": 99,
+    "states": {
+      "AliasGraph": {
+        "final_aliases": 188,
+        "final_header": 486,
+        "peak_bytes": 423,
+        "peak_header": 36,
+        "sessions_with_alias": 55,
+        "states": 2098,
+        "states_referencing_evicted_wide": 0,
+        "states_with_alias": 930,
+        "written_state_bytes": 174700
+      },
+      "AliasLRU": {
+        "final_aliases": 188,
+        "final_header": 486,
+        "peak_bytes": 423,
+        "peak_header": 36,
+        "sessions_with_alias": 55,
+        "states": 2098,
+        "states_referencing_evicted_wide": 0,
+        "states_with_alias": 930,
+        "written_state_bytes": 174196
+      }
+    },
+    "totals": {
+      "AliasGraph": {
+        "global": {
+          "blob": 33134,
+          "extra_request": 0,
+          "remote_aliases": 40,
+          "request": 2430,
+          "response": 41834,
+          "rows": 644,
+          "sql": 243,
+          "wire": 44264
+        },
+        "pushdown": {
+          "blob": 27378,
+          "extra_request": 157,
+          "remote_aliases": 0,
+          "request": 2587,
+          "response": 32586,
+          "rows": 353,
+          "sql": 243,
+          "wire": 35173
+        }
+      },
+      "AliasLRU": {
+        "global": {
+          "blob": 33946,
+          "extra_request": 0,
+          "remote_aliases": 41,
+          "request": 2500,
+          "response": 42986,
+          "rows": 670,
+          "sql": 250,
+          "wire": 45486
+        },
+        "pushdown": {
+          "blob": 28015,
+          "extra_request": 164,
+          "remote_aliases": 0,
+          "request": 2664,
+          "response": 33383,
+          "rows": 364,
+          "sql": 250,
+          "wire": 36047
+        }
+      },
+      "GraphLRU": {
+        "global": {
+          "blob": 35460,
+          "duplicates": 319,
+          "extra_request": 0,
+          "mode_0": 254,
+          "request": 2540,
+          "response": 45008,
+          "rows": 711,
+          "sql": 254,
+          "wire": 47548
+        },
+        "pushdown": {
+          "blob": 29883,
+          "duplicates": 0,
+          "extra_request": 163,
+          "mode_0": 103,
+          "mode_1": 88,
+          "mode_2": 29,
+          "mode_3": 30,
+          "mode_4": 4,
+          "request": 2703,
+          "response": 35603,
+          "rows": 392,
+          "sql": 254,
+          "wire": 38306
+        }
+      },
+      "HybridLRU": {
+        "global": {
+          "blob": 35911,
+          "duplicates": 323,
+          "extra_request": 0,
+          "mode_0": 259,
+          "request": 2590,
+          "response": 45635,
+          "rows": 724,
+          "sql": 259,
+          "wire": 48225
+        },
+        "pushdown": {
+          "blob": 30417,
+          "duplicates": 0,
+          "extra_request": 167,
+          "mode_0": 104,
+          "mode_1": 90,
+          "mode_2": 30,
+          "mode_3": 30,
+          "mode_4": 5,
+          "request": 2757,
+          "response": 36265,
+          "rows": 401,
+          "sql": 259,
+          "wire": 39022
+        }
+      }
+    }
+  }
+}
