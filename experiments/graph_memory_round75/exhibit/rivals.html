@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which two files settle the rank?</title>
+<style>
+:root{color-scheme:light;--ink:#172e29;--green:#006456;--faint:#eaf1eb;--paper:#fbfaf5;--line:#c3cdc2;--muted:#4e625b}*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 "Inter","Segoe UI",sans-serif}main{max-width:1060px;margin:auto;padding:24px clamp(16px,4vw,48px) 48px}
+nav{display:flex;gap:8px 22px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}a{color:var(--green)}h1{font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-.05em;margin:28px 0 10px}
+h2{font-size:20px;margin:0 0 6px}h3{font-size:17px;margin:0}p{margin:5px 0 12px}.intro,.muted{color:var(--muted)}.intro{max-width:75ch}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;border-block:1px solid var(--line);padding:14px 0;margin-top:20px}
+label{display:grid;gap:2px;font-weight:600}select,button{font:inherit;color:var(--ink);background:var(--paper);border:1px solid #879a8a;border-radius:4px;padding:7px 10px}
+button,select{cursor:pointer}button:disabled{opacity:.55;cursor:default}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #a34a24;outline-offset:3px}
+.headline{font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.025em;margin:20px 0 7px}.verdict{border-left:4px solid var(--green);background:var(--faint);padding:11px 15px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px;margin:20px 0}.plan{border-top:2px solid var(--ink);padding:10px 0}.pair{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pill{display:inline-block;background:var(--faint);padding:3px 8px;border-radius:3px;font-family:"IBM Plex Mono",Consolas,monospace}.buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.buttons button{background:var(--green);color:white;border-color:var(--green);padding:5px 9px}.note,.raw{font-size:14px;color:var(--muted)}.raw{display:inline-block;margin-top:5px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--muted)}tr.pinned{background:var(--faint)}
+details{margin-top:20px}summary{cursor:pointer;color:var(--green);font-weight:600}.foot{margin-top:18px}#error:not(:empty){border-left:4px solid #a34a24;padding:8px 12px}
+@media(max-width:680px){main{padding-top:15px}.plans{grid-template-columns:1fr;gap:8px}.toolbar{gap:8px}.toolbar label{width:100%}td,th{padding:5px}.headline{margin-top:14px}select{max-width:100%}}
+</style></head>
+<body><main>
+<nav aria-label="Archive"><a href="/">All sessions</a><a href="/case?mask=7">F8 withdrawal replay</a><a href="/explain">Minimum-change explorer</a></nav>
+<h1>Which two files settle the rank?</h1>
+<p class="intro">To move a file up to second place, at least one of any two files above it must lose support. Compare the current leaders with the pair touched by the fewest removable groups.</p>
+<div class="toolbar"><label>Archive case<select id="case"><option value="gain">F45 · two fixed competitors</option><option value="loss">F8 · a longer search</option></select></label>
+<button id="reset" type="button">Reset example</button></div><p id="error" role="alert"></p>
+<section aria-live="polite"><h2 class="headline" id="headline">Loading archive…</h2><p id="summary" class="verdict"></p></section>
+<div class="plans">
+<section class="plan" id="leaders"><h2>First two by rank</h2><div class="pair"></div><p class="count"></p><div class="buttons"></div><a class="raw">SQLite guidance response</a></section>
+<section class="plan" id="minimum_pair"><h2>Fewest removable groups</h2><div class="pair"></div><p class="count"></p><div class="buttons"></div><a class="raw">SQLite guidance response</a></section>
+</div><section><h2>Source evidence</h2><p class="muted">Positions are the original positions in each search result. Pinned searches always remain active.</p>
+<table><thead><tr><th>Search</th><th>State</th><th>Files and positions</th></tr></thead><tbody id="evidence"></tbody></table>
+<p class="foot note" id="state"></p><a id="raw-window">Window and source rows</a> · <a id="raw-rank">Current ranked files</a></section>
+<details><summary>How the archived searches compared</summary><p id="visits"></p></details>
+</main><script>
+"use strict";
+const examples={
+  gain:{sid:38,stop:14,file:"45",mask:16383,token:"598ccc447640e37cdf30",visits:[1984,1]},
+  loss:{sid:19,stop:7,file:"8",mask:123,token:"32b1cc53033c2067c4d7",visits:[22,35]}
+};
+const $=id=>document.getElementById(id);
+let serial=0;
+const mode="independent";
+const link=(p,values)=>"/api/"+p+"?"+new URLSearchParams(values);
+async function get(url){const response=await fetch(url);if(!response.ok)throw Error("Unavailable archive state ("+response.status+").");return response.json();}
+function text(tag,s){const e=document.createElement(tag);e.textContent=s;return e;}
+function locationState(){
+  const q=new URLSearchParams(location.search),key=q.get("case")==="loss"?"loss":"gain";
+  return [key,q.has("mask") && /^\d+$/.test(q.get("mask"))?Number(q.get("mask")):examples[key].mask];
+}
+function navigate(key,mask){
+  if(location.search!=="?case="+key+"&mask="+mask)history.pushState(null,"","?case="+key+"&mask="+mask);
+  render(key,mask);
+}
+function showPlan(key,reply,url,withdraw){
+  const section=$(key),pair=section.querySelector(".pair"),actions=section.querySelector(".buttons");
+  pair.replaceChildren();actions.replaceChildren();
+  for(const r of reply.compared_files){
+    const item=text("span","F"+r.alias+" · rank "+r.rank);item.className="pill";pair.append(item);
+  }
+  const n=reply.groups.length;
+  section.querySelector(".count").textContent=reply.basis===null?"No further groups suggested.":n+" removable "+(n===1?"group":"groups")+" touching the selected "+(reply.compared_files.length===1?"file.":"files.");
+  for(const g of reply.groups){
+    const button=text("button","Withdraw "+g.events.map(s=>"E"+s).join(" + "));button.type="button";button.dataset.group=g.mask;
+    button.addEventListener("click",()=>withdraw(g.mask));actions.append(button);
+  }
+  section.querySelector("a").href=url;
+}
+async function render(key,mask){
+  const request=++serial,ex=examples[key],root={sid:ex.sid,stop:ex.stop,mode},q={...root,file:ex.file,mask,k:2};
+  $("case").value=key;$("reset").disabled=mask===ex.mask;$("error").textContent="";
+  const urls=[link("window",root),link("guidance",{...q,strategy:"leaders"}),link("guidance",{...q,strategy:"minimum_pair"})];
+  try{
+    const [window,leaders,pair]=await Promise.all(urls.map(get));if(request!==serial)return;
+    const file="F"+window.names[ex.file];
+    $("headline").textContent=pair.rank===null?file+" is absent":file+" is ranked "+pair.rank;
+    const names=pair.compared_files.map(r=>"F"+r.alias);
+    if(pair.reason==="no_withdrawable_support" && pair.basis==="minimum_pair"){
+      $("summary").textContent=names.join(" and ")+" stay above "+file+" under every further withdrawal. Their scores and tie-break positions are fixed. Second place is unreachable.";
+    }else if(pair.status==="attained"){
+      $("summary").textContent=file+" already occupies second place.";
+    }else if(pair.status==="unreachable"){
+      $("summary").textContent="No further withdrawals can place "+file+" second from this state.";
+    }else{
+      $("summary").textContent="Every route to second place must withdraw at least one group touching "+names.join(" or ")+". Try a withdrawal to inspect the new ranking.";
+    }
+    const change=g=>navigate(key,mask&~g);
+    showPlan("leaders",leaders,urls[1],change);showPlan("minimum_pair",pair,urls[2],change);
+    const files=new Set([ex.file,...leaders.compared_files.map(r=>r.file),...pair.compared_files.map(r=>r.file)]);
+    const body=$("evidence");body.replaceChildren();
+    window.events.forEach((e,i)=>{
+      const positions=e.files.map((raw,j)=>files.has(raw)?"F"+window.names[raw]+" #"+(j+1):null).filter(Boolean);
+      if(!positions.length)return;
+      const bit=1<<i,pinned=Boolean(window.masks[0]&bit),state=pinned?"Pinned":mask&bit?"Active":"Withdrawn";
+      const row=document.createElement("tr");if(pinned)row.className="pinned";
+      row.append(text("td","E"+e.seq),text("td",state),text("td",positions.join(" · ")));body.append(row);
+    });
+    $("state").textContent="Session "+ex.token+" · search "+ex.stop+" · retained mask "+mask;
+    $("raw-window").href=urls[0];$("raw-rank").href=link("query",{...root,file:ex.file,mask});
+    const formatter=new Intl.NumberFormat("en-US");
+    $("visits").textContent="From the fully retained window, the first-two search visited "+formatter.format(ex.visits[0])+" states and the minimum-pair search visited "+formatter.format(ex.visits[1])+
+       (key==="loss"?". The displayed starting example is a later state in that search.":".")+" Both established that second place was unreachable. These are counts of search states.";
+    document.body.dataset.case=key;document.body.dataset.mask=String(mask);
+  }catch(e){if(request===serial)$("error").textContent=e.message;}
+}
+$("case").onchange=()=>navigate($("case").value,examples[$("case").value].mask);
+$("reset").onclick=()=>navigate($("case").value,examples[$("case").value].mask);
+window.addEventListener("popstate",()=>render(...locationState()));
+render(...locationState());
+</script></body></html>

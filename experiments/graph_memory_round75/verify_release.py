@@ -14,10 +14,11 @@ LOCAL = (
     "prior/scope.py", "prior/audit.py", "prior/adaptive.py", "cold/panel75.py", "cold/bench.py",
     "multirank/panel_general.py", "multirank/general.py", "withdraw/predict.py", "withdraw/grade.py",
     "withdraw/timing.py", "withdraw/audit.py", "withdraw/guard/measure_guard.py",
+    "rivals/rivals.py", "rivals/zero.py", "rivals_cold/pair_audit.py", "rivals_cold/measure.py",
     "robust/grade.py", "probability/study.py", "probability/audit.py", "solver/audit.py",
 )
-SOURCES = ("withdraw/project.py", "robust/predict.py", "robust/audit.py", "solver/format_control.py")
-PRESENTATION = ("exhibit/check_guidance.py", "exhibit/verify.py", "exhibit/video/record_demo.py", "paper/verify.py")
+SOURCES = ("withdraw/project.py", "robust/predict.py", "robust/audit.py", "solver/format_control.py", "optimizer/study.py")
+PRESENTATION = ("exhibit/check_rivals.py", "exhibit/check_guidance.py", "exhibit/verify.py", "exhibit/video/record_demo.py", "paper/verify.py")
 
 
 def inventory():

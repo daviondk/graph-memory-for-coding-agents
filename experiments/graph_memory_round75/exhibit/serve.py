@@ -21,13 +21,15 @@ def handler(database):
             path = address.path
             if path in ("/case", "/case/"):
                 self.answer(200, (HERE/"case.html").read_bytes(), "text/html; charset=utf-8")
+            elif path in ("/rivals","/rivals/"):
+                self.answer(200, (HERE/"rivals.html").read_bytes(), "text/html; charset=utf-8")
             elif path=="/api/guidance":
                 try:
                     p=parameters(address.query)
                     with closing(open_read(database)) as db:
                         w=get_window(db,p["sid"],p["stop"],p["mode"])
                         current=ranking(db,w,p["mask"])
-                    result=guidance(w,current,p["file"],p["mask"],p["k"])
+                    result=guidance(w,current,p["file"],p["mask"],p["k"],p["strategy"])
                     status=200
                 except ValueError as exc:
                     result,status={"error":str(exc)},400
