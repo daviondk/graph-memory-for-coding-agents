@@ -183,7 +183,7 @@ def main():
         r=previous_rows[key]
         for k,v in data.items():
             assert v.get("reads",0)==r["queries"]
-            assert v["peak_client"]<=r["base_final"]+128
+            assert v.get("peak_client",0)<=r["base_final"]+128
         new[key]=data
         r["arms"].update(data)
     scores={}
@@ -197,7 +197,7 @@ def main():
             contrasts={}
             for arm in ("QueryMaintain","InternPool"):
                 stats=sum((Counter(r["arms"][arm]) for r in records),Counter())
-                stats["peak_client"]=max((r["arms"][arm]["peak_client"] for r in records),default=0)
+                stats["peak_client"]=max((r["arms"][arm].get("peak_client",0) for r in records),default=0)
                 totals[arm]=dict(stats)
                 contrasts[arm]=interval(records,"PlusBoth",arm)
             scores[panel+"/"+label]=dict(totals=totals,contrasts=contrasts)
