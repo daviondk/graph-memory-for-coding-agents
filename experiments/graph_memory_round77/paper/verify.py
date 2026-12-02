@@ -14,6 +14,7 @@ ROUND=HERE.parent
 OLD=ROUND.parent/"graph_memory_round76"
 SPARSE=ROUND/"point/sparse"
 PINS=ROUND/"pins"
+EXTERNAL=ROUND/"external_solver"
 
 
 def read(path):
@@ -27,13 +28,20 @@ def sha(path):
 
 def validate(render):
     manuscript=(HERE/"paper.tex").read_text("utf-8")
-    # These four verifiers build independent gold answers and reaggregate their raw observations.
-    for script in (OLD/"paper/verify.py",ROUND/"point/study.py",SPARSE/"benchmark.py",PINS/"study.py"):
+    # Rebuild independent gold answers and reaggregate the archived raw observations.
+    for script in (OLD/"paper/verify.py",ROUND/"point/study.py",SPARSE/"benchmark.py",PINS/"study.py",EXTERNAL/"study.py"):
         subprocess.run([sys.executable,"-B",str(script),"--verify"],check=True,stdout=subprocess.DEVNULL)
     sparse=read(SPARSE/"results.json")["by_family"]
     urls=set(re.findall(r"\\href\{(https://[^}]+)\}",manuscript))
     assert any("96410a0596e2aa7d7eafe3c7f5fe28d616e477c2" in u for u in urls)
     assert any("04a320022cd8ef067ab6b8a6570818b5c162e7a1" in u for u in urls)
+    assert any("2d997587cb92ef253f6c3ba708192a317a3fd56a" in u for u in urls)
+    control=read(EXTERNAL/"summary.json")
+    assert control["n"]==224 and control["repeats"]==6 and control["audits"]["unsat"]==189
+    for fam in ("Claude","moatless"):
+        observed=control["panels"][fam]["all"]["time"]
+        for key in ("S","Z","Z_candidate"):
+            assert f"{observed[key]['p95_us']/1000:.3f}" in manuscript
     vals={}
     for family,label in (("Claude","Claude Code"),("moatless","Moatless"),("codestory","CodeStory")):
         row=sparse[family]; summary=row["all"]["query"]
@@ -82,7 +90,7 @@ def validate(render):
     if log.is_file():
         buf=log.read_text(encoding="utf-8",errors="replace")
         assert "Overfull" not in buf and "undefined references" not in buf and "Citation" not in buf
-    return dict(pages=pages,links=sorted(links),sparse_latency=vals,
+    return dict(pages=pages,links=sorted(links),sparse_latency=vals,weighted_solver_sha=sha(EXTERNAL/"summary.json"),
                 pins_summary_sha=sha(PINS/"summary.json"),server_verification_sha=sha(ROUND/"exhibit/verification.json"),
                 guided_sha=sha(ROUND.parent/"graph_memory_round75/paper/guided.png"),pins_figure_sha=sha(HERE/"pins.png"),
                 pdf_sha=sha(HERE/"paper.pdf"),tex_sha=sha(HERE/"paper.tex"))
