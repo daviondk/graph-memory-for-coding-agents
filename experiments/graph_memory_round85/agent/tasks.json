@@ -1,0 +1,86 @@
+[
+  {
+    "id": "more-itertools-c0ede7fc",
+    "repo": "more-itertools",
+    "parent": "0fcdde9cce8bfdc3ba5e84711a990a32b74564a4",
+    "target": "c0ede7fcd50340170bc7f428b7b658f6e767a34c",
+    "issue": "all_unique with a callable key that is false in a Boolean context gives incorrect uniqueness results."
+  },
+  {
+    "id": "more-itertools-b5e3886a",
+    "repo": "more-itertools",
+    "parent": "1da45ae4b61a832ed080f08a8833784aad0a9534",
+    "target": "b5e3886a37209bb880f17d82fbf4ba00ece0e41e",
+    "issue": "With maxlen=0, seekable.peek() and testing a seekable for truth can silently consume the next item."
+  },
+  {
+    "id": "more-itertools-8a930acd",
+    "repo": "more-itertools",
+    "parent": "3ea9b009b19db0e01a83d51cee43e9935c0d657f",
+    "target": "8a930acd4fa0222af8209ae84806c18f260ee9a3",
+    "issue": "Values produced by reversed(numeric_range(...)) can differ from the original values in reverse order."
+  },
+  {
+    "id": "more-itertools-3ea9b009",
+    "repo": "more-itertools",
+    "parent": "b2f3aff7633057d234ec9186c18a53f4df306d08",
+    "target": "3ea9b009b19db0e01a83d51cee43e9935c0d657f",
+    "issue": "Looking up a missing key in a bucket can make that key appear to exist when inspecting the bucket later."
+  },
+  {
+    "id": "more-itertools-b363d6b8",
+    "repo": "more-itertools",
+    "parent": "5d946b3590bfe92f1465c1b9b9830dd434745c84",
+    "target": "b363d6b82c7082db647bd350560fca5e1d724a16",
+    "issue": "interleave_evenly handles empty input incorrectly. A call without any items to interleave should produce no items."
+  },
+  {
+    "id": "more-itertools-b2f3aff7",
+    "repo": "more-itertools",
+    "parent": "4ebeea3e569388911a0bec740092f3cf996d79f3",
+    "target": "b2f3aff7633057d234ec9186c18a53f4df306d08",
+    "issue": "one() and only() can ignore a caller-supplied exception object if its truth value is false."
+  },
+  {
+    "id": "boltons-ead236e2",
+    "repo": "boltons",
+    "parent": "57cb026b7f47cd2765a0d5acdc83849ed5f1f6a3",
+    "target": "ead236e278ca0466bf468de746b5960fb12d7e5b",
+    "issue": "backoff_iter raises ZeroDivisionError when the factor is 1.0 and the caller omits count."
+  },
+  {
+    "id": "boltons-ebc7a8f7",
+    "repo": "boltons",
+    "parent": "bba729bf4539afc993a6410bdf8074b28707004a",
+    "target": "ebc7a8f776debfa33f0b380b57a444bca75a251b",
+    "issue": "copy.copy and copy.deepcopy can collapse repeated values in an OrderedMultiDict. A copy should preserve the recorded values."
+  },
+  {
+    "id": "boltons-d0a284fc",
+    "repo": "boltons",
+    "parent": "609cabe932a1ea1423b24568644945abb1b8bb84",
+    "target": "d0a284fc7ef1aebceb54798600d73be4eeb76ed8",
+    "issue": "An out-of-range negative index can wrap around in IndexedSet, both for item access and for pop."
+  },
+  {
+    "id": "boltons-f9c4f305",
+    "repo": "boltons",
+    "parent": "0c88f25323de3ff85bcca844b9ce6cd171a80392",
+    "target": "f9c4f30511b58c543bda7e4c04193fd480f68b24",
+    "issue": "Sorting a BarrelList with multiple underlying lists can return the wrong ordering."
+  },
+  {
+    "id": "boltons-4aa77cdd",
+    "repo": "boltons",
+    "parent": "3970a80f63807392e512340c25dc2db473bcba70",
+    "target": "4aa77cddb5d06def130df6f09aefab4018fa487c",
+    "issue": "The iterable split helpers mishandle maxsplit=0. Zero permitted splits should leave the input together."
+  },
+  {
+    "id": "toolz-d2eba037",
+    "repo": "toolz",
+    "parent": "55ce42dc3b6f786ed9d4e38633cc5cfe3622a526",
+    "target": "d2eba0374a452c2b18fe188b04527e22bda3548c",
+    "issue": "Calling interpose on an empty sequence raises StopIteration instead of producing no items."
+  }
+]
