@@ -242,7 +242,14 @@ def main():
     mode = cli.add_mutually_exclusive_group(required=True)
     for action in ("forecast","measure","verify"):
         mode.add_argument("--"+action,action="store_true")
+    cli.add_argument("--out",type=Path,help="new output directory for an independent timing run")
     args = cli.parse_args()
+    if args.out is not None and not args.measure:
+        cli.error("--out is for a new --measure run")
+    output = args.out or HERE
+    names = ("counts.json.gz","times.json.gz","results.json")
+    if args.measure and any((output/name).exists() for name in names):
+        cli.error("timing outputs already exist; select a new directory with --out")
     cases,hashes = archive()
     path = HERE/"forecasts.json.gz"
     if args.forecast:
@@ -253,11 +260,12 @@ def main():
     assert hashes == sealed["inputs"]
     audited = audit(cases,sealed["rows"])
     if args.measure:
+        output.mkdir(exist_ok=True,parents=True)
         measured = measure(cases,hashes)
         result = summarize(audited,measured)
-        write(HERE/"counts.json.gz",audited)
-        write(HERE/"times.json.gz",measured)
-        write(HERE/"results.json",result)
+        write(output/names[0],audited)
+        write(output/names[1],measured)
+        write(output/names[2],result)
     else:
         assert audited == load(HERE/"counts.json.gz")
         measured = load(HERE/"times.json.gz")
