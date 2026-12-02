@@ -1,0 +1,809 @@
+{
+  "bootstrap": 10000,
+  "digests": {
+    "graph_memory_round73/online/feedback.json.gz": "f83a9b0f21f9f47d0a829e6bc482825ce06d64e79eb07458736aa0ef42125846",
+    "graph_memory_round73/online/trees.json.gz": "56a71c94cc8da884840dcba7117e5738014597905fb13909bb71f8e6b97e91fa",
+    "graph_memory_round73/robust_external/actions.json.gz": "2b7154f0541e5528bb674727cd38c8740e907914354998ab023bea7570a9df27",
+    "graph_memory_round73/robust_external/sources.json.gz": "047ae1034cccdfeaec8c45f1ad5ef47183002c73e85289c187cd41e51b4b3617",
+    "graph_memory_round77/imports/aliases.json.gz": "b6977a73e9008dd42199574c0bd730c30b7e04b3c6e2e767448a13c5cad4a6b7",
+    "graph_memory_round77/imports/multiread/external-aliases.json.gz": "91c88c40648ecd903a2a806b5856dab4665c8a7c03ce7f21fd82f99f8ce38953",
+    "graph_memory_round78/incremental/observed/project.py": "006fbad19f62e37aba26ade718499701e4edf8bfdbb51060d5e492837cefc1d5",
+    "graph_memory_round78/incremental/observed/projection.json.gz": "d4db08869b1e2d4843bbe90c1a1bc92187e5fa73ed2a77ab2dbcedd14c637903",
+    "graph_memory_round79/write/PROTOCOL_RU.md": "1de4d2f44f91f0cba724cef7a888aa6689f46c305293f695207e47221bbe4682",
+    "graph_memory_round79/write/replay.py": "b8b743dc8b675f3107ea44b8124ae4f59b4a7550db5557e48e182d3b9190f3c4"
+  },
+  "panels": {
+    "codestory": {
+      "capacities": {
+        "16": {
+          "DIRECT-LRU": {
+            "cost": {
+              "inserts": 43,
+              "peak": 4,
+              "resident_writes": 83,
+              "writes": 126
+            },
+            "hits": 13
+          },
+          "DIRECT-PROTECT": {
+            "cost": {
+              "inserts": 64,
+              "peak": 8,
+              "resident_writes": 112,
+              "writes": 176
+            },
+            "hits": 28
+          },
+          "MIX-FIFO": {
+            "cost": {
+              "inserts": 64,
+              "peak": 8,
+              "resident_writes": 112,
+              "writes": 176
+            },
+            "hits": 28
+          },
+          "MIX-LRU": {
+            "cost": {
+              "inserts": 64,
+              "peak": 8,
+              "resident_writes": 112,
+              "writes": 176
+            },
+            "hits": 28
+          },
+          "OPT": {
+            "cost": {},
+            "hits": 28
+          },
+          "READ-LRU": {
+            "cost": {
+              "inserts": 31,
+              "peak": 3,
+              "resident_writes": 13,
+              "writes": 44
+            },
+            "hits": 13
+          },
+          "SEARCH-LRU": {
+            "cost": {
+              "inserts": 41,
+              "peak": 8,
+              "resident_writes": 9,
+              "writes": 50
+            },
+            "hits": 28
+          },
+          "SLRU": {
+            "cost": {
+              "inserts": 64,
+              "peak": 8,
+              "resident_writes": 112,
+              "writes": 176
+            },
+            "hits": 28
+          }
+        },
+        "3": {
+          "DIRECT-LRU": {
+            "cost": {
+              "evictions": 1,
+              "inserts": 43,
+              "peak": 3,
+              "resident_writes": 83,
+              "writes": 126
+            },
+            "hits": 13
+          },
+          "DIRECT-PROTECT": {
+            "cost": {
+              "evictions": 16,
+              "inserts": 67,
+              "peak": 3,
+              "resident_writes": 109,
+              "writes": 176
+            },
+            "hits": 27
+          },
+          "MIX-FIFO": {
+            "cost": {
+              "evictions": 20,
+              "inserts": 71,
+              "peak": 3,
+              "resident_writes": 105,
+              "writes": 176
+            },
+            "hits": 26
+          },
+          "MIX-LRU": {
+            "cost": {
+              "evictions": 19,
+              "inserts": 70,
+              "peak": 3,
+              "resident_writes": 106,
+              "writes": 176
+            },
+            "hits": 26
+          },
+          "OPT": {
+            "cost": {},
+            "hits": 28
+          },
+          "READ-LRU": {
+            "cost": {
+              "inserts": 31,
+              "peak": 3,
+              "resident_writes": 13,
+              "writes": 44
+            },
+            "hits": 13
+          },
+          "SEARCH-LRU": {
+            "cost": {
+              "evictions": 10,
+              "inserts": 42,
+              "peak": 3,
+              "resident_writes": 8,
+              "writes": 50
+            },
+            "hits": 25
+          },
+          "SLRU": {
+            "cost": {
+              "evictions": 16,
+              "inserts": 67,
+              "peak": 3,
+              "resident_writes": 109,
+              "writes": 176
+            },
+            "hits": 27
+          }
+        },
+        "8": {
+          "DIRECT-LRU": {
+            "cost": {
+              "inserts": 43,
+              "peak": 4,
+              "resident_writes": 83,
+              "writes": 126
+            },
+            "hits": 13
+          },
+          "DIRECT-PROTECT": {
+            "cost": {
+              "inserts": 64,
+              "peak": 8,
+              "resident_writes": 112,
+              "writes": 176
+            },
+            "hits": 28
+          },
+          "MIX-FIFO": {
+            "cost": {
+              "inserts": 64,
+              "peak": 8,
+              "resident_writes": 112,
+              "writes": 176
+            },
+            "hits": 28
+          },
+          "MIX-LRU": {
+            "cost": {
+              "inserts": 64,
+              "peak": 8,
+              "resident_writes": 112,
+              "writes": 176
+            },
+            "hits": 28
+          },
+          "OPT": {
+            "cost": {},
+            "hits": 28
+          },
+          "READ-LRU": {
+            "cost": {
+              "inserts": 31,
+              "peak": 3,
+              "resident_writes": 13,
+              "writes": 44
+            },
+            "hits": 13
+          },
+          "SEARCH-LRU": {
+            "cost": {
+              "inserts": 41,
+              "peak": 8,
+              "resident_writes": 9,
+              "writes": 50
+            },
+            "hits": 28
+          },
+          "SLRU": {
+            "cost": {
+              "inserts": 64,
+              "peak": 8,
+              "resident_writes": 112,
+              "writes": 176
+            },
+            "hits": 28
+          }
+        }
+      },
+      "contrast": {
+        "MIX-LRU": {
+          "control": "MIX-LRU",
+          "delta_pp": 0.0,
+          "intervals_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "n": 44,
+          "task_losses": 0,
+          "task_wins": 0,
+          "usable_resamples": 10000,
+          "wins": 0
+        },
+        "SLRU": {
+          "control": "SLRU",
+          "delta_pp": 0.0,
+          "intervals_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "n": 44,
+          "task_losses": 0,
+          "task_wins": 0,
+          "usable_resamples": 10000,
+          "wins": 0
+        }
+      },
+      "provenance": {
+        "erw": 4,
+        "new": 16,
+        "rw": 9,
+        "w": 15
+      },
+      "reads": 44,
+      "tasks": 28
+    },
+    "independent": {
+      "capacities": {
+        "16": {
+          "DIRECT-LRU": {
+            "cost": {
+              "inserts": 51,
+              "peak": 7,
+              "resident_writes": 117,
+              "writes": 168
+            },
+            "hits": 65
+          },
+          "DIRECT-PROTECT": {
+            "cost": {
+              "evictions": 459,
+              "inserts": 670,
+              "peak": 16,
+              "resident_writes": 186,
+              "writes": 856
+            },
+            "hits": 82
+          },
+          "MIX-FIFO": {
+            "cost": {
+              "evictions": 459,
+              "inserts": 670,
+              "peak": 16,
+              "resident_writes": 186,
+              "writes": 856
+            },
+            "hits": 82
+          },
+          "MIX-LRU": {
+            "cost": {
+              "evictions": 460,
+              "inserts": 671,
+              "peak": 16,
+              "resident_writes": 185,
+              "writes": 856
+            },
+            "hits": 82
+          },
+          "OPT": {
+            "cost": {},
+            "hits": 83
+          },
+          "READ-LRU": {
+            "cost": {
+              "inserts": 44,
+              "peak": 7,
+              "resident_writes": 65,
+              "writes": 109
+            },
+            "hits": 65
+          },
+          "SEARCH-LRU": {
+            "cost": {
+              "evictions": 441,
+              "inserts": 650,
+              "peak": 16,
+              "resident_writes": 38,
+              "writes": 688
+            },
+            "hits": 66
+          },
+          "SLRU": {
+            "cost": {
+              "evictions": 460,
+              "inserts": 671,
+              "peak": 16,
+              "resident_writes": 185,
+              "writes": 856
+            },
+            "hits": 82
+          }
+        },
+        "3": {
+          "DIRECT-LRU": {
+            "cost": {
+              "evictions": 13,
+              "inserts": 53,
+              "peak": 3,
+              "resident_writes": 115,
+              "writes": 168
+            },
+            "hits": 65
+          },
+          "DIRECT-PROTECT": {
+            "cost": {
+              "evictions": 651,
+              "inserts": 693,
+              "peak": 3,
+              "resident_writes": 163,
+              "writes": 856
+            },
+            "hits": 79
+          },
+          "MIX-FIFO": {
+            "cost": {
+              "evictions": 651,
+              "inserts": 693,
+              "peak": 3,
+              "resident_writes": 163,
+              "writes": 856
+            },
+            "hits": 79
+          },
+          "MIX-LRU": {
+            "cost": {
+              "evictions": 652,
+              "inserts": 694,
+              "peak": 3,
+              "resident_writes": 162,
+              "writes": 856
+            },
+            "hits": 79
+          },
+          "OPT": {
+            "cost": {},
+            "hits": 83
+          },
+          "READ-LRU": {
+            "cost": {
+              "evictions": 8,
+              "inserts": 44,
+              "peak": 3,
+              "resident_writes": 65,
+              "writes": 109
+            },
+            "hits": 65
+          },
+          "SEARCH-LRU": {
+            "cost": {
+              "evictions": 628,
+              "inserts": 668,
+              "peak": 3,
+              "resident_writes": 20,
+              "writes": 688
+            },
+            "hits": 63
+          },
+          "SLRU": {
+            "cost": {
+              "evictions": 652,
+              "inserts": 694,
+              "peak": 3,
+              "resident_writes": 162,
+              "writes": 856
+            },
+            "hits": 79
+          }
+        },
+        "8": {
+          "DIRECT-LRU": {
+            "cost": {
+              "inserts": 51,
+              "peak": 7,
+              "resident_writes": 117,
+              "writes": 168
+            },
+            "hits": 65
+          },
+          "DIRECT-PROTECT": {
+            "cost": {
+              "evictions": 574,
+              "inserts": 681,
+              "peak": 8,
+              "resident_writes": 175,
+              "writes": 856
+            },
+            "hits": 81
+          },
+          "MIX-FIFO": {
+            "cost": {
+              "evictions": 577,
+              "inserts": 684,
+              "peak": 8,
+              "resident_writes": 172,
+              "writes": 856
+            },
+            "hits": 81
+          },
+          "MIX-LRU": {
+            "cost": {
+              "evictions": 576,
+              "inserts": 683,
+              "peak": 8,
+              "resident_writes": 173,
+              "writes": 856
+            },
+            "hits": 81
+          },
+          "OPT": {
+            "cost": {},
+            "hits": 83
+          },
+          "READ-LRU": {
+            "cost": {
+              "inserts": 44,
+              "peak": 7,
+              "resident_writes": 65,
+              "writes": 109
+            },
+            "hits": 65
+          },
+          "SEARCH-LRU": {
+            "cost": {
+              "evictions": 557,
+              "inserts": 662,
+              "peak": 8,
+              "resident_writes": 26,
+              "writes": 688
+            },
+            "hits": 65
+          },
+          "SLRU": {
+            "cost": {
+              "evictions": 574,
+              "inserts": 681,
+              "peak": 8,
+              "resident_writes": 175,
+              "writes": 856
+            },
+            "hits": 81
+          }
+        }
+      },
+      "contrast": {
+        "MIX-LRU": {
+          "control": "MIX-LRU",
+          "delta_pp": 0.0,
+          "intervals_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "n": 109,
+          "task_losses": 0,
+          "task_wins": 0,
+          "usable_resamples": 10000,
+          "wins": 0
+        },
+        "SLRU": {
+          "control": "SLRU",
+          "delta_pp": 0.0,
+          "intervals_95_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "n": 109,
+          "task_losses": 0,
+          "task_wins": 0,
+          "usable_resamples": 10000,
+          "wins": 0
+        }
+      },
+      "provenance": {
+        "erw": 4,
+        "new": 26,
+        "r": 16,
+        "rw": 45,
+        "w": 18
+      },
+      "reads": 109,
+      "tasks": 14
+    },
+    "moatless": {
+      "capacities": {
+        "16": {
+          "DIRECT-LRU": {
+            "cost": {
+              "inserts": 108,
+              "peak": 8,
+              "resident_writes": 180,
+              "writes": 288
+            },
+            "hits": 100
+          },
+          "DIRECT-PROTECT": {
+            "cost": {
+              "evictions": 388,
+              "inserts": 747,
+              "peak": 16,
+              "resident_writes": 304,
+              "writes": 1051
+            },
+            "hits": 121
+          },
+          "MIX-FIFO": {
+            "cost": {
+              "evictions": 396,
+              "inserts": 755,
+              "peak": 16,
+              "resident_writes": 296,
+              "writes": 1051
+            },
+            "hits": 120
+          },
+          "MIX-LRU": {
+            "cost": {
+              "evictions": 388,
+              "inserts": 747,
+              "peak": 16,
+              "resident_writes": 304,
+              "writes": 1051
+            },
+            "hits": 121
+          },
+          "OPT": {
+            "cost": {},
+            "hits": 121
+          },
+          "READ-LRU": {
+            "cost": {
+              "inserts": 92,
+              "peak": 7,
+              "resident_writes": 98,
+              "writes": 190
+            },
+            "hits": 98
+          },
+          "SEARCH-LRU": {
+            "cost": {
+              "evictions": 350,
+              "inserts": 683,
+              "peak": 16,
+              "resident_writes": 80,
+              "writes": 763
+            },
+            "hits": 86
+          },
+          "SLRU": {
+            "cost": {
+              "evictions": 390,
+              "inserts": 749,
+              "peak": 16,
+              "resident_writes": 302,
+              "writes": 1051
+            },
+            "hits": 121
+          }
+        },
+        "3": {
+          "DIRECT-LRU": {
+            "cost": {
+              "evictions": 49,
+              "inserts": 121,
+              "peak": 3,
+              "resident_writes": 167,
+              "writes": 288
+            },
+            "hits": 97
+          },
+          "DIRECT-PROTECT": {
+            "cost": {
+              "evictions": 721,
+              "inserts": 798,
+              "peak": 3,
+              "resident_writes": 253,
+              "writes": 1051
+            },
+            "hits": 113
+          },
+          "MIX-FIFO": {
+            "cost": {
+              "evictions": 719,
+              "inserts": 796,
+              "peak": 3,
+              "resident_writes": 255,
+              "writes": 1051
+            },
+            "hits": 111
+          },
+          "MIX-LRU": {
+            "cost": {
+              "evictions": 720,
+              "inserts": 797,
+              "peak": 3,
+              "resident_writes": 254,
+              "writes": 1051
+            },
+            "hits": 112
+          },
+          "OPT": {
+            "cost": {},
+            "hits": 121
+          },
+          "READ-LRU": {
+            "cost": {
+              "evictions": 25,
+              "inserts": 94,
+              "peak": 3,
+              "resident_writes": 96,
+              "writes": 190
+            },
+            "hits": 96
+          },
+          "SEARCH-LRU": {
+            "cost": {
+              "evictions": 648,
+              "inserts": 714,
+              "peak": 3,
+              "resident_writes": 49,
+              "writes": 763
+            },
+            "hits": 70
+          },
+          "SLRU": {
+            "cost": {
+              "evictions": 716,
+              "inserts": 793,
+              "peak": 3,
+              "resident_writes": 258,
+              "writes": 1051
+            },
+            "hits": 112
+          }
+        },
+        "8": {
+          "DIRECT-LRU": {
+            "cost": {
+              "inserts": 108,
+              "peak": 8,
+              "resident_writes": 180,
+              "writes": 288
+            },
+            "hits": 100
+          },
+          "DIRECT-PROTECT": {
+            "cost": {
+              "evictions": 571,
+              "inserts": 763,
+              "peak": 8,
+              "resident_writes": 288,
+              "writes": 1051
+            },
+            "hits": 117
+          },
+          "MIX-FIFO": {
+            "cost": {
+              "evictions": 574,
+              "inserts": 766,
+              "peak": 8,
+              "resident_writes": 285,
+              "writes": 1051
+            },
+            "hits": 118
+          },
+          "MIX-LRU": {
+            "cost": {
+              "evictions": 573,
+              "inserts": 765,
+              "peak": 8,
+              "resident_writes": 286,
+              "writes": 1051
+            },
+            "hits": 118
+          },
+          "OPT": {
+            "cost": {},
+            "hits": 121
+          },
+          "READ-LRU": {
+            "cost": {
+              "inserts": 92,
+              "peak": 7,
+              "resident_writes": 98,
+              "writes": 190
+            },
+            "hits": 98
+          },
+          "SEARCH-LRU": {
+            "cost": {
+              "evictions": 525,
+              "inserts": 696,
+              "peak": 8,
+              "resident_writes": 67,
+              "writes": 763
+            },
+            "hits": 83
+          },
+          "SLRU": {
+            "cost": {
+              "evictions": 570,
+              "inserts": 762,
+              "peak": 8,
+              "resident_writes": 289,
+              "writes": 1051
+            },
+            "hits": 116
+          }
+        }
+      },
+      "contrast": {
+        "MIX-LRU": {
+          "control": "MIX-LRU",
+          "delta_pp": -0.5263157894736842,
+          "intervals_95_pp": [
+            -1.7241379310344827,
+            0.0
+          ],
+          "losses": 1,
+          "n": 190,
+          "task_losses": 1,
+          "task_wins": 0,
+          "usable_resamples": 10000,
+          "wins": 0
+        },
+        "SLRU": {
+          "control": "SLRU",
+          "delta_pp": 0.5263157894736842,
+          "intervals_95_pp": [
+            0.0,
+            1.7647058823529411
+          ],
+          "losses": 0,
+          "n": 190,
+          "task_losses": 0,
+          "task_wins": 1,
+          "usable_resamples": 10000,
+          "wins": 1
+        }
+      },
+      "provenance": {
+        "e": 2,
+        "er": 4,
+        "erw": 2,
+        "new": 69,
+        "r": 29,
+        "rw": 63,
+        "w": 21
+      },
+      "reads": 190,
+      "tasks": 26
+    }
+  },
+  "seed": 790801
+}
