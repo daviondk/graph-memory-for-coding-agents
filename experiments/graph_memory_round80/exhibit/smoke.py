@@ -123,28 +123,34 @@ def http(url):
     return checks, tested_rivals, worlds
 
 
-def browser(url, snapshot, phase_snapshot):
+def browser(url, snapshot, phase_snapshot, snapshot_language):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         edge = pw.chromium.launch(channel="msedge", headless=True)
-        for width, height in ((1240, 960), (390, 844)):
+        for language, (width, height) in product(("ru","en"), ((1240, 960), (390, 844))):
+            def label(ru, en):
+                return en if language == "en" else ru
             page = edge.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
-            page.goto(url)
-            page.get_by_text("2 группы · G1, G2", exact=True).wait_for()
+            page.goto(url + label("", "/?lang=en"))
+            page.get_by_text(label("2 группы · G1, G2","2 groups · G1, G2"), exact=True).wait_for()
+            assert page.locator("html").get_attribute("lang") == language
+            assert page.locator("#graph").get_attribute("aria-label") == label(
+                "Граф источников, исходного лидера и выбранного конкурента",
+                "Graph linking source groups to the original leader and selected rival")
             assert page.locator("#window option").count() == 81
             assert page.locator("#graph path").count() == 4
             page.locator("#apply").click()
-            page.get_by_text("F6 обогнал F18", exact=True).wait_for()
-            assert "F32" in page.locator("#top").inner_text() and "№ 17" in page.locator("#positions").inner_text()
-            if snapshot is not None and width > 500:
+            page.get_by_text(label("F6 обогнал F18","F6 overtook F18"), exact=True).wait_for()
+            assert "F32" in page.locator("#top").inner_text() and label("№ 17","Rank 17") in page.locator("#positions").inner_text()
+            if snapshot is not None and width > 500 and language == snapshot_language:
                 page.screenshot(path=snapshot, animations="disabled")
             page.locator('[data-group="1"]').check()
-            page.get_by_text("Маска отзыва 4 ·", exact=False).wait_for()
-            assert "уступает" in page.locator("#verdict").inner_text()
+            page.get_by_text(label("Маска отзыва 4 ·","Withdrawal mask 4 ·"), exact=False).wait_for()
+            assert label("уступает","ranks below") in page.locator("#verdict").inner_text()
             page.locator("#reset").click()
-            page.get_by_text("Маска отзыва 0 ·", exact=False).wait_for()
+            page.get_by_text(label("Маска отзыва 0 ·","Withdrawal mask 0 ·"), exact=False).wait_for()
             page.locator("summary").click()
             assert page.locator("#all-ranks tr").count() == 33
             page.locator("#rival").select_option("1")
@@ -152,20 +158,35 @@ def browser(url, snapshot, phase_snapshot):
             page.locator("#window").select_option(index=2)
             page.wait_for_function("!document.querySelector('#raw').href.includes('00d2a1c6')")
             page.locator("#example-price").click()
-            page.get_by_text("1 группа · G1", exact=True).wait_for()
+            page.get_by_text(label("1 группа · G1","1 group · G1"), exact=True).wait_for()
             page.locator("#apply").click()
-            page.get_by_text("Маска отзыва 2 · 20 упоминаний", exact=True).wait_for()
-            assert "обогнал" in page.locator("#verdict").inner_text()
+            page.get_by_text(label("Маска отзыва 2 · 20 упоминаний","Withdrawal mask 2 · 20 mentions"), exact=True).wait_for()
+            assert label("обогнал","overtook") in page.locator("#verdict").inner_text()
             page.select_option("#objective","mentions")
-            page.get_by_text("16 упоминаний · G0, G2", exact=True).wait_for()
+            page.get_by_text(label("16 упоминаний · G0, G2","16 mentions · G0, G2"), exact=True).wait_for()
             page.locator("#apply").click()
-            page.get_by_text("Маска отзыва 5 · 16 упоминаний", exact=True).wait_for()
-            assert "F2 обогнал F24" == page.locator("#verdict").inner_text()
-            if phase_snapshot and width > 500:
+            page.get_by_text(label("Маска отзыва 5 · 16 упоминаний","Withdrawal mask 5 · 16 mentions"), exact=True).wait_for()
+            assert label("F2 обогнал F24","F2 overtook F24") == page.locator("#verdict").inner_text()
+            if phase_snapshot and width > 500 and language == snapshot_language:
                 page.evaluate("window.scrollTo(0,0)")
                 page.screenshot(path=phase_snapshot, animations="disabled")
             assert not page.locator("#error").is_visible()
+            if language == "en":
+                assert page.get_by_role("checkbox", name="Keep G1").is_checked()
+                assert "contribution" in page.locator("#graph path title").first.text_content()
+                assert "Archive ID" in page.locator("#positions [title]").first.get_attribute("title")
+                assert "Русский" in page.locator("#language").inner_text()
+                visible = page.locator("main").inner_text()
+                assert not any("А" <= ch <= "я" or ch in "Ёё" for ch in visible)
+            page.locator("#language").click()
+            page.get_by_text(label("F2 overtook F24","F2 обогнал F24"), exact=True).wait_for()
+            assert page.locator("html").get_attribute("lang") == label("en","ru")
+            assert page.locator("#objective").input_value() == "mentions"
+            assert page.locator("#rival").input_value() == str(PHASE_RIVAL)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth") and not errors
+            page.goto(url + "/?lang=" + language + "&mask=-1")
+            page.get_by_text(label("Проверьте окно, файл, цель и маску отзыва.",
+                                   "Check the window, rival, objective and withdrawal mask."), exact=True).wait_for()
             page.close()
         edge.close()
 
@@ -176,6 +197,7 @@ if __name__ == "__main__":
     cli.add_argument("--browser", action="store_true", help="run Microsoft Edge through Playwright")
     cli.add_argument("--snapshot", type=Path, help="optionally save the witness view as PNG")
     cli.add_argument("--phase-snapshot", type=Path, help="optionally save the priced witness view as PNG")
+    cli.add_argument("--snapshot-lang", choices=("ru", "en"), default="ru", help="language for optional saved snapshots")
     args = cli.parse_args()
     with subprocess.Popen([sys.executable, "-B", str(HERE / "serve.py"), "--port", "0"],
                           stdout=subprocess.PIPE, text=True) as server:
@@ -185,8 +207,8 @@ if __name__ == "__main__":
             checks, rivals, worlds = http(url)
             show = bool(args.browser or args.snapshot or args.phase_snapshot)
             if show:
-                browser(url, args.snapshot, args.phase_snapshot)
+                browser(url, args.snapshot, args.phase_snapshot, args.snapshot_lang)
             print(f"{checks} HTTP states; {rivals} rival minima; {worlds} rationally enumerated worlds; "
-                  f"desktop/mobile browser: {show}.")
+                  f"RU/EN desktop/mobile browser: {show}.")
         finally:
             server.terminate()

@@ -1,5 +1,24 @@
 "use strict";
 const element = id => document.getElementById(id);
+const pageParams = new URLSearchParams(location.search);
+const english = pageParams.get("lang") === "en";
+const text = (ru, en) => english ? en : ru;
+function setLanguageLink(params) {
+  const link = element("language");
+  link.href = "?" + new URLSearchParams({...params, lang:text("en","ru")});
+  link.textContent = text("English","Русский");
+  link.lang = link.hreflang = text("en","ru");
+  link.setAttribute("aria-label",text("Switch to English","Переключить на русский"));
+}
+if (english) {
+  document.documentElement.lang = "en";
+  for (const item of document.querySelectorAll("[data-en]")) {
+    const label = Array.from(item.childNodes).find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+    label.textContent = item.dataset.en;
+  }
+  for (const item of document.querySelectorAll("[data-en-aria]")) item.setAttribute("aria-label",item.dataset.enAria);
+}
+setLanguageLink({});
 let state;
 let requestNumber = 0;
 let intent = {};
@@ -21,9 +40,11 @@ function plural(k, forms) {
   const n = k % 100;
   return forms[n >= 11 && n <= 14 ? 2 : k % 10 === 1 ? 0 : k % 10 >= 2 && k % 10 <= 4 ? 1 : 2];
 }
-const groups = k => k + " " + plural(k, ["группа","группы","групп"]);
-const mentions = k => k + " " + plural(k, ["упоминание","упоминания","упоминаний"]);
-const groupName = i => i < 0 ? "Закреплено" : "G" + i;
+const count = (k, ru, singular) => k + " " + text(plural(k,ru), k === 1 ? singular : singular + "s");
+const groups = k => count(k, ["группа","группы","групп"], "group");
+const mentions = k => count(k, ["упоминание","упоминания","упоминаний"], "mention");
+const scoreUnits = k => k + text(" ед.", k === 1 ? " unit" : " units");
+const groupName = i => i < 0 ? text("Закреплено","Fixed sources") : "G" + i;
 const maskText = (m, n) => Array.from({length:n}, (_,i) => i).filter(i => m & (1 << i)).map(groupName).join(", ");
 const file = id => state?.aliases?.[id] || "F" + id;
 
@@ -33,8 +54,8 @@ function graph(s) {
   const width = 498, step = 38, height = s.sources.length * step + 14;
   canvas.setAttribute("viewBox", [0,0,width,height].join(" "));
   const targets = [
-    {key:"leader", id:s.leader, y:height * .32, color:"#945313", fill:"#fbefdf", label:"Исходный лидер"},
-    {key:"rival", id:s.rival, y:height * .70, color:"#00766e", fill:"#e3f3ef", label:"Конкурент"}
+    {key:"leader", id:s.leader, y:height * .32, color:"#945313", fill:"#fbefdf", label:text("Исходный лидер","Original leader")},
+    {key:"rival", id:s.rival, y:height * .70, color:"#00766e", fill:"#e3f3ef", label:text("Конкурент","Rival")}
   ];
   const max = Math.max(1, ...s.sources.flatMap(row => [row.leader,row.rival]));
   for (const [i,row] of s.sources.entries()) {
@@ -45,7 +66,7 @@ function graph(s) {
       const edge = svg("path", {d:"M134 " + y + " C224 " + y + ",275 " + t.y + ",355 " + t.y,
         fill:"none", stroke:row.retained ? t.color : "#7f8e93", opacity:row.retained ? .73 : .55,
         "stroke-width":1.3 + 5.2 * Math.sqrt(votes/max), "stroke-dasharray":row.retained ? "none" : "5 4"});
-      edge.append(svg("title",{},groupName(row.group)+" — "+file(t.id)+", вклад "+votes+"/"+s.scale));
+      edge.append(svg("title",{},groupName(row.group)+" — "+file(t.id)+text(", вклад ",", contribution ")+votes+"/"+s.scale));
       canvas.append(edge);
     }
     canvas.append(svg("rect",{x:5,y:y-12,width:124,height:24,rx:4,
@@ -64,8 +85,8 @@ function graph(s) {
 
 function scoreCell(row) {
   const td = node("td");
-  td.append(node("strong", row ? "№ " + row.rank : "Отсутствует"),
-            node("small", row ? row.score + " ед." : "0 ед."));
+  td.append(node("strong", row ? text("№ ","Rank ") + row.rank : text("Отсутствует","Absent")),
+            node("small", scoreUnits(row?.score ?? 0)));
   return td;
 }
 
@@ -73,6 +94,7 @@ function draw(s, url) {
   const focused = document.activeElement?.dataset?.group;
   state = s;
   intent = {id:s.id, rival:s.rival, mask:s.mask, objective:s.objective};
+  setLanguageLink(intent);
   for (const id of ["example-rank","example-price","window","rival","objective"]) element(id).disabled = false;
   element("error").hidden = true;
   element("window").value = s.id;
@@ -82,53 +104,53 @@ function draw(s, url) {
   const units = s.objective === "groups" ? groups : mentions;
   const rivals = element("rival");
   rivals.replaceChildren(...s.rivals.map(r =>
-    new Option(file(r.file) + (r.minimum === null ? " · обгон недостижим" : " · " + units(r.minimum)), r.file)));
+    new Option(file(r.file) + (r.minimum === null ? text(" · обгон недостижим"," · cannot overtake") : " · " + units(r.minimum)), r.file)));
   rivals.value = s.rival;
   const possible = s.minimum !== null;
   const witness = possible ? maskText(s.witness,s.groups) : "";
-  element("minimum").textContent = possible ? units(s.minimum) + " · " + witness : "Обгон недостижим";
+  element("minimum").textContent = possible ? units(s.minimum) + " · " + witness : text("Обгон недостижим","Overtaking is impossible");
   const a = s.alternatives;
   let explanation = "";
   if (possible && s.min_price_at_min_count > a.mentions.mentions) {
-    explanation = "При минимуме групп наименьшая цена — " + mentions(s.min_price_at_min_count) +
-      ". Отзыв " + maskText(a.mentions.mask,s.groups) + " снижает её до " + a.mentions.mentions + ".";
+    explanation = text("При минимуме групп наименьшая цена — ","With the fewest groups, the lowest cost is ") + mentions(s.min_price_at_min_count) +
+      text(". Отзыв ",". Withdrawing ") + maskText(a.mentions.mask,s.groups) + text(" снижает её до "," lowers it to ") + a.mentions.mentions + ".";
   } else if (possible) {
-    explanation = "Цена предложенного отзыва — " + mentions(a[s.objective].mentions) + ".";
+    explanation = text("Цена предложенного отзыва — ","This withdrawal costs ") + mentions(a[s.objective].mentions) + ".";
   }
   element("tradeoff").textContent = explanation;
-  element("proof").textContent = "SQLite проверил все " + s.verified_worlds + " наборов сохранённых источников.";
+  element("proof").textContent = text("SQLite проверил все ","SQLite checked all ") + s.verified_worlds + text(" наборов сохранённых источников."," combinations of retained sources.");
   element("apply").disabled = !possible || s.mask === s.witness;
-  element("apply").textContent = possible && s.mask === s.witness ? "Свидетель применён" : "Применить свидетель";
+  element("apply").textContent = possible && s.mask === s.witness ? text("Свидетель применён","Witness applied") : text("Применить свидетель","Apply witness");
   element("reset").disabled = s.mask === 0;
-  element("event-count").textContent = s.events + " " + plural(s.events, ["событие","события","событий"]);
+  element("event-count").textContent = count(s.events, ["событие","события","событий"], "event");
   graph(s);
-  element("unit").textContent = "Одна единица счёта равна 1/" + s.scale + " голоса.";
+  element("unit").textContent = text("Одна единица счёта равна 1/","One score unit equals 1/") + s.scale + text(" голоса."," of a vote.");
   const positions = element("positions");
   positions.replaceChildren();
-  for (const [id,label,style] of [[s.leader,"Лидер","id-lead"],[s.rival,"Конкурент","id-rival"]]) {
+  for (const [id,label,style] of [[s.leader,text("Лидер","Leader"),"id-lead"],[s.rival,text("Конкурент","Rival"),"id-rival"]]) {
     const tr = node("tr"), name = node("td");
     name.append(node("strong",file(id),style), node("small",label));
-    if (s.aliases[id]) name.title = "Архивный ID " + id;
+    if (s.aliases[id]) name.title = text("Архивный ID ","Archive ID ") + id;
     tr.append(name, scoreCell(s.before.find(x => x.file === id)), scoreCell(s.after.find(x => x.file === id)));
     positions.append(tr);
   }
-  let verdict = file(s.rival) + " пока уступает " + file(s.leader);
-  if (!s.after.some(row => row.file === s.rival)) verdict = file(s.rival) + " отсутствует в сохранённых выдачах";
-  if (s.ahead) verdict = file(s.rival) + " обогнал " + file(s.leader);
+  let verdict = file(s.rival) + text(" пока уступает "," ranks below ") + file(s.leader);
+  if (!s.after.some(row => row.file === s.rival)) verdict = file(s.rival) + text(" отсутствует в сохранённых выдачах"," is absent from the retained results");
+  if (s.ahead) verdict = file(s.rival) + text(" обогнал "," overtook ") + file(s.leader);
   element("verdict").textContent = verdict;
   element("verdict").className = "verdict" + (s.ahead ? " ahead" : "");
   const winner = s.after[0];
-  element("top").textContent = "Первое место сейчас у " + file(winner.file) + " (" + winner.score + " ед.).";
-  element("mask").textContent = "Маска отзыва " + s.mask + " · " + mentions(s.current_price);
-  element("leader-col").textContent = file(s.leader) + ", ед.";
-  element("rival-col").textContent = file(s.rival) + ", ед.";
+  element("top").textContent = text("Первое место сейчас у ","First place goes to ") + file(winner.file) + " (" + scoreUnits(winner.score) + ").";
+  element("mask").textContent = text("Маска отзыва ","Withdrawal mask ") + s.mask + " · " + mentions(s.current_price);
+  element("leader-col").textContent = file(s.leader) + text(", ед.",", units");
+  element("rival-col").textContent = file(s.rival) + text(", ед.",", units");
   const sources = element("source-table");
   sources.replaceChildren();
   for (const row of s.sources) {
     const tr = node("tr"), td = node("td"), label = node("label"), box = node("input");
     box.type = "checkbox"; box.checked = row.retained; box.disabled = row.group < 0;
     box.dataset.group = String(row.group);
-    box.setAttribute("aria-label","Сохранить " + groupName(row.group));
+    box.setAttribute("aria-label",text("Сохранить ","Keep ") + groupName(row.group));
     label.append(box, document.createTextNode(groupName(row.group)));
     td.append(label);
     if (!row.retained) tr.className = "dropped";
@@ -152,14 +174,16 @@ function alertError(error) {
 }
 async function load(params) {
   intent = params;
-  const serial = ++requestNumber, url = "/api/world?" + new URLSearchParams(params);
+  const query = new URLSearchParams(params);
+  if (english) query.set("lang","en");
+  const serial = ++requestNumber, url = "/api/world?" + query;
   try {
     const res = await fetch(url), answer = await res.json();
     if (serial !== requestNumber) return;
     if (!res.ok) throw new Error(answer.error);
     draw(answer,url);
   } catch (e) {
-    if (serial === requestNumber) alertError(e);
+    if (serial === requestNumber) alertError(e instanceof TypeError ? new Error(text("Не удалось загрузить окно.","Could not load the window.")) : e);
   }
 }
 element("window").addEventListener("change", e => load({id:e.target.value,mask:0,objective:element("objective").value}));
@@ -176,14 +200,15 @@ element("source-table").addEventListener("change", e => {
 });
 async function start() {
   const res = await fetch("/api/catalog");
-  if (!res.ok) throw new Error("Не удалось открыть реестр окон.");
+  if (!res.ok) throw new Error(text("Не удалось открыть реестр окон.","Could not load the window catalog."));
   catalog = await res.json();
   element("window").replaceChildren(...catalog.windows.map(w => {
     const family = {"moatless":"Moatless","codestory":"CodeStory"}[w.family] || w.family;
     const code = w.id === catalog.phase ? "a36f6233" : w.id.slice(6,14);
-    return new Option(family + " · " + code + " · " + w.files + " " +
-      plural(w.files,["файл","файла","файлов"]), w.id);
+    return new Option(family + " · " + code + " · " + count(w.files,["файл","файла","файлов"],"file"), w.id);
   }));
-  await load({id:catalog.default,rival:catalog.rival,mask:0,objective:"groups"});
+  const initial = {id:catalog.default,rival:catalog.rival,mask:0,objective:"groups"};
+  for (const key of Object.keys(initial)) if (pageParams.has(key)) initial[key] = pageParams.get(key);
+  await load(initial);
 }
-start().catch(alertError);
+start().catch(e => alertError(e instanceof TypeError ? new Error(text("Не удалось открыть реестр окон.","Could not load the window catalog.")) : e));

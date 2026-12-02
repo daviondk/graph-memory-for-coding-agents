@@ -187,6 +187,8 @@ def serve(port):
 
         def do_GET(self):
             url = urlsplit(self.path)
+            args = parse_qs(url.query)
+            english = args.get("lang", ["ru"])[0] == "en"
             if url.path in ASSETS:
                 name, mime = ASSETS[url.path]
                 self.respond(200, (HERE / name).read_bytes(), mime)
@@ -199,16 +201,17 @@ def serve(port):
                 self.respond(200, archive.catalog())
             elif url.path == "/api/world":
                 try:
-                    args = parse_qs(url.query)
                     uid = args["id"][0]
                     rival = int(args["rival"][0]) if "rival" in args else None
                     value = archive.state(uid, rival, int(args.get("mask", ["0"])[0]), args.get("objective", ["groups"])[0])
                 except (KeyError, ValueError):
-                    self.respond(400, {"error": "Проверьте окно, файл и маску отзыва."})
+                    message = ("Check the window, rival, objective and withdrawal mask." if english
+                               else "Проверьте окно, файл, цель и маску отзыва.")
+                    self.respond(400, {"error": message})
                 else:
                     self.respond(200, value)
             else:
-                self.respond(404, {"error": "Страница не найдена."})
+                self.respond(404, {"error": "Page not found." if english else "Страница не найдена."})
 
         def log_message(self, *_):
             pass

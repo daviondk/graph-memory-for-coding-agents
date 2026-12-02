@@ -2,52 +2,52 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Когда конкурент обгонит лидера? · Графовая память</title>
+  <title data-en="When can a rival overtake the leader? · Graph memory">Когда конкурент обгонит лидера? · Графовая память</title>
   <link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
 </head>
 <body>
-<header class="mast"><div class="wrap"><span class="brand"><svg aria-hidden="true" viewBox="0 0 34 24"><path d="M5 6L17 17L29 6M5 6H29"/><circle cx="5" cy="6" r="3"/><circle cx="29" cy="6" r="3"/><circle cx="17" cy="17" r="3"/></svg>Графовая память</span><span class="edition">Исследование R80</span></div></header>
+<header class="mast"><div class="wrap"><span class="brand" data-en="Graph memory"><svg aria-hidden="true" viewBox="0 0 34 24"><path d="M5 6L17 17L29 6M5 6H29"/><circle cx="5" cy="6" r="3"/><circle cx="29" cy="6" r="3"/><circle cx="17" cy="17" r="3"/></svg>Графовая память</span><span class="mast-end"><span class="edition" data-en="Study R80">Исследование R80</span><a id="language" href="?lang=en" lang="en" hreflang="en" aria-label="Switch to English">English</a></span></div></header>
 <main class="wrap">
-  <section class="intro"><h1>Когда конкурент обгонит лидера?</h1>
-    <p>Какие источники удерживают файл на первом месте? Проверьте два архивных примера. В одном из них отзыв одной группы удаляет больше упоминаний, чем отзыв двух.</p>
-    <div class="presets" aria-label="Архивные примеры"><button class="secondary" type="button" id="example-rank" disabled>Обгон в Moatless</button><button class="secondary" type="button" id="example-price" disabled>Цена отзыва в Claude Code</button></div>
+  <section class="intro"><h1 data-en="When can a rival overtake the leader?">Когда конкурент обгонит лидера?</h1>
+    <p data-en="Which search results keep a file in first place? Explore two archived examples. In the second, withdrawing one group removes more file mentions than withdrawing two.">Какие источники удерживают файл на первом месте? Проверьте два архивных примера. В одном из них отзыв одной группы удаляет больше упоминаний, чем отзыв двух.</p>
+    <div class="presets" aria-label="Архивные примеры" data-en-aria="Archived examples"><button class="secondary" type="button" id="example-rank" data-en="Rank reversal in Moatless" disabled>Обгон в Moatless</button><button class="secondary" type="button" id="example-price" data-en="Withdrawal cost in Claude Code" disabled>Цена отзыва в Claude Code</button></div>
   </section>
-  <section class="selectors" aria-label="Выбор запроса">
-    <label>Архивное окно<select id="window" disabled></select></label>
-    <label>Конкурент исходного лидера<select id="rival" disabled></select></label>
-    <label>Что минимизировать<select id="objective" disabled><option value="groups">Число групп</option><option value="mentions">Число упоминаний файлов</option></select></label>
+  <section class="selectors" aria-label="Выбор запроса" data-en-aria="Query settings">
+    <label data-en="Archive window">Архивное окно<select id="window" disabled></select></label>
+    <label data-en="Rival of the original leader">Конкурент исходного лидера<select id="rival" disabled></select></label>
+    <label data-en="What to minimize">Что минимизировать<select id="objective" disabled><option value="groups" data-en="Number of groups">Число групп</option><option value="mentions" data-en="Number of file mentions">Число упоминаний файлов</option></select></label>
   </section>
   <p id="error" class="error" role="alert" hidden></p>
   <section id="answer" class="answer" aria-live="polite">
-    <div><p class="label">Минимальный отзыв</p><h2 id="minimum">Загрузка окна…</h2><p id="tradeoff"></p><p id="proof"></p></div>
-    <div class="actions"><button id="apply" type="button" disabled>Применить свидетель</button><button type="button" id="reset" class="secondary" disabled>Вернуть все</button></div>
+    <div><p class="label" data-en="Minimum withdrawal">Минимальный отзыв</p><h2 id="minimum" data-en="Loading window…">Загрузка окна…</h2><p id="tradeoff"></p><p id="proof"></p></div>
+    <div class="actions"><button id="apply" type="button" disabled data-en="Apply witness">Применить свидетель</button><button type="button" id="reset" class="secondary" disabled data-en="Restore all">Вернуть все</button></div>
   </section>
   <div class="columns">
     <section class="panel graph-panel">
-      <div class="heading"><h2>Источники голосов</h2><span id="event-count"></span></div>
-      <p class="sub">Линия связывает группу с файлом, который получил от неё голоса. Толщина отражает суммарный вклад.</p>
-      <svg id="graph" role="img" aria-label="Граф источников, исходного лидера и выбранного конкурента"></svg>
-      <div class="legend"><span><i class="lead"></i>Исходный лидер</span><span><i class="rival"></i>Конкурент</span><span><i class="off"></i>Отозвано</span></div>
+      <div class="heading"><h2 data-en="Where the votes come from">Источники голосов</h2><span id="event-count"></span></div>
+      <p class="sub" data-en="Each line connects a source group to a file it voted for. Thicker lines show larger contributions.">Линия связывает группу с файлом, который получил от неё голоса. Толщина отражает суммарный вклад.</p>
+      <svg id="graph" role="img" aria-label="Граф источников, исходного лидера и выбранного конкурента" data-en-aria="Graph linking source groups to the original leader and selected rival"></svg>
+      <div class="legend"><span data-en="Original leader"><i class="lead"></i>Исходный лидер</span><span data-en="Rival"><i class="rival"></i>Конкурент</span><span data-en="Withdrawn"><i class="off"></i>Отозвано</span></div>
     </section>
     <section class="panel ranks" aria-live="polite">
-      <div class="heading"><h2>Места и голоса</h2></div>
+      <div class="heading"><h2 data-en="Ranks and votes">Места и голоса</h2></div>
       <p class="sub" id="unit"></p>
-      <table class="score-table"><thead><tr><th>Файл</th><th>Исходно</th><th>Сейчас</th></tr></thead><tbody id="positions"></tbody></table>
+      <table class="score-table"><thead><tr><th data-en="File">Файл</th><th data-en="Before">Исходно</th><th data-en="Now">Сейчас</th></tr></thead><tbody id="positions"></tbody></table>
       <div id="verdict" class="verdict"></div>
       <p id="top"></p>
     </section>
   </div>
   <section class="panel sources">
-    <div class="heading"><h2>Управление источниками</h2><span id="mask"></span></div>
-    <p class="sub">Снимите отметку, чтобы отозвать всю группу. Последняя выдача сохраняется. Номера групп и событий начинаются с нуля.</p>
-    <div class="scroll"><table><thead><tr><th>Группа</th><th>События</th><th>Цена отзыва¹</th><th id="leader-col">Лидер</th><th id="rival-col">Конкурент</th></tr></thead><tbody id="source-table"></tbody></table></div>
-    <p class="sub">¹ Цена — число упоминаний всех файлов в группе.</p>
+    <div class="heading"><h2 data-en="Choose which sources to keep">Управление источниками</h2><span id="mask"></span></div>
+    <p class="sub" data-en="Clear a checkbox to withdraw the whole group. The final search result stays in place. Group and event IDs start at zero.">Снимите отметку, чтобы отозвать всю группу. Последняя выдача сохраняется. Номера групп и событий начинаются с нуля.</p>
+    <div class="scroll"><table><thead><tr><th data-en="Group">Группа</th><th data-en="Events">События</th><th data-en="Withdrawal cost¹">Цена отзыва¹</th><th id="leader-col" data-en="Leader">Лидер</th><th id="rival-col" data-en="Rival">Конкурент</th></tr></thead><tbody id="source-table"></tbody></table></div>
+    <p class="sub" data-en="¹ Cost counts every file mention in the group.">¹ Цена — число упоминаний всех файлов в группе.</p>
   </section>
-  <details class="panel"><summary>Полный порядок файлов в выбранном состоянии</summary>
-    <p class="sub">При равном числе голосов выше стоит файл с более поздним упоминанием, внутри одной выдачи — с меньшим номером позиции. Отсутствующий файл уступает любому присутствующему.</p>
-    <div class="scroll"><table><thead><tr><th>Место</th><th>Файл</th><th>Счёт в единицах окна</th><th>Метка последнего упоминания</th></tr></thead><tbody id="all-ranks"></tbody></table></div>
+  <details class="panel"><summary data-en="Full file ranking for the current selection">Полный порядок файлов в выбранном состоянии</summary>
+    <p class="sub" data-en="If scores tie, the more recently mentioned file wins. Within the same search result, the earlier position wins. Every present file outranks an absent file.">При равном числе голосов выше стоит файл с более поздним упоминанием, внутри одной выдачи — с меньшим номером позиции. Отсутствующий файл уступает любому присутствующему.</p>
+    <div class="scroll"><table><thead><tr><th data-en="Rank">Место</th><th data-en="File">Файл</th><th data-en="Score in window units">Счёт в единицах окна</th><th data-en="Last-mention key">Метка последнего упоминания</th></tr></thead><tbody id="all-ranks"></tbody></table></div>
   </details>
-  <footer><span>Графовая память · R80</span><nav><a href="/notes/margin">Запрос об обгоне</a><a href="/notes/previous">R79 · Второе место</a><a href="/notes/planner">R80 · Выбор плана</a><a id="raw" href="/api/catalog">Ответ JSON</a></nav></footer>
+  <footer><span data-en="Graph memory · R80">Графовая память · R80</span><nav><a href="/notes/margin" hreflang="ru" data-en="Overtaking query (RU)">Запрос об обгоне</a><a href="/notes/previous" hreflang="ru" data-en="R79 · Second place (RU)">R79 · Второе место</a><a href="/notes/planner" hreflang="ru" data-en="R80 · Plan selection (RU)">R80 · Выбор плана</a><a id="raw" href="/api/catalog" data-en="JSON response">Ответ JSON</a></nav></footer>
 </main>
 </body>
 </html>

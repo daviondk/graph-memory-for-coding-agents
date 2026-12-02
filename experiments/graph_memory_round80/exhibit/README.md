@@ -1,5 +1,11 @@
 # Когда конкурент обгонит лидера?
 
+## English quick start
+
+Run `python -B serve.py` from this directory and open [the exhibit in English](http://127.0.0.1:8780/?lang=en). In **Rank reversal in Moatless**, applying the witness withdraws G1 and G2. F6 overtakes the original leader F18, while F32 ranks first. In **Withdrawal cost in Claude Code**, first apply the witness under **Number of groups**. G1 costs 20 mentions. Select **Number of file mentions** and apply the new witness. Withdrawing G0 and G2 achieves the same overtaking for 16 mentions. The language switch preserves the selected window, rival, objective and withdrawals.
+
+`python -B smoke.py --verify --browser` checks both languages on desktop and mobile, including the SQL-backed scores, graph labels, manual controls, both query objectives and invalid input. To capture the priced example in English at 1240 × 960, run `python -B smoke.py --verify --browser --snapshot-lang en --phase-snapshot phases-en.png`. [English snapshot](phases-en.png) · [Russian exhibit](http://127.0.0.1:8780/)
+
 Какие исторические выдачи достаточно убрать, чтобы выбранный файл обошёл исходного лидера? Оптимизировать можно число отозванных групп или число утраченных файловых упоминаний. Доступно 81 окно — 73 Moatless и 7 CodeStory из короткой панели R80, плюс одно окно Claude Code с группами, образованными между чтениями. Группа объединяет события, которые можно отозвать только вместе. В реестре 2 320 соперников исходных лидеров. [Постановка запроса](../margin/PROTOCOL_RU.md) · [Цена реальных фаз](../margin/priced/phases/PROTOCOL_RU.md) · [Прежний запрос о точном втором месте](../../graph_memory_round79/cert/REPORT_RU.md) · [Эксперимент по выбору плана](../planner/REPORT_RU.md)
 
 Из каталога экспоната выполните `python -B serve.py` и откройте [страницу на localhost](http://127.0.0.1:8780/). Сервер использует стандартную библиотеку Python и SQLite в памяти. Параметр `--port 0` выберет свободный порт, адрес появится в первой строке вывода.
