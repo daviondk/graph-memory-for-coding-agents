@@ -1,0 +1,151 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,balance,iftex}
+\usepackage[hidelinks]{hyperref}
+\ifXeTeX
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf]
+\fi
+\hypersetup{pdftitle={Which Files Can Reach the Top k After a Search Is Withdrawn?},pdfauthor={Working draft, authorship pending}}
+\newcommand{\demo}{\href{https://github.com/daviondk/graph-memory-for-coding-agents/blob/60b53ed92f66fa85cd4f7e968eacbc3813c174cb/experiments/graph_memory_round69/demo/file-reachability.html}{download the offline demonstration}}
+\title{Which Files Can Reach the Top \textit{k}\\After a Search Is Withdrawn?}
+\author{\IEEEauthorblockN{Working draft}\IEEEauthorblockA{Author names and affiliations pending}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A coding agent can encounter the same file in several search results. If a memory service withdraws any subset of these observations, which files could enter the first \(k\) positions? We demonstrate an exact, inspectable answer for positive votes that are uniform within each ordered search list. For each file and each possible latest supporting search, an intersection of earlier supporting lists determines its best attainable rank. The interface shows the retained events that attain this rank, the files that tie ahead, and the order produced by any manual intervention. Its embedded ranker matched a separate exhaustive implementation on 8,934 deletion masks across 691 real windows. On the SWEContextBench panel, inspecting only the individual top threes missed six reachable file occurrences across five windows. A second example shows why the identity of a file blocking first place can change with the latest retained search. The demonstration runs offline and contains anonymized event memberships.
+\end{abstract}
+\begin{IEEEkeywords}ranked query explanation, data provenance, agent memory, possible answers, sliding windows\end{IEEEkeywords}
+
+\section{A question about the search history}
+A coding agent searches for files several times before opening one. A repository-scale index can return plausible candidates for the next search, but a different data-management question arises after the results have arrived. An operator may retract a search that used the wrong directory, compare two possible histories, or limit memory to the latest observations. A memory service that exposes ranked answers should be able to explain why an apparently unpromising file still belongs in its stored candidate set.
+
+Consider a file that appears fourth in one observed list and third in another. No single search places it first. In a recorded SWEContextBench episode~\cite{context}, retaining both searches places it first. A filter that remembers only candidates individually ranked first would prevent the service from reproducing that answer. Conversely, a long set of observed files can include many that cannot enter the displayed prefix under any withdrawal. Identifying them permits safe removal of their memberships while preserving the original weights of all remaining votes.
+
+Our demonstration takes as input an ordered stream of completed searches. A visitor selects a time, a suffix of the stream, a ranking depth, and a file. The interface computes that file's best attainable rank over all subsets of the suffix, shows an explicit subset attaining each conditional optimum, and lets the visitor edit the subset and rerun the ranking. The only required client is a browser. Readers can \demo{}. The two examples in Section~\ref{sec:visit} are present in the distributed file.
+
+A \emph{reachability} query asks whether a file can appear in the prefix for \emph{some} retained subset. A \emph{replay} query asks for the ordered prefix for \emph{one specified} subset. Their inputs are the same observed events. A system can answer the first request with a compact certificate and still need the events to reproduce the scores for the second. Our interface presents both answers side by side.
+
+The proposed record fits between the tool adapter and the retrieval client. An adapter emits an event ID, a denominator and an ordered array of episode-local file IDs when a search has completed. An event spanning two tools would need an explicit policy for whether their withdrawals are independent. In our recorded inputs the withdrawal unit is one tool result. The builder never needs the repository tree, source code, task answer or embedding vectors. Its scope is the history of file addresses actually exposed by the tool. A separate query layer interprets the requested endpoints, constructs a certificate, and supplies the selected events to an ordinary weighted ranker. Consequently, a discrepancy can be traced either to membership in an event or to a tie within its ordered list.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{witness.png}
+\caption{A running instance on recorded SWEContextBench observations. The table enumerates feasible latest supporting searches for F12. The checked lists on the right implement the second row. With E48 and E51 active, F12 receives \(1/10+1/8=9/40\) and ranks first. The visitor can toggle either list and recompute the order.}
+\label{fig:screen}
+\end{figure*}
+
+\section{A rank certificate for each file}
+An event \(i\) contributes an ordered list \(L_i\) of distinct file IDs and a positive weight \(w_i\) shared by its members. For the trace replay, \(w_i=1/|L_i|\) uses the original result count. Within a chosen time window \([a,b]\), a bit mask retains events \(M\subseteq[a,b]\). A file \(p\) receives
+\begin{equation}
+v_M(p)=\sum_{i\in M} w_i\mathbf{1}[p\in L_i].
+\end{equation}
+Only files with positive scores are returned. The ranking sorts by descending score, then by the newest surviving mention, then by position within that event. If fewer than \(k\) files survive, the entire resulting list is the answer. The empty mask returns no files. Both event order and list order are part of the stored data.
+
+\subsection{Fixing the latest supporting event}
+Fix \(p\) and a retained event \(j\) containing it. Suppose \(j\) is the latest retained event mentioning \(p\). Define its available supporting events through \(j\) and their common files by
+\begin{align}
+ S_j(p)&=\{i\in[a,j]:p\in L_i\},\\
+ I_j(p)&=\bigcap_{i\in S_j(p)}L_i .
+\end{align}
+The best attainable one-based position conditional on this latest mention is
+\begin{equation}
+ r_j(p)=1+\bigl|\{q\in I_j(p):q\text{ precedes }p\text{ in }L_j\}\bigr|.
+ \label{eq:rank}
+\end{equation}
+It is attained by keeping exactly \(S_j(p)\). The best position over all interventions is \(\min_j r_j(p)\). For a file absent throughout the window the minimum is infinite. A file is reachable at depth \(k\) exactly when this minimum is at most \(k\).
+
+\emph{Proof.} Consider any mask with latest surviving mention \(j\). First drop events that do not contain \(p\). Its score is unchanged, and each rival's score can only fall. A rival that remains tied cannot gain a newer mention by this removal. Next reinstate omitted occurrences of \(p\) through \(j\). Each such event increases the target score by its full weight and increases a rival score by at most that amount. A rival tied after reinstatement can tie throughout all added votes only by sharing them. With \(j\) still the latest mention of \(p\), a rival that newly acquires a supporting occurrence earlier than \(j\) cannot gain precedence over \(p\) on recency. Thus the rank of \(p\) cannot worsen in either step. In the resulting mask, \(p\) receives the sum of all retained weights. Positivity forces each tying rival to occur in every retained event. All tied files have newest mention \(j\), so their order is exactly their order in \(L_j\). This gives~\eqref{eq:rank}. \hfill\(\square\)
+
+The proof uses the same strictly positive per-event vote for every member. A negative vote, or a score that varies by file within an event, invalidates the monotone pairwise argument. If a serving policy uses a lexical final tie-break or applies a diversity constraint after scoring, the certificate needs a separate derivation. If every possible \(j\) has at least \(k\) tied predecessors, no admissible mask can put the candidate in the first \(k\). The predecessors can differ at each \(j\).
+
+\subsection{Maintaining a suffix}
+For a fixed start, an append updates \(I_j(p)\) only for files in the new event. For each such \(p\), intersect its previous common-file set with \(L_j\), count common predecessors, and accumulate reachable file IDs. For membership queries at a fixed depth, a file known to be reachable remains reachable on append because the old witness still exists. Explanations in the browser also retain the intervening event IDs and compute all rows, including those after the first witness. An independent implementation represents occurrences of each file as a bit vector. At each mention of \(p\), a preceding \(q\) belongs to its intersection precisely when the support bits of \(p\) are a subset of those of \(q\).
+
+Changing the window's start can remove an event that broke an earlier tie. Merely deleting expired files from an accumulated winner set is insufficient. Our streaming comparison includes rebuilding the intersection from the surviving window, updating a separate state for every live suffix start, and maintaining per-file expiration thresholds using occurrence bitmaps. For a fixed latest mention \(j\), let \(d(q)\) be the latest event before \(j\) that contained \(p\) and omitted predecessor \(q\), or \(-\infty\) when none exists. With left boundary \(a\), that predecessor continues to tie exactly when \(d(q)<a\). If at least \(k\) files precede \(p\) in \(L_j\), the \(k\)-th smallest such \(d(q)\) is the latest start that makes \(p\) reachable via \(j\). With fewer than \(k\) predecessors, the latest start is \(j\) itself. Taking the maximum over eligible mentions gives a threshold for a suffix-membership query. The interactive witness is recomputed directly so the visitor can inspect the particular events.
+
+\section{Demonstration scenario}
+\label{sec:visit}
+\textbf{Keep and withdraw observations.} The visitor opens the HTML file and selects \emph{Two searches lift one file}. Figure~\ref{fig:screen} shows a three-event window. Search E45 omits F12. Search E48 puts it fourth, with three files ahead, and E51 puts it third behind two other files. The best-case row for E51 retains both supporting events. The files before F12 in E51 never received the E48 vote. Other files that occur in both lists tie the target but follow it in E51. Withdrawing E48 moves F12 to third. Selecting \emph{Use E48} moves it to fourth. The participant can also change the depth and observe that the best attainable position stays fixed while the reachability decision changes.
+
+\textbf{Inspect an impossibility certificate.} Selecting \emph{Different files win the tie} opens a distinct episode with adjacent lists \([11,12,13]\) and \([13,12,11]\). All three files in these lists have the same weight within each event. F11 blocks F12 when E106 is latest. F13 blocks F12 when E109 is latest. Both table rows report a best attainable rank of two. No single file needs to dominate F12 in every intervention. Selecting a depth of two makes the file reachable and leaves each row's exact rank unchanged. Moving the endpoint before its first appearance shows an absence explanation.
+
+\textbf{Explore a different history.} Dataset and episode selectors expose all episodes with an accepted search. The visitor may choose any episode-local file ID, including one outside the active window. For the selected depth the replay pane shows exact fractional scores under the currently checked events. Applying a witness selects the supporting events through \(j\). Manual edits to the checkboxes are equally valid masks, and each edit triggers a new computation. All interactions use an embedded anonymized bank. No network request, model call, source-code checkout or user account is required.
+
+\section{Correctness and serving measurements}
+We use completed file-list search receipts with up to 20 distinct file IDs and stable within-episode order. The SWEContextBench source provides recorded Claude Code interactions~\cite{context}. The independent MiMo-V2.5-Pro collection uses a Claude Code-style interface~\cite{mimo}. Two disjoint MiMo session samples are shown. Their project identities and task distributions differ from the SWEContextBench panel. For every endpoint in every nonempty episode the browser supports suffix lengths from one to sixteen bounded by available history. The largest observed episodes have nine, seven, and two accepted searches respectively. Empty episodes are counted in the dataset summary.
+
+\begin{table}[t]
+\caption{Exact possible top-three files. Counts sum across event endpoints with a maximum window of sixteen. A file may recur at several endpoints.}
+\label{tab:sets}\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}\toprule
+ & SWE & MiMo A & MiMo B\\\midrule
+Episodes with searches & 139 & 16 & 18\\
+Endpoints & 283 & 34 & 22\\
+Distinct files, summed & 2,619 & 543 & 140\\
+Reachable files, summed & 1,121 & 204 & 62\\
+All event--file links & 2,815 & 555 & 140\\
+Links to reachable files & 1,295 & 207 & 62\\
+Omissions by list heads & 6 & 0 & 0\\
+Omissions by latest mention & 4 & 0 & 0\\
+\bottomrule\end{tabular}
+\end{table}
+
+\textbf{Do the shortcuts agree?} Table~\ref{tab:sets} compares the exact reachable set with two cheaper underapproximations. One unions the top \(k\) entries of single-event lists. Another evaluates each file only at its last observed occurrence. In SWEContextBench the first omits six file occurrences across five windows and the second omits four across two. Both agree on every window of each MiMo panel. Retaining full support for the exact winners and keeping the original denominators reproduces every ordered top-\(k\) answer: a removed file never entered that answer, and deleting its links affects no other file's votes. This is a minimum possible \emph{set of file identities} for direct replay. Further savings in individual links, bytes or complete precomputed answers are different optimization questions.
+
+\textbf{Independent oracle.} An exact-integer program exhaustively enumerated every event subset in each distinct window of the HTML distribution. Across all panels it checked 8,934 masks for 691 windows, plus 7,990 per-latest-event witness rows. It matched the JavaScript for the complete ordering and for each candidate's best rank at every depth from one through five. A separate rational-arithmetic audit exercised 718 small constructed or sampled cases and 28,817 masks. The two shortcuts disagreed with the rational oracle in 46 and 45 of these cases. No outcome label from a subsequent agent action enters this audit.
+
+\begin{table}[t]
+\centering\small\caption{Median time to construct the top-three reachable file set on one pinned real window and two synthetic windows, in microseconds. The full short-window enumeration is independent of the exact intersection and bit-posting methods.}
+\label{tab:build}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}\toprule
+Method & Real, 9 & Uniform, 8 & Uniform, 128\\\midrule
+Enumerate all masks & 2604.10 & 1170.90 & ---\\
+Rerank canonical masks & 216.45 & 165.60 & 1547.15\\
+Inverted bit postings & 63.18 & 46.23 & 203.28\\
+Incremental intersection & 41.43 & 26.13 & 132.73\\
+Reachable / distinct files & 19/76 & 27/44 & 50/50\\
+\bottomrule\end{tabular}
+\end{table}
+
+\textbf{What does exactness cost?} Table~\ref{tab:build} measures construction of the possible-winner set at depth three. Each real length uses its first qualifying episode prefix in the frozen bank. Synthetic lists sample twelve distinct files per event from fifty addresses with a fixed seed. We report medians across seven rotating-order CPU timing blocks of the same Python implementation. Enumeration ran once per block and the remaining builders four times. These short measurements compare implementations on fixed inputs. They do not predict request latency across repositories. At 128 random events every address can win, even though building the reachable set remains much cheaper than reranking all canonical subsets. The projection then saves no file identities.
+
+In a distinct streaming benchmark the input is interleaved updates and queries for \emph{all} available suffix starts. On SWEContextBench the deadline index took 1.061\,ms for 283 updates and 591 queries, versus 1.377\,ms for one incrementally updated state per suffix and 2.924\,ms for rebuilding. The separate-state baseline spent only 0.137\,ms on the reads, versus 0.314\,ms for the deadline index. On a synthetic uniform workload with horizon 64 and 14,368 suffix queries, separate states completed the whole workload in 22.215\,ms and the deadline index in 28.428\,ms. These are medians across six counterbalanced runs.
+
+Batching changes the interface: a client can accept a bitmap for each suffix or demand an explicit list of all IDs. We grouped file IDs in bitmaps by their expiration thresholds and accumulated them across suffix starts. With 256 synthetic topic-structured events and horizon 64, returning all 14,368 bitmaps took 4.81\,ms for threshold buckets and 13.92\,ms for a bit-parallel cache maintained separately at every start, including writes. Explicitly emitting 618,933 IDs took 67.17 and 76.65\,ms respectively. On the observed SWE episodes the bitmap comparison reversed to 1.11 versus 0.67\,ms. These results concern serving sets of possible winners. They do not measure acquisition of search results or browser latency.
+
+\balance
+\subsection{Archiving prior endpoints}
+In the interactive file, navigation backward in time is inexpensive because the observed sequences fit in the browser. A database serving historical requests has another choice. It can store the original events and reconstruct the answer, store snapshots, or store only changes in the latest permissible start of each file. A file receives a new promotion record when its threshold advances at the current endpoint. The archived records then support lookups indexed by endpoint and file. Precomputing the complete answer for each supported suffix is a stronger baseline for retrieving the entire set.
+
+\begin{table}[t]
+\centering\small\caption{Historical SQLite queries on the SWE panel. File sizes include tables and indexes. Latencies are warm per-request 95th percentiles within a shared read transaction per connection.}
+\label{tab:archive}\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrr}\toprule
+Representation & KiB & Whole set, $\mu$s & One file, $\mu$s\\\midrule
+Original events & 12 & 28.1 & 11.0\\
+Threshold changes, packed & 12 & 11.8 & 11.1\\
+Threshold changes, rows & 32 & 7.1 & 2.1\\
+Threshold snapshot & 20 & 7.3 & 7.0\\
+Materialized answers & 20 & 5.0 & 5.1\\
+\bottomrule\end{tabular}
+\end{table}
+
+Table~\ref{tab:archive} reports a separate five-layout SQLite replay. It contains 591 requests for the whole reachable set and 1,076 single-file membership requests at arbitrary past endpoints. Every plan returned the same reference answer for every request. We used the same shuffled sequence and five warm passes with rotated plan order. After initial per-statement measurements, each connection was held in an explicit read transaction over the entire fixed snapshot; there was no concurrent writer. The reverse mapping from integer IDs to original paths is excluded from all files. Packed changes reduced the payload from 1,568 to 1,176 bytes relative to original events, while both databases occupied 12\,KiB. The packed layout reduced the whole-set 95th percentile from 28.1 to 11.8\,$\mu$s. Single-file probes had nearly identical tail times for these two layouts. Materialized answers offered a faster full-set option at 20\,KiB. Individually indexed changes offered a faster membership option at 32\,KiB. To supply the browser's detailed witness an archive must additionally retain or recover the ordered source events.
+
+\section{Relation to provenance and possible answers}
+Viewing events as transactions, \(I_j(p)\) is the itemset closure of \(\{p\}\) on the prefix ending at \(j\). Closed-itemset systems such as CHARM exploit itemset--transaction incidence and vertical transaction sets~\cite{charm}. Our ranked query also needs a designated latest transaction and its internal file order. Two transactions containing identical files in opposite orders have the same incidence sets but can certify different winners. Probabilistic top-\(k\) query processing models rankings over possible worlds~\cite{uncertain}. Here every subset is admissible and the visitor asks for attainability, so a witness needs no probability.
+
+ProvSQL records data provenance for PostgreSQL and supports evaluation of expressions over uncertain inputs~\cite{provsql}. We specialize a narrower query over ordered, source-uniform positive votes and expose a human-verifiable file rank. The demonstration gives no performance comparison against a general provenance engine. It also distinguishes a file's ability to enter a ranked list from its usefulness for the agent. In the held-out MiMo cohort, only 22 of 203 Read calls targeted a file already observed by the read-or-search policy. Whether a change in ranking helps an agent complete a programming task requires an intervention on the agent with that separate endpoint.
+
+\section*{Acknowledgments}
+OpenAI Codex assisted with implementation, experiments, analysis, figure preparation, and drafting and editing all sections. Author names and affiliations are pending.
+
+\begin{thebibliography}{6}
+\bibitem{context} J.~Zhu et al., “SWE Context Bench: A benchmark for context learning in coding,” 2026. \href{https://arxiv.org/abs/2602.08316}{Authors' preprint}.
+\bibitem{mimo} choucsan, “MiMo Claude Code traces,” dataset, 2026. \href{https://huggingface.co/datasets/choucsan/mimo-claude-code-traces-1k/tree/39cc3fc3ed608fff800220445bad9eb1738516f8}{Pinned release}.
+\bibitem{charm} M.~J. Zaki and C.-J. Hsiao, “Efficient algorithms for mining closed itemsets and their lattice structure,” \emph{IEEE TKDE}, vol.~17, no.~4, pp.~462--478, 2005. \href{https://doi.org/10.1109/TKDE.2005.60}{DOI}.
+\bibitem{uncertain} M.~A. Soliman, I.~F. Ilyas, and K.~C.-C. Chang, “Top-\(k\) query processing in uncertain databases,” in \emph{ICDE}, 2007. \href{https://cs.uwaterloo.ca/~ilyas/papers/SolimanICDE2007.pdf}{Author copy}.
+\bibitem{provsql} A.~Sen, S.~Maniu, and P.~Senellart, “ProvSQL: A general system for keeping track of the provenance and probability of data,” in \emph{ICDE}, 2026, pp.~1252--1265. \href{https://arxiv.org/abs/2504.12058}{Authors' manuscript}.
+\end{thebibliography}
+\end{document}
