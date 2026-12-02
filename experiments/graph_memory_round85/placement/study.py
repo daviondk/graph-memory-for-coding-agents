@@ -7,7 +7,7 @@ import sys
 
 import numpy as np
 
-from plans import CompleteRows, HERE, RawPool
+from row_storage import CompleteRows, HERE, RawPool
 from cache import Cache, R84
 from routes import Client, compact, inputs
 from server import Server
