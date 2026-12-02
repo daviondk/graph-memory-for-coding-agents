@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why can F8 rank second?</title>
+<style>
+:root{color-scheme:light;--text:#142f2b;--green:#006253;--gray:#566561;--border:#b8c2ba;--paper:#fbfaf5;--light:#e9f1e9}*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:var(--paper);font:16px/1.5 "Inter","Segoe UI",sans-serif}main{max-width:1060px;margin:auto;padding:28px clamp(16px,4vw,48px) 42px}
+nav{display:flex;gap:22px;border-bottom:1px solid var(--border);padding-bottom:14px}a{color:var(--green)}h1,h2,p{margin:0}h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.05em;line-height:1.04;margin:30px 0 12px}h2{font-size:20px;margin-bottom:12px}
+.sub{max-width:760px;color:var(--gray)}.grid{margin-top:24px;display:grid;grid-template-columns:1fr .95fr;gap:24px}section{border-top:2px solid var(--text);padding:16px 0}
+fieldset{margin:0;padding:0;border:0}legend{font-size:20px;font-weight:650;padding:0 0 12px}label,.pinned{display:block;padding:10px 0;border-top:1px solid var(--border)}input{accent-color:var(--green);width:18px;height:18px;vertical-align:middle;margin:0 7px 2px 0}label{cursor:pointer}
+.paths,.score{font:14px/1.6 "IBM Plex Mono",Consolas,monospace}.paths{color:var(--gray);display:block;padding-left:28px}.pinned .paths{padding-left:0}
+button{color:white;background:var(--green);font:inherit;border:0;border-radius:4px;padding:8px 14px;cursor:pointer;margin:8px 6px 6px 0}button.secondary{color:var(--text);background:transparent;border:1px solid var(--border)}button:disabled{opacity:.55}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #aa5a1b;outline-offset:2px}
+.metric{display:flex;align-items:baseline;gap:10px;margin-bottom:5px}.metric strong{font-size:38px;line-height:1}.status{background:var(--light);padding:10px 12px;margin:12px 0;min-height:44px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--border)}th{font-size:13px;color:var(--gray)}tr.target{background:var(--light);font-weight:bold}.foot{margin-top:16px;color:var(--gray);font-size:14px}
+#error:not(:empty){border-left:4px solid #97421f;padding:8px 12px;color:#7a2e16}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:12px}main{padding-top:15px}h1{margin-top:20px}nav{gap:14px;flex-wrap:wrap}}
+</style></head>
+<body><main><nav aria-label="Archive"><a href="/">All sessions</a><a href="/explain">Minimum-change explorer</a></nav>
+<h1>Why can F8 rank second?</h1>
+<p class="sub">F8 appears in one pinned search. Withdraw earlier searches to see which competitors move around it.</p>
+<div id="error" role="alert"></div>
+<div class="grid"><section><fieldset><legend>Retained searches</legend>
+<label><input id="e1" type="checkbox" checked>Keep E1<span class="paths" id="p1"></span></label>
+<label><input id="e2" type="checkbox" checked>Keep E2<span class="paths" id="p2"></span></label>
+<div class="pinned"><strong>E3 is pinned</strong><span class="paths" id="p3"></span></div></fieldset>
+<button id="replay" type="button" disabled>Replay shortest change</button><button id="reset" type="button" class="secondary">Keep all sources</button>
+<p class="foot">SQLite source mask <a id="raw" href="/api/query?sid=3&amp;stop=3&amp;mode=independent&amp;file=8&amp;mask=7">7</a></p>
+</section><section aria-live="polite"><div class="metric"><span>F8 rank</span><strong id="rank">…</strong><span class="score" id="score"></span></div>
+<p class="status" id="hint"></p><table aria-label="Current file ranking"><thead><tr><th>Rank</th><th>File</th><th>Score</th></tr></thead><tbody id="ranking"></tbody></table>
+</section></div></main>
+<script>
+const node = id => document.getElementById(id);
+const query = "/api/query?sid=3&stop=3&mode=independent&file=8&mask=";
+let scene, serial=0, witness=null;
+async function get(url) {
+  const response=await fetch(url);
+  if (!response.ok) throw Error("The archive could not load this state.");
+  return await response.json();
+}
+async function render(mask, push) {
+  const stamp=++serial;
+  node("e1").checked=Boolean(mask&1); node("e2").checked=Boolean(mask&2);
+  try {
+    const result=await get(query+mask);
+    if (stamp!==serial) return;
+    const entries=result.ranking;
+    const target=entries.find(r=>r.file==="8");
+    node("rank").textContent=String(target.rank); node("score").textContent="score "+target.score;
+    const leaders=new Set(entries.slice(0,2).map(r=>r.file));
+    const active=scene.events.slice(0,2).filter((e,i)=>(mask&(1<<i)) && e.files.some(f=>leaders.has(f)));
+    node("hint").textContent=target.rank===2 ? "F7 leads. F8 keeps its score and now ranks second." :
+      (mask===6 ? "F3 now leads. " : "")+"Searches touching a current leader: "+active.map(e=>"E"+e.seq).join(", ")+".";
+    node("ranking").replaceChildren(...entries.map(r=>{
+      const tr=document.createElement("tr"); if(r.file==="8") tr.className="target";
+      for(const value of [r.rank,"F"+r.alias,r.score]) {const td=document.createElement("td"); td.textContent=value; tr.append(td);}
+      return tr;
+    }));
+    witness=result.witness;node("replay").disabled=witness===null||mask===witness;
+    node("raw").href=query+mask;node("raw").textContent=String(mask);
+    if(push && location.search!=="?mask="+mask) history.pushState(null,"","?mask="+mask);
+    node("error").textContent="";document.body.dataset.mask=String(mask);
+  } catch(e) {if(stamp===serial) node("error").textContent=e.message;}
+}
+function currentMask(){const v=new URLSearchParams(location.search).get("mask");return ["4","5","6","7"].includes(v)?Number(v):7;}
+(async()=>{
+  try{
+    scene=await get("/api/window?sid=3&stop=3&mode=independent");
+    for(const event of scene.events) node("p"+event.seq).textContent=event.files.map(f=>"F"+scene.names[f]).join(" · ");
+    node("e1").onchange=node("e2").onchange=()=>render(4+Number(node("e1").checked)+2*Number(node("e2").checked),true);
+    node("replay").onclick=()=>render(witness,true);node("reset").onclick=()=>render(7,true);
+    window.addEventListener("popstate",()=>render(currentMask(),false));await render(currentMask(),false);
+  }catch(e){node("error").textContent=e.message;}
+})();
+</script></body></html>
