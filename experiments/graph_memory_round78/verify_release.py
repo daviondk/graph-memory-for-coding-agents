@@ -39,6 +39,9 @@ LOCAL=(
     ("abstain/architecture/grade.py","abstain/architecture/results.json"),
     ("abstain/architecture/order/forecast_order.py","abstain/architecture/order/prediction_manifest.json"),
     ("abstain/architecture/order/score_orders.py","abstain/architecture/order/results.json"),
+    ("abstain/architecture/order/ancestry/project.py","abstain/architecture/order/ancestry/prediction_manifest.json"),
+    ("abstain/architecture/order/ancestry/refine.py","abstain/architecture/order/ancestry/refined.json"),
+    ("abstain/architecture/order/ancestry/grade.py","abstain/architecture/order/ancestry/results.json"),
 )
 PRESENTATION=(("exhibit/verify.py","exhibit/verification.json"),("paper/verify.py","paper/verification.json"),
               ("video/record.py","video/verification.json"))
@@ -48,6 +51,10 @@ REQUIRED=(
     "incremental/observed/REPORT_RU.md","incremental/observed/projection.json.gz","incremental/observed/answers.json.gz",
     "abstain/REPORT_RU.md","abstain/architecture/REPORT_RU.md","abstain/architecture/order/REPORT_RU.md",
     "abstain/architecture/order/calendar.json","abstain/architecture/order/order-log.jsonl.gz",
+    "abstain/architecture/order/ancestry/PROTOCOL_RU.md","abstain/architecture/order/ancestry/REPORT_RU.md",
+    "abstain/architecture/order/ancestry/predictions.jsonl.gz",
+    "abstain/architecture/order/ancestry/ancestry.json","abstain/architecture/order/ancestry/commit-receipt.json",
+    "abstain/architecture/order/ancestry/results-refined.json",
     "exhibit/README.md","exhibit/serve.py","exhibit/stream.html","exhibit/index.html","exhibit/prefix_view.py",
     "paper/paper.pdf","paper/paper.tex","paper/conflict.png","paper/stream.pdf",
     "video/walkthrough.mp4","video/captions.srt",
@@ -327,6 +334,166 @@ def chronological_links():
                  "Permutation expected utility inconsistent with donors and held-out labels")
 
 
+def ancestry_scoring(directory, lookup, filename):
+    output=directory/filename
+    if not output.is_file():return
+    score=load(output)
+    gold=[r for r in load("abstain/architecture/paired.jsonl.gz") if r["order"]=="forward"]
+    previous={(r["method"],r["id"],r["run"]):r["local"] for r in load(directory.parent/"predictions.jsonl.gz")}
+    for method,report in score["systems"].items():
+        rows=[r for r in gold if r["method"]==method]
+        bound=[lookup[method,r["id"],r["run"]] for r in rows]
+        undecided=sum(any(lo!=hi for lo,hi in q.values()) for q in bound)
+        need(len(rows)==report["episodes"] and len({r["id"] for r in rows})==report["tasks"] and
+             undecided==report["uncertain_episodes"],"Ancestry grading population or uncertainty")
+        if undecided:
+            outer=report["outer_bounds"]
+            for key,actual in (("fourths",[1]*len(rows)),("hits",[r["hit"] for r in rows])):
+                endpoints=[sum(w*int(q["edge"][i]) for w,q in zip(actual,bound)) for i in (0,1)]
+                need(outer[key]==endpoints,"Incomplete ancestry mistaken for a point estimate")
+            continue
+        strata=defaultdict(list)
+        for i,(r,q) in enumerate(zip(rows,bound)):
+            if r["n"]>=4:
+                key=r["repo"],r["run"],q["pop"][0],previous[method,r["id"],r["run"]]
+                strata[key].append(i)
+        chance=[0.]*len(rows)
+        edge=[q["edge"][0] for q in bound]
+        for group in strata.values():
+            pr=sum(edge[i] for i in group)/len(group)
+            for i in group:chance[i]=pr
+        for arm,probs in (("EDGE",edge),("MATCH",chance)):
+            result=report["methods"][arm]
+            reads=sum(probs)
+            hits=sum(p*r["hit"] for p,r in zip(probs,rows))
+            f1=[]
+            for run in (1,2,3):
+                subset=[(r,p) for r,p in zip(rows,probs) if r["run"]==run]
+                tp=sum(r["base_tp"]+r["hit"]*p for r,p in subset)
+                denom=sum(r["base"]+r["g"]+p for r,p in subset)
+                f1.append(2*tp/denom if denom else 0.)
+            need(isclose(result["mean_F1"],sum(f1)/3,abs_tol=1e-12) and
+                 isclose(result["fourths"],reads,abs_tol=1e-12) and isclose(result["fourth_hits"],hits,abs_tol=1e-12),
+                 "Ancestry fourth-file decision and cost-matched author metric disagree")
+
+
+def refined_ancestry(directory,pairs,nodes,files,bounds):
+    refined=directory/"refined.json"
+    if not refined.is_file():return
+    patch=load(refined)
+    receipt=load(directory/"commit-receipt.json")
+    links=defaultdict(set)
+    for info in nodes.values():
+        links[info["repo"]].add((info["base"],info["fix"]))
+    for (repo,a,b),value in pairs.items():
+        if value=="yes":links[repo].add((nodes[a]["fix"],nodes[b]["base"]))
+    chain=receipt["positive_path_child_to_parent"]
+    repo=receipt["repo"]
+    need(chain[0]==receipt["target_base"] and chain[-1]==receipt["donor_fix"] and len(set(chain))==len(chain)
+         and len(receipt["objects"])==len(chain)-1,"Commit receipt endpoints or length")
+    for child,parent,record in zip(chain,chain[1:],receipt["objects"]):
+        need(record["child"]==child and parent in record["parents"] and record["object_bytes"]>0
+             and len(bytes.fromhex(record["object_sha256"]))==32,"Unsubstantiated metadata chain step")
+        links[repo].add((parent,child))
+    # A closure witness may abbreviate the verified direct Git chain as a single edge.
+    links[repo].add((chain[-1],chain[0]))
+    updated=dict(pairs)
+    replacements=set()
+    for rec in patch["refined_pairs"]:
+        a,b=rec["donor"],rec["target"]
+        key=nodes[a]["repo"],a,b
+        p=rec["closure_endpoint_chain"]
+        need(pairs[key]=="unknown" and key not in replacements and p[0]==nodes[a]["fix"] and
+             p[-1]==nodes[b]["base"] and all(step in links[key[0]] for step in zip(p,p[1:])),
+             "A refined ancestry pair lacks a chain in the same repository")
+        replacements.add(key)
+        updated[key]="yes"
+    need(replacements=={k for k,v in pairs.items() if v=="unknown"} and
+         Counter(updated.values())==patch["pair_counts"],"Refinement changed known evidence or omitted an open pair")
+    new={}
+    for repo,method,run,target,edge,pop in patch["bounds"]:
+        k=method,target,run
+        need(k in files and k not in new and repo==nodes[target]["repo"],"Invalid refined ranking key")
+        paths=files[k]
+        supports=[set(files[method,donor,run][:4]) for (proj,donor,dst),value in updated.items()
+                  if proj==repo and dst==target and value=="yes"]
+        actual_pop=len(paths)>=4 and any(paths[3] in s for s in supports)
+        actual_edge=len(paths)>=4 and any(paths[3] in s and s.intersection(paths[:3]) for s in supports)
+        need((actual_edge,actual_pop)==(edge,pop) and
+             all(bounds[k][name][0]<=v<=bounds[k][name][1] for name,v in (("edge",edge),("pop",pop))),
+             "Refined read decision escaped original uncertainty bounds or source rankings")
+        new[k]={"edge":[edge,edge],"pop":[pop,pop]}
+    need(set(new)==set(bounds),"Missing refined read decisions")
+    ancestry_scoring(directory,new,"results-refined.json")
+
+
+def ancestry_links():
+    directory=HERE/"abstain/architecture/order/ancestry"
+    picks=directory/"predictions.jsonl.gz"
+    if not picks.is_file():return
+    calendar_path=directory.parent/"calendar.json"
+    clock=load(calendar_path)["rows"]
+    # The first pre-outcome census intentionally kept unresolved pairs. Later evidence is a separate layer.
+    first_commit={"ancestry.json":"08262a1b1c0af677fd4000b8ad4d40e32d3486416f6e1896e4a01522134f09ba",
+                  "predictions.jsonl.gz":"ba56d24e1f87e92f4bab26274593e92430468e8f8e90aa4d753b8eb9a4bc5303",
+                  "prediction_manifest.json":"65ef16c3f67a3e544fb109592c3c59170b550221b468d8e7b0af85d921bbae03"}
+    need(all(digest(directory/f)==h for f,h in first_commit.items()),"Original ancestry decisions differ from c8cb78ef")
+    evidence=load(directory/"ancestry.json")
+    need(evidence["calendar_sha256"]==digest(calendar_path),"Git proofs and timestamps use different calendars")
+    nodes={r["id"]:r for r in clock}
+    expected_pairs={(a["repo"],a["id"],b["id"]) for a in clock for b in clock
+                    if a["repo"]==b["repo"] and a["timestamp"]<b["timestamp"]}
+    pairs={}
+    for p in evidence["proofs"]:
+        repo,a,b=p["repo"],p["donor"],p["target"]
+        key=(repo,a,b)
+        need(key not in pairs and key in expected_pairs and p["value"] in ("yes","no","unknown")
+             and p.get("proof"),"Duplicate, misordered or unclassified Git ancestry observation")
+        if "path" in p:
+            witness=p["path"]
+            need(p["value"]=="yes" and witness[0]==nodes[a]["fix"] and witness[-1]==nodes[b]["base"]
+                 and len(set(witness))==len(witness),"Commit witness endpoints do not match benchmark revisions")
+        pairs[key]=p["value"]
+    need(set(pairs)==expected_pairs,"Missing strictly-earlier within-repository ancestry pairs")
+    manifest=load(directory/"prediction_manifest.json")
+    need(Counter(pairs.values())==manifest["pair_counts"] and
+         sha256(gzip.decompress(picks.read_bytes())).hexdigest()==manifest["prediction_jsonl_sha256"],
+         "Ancestry census or sealed prediction digest")
+    files={(r["method"],r["id"],r["run"]):r["files"] for r in load("abstain/architecture/rankings.jsonl.gz")}
+    files.update({("locagent",r["id"],r["run"]):r["ranking"] for r in load(R77/"deploc/inputs.jsonl.gz")})
+    timestamps={(r["method"],r["id"],r["run"]):r["time"] for r in load(directory.parent/"predictions.jsonl.gz")}
+    choices=load(picks)
+    need(len(choices)==manifest["rows"]==len(files)==len(timestamps) and
+         {(r["method"],r["id"],r["run"]) for r in choices}==set(files),"Inconsistent ancestry ranker/task/run census")
+    bounds={}
+    fixed=0
+    for r in choices:
+        method,target,run=r["method"],r["id"],r["run"]
+        k=method,target,run
+        paths=files[k]
+        supports={"pop":set(),"edge":set()}
+        if len(paths)>=4:
+            for (repo,donor,t),status in pairs.items():
+                if target!=t:continue
+                history=set(files[method,donor,run][:4])
+                if paths[3] in history:
+                    supports["pop"].add(status)
+                    if history.intersection(paths[:3]):
+                        supports["edge"].add(status)
+        total={}
+        for name,available in supports.items():
+            low="yes" in available
+            high=low or "unknown" in available
+            need(bool(available)==timestamps[k][name] and r["bounds"][name]==[low,high],
+                 "Ancestry and calendar disagree on file or edge, or unknown donor was silently discarded")
+            total[name]=low==high
+        bounds[k]=r["bounds"]
+        fixed+=int(all(total.values()))
+    need(fixed==manifest["fully_determined_decisions"],"Ancestry certainty population changed")
+    ancestry_scoring(directory,bounds,"results.json")
+    refined_ancestry(directory,pairs,nodes,files,bounds)
+
+
 def media_links():
     paper=HERE/"paper/verification.json"
     if paper.is_file():
@@ -395,6 +562,7 @@ def main():
     streams()
     score_links()
     chronological_links()
+    ancestry_links()
     observed_links()
     media_links()
     if args.write_manifest:

@@ -2,7 +2,9 @@
 
 [Краткий отчёт, 4 страницы](report.pdf). Ниже каждому этапу соответствует подробный первичный документ и каталог с кодом и данными. Номера серий — идентификаторы сохранённых комплектов. Часть наборов использовалась повторно для разработки и последующих сравнений.
 
-[Текущая серия R77](../experiments/graph_memory_round77/REPORT_RU.md) проверяет совместную заменимость поисков, разрежённую инициализацию точного запроса и импорты как память для следующего действия. [Краткий отчёт](progress-report-r77.md) · [Рукопись](../experiments/graph_memory_round77/paper/paper.pdf) · [Демонстрация SQLite](../experiments/graph_memory_round77/exhibit/README.md).
+[Текущая серия R78](../experiments/graph_memory_round78/REPORT_RU.md) сравнивает инкрементальное и отложенное обновление рангов, выявляет минимальные конфликты защищённых групп и проверяет селективную выдачу файлов на датированных Git-историях. [Краткий отчёт](progress-report-r78.md) · [Рукопись](../experiments/graph_memory_round78/paper/paper.pdf) · [SQLite-демо](../experiments/graph_memory_round78/exhibit/README.md).
+
+[Серия R77](../experiments/graph_memory_round77/REPORT_RU.md) проверяет совместную заменимость поисков, разрежённую инициализацию точного запроса и импорты как память для следующего действия. [Краткий отчёт](progress-report-r77.md) · [Рукопись](../experiments/graph_memory_round77/paper/paper.pdf) · [Демонстрация SQLite](../experiments/graph_memory_round77/exhibit/README.md).
 
 [Серия R76](../experiments/graph_memory_round76/REPORT_RU.md) сравнивает цену объяснений одного ранга, воспроизводит файловые метрики LocAgent и проверяет, как модель использует связи исторических заметок с файлами. [Краткий отчёт](progress-report-r76.md) · [PDF](../experiments/graph_memory_round76/paper/paper.pdf) · [Видео](../experiments/graph_memory_round76/video/walkthrough.mp4).
 
