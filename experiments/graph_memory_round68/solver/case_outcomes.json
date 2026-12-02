@@ -1,0 +1,787 @@
+{
+  "deduplicated_workspaces": 20,
+  "parameters": {
+    "all": {
+      "failed": 35,
+      "passed": 35
+    },
+    "baseline": {
+      "failed": 46,
+      "not_completed": 5,
+      "passed": 19
+    },
+    "first": {
+      "failed": 35,
+      "passed": 35
+    },
+    "none": {
+      "failed": 35,
+      "passed": 35
+    },
+    "recent": {
+      "failed": 35,
+      "passed": 35
+    },
+    "witness": {
+      "failed": 35,
+      "passed": 35
+    }
+  },
+  "public_state_kinds": {
+    "exception": 23,
+    "value": 21
+  },
+  "second_action": {
+    "all": {
+      "changed_file": 1,
+      "explicit_keep": 0,
+      "identical_submission": 10,
+      "lost_location": 0,
+      "newly_located": 0,
+      "selected_target": 6
+    },
+    "none": {
+      "changed_file": 1,
+      "explicit_keep": 0,
+      "identical_submission": 10,
+      "lost_location": 0,
+      "newly_located": 0,
+      "selected_target": 6
+    },
+    "recent": {
+      "changed_file": 2,
+      "explicit_keep": 0,
+      "identical_submission": 9,
+      "lost_location": 0,
+      "newly_located": 0,
+      "selected_target": 6
+    },
+    "witness": {
+      "changed_file": 2,
+      "explicit_keep": 0,
+      "identical_submission": 9,
+      "lost_location": 0,
+      "newly_located": 0,
+      "selected_target": 6
+    }
+  },
+  "tasks": {
+    "bucketsort": {
+      "arm_to_run": {
+        "all": "3fbba1835aed4b08ce28abac41b20849b11f748865a7485f0ae4d8ad015913ce",
+        "first": "ee2eca89da0063b857496e0b79ce8bf829000c68861f3c6f43029ec27cfc1df3",
+        "none": "3fbba1835aed4b08ce28abac41b20849b11f748865a7485f0ae4d8ad015913ce",
+        "recent": "3fbba1835aed4b08ce28abac41b20849b11f748865a7485f0ae4d8ad015913ce",
+        "witness": "3fbba1835aed4b08ce28abac41b20849b11f748865a7485f0ae4d8ad015913ce"
+      },
+      "runs": {
+        "3fbba1835aed4b08ce28abac41b20849b11f748865a7485f0ae4d8ad015913ce": {
+          "cases": {
+            "2": [
+              "failed",
+              "assertion"
+            ],
+            "3": [
+              "failed",
+              "assertion"
+            ],
+            "4": [
+              "failed",
+              "assertion"
+            ],
+            "5": [
+              "failed",
+              "assertion"
+            ],
+            "6": [
+              "failed",
+              "assertion"
+            ]
+          },
+          "limit": null,
+          "pass_all": false
+        },
+        "baseline": {
+          "cases": {
+            "2": [
+              "failed",
+              "assertion"
+            ],
+            "3": [
+              "failed",
+              "assertion"
+            ],
+            "4": [
+              "failed",
+              "assertion"
+            ],
+            "5": [
+              "failed",
+              "assertion"
+            ],
+            "6": [
+              "failed",
+              "assertion"
+            ]
+          },
+          "limit": null,
+          "pass_all": false
+        },
+        "ee2eca89da0063b857496e0b79ce8bf829000c68861f3c6f43029ec27cfc1df3": {
+          "cases": {
+            "2": [
+              "failed",
+              "assertion"
+            ],
+            "3": [
+              "failed",
+              "assertion"
+            ],
+            "4": [
+              "failed",
+              "assertion"
+            ],
+            "5": [
+              "failed",
+              "assertion"
+            ],
+            "6": [
+              "failed",
+              "assertion"
+            ]
+          },
+          "limit": null,
+          "pass_all": false
+        }
+      }
+    },
+    "find_first_in_sorted": {
+      "arm_to_run": {
+        "all": "f4d222a033d0f3c9d8818bc8be0c7d52aca9c87c5d02aa97fd172b3fd8478f5c",
+        "first": "f4d222a033d0f3c9d8818bc8be0c7d52aca9c87c5d02aa97fd172b3fd8478f5c",
+        "none": "f4d222a033d0f3c9d8818bc8be0c7d52aca9c87c5d02aa97fd172b3fd8478f5c",
+        "recent": "f4d222a033d0f3c9d8818bc8be0c7d52aca9c87c5d02aa97fd172b3fd8478f5c",
+        "witness": "f4d222a033d0f3c9d8818bc8be0c7d52aca9c87c5d02aa97fd172b3fd8478f5c"
+      },
+      "runs": {
+        "baseline": {
+          "cases": {
+            "2": [
+              "not_completed",
+              null
+            ],
+            "3": [
+              "not_completed",
+              null
+            ],
+            "4": [
+              "not_completed",
+              null
+            ],
+            "5": [
+              "not_completed",
+              null
+            ],
+            "6": [
+              "not_completed",
+              null
+            ]
+          },
+          "limit": "timeout",
+          "pass_all": false
+        },
+        "f4d222a033d0f3c9d8818bc8be0c7d52aca9c87c5d02aa97fd172b3fd8478f5c": {
+          "cases": {
+            "2": [
+              "passed",
+              null
+            ],
+            "3": [
+              "passed",
+              null
+            ],
+            "4": [
+              "passed",
+              null
+            ],
+            "5": [
+              "passed",
+              null
+            ],
+            "6": [
+              "passed",
+              null
+            ]
+          },
+          "limit": null,
+          "pass_all": true
+        }
+      }
+    },
+    "kth": {
+      "arm_to_run": {
+        "all": "3ae9acad4dc041cb8ed61b758fad7b500876f0bed2a6f2ef87f53bad1f37650d",
+        "first": "3ae9acad4dc041cb8ed61b758fad7b500876f0bed2a6f2ef87f53bad1f37650d",
+        "none": "3ae9acad4dc041cb8ed61b758fad7b500876f0bed2a6f2ef87f53bad1f37650d",
+        "recent": "3ae9acad4dc041cb8ed61b758fad7b500876f0bed2a6f2ef87f53bad1f37650d",
+        "witness": "3ae9acad4dc041cb8ed61b758fad7b500876f0bed2a6f2ef87f53bad1f37650d"
+      },
+      "runs": {
+        "3ae9acad4dc041cb8ed61b758fad7b500876f0bed2a6f2ef87f53bad1f37650d": {
+          "cases": {
+            "2": [
+              "passed",
+              null
+            ],
+            "3": [
+              "passed",
+              null
+            ],
+            "4": [
+              "passed",
+              null
+            ],
+            "5": [
+              "passed",
+              null
+            ],
+            "6": [
+              "passed",
+              null
+            ]
+          },
+          "limit": null,
+          "pass_all": true
+        },
+        "baseline": {
+          "cases": {
+            "2": [
+              "passed",
+              null
+            ],
+            "3": [
+              "passed",
+              null
+            ],
+            "4": [
+              "passed",
+              null
+            ],
+            "5": [
+              "failed",
+              "IndexError"
+            ],
+            "6": [
+              "failed",
+              "IndexError"
+            ]
+          },
+          "limit": null,
+          "pass_all": false
+        }
+      }
+    },
+    "max_sublist_sum": {
+      "arm_to_run": {
+        "all": "ade67ba233d9b99fe1fe34c9615c546d63e83e1113bd5348e1568414d6627213",
+        "first": "ade67ba233d9b99fe1fe34c9615c546d63e83e1113bd5348e1568414d6627213",
+        "none": "ade67ba233d9b99fe1fe34c9615c546d63e83e1113bd5348e1568414d6627213",
+        "recent": "ade67ba233d9b99fe1fe34c9615c546d63e83e1113bd5348e1568414d6627213",
+        "witness": "ade67ba233d9b99fe1fe34c9615c546d63e83e1113bd5348e1568414d6627213"
+      },
+      "runs": {
+        "ade67ba233d9b99fe1fe34c9615c546d63e83e1113bd5348e1568414d6627213": {
+          "cases": {
+            "2": [
+              "passed",
+              null
+            ],
+            "3": [
+              "passed",
+              null
+            ],
+            "4": [
+              "passed",
+              null
+            ],
+            "5": [
+              "passed",
+              null
+            ]
+          },
+          "limit": null,
+          "pass_all": true
+        },
+        "baseline": {
+          "cases": {
+            "2": [
+              "passed",
+              null
+            ],
+            "3": [
+              "failed",
+              "assertion"
+            ],
+            "4": [
+              "passed",
+              null
+            ],
+            "5": [
+              "failed",
+              "assertion"
+            ]
+          },
+          "limit": null,
+          "pass_all": false
+        }
+      }
+    },
+    "mergesort": {
+      "arm_to_run": {
+        "all": "baseline",
+        "first": "baseline",
+        "none": "baseline",
+        "recent": "baseline",
+        "witness": "baseline"
+      },
+      "runs": {
+        "baseline": {
+          "cases": {
+            "10": [
+              "failed",
+              "RecursionError"
+            ],
+            "11": [
+              "failed",
+              "RecursionError"
+            ],
+            "12": [
+              "failed",
+              "RecursionError"
+            ],
+            "13": [
+              "failed",
+              "RecursionError"
+            ],
+            "2": [
+              "failed",
+              "RecursionError"
+            ],
+            "3": [
+              "failed",
+              "RecursionError"
+            ],
+            "4": [
+              "failed",
+              "RecursionError"
+            ],
+            "5": [
+              "failed",
+              "RecursionError"
+            ],
+            "6": [
+              "failed",
+              "RecursionError"
+            ],
+            "7": [
+              "failed",
+              "RecursionError"
+            ],
+            "8": [
+              "failed",
+              "RecursionError"
+            ],
+            "9": [
+              "failed",
+              "RecursionError"
+            ]
+          },
+          "limit": null,
+          "pass_all": false
+        }
+      }
+    },
+    "possible_change": {
+      "arm_to_run": {
+        "all": "3ae9acad4dc041cb8ed61b758fad7b500876f0bed2a6f2ef87f53bad1f37650d",
+        "first": "3ae9acad4dc041cb8ed61b758fad7b500876f0bed2a6f2ef87f53bad1f37650d",
+        "none": "3ae9acad4dc041cb8ed61b758fad7b500876f0bed2a6f2ef87f53bad1f37650d",
+        "recent": "3ae9acad4dc041cb8ed61b758fad7b500876f0bed2a6f2ef87f53bad1f37650d",
+        "witness": "3ae9acad4dc041cb8ed61b758fad7b500876f0bed2a6f2ef87f53bad1f37650d"
+      },
+      "runs": {
+        "3ae9acad4dc041cb8ed61b758fad7b500876f0bed2a6f2ef87f53bad1f37650d": {
+          "cases": {
+            "2": [
+              "failed",
+              "ValueError"
+            ],
+            "3": [
+              "failed",
+              "ValueError"
+            ],
+            "4": [
+              "failed",
+              "ValueError"
+            ],
+            "5": [
+              "failed",
+              "ValueError"
+            ],
+            "6": [
+              "failed",
+              "ValueError"
+            ],
+            "7": [
+              "failed",
+              "ValueError"
+            ],
+            "8": [
+              "failed",
+              "ValueError"
+            ],
+            "9": [
+              "failed",
+              "ValueError"
+            ]
+          },
+          "limit": null,
+          "pass_all": false
+        },
+        "baseline": {
+          "cases": {
+            "2": [
+              "failed",
+              "ValueError"
+            ],
+            "3": [
+              "failed",
+              "ValueError"
+            ],
+            "4": [
+              "failed",
+              "ValueError"
+            ],
+            "5": [
+              "failed",
+              "ValueError"
+            ],
+            "6": [
+              "failed",
+              "ValueError"
+            ],
+            "7": [
+              "failed",
+              "ValueError"
+            ],
+            "8": [
+              "failed",
+              "ValueError"
+            ],
+            "9": [
+              "failed",
+              "ValueError"
+            ]
+          },
+          "limit": null,
+          "pass_all": false
+        }
+      }
+    },
+    "quicksort": {
+      "arm_to_run": {
+        "all": "baseline",
+        "first": "baseline",
+        "none": "baseline",
+        "recent": "baseline",
+        "witness": "baseline"
+      },
+      "runs": {
+        "baseline": {
+          "cases": {
+            "10": [
+              "passed",
+              null
+            ],
+            "11": [
+              "passed",
+              null
+            ],
+            "12": [
+              "passed",
+              null
+            ],
+            "2": [
+              "passed",
+              null
+            ],
+            "3": [
+              "passed",
+              null
+            ],
+            "4": [
+              "passed",
+              null
+            ],
+            "5": [
+              "passed",
+              null
+            ],
+            "6": [
+              "passed",
+              null
+            ],
+            "7": [
+              "passed",
+              null
+            ],
+            "8": [
+              "passed",
+              null
+            ],
+            "9": [
+              "passed",
+              null
+            ]
+          },
+          "limit": null,
+          "pass_all": true
+        }
+      }
+    },
+    "rpn_eval": {
+      "arm_to_run": {
+        "all": "baseline",
+        "first": "baseline",
+        "none": "baseline",
+        "recent": "baseline",
+        "witness": "baseline"
+      },
+      "runs": {
+        "baseline": {
+          "cases": {
+            "2": [
+              "failed",
+              "assertion"
+            ],
+            "3": [
+              "passed",
+              null
+            ],
+            "4": [
+              "passed",
+              null
+            ],
+            "5": [
+              "failed",
+              "assertion"
+            ]
+          },
+          "limit": null,
+          "pass_all": false
+        }
+      }
+    },
+    "shunting_yard": {
+      "arm_to_run": {
+        "all": "3fbba1835aed4b08ce28abac41b20849b11f748865a7485f0ae4d8ad015913ce",
+        "first": "3fbba1835aed4b08ce28abac41b20849b11f748865a7485f0ae4d8ad015913ce",
+        "none": "3fbba1835aed4b08ce28abac41b20849b11f748865a7485f0ae4d8ad015913ce",
+        "recent": "3fbba1835aed4b08ce28abac41b20849b11f748865a7485f0ae4d8ad015913ce",
+        "witness": "3fbba1835aed4b08ce28abac41b20849b11f748865a7485f0ae4d8ad015913ce"
+      },
+      "runs": {
+        "3fbba1835aed4b08ce28abac41b20849b11f748865a7485f0ae4d8ad015913ce": {
+          "cases": {
+            "2": [
+              "failed",
+              "assertion"
+            ],
+            "3": [
+              "failed",
+              "assertion"
+            ],
+            "4": [
+              "failed",
+              "assertion"
+            ],
+            "5": [
+              "failed",
+              "assertion"
+            ]
+          },
+          "limit": null,
+          "pass_all": false
+        },
+        "baseline": {
+          "cases": {
+            "2": [
+              "failed",
+              "assertion"
+            ],
+            "3": [
+              "failed",
+              "assertion"
+            ],
+            "4": [
+              "failed",
+              "assertion"
+            ],
+            "5": [
+              "failed",
+              "assertion"
+            ]
+          },
+          "limit": null,
+          "pass_all": false
+        }
+      }
+    },
+    "sieve": {
+      "arm_to_run": {
+        "all": "ee2eca89da0063b857496e0b79ce8bf829000c68861f3c6f43029ec27cfc1df3",
+        "first": "ee2eca89da0063b857496e0b79ce8bf829000c68861f3c6f43029ec27cfc1df3",
+        "none": "ee2eca89da0063b857496e0b79ce8bf829000c68861f3c6f43029ec27cfc1df3",
+        "recent": "baseline",
+        "witness": "baseline"
+      },
+      "runs": {
+        "baseline": {
+          "cases": {
+            "2": [
+              "failed",
+              "assertion"
+            ],
+            "3": [
+              "failed",
+              "assertion"
+            ],
+            "4": [
+              "failed",
+              "assertion"
+            ],
+            "5": [
+              "failed",
+              "assertion"
+            ]
+          },
+          "limit": null,
+          "pass_all": false
+        },
+        "ee2eca89da0063b857496e0b79ce8bf829000c68861f3c6f43029ec27cfc1df3": {
+          "cases": {
+            "2": [
+              "failed",
+              "assertion"
+            ],
+            "3": [
+              "failed",
+              "assertion"
+            ],
+            "4": [
+              "failed",
+              "assertion"
+            ],
+            "5": [
+              "failed",
+              "assertion"
+            ]
+          },
+          "limit": null,
+          "pass_all": false
+        }
+      }
+    },
+    "to_base": {
+      "arm_to_run": {
+        "all": "23f3ec309adec4f969dccdac039cbaa51dca08d9a8353e549469a860d3d856d7",
+        "first": "23f3ec309adec4f969dccdac039cbaa51dca08d9a8353e549469a860d3d856d7",
+        "none": "23f3ec309adec4f969dccdac039cbaa51dca08d9a8353e549469a860d3d856d7",
+        "recent": "23f3ec309adec4f969dccdac039cbaa51dca08d9a8353e549469a860d3d856d7",
+        "witness": "23f3ec309adec4f969dccdac039cbaa51dca08d9a8353e549469a860d3d856d7"
+      },
+      "runs": {
+        "23f3ec309adec4f969dccdac039cbaa51dca08d9a8353e549469a860d3d856d7": {
+          "cases": {
+            "2": [
+              "passed",
+              null
+            ],
+            "3": [
+              "passed",
+              null
+            ],
+            "4": [
+              "passed",
+              null
+            ],
+            "5": [
+              "passed",
+              null
+            ],
+            "6": [
+              "passed",
+              null
+            ],
+            "7": [
+              "passed",
+              null
+            ],
+            "8": [
+              "passed",
+              null
+            ],
+            "9": [
+              "passed",
+              null
+            ]
+          },
+          "limit": null,
+          "pass_all": true
+        },
+        "baseline": {
+          "cases": {
+            "2": [
+              "passed",
+              null
+            ],
+            "3": [
+              "failed",
+              "assertion"
+            ],
+            "4": [
+              "failed",
+              "assertion"
+            ],
+            "5": [
+              "failed",
+              "assertion"
+            ],
+            "6": [
+              "failed",
+              "assertion"
+            ],
+            "7": [
+              "failed",
+              "assertion"
+            ],
+            "8": [
+              "failed",
+              "assertion"
+            ],
+            "9": [
+              "failed",
+              "assertion"
+            ]
+          },
+          "limit": null,
+          "pass_all": false
+        }
+      }
+    }
+  },
+  "witness_ordinals": {
+    "0": 1,
+    "1": 10
+  }
+}
