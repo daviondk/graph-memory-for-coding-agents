@@ -1,5 +1,6 @@
 """Freeze the complement of R67 and a bounded selector for previously executed public examples."""
 import json
+import importlib.util
 from pathlib import Path
 import sys
 HERE=Path(__file__).resolve().parent
@@ -7,7 +8,10 @@ OLD=HERE.parents[1]/"graph_memory_round67/solver"
 sys.path.insert(0,str(OLD))
 import cohort
 import run as runner
-import grade as grader
+grader_spec=importlib.util.spec_from_file_location("r67_pinned_grader",OLD/"grade.py")
+grader=importlib.util.module_from_spec(grader_spec)
+grader_spec.loader.exec_module(grader)
+assert grader.__file__==str(OLD/"grade.py") and hasattr(grader,"apply")
 from cohort import content,h,read,save
 MODES=("none","recent","witness","all")
 
