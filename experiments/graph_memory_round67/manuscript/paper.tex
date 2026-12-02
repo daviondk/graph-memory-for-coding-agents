@@ -1,0 +1,157 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,balance,iftex}
+\usepackage[hidelinks]{hyperref}
+\ifXeTeX
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf]
+\fi
+\hypersetup{pdftitle={What Did the First File Reveal? Replaying Graph Memory for Coding Agents},pdfauthor={Working draft, authorship pending}}
+\newcommand{\demo}{\href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/42c36866ae647d71f56acd945eff9c47f49bdc82/experiments/graph_memory_round67/demo}{interactive demonstration}}
+\title{What Did the First File Reveal?\\Replaying Graph Memory for Coding Agents}
+\author{\IEEEauthorblockN{Working draft}\IEEEauthorblockA{Author names and affiliations pending}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A coding agent's first file read can reveal a dependency absent from the issue description. A search result can also supply the same file before the agent opens it. We demonstrate a local SQLite system for testing which observation changes a bounded reading list. Visitors withdraw individual imports, inspect the historical commits supporting each candidate, and toggle search evidence before a recorded agent action. A SQLite version table reconstructs 2,481 decision points from 300 state changes. On 87 BugsJS tasks, history added to direct imports changes Recall@5 from 28.16\% to 30.46\%, a score also reached by restricting direct imports to the original shortlist. On 179 agent transitions, adding imports to recent searches raised next-file Hit@3 from 94 to 99 hits. On 175 transitions from held-out issues, the same addition reduced hits from 105 to 101. Search alone improved on the underlying path and recency ranking in both panels. The replay makes each gain and loss inspectable under the same evidence budget.
+\end{abstract}
+
+\section{Motivation}
+A developer reports a problem with Mongoose. File-name search places a relevant implementation, \texttt{lib/query.js}, 810th. The top result is a test. Reading its first four kibibytes reveals a relative import of the implementation, an observation a coding agent could actually have made before deciding what to open next. At that point a memory service has two choices. It can return paths directly observed in the test. It can also access a bounded record of files historically changed with those imports. The two routes can disagree about the ranking even when both refer to the same project and revision.
+
+In the \demo{}, visitors can intervene at the point where a file becomes observable. The database preserves the evidence admitted at a specific revision and the relation between each active import and its historical events. A selected import can be withdrawn without changing the source text, the original ranking, the remaining observations or the evaluation labels. The interface displays both sides of the resulting top-five set difference. Restoring the import reproduces the original outcome.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{evidence.pdf}
+\caption{A single source read creates possible memory keys. An active import affects the direct channel and determines which historical events contribute to the second channel.}
+\label{fig:flow}
+\end{figure}
+A materialized candidate score loses the identity of the import that justified it. Retaining named paths, bounded incident changes and their provenance lets visitors test whether the same candidate reappears through another import.
+\section{Evidence and query semantics}
+\subsection{One read at a frozen repository revision}
+BugsJS contains 453 validated JavaScript bugs across ten projects, with issue reports, cleaned fixes and repository revisions \cite{bugsjs}. We reuse an earlier stratified file-localization panel spanning all ten projects. Sampling used the project and whether the description contained a file mention. From 89 preselected cases, 87 had the buggy tag as the unique direct parent of the cleaned fix. These 87 comprise the demonstration. The original issue description supplies query terms. Where the source links several issues, we use the earliest associated report. A target is a path changed by the cleaned fix. The fix only enters the evaluation side of the pipeline. Across the tasks there are 103 issue--target pairs. A report's description may have been edited after creation, which the available archive cannot exclude.
+
+We rank every path of the buggy revision using BM25 over file and directory tokens from the issue, then reserve the first position for that initial file. If its score is positive and its extension identifies JavaScript or TypeScript, the reader admits up to 4,096 bytes from its prefix at the pinned base SHA. It follows no second file. We lex static relative imports, exports and \texttt{require} expressions, resolve them against the base tree, and retain up to eight distinct local paths in occurrence order. External packages and unresolved paths contribute no evidence. Source retrieval touches only the initial file. The base path inventory and earlier commits are shared resources.
+
+This procedure read 68 files, totaling 161,324 bytes. Seventeen first paths had another extension, and two queries had zero matching score. These nineteen cases keep their original rankings in the primary policies and remain in the denominator. The 68 pinned prefix hashes and all resolved import lists were independently reproduced with a second tokenizer. Thirty-two tasks yielded local imports, for 88 module lookups. Twenty-four had historical partners in the eligible tree.
+
+\subsection{Two channels with a shared origin}
+Let $f$ denote the file read, $A$ the active set of resolved imports, and $P$ the eligible candidate paths. For each import $a$, we retain its latest eight changes $J(a)$ among up to 64 first-parent transitions observed through the base revision. Only commits touching between two and twenty paths qualify. A commit can belong to the windows of multiple active imports. For a candidate $c\in P\setminus(A\cup\{f\})$, define
+\begin{equation}
+ h_A(c)=\sum_{a\in A}\ \sum_{e\in J(a)} {\bf 1}\{c\in e\}.
+ \label{eq:history}
+\end{equation}
+The score is zero for $f$ and for the active imports. When $h_A(c)>0$, its competition rank $s_A(c)$ is one plus the number of eligible files with strictly greater counts. Let $r(c)$ be the original one-based BM25 rank. The combined score on movable slots uses reciprocal-rank contributions \cite{rrf},
+\begin{equation}
+ \frac{1}{8+r(c)}+\frac{{\bf 1}\{c\in A\}}{9}
+ + \begin{cases}(8+s_A(c))^{-1} & h_A(c)>0,\\0 & \text{otherwise.}\end{cases}
+ \label{eq:score}
+\end{equation}
+The initial file retains its slot. The remaining paths sort by (\ref{eq:score}) with native rank breaking ties. For a fixed twenty-file pool, the competition ranks are recomputed inside that pool and all later positions keep their native order. For the full-tree policies, even the 810th file can enter the first five. Choosing the candidate universe thus changes both which files a policy can retrieve and what a history vote is worth.
+
+\subsection{What the SQLite replay keeps}
+The database separates the order of paths in a task from the identity of a path. A task row stores the source revision, read status, byte count and hash. An ordered candidate relation contains 44,920 task--path positions. Dependencies point to the 88 imports. A slot identifies its anchor, age and historical commit. A separate membership relation stores each observed commit's paths once. The database has 123 anchor--commit slots referring to 94 distinct commits and 539 commit--file memberships. Evaluation targets reside in a separate relation.
+
+The browser sends the issue, active policy and set of withdrawn import IDs to a loopback server. A grouped SQLite join counts surviving memberships by candidate, then the service intersects the selected pool and recomputes competition ranks. Disabling an import removes its direct contribution and all its incident slots. The disabled path may now receive evidence through another active import, just as (\ref{eq:history}) specifies. The underlying database is opened read-only. Requests carry their own intervention state, so independent visitors can compare different selections. Target labels enter the response only when the visitor requests the overlay. Issue text and raw source prefixes are absent from the bundled database.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{withdrawal.png}
+\caption{The live Mongoose/17 replay after withdrawing \texttt{lib/query.js}. The upper right records the file crossing the five-slot cutoff. The target overlay still reports its exact current position even though the displayed table contains only the leading rows.}
+\label{fig:screen}
+\end{figure*}
+
+\section{What visitors can do}
+Choose an issue or one of the three example buttons. The left panel identifies the first path, admitted byte count and revision. Expand an import to see the commit SHAs that connect it to historical partners. The right panel shows native rank, current rank, rank with all imports enabled and the current history count. The comparison can use the native list or the same policy with every import enabled. Six policies can be replayed, including direct-only and history-only ablations and two fixed-pool variants.
+
+\paragraph{Recover a distant file} Select \emph{Target outside top 20} and reveal target files. Visit the native, direct and combined policies to see \texttt{lib/query.js} move from 810 to 3 and then 5. In the combined policy, uncheck its import (Fig.~\ref{fig:screen}). The path falls to 812 and leaves the first five. The other active imports retain their contributions. One click restores the path to fifth. This example attributes discovery to a direct observation. History changes the position of a file already discovered.
+
+\paragraph{Find the historical contribution} Select \emph{Historical gain}. The first file is another Mongoose test, with imports resolving to \texttt{test/common.js}, \texttt{lib/utils.js} and \texttt{lib/query.js}. The relevant \texttt{lib/model.js} is absent from that list. Its four co-change votes bring it from 21 under direct imports to 3 under the combined rule. Removing all three imports recovers its native position of 19. Removing only \texttt{lib/query.js} instead moves the target to 2: withdrawing an input can reduce competing candidates' scores as well. This is why the service compares complete rankings after an intervention.
+
+\paragraph{Inspect a loss} Select \emph{Lost target}. At Express/20, \texttt{lib/application.js} exposes five imports. The target \texttt{lib/response.js} shifts from 3 to 8 to 13 across the same three policies. As a boundary case, Bower/1 illustrates an initial path with an unsupported extension, leaving the observer with BM25 alone. Across all cases, each of the 522 unmodified full rankings matched its frozen prediction. All 533 possible withdrawal subsets for the combined policy matched a separate recomputation from the original historical events.
+
+\section{Evaluation and serving costs}
+\begin{table}[t]
+\centering\caption{BugsJS file localization. Mean recall (\%) over all 87 issues. MRR is computed on the full ranking.}
+\label{tab:rank}
+\begin{tabular}{lrrr}\toprule
+Ranking policy & R@5 & R@20 & MRR\\\midrule
+BM25 & 29.31 & 51.53 & .2020\\
+Direct imports & 28.16 & 52.68 & .1948\\
+Direct imports and history & \textbf{30.46} & 53.83 & .2108\\
+History of imports only & 27.01 & 50.38 & .2057\\
+History of first file only & 26.15 & 54.98 & .1984\\
+Direct imports, reassigned history & 27.01 & 50.38 & .1918\\
+Direct imports within BM25 top 20 & \textbf{30.46} & 51.53 & .2022\\
+Direct and history within top 20 & 29.31 & 51.53 & .2102\\
+\bottomrule\end{tabular}
+\end{table}
+We registered the retrieval rule before scoring and sealed its predictions separately. Previous experiments on these issues had already exposed the cohort and labels. Thus Table~\ref{tab:rank} is a retrospective mechanism study. Recall@5 is the fraction of target paths in the five selected positions, averaged over queries. We report paired percentile intervals from 10,000 bootstrap draws of entire projects. The ten projects have different sizes and file histories. Examples were selected after scoring.
+
+Adding historical votes to the \emph{same} direct-import signal yields +2.30 percentage points (pp) [0.00, 4.94], with two wins, zero losses and 85 ties. The equal-project mean is +1.53~pp [0.00, 3.69]. Relative to native BM25, the combined rule gives +1.15~pp [0.00, 3.67], four wins and three losses. Among the 24 queries with positive historical support, the combined rule and BM25 both reach 39.58\%, and direct imports alone reach 31.25\%. The net improvement over BM25 therefore comes from queries without positive co-change votes. The stronger fixed-pool direct-only comparator ties the combined method's 30.46\% on all issues. Within this smaller pool adding history actually decreases Recall@5 by 1.15~pp. The data support a claim about when a dependency becomes available. Evidence for choosing a universally better fusion policy remains limited.
+
+In a separate matched decision on the same issues, a local Qwen3.8-27B reader chose one of five unopened recommendations. It selected a target on 19 of 87 with direct imports, 20 with historical votes, and 21 each with BM25 or fixed-pool direct imports. The graph-minus-direct difference was +1.15~pp [$-$2.73, 5.41]. This measures the next file choice.
+
+The direct channel covered four of the 103 target occurrences, and historical partners covered another eight. A post-hoc oracle restricted to promoting historically supported paths above the direct-import ordering could reach 33.91\%, improving five queries.
+\begin{table}[t]
+\centering\caption{Exact positive-weight lookup, median milliseconds per complete panel on warm SQLite. Each column has a common response contract. Columns use different request populations.}
+\label{tab:serve}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrr}\toprule
+Layout and filter & ARB 0.6B & ARB 4B & BugsJS literal\\
+Queries per panel & 345 & 345 & 69\\\midrule
+ID dictionary and SQL join & 2.000 & 2.017 & .2674\\
+Path keys, filter in SQL & 1.474 & 1.482 & \textbf{.1705}\\
+Path keys, stream neighbors & \textbf{.950} & \textbf{.950} & .1764\\
+Hybrid small-neighbor encoding & 1.076 & 1.080 & ---\\
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{A separate physical query} The interactive viewer keeps event provenance to answer a withdrawal. A deployed reader can instead materialize a count for each directed anchor--partner pair. We measured the simpler exact API that accepts strings for anchors and candidate paths and returns a dictionary of positive partner weights. Table~\ref{tab:serve} compares two published CodeNib rerankers on the same 345 ARB requests \cite{codenib,arb}. Timings span Python input to materialized output on warm SQLite 3.50.4 connections, using ten order-balanced blocks and a pinned Ryzen 7 8700F core.
+
+Streaming took 0.950~ms on both ARB panels, using 14.34~MiB over 218 historical snapshots, versus 6.98~MiB for the dictionary. SQL filtering was fastest on the separate BugsJS workload of 69 literal-anchor tasks in nine projects absent from ARB. The preferred physical plan depended on which candidates users asked for.
+
+\paragraph{Versioning replay state} For navigation we materialize the source-window identity, pool size, protected prefix and ranked offsets of up to two candidates per channel. An as-of lookup picks the latest version at or before the requested step within its trajectory. Writing a version only when this tuple changed stored 300 rows for 2,481 decision points in 107 held-out trajectories. The SQLite file shrank from 73,728 to 16,384 bytes. All four channel combinations returned the same ordered outputs at $k=1,3,5$ as per-step snapshots. Warm sequential replay took 5.13~ms versus 5.11~ms for snapshots, measured per complete panel. The reduction concerns the replay state. Both layouts use the same separately stored file catalog.
+
+For a reader requesting the first three paths, we can also drop links that leave all four channel settings unchanged. Each channel has at most two proposals, so at most 16 pairs of subsequences need checking. We reuse a previous valid representation or choose a shortest valid pair. This stored 381 links in 299 versions versus 489 links in 300 complete versions. Both SQLite files occupied 16~KiB. Median encoding time rose from 0.54 to 5.15~ms for this panel. Preserving only the jointly enabled answer lost the correct counterfactual on 14 steps when search was disabled. In the Astropy example, disable search. Retaining enough evidence for the alternative settings gives base positions $(1,9,14)$. Storing only the joint answer returns $(1,2,3)$.
+
+\balance
+\paragraph{Replay an agent's next read} In the navigation workspace, select an earlier or held-out transition. Inspect the paths visible in the first source window and the recent search results. Toggle the channels, compare the three leading paths, and reveal the file the agent next opened. The prediction is made immediately before this action, after intervening searches have completed. The target records a tool action. File localization in the first workspace uses the cleaned fix as its target.
+
+The base puts previously visited alternatives first by recency, then remaining files by path similarity. This prefix, or at least one base position, is protected. Up to two further slots take paths from the last three search lists since the file changed. Each path gets one vote divided by the list length per occurrence on a distinct list. Imports from the first source window fill vacant slots and remaining candidates retain base order. Visitors can replace a real import with a rank-matched alternative or retain search lists across file changes.
+
+\begin{table}[t]
+\centering\caption{Recorded next files found in three reading slots. Columns represent the same transitions within each row. Placebo uses search plus rank-matched alternatives to observed imports.}
+\label{tab:nav}\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lrrrrr}\toprule
+Transitions & Base & Imports & Search & Both & Placebo\\\midrule
+Development (528) & 200 & 217 & 228 & 244 & 224\\
+Earlier issues (179) & 72 & 78 & 94 & 99 & 95\\
+Held-out issues (175) & 90 & 86 & 105 & 101 & 104\\
+\bottomrule\end{tabular}
+\end{table}
+
+Table~\ref{tab:nav} reports SWE Context Bench Lite traces \cite{context} and two issue-disjoint SWE-agent panels \cite{swe}. Adding imports to fresh search in the earlier panel yielded five gains and no losses (+2.79~pp, repository bootstrap [0.72, 5.11]). We fixed the same policy for 55 further issues in seven previously represented projects and sealed forecasts before evaluating them. Of 110 archived attempts, 53 supplied eligible next opens across 41 issues, giving 175 transitions. Thirty next files lay outside the pool and count as misses.
+
+On held-out issues the incremental effect of imports was $-$2.29~pp [$-$5.41, 0.00], with four losses in two repositories and no gains. Matched alternative files gave 104 hits, three more than real imports. The earlier gain therefore failed to replicate. Fresh search alone added 22 hits over base on the earlier issues and 15 on the held-out issues. All four losses occurred when the search channel had no eligible proposal. Imports displaced a correct base candidate. The held-out preset \emph{Import displaces the next open} reproduces one such transition, moving the PostgreSQL backend's \texttt{client.py} in Django from rank 2 to 4. The matched alternative also moves it to 4. Switching off imports restores rank 2.
+
+\section{Related work and scope}
+Change-history mining recommends associated files \cite{rose}. Database provenance traces answers to contributing tuples \cite{prov}. Hu and Sintos seek a smallest subdatabase preserving the answers of a self-join-free conjunctive query \cite{witness}. Our witness preserves an ordered top three under four channel settings. CodeNib retires repository context after an agent's first source read \cite{codenib}. Our intervention asks which evidence that read introduces. MemDev-Bench reports both improved localization and regressions on solvable tasks \cite{memdev}. VibeMemBench evaluates executable outcomes \cite{vibe}. Testing task resolution requires matched solvers and action budgets on new issues.
+
+\section*{Acknowledgments}
+OpenAI Codex assisted with system implementation, experiment execution and verification, data analysis, figures, and drafting and editing all sections of this working manuscript.
+
+\begin{thebibliography}{10}
+\bibitem{bugsjs} P.~Gyimesi \emph{et al.}, “BugsJS: A benchmark and taxonomy of JavaScript bugs,” \emph{Softw. Test. Verif. Reliab.}, vol.~31, no.~4, e1751, 2021. \href{https://doi.org/10.1002/stvr.1751}{Publisher record}.
+\bibitem{rrf} G.~V.~Cormack, C.~L.~A.~Clarke, and S.~B{\"u}ttcher, “Reciprocal rank fusion outperforms Condorcet and individual rank learning methods,” in \emph{SIGIR}, 2009, pp.~758--759. \href{https://doi.org/10.1145/1571941.1572114}{Publisher record}.
+\bibitem{codenib} Z.~Yu \emph{et al.}, “CodeNib: A multi-view data system for serving repository context to coding agents,” arXiv:2607.25431, 2026. \href{https://arxiv.org/abs/2607.25431}{Preprint}.
+\bibitem{arb} B.~Qin and Y.~Xie, “Agent Retrieval Bench: Evaluating repository context retrieval for coding agents,” arXiv:2607.24882, 2026. \href{https://arxiv.org/abs/2607.24882}{Preprint}.
+\bibitem{context} J.~Zhu \emph{et al.}, “SWE Context Bench: A benchmark for context learning in coding,” arXiv:2602.08316, 2026. \href{https://arxiv.org/abs/2602.08316}{Preprint}.
+\bibitem{swe} J.~Yang \emph{et al.}, “SWE-agent: Agent-computer interfaces enable automated software engineering,” 2024. \href{https://arxiv.org/abs/2405.15793}{Preprint}.
+\bibitem{rose} T.~Zimmermann, P.~Wei{\ss}gerber, S.~Diehl, and A.~Zeller, “Mining version histories to guide software changes,” in \emph{ICSE}, 2004, pp.~563--572. \href{https://doi.org/10.1109/ICSE.2004.1317478}{Publisher record}.
+\bibitem{prov} T.~J.~Green, G.~Karvounarakis, and V.~Tannen, “Provenance semirings,” in \emph{PODS}, 2007, pp.~31--40. \href{https://doi.org/10.1145/1265530.1265535}{Publisher record}.
+\bibitem{witness} X.~Hu and S.~Sintos, “Finding smallest witnesses for conjunctive queries,” in \emph{ICDT}, 2024, pp.~24:1--24:20. \href{https://doi.org/10.4230/LIPIcs.ICDT.2024.24}{Publisher record}.
+\bibitem{memdev} G.~Chen \emph{et al.}, “MemDev-Bench: Does memory help code agents? Benchmarking memory systems over real repository histories,” arXiv:2610.27524, 2026. \href{https://arxiv.org/abs/2610.27524}{Preprint}.
+\bibitem{vibe} L.~Fan \emph{et al.}, “VibeMemBench: Evaluating memory systems for coding agents on real repository coding tasks,” arXiv:2609.23570, 2026. \href{https://arxiv.org/abs/2609.23570}{Preprint}.
+\end{thebibliography}
+\end{document}

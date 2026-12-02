@@ -1,0 +1,239 @@
+{
+  "file_sha256": "82302e302deaa8305e6b8eccb8c8531ee2fcc7bc920888935219659593407911",
+  "captions_sha256": "ae6fc84d13157f477396517a154c7f8ee70a91076918847c0eb5ef9f0aa2bfbe",
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 816,
+        "pix_fmt": "yuv420p",
+        "nb_frames": "2475"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "22050",
+        "channels": 1,
+        "nb_frames": "2133"
+      }
+    ],
+    "format": {
+      "duration": "99.000000",
+      "size": "4468345"
+    }
+  },
+  "decoded_full_file": true,
+  "verified_scenes": [
+    {
+      "id": "earlier",
+      "rgb_mean_absolute_error": 2.235,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3345.7
+    },
+    {
+      "id": "earlier_graph",
+      "rgb_mean_absolute_error": 2.349,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3258.0
+    },
+    {
+      "id": "holdout",
+      "rgb_mean_absolute_error": 2.411,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3235.4
+    },
+    {
+      "id": "lost",
+      "rgb_mean_absolute_error": 2.553,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3094.3
+    },
+    {
+      "id": "recover",
+      "rgb_mean_absolute_error": 2.498,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3069.5
+    },
+    {
+      "id": "storage",
+      "rgb_mean_absolute_error": 2.519,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3257.2
+    },
+    {
+      "id": "joint",
+      "rgb_mean_absolute_error": 2.381,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3122.1
+    },
+    {
+      "id": "restore",
+      "rgb_mean_absolute_error": 2.385,
+      "decoded_to_speech_pcm_correlation": 0.99999,
+      "decoded_audio_rms_s16": 3066.8
+    }
+  ],
+  "ui": {
+    "states": {
+      "earlier": {
+        "panel": "old",
+        "n": 179,
+        "setting": "fresh_off",
+        "hits": 94,
+        "issue": "django__django-14434",
+        "target_step": 6,
+        "target": "django/db/backends/ddl_references.py",
+        "rank": 14
+      },
+      "earlier_graph": {
+        "panel": "old",
+        "n": 179,
+        "setting": "fresh_real",
+        "hits": 99,
+        "issue": "django__django-14434",
+        "target_step": 6,
+        "target": "django/db/backends/ddl_references.py",
+        "rank": 2
+      },
+      "holdout": {
+        "panel": "new",
+        "n": 175,
+        "setting": "fresh_real",
+        "hits": 101,
+        "issue": "django__django-10973",
+        "target_step": 3,
+        "target": "django/db/backends/postgresql/client.py",
+        "rank": 4
+      },
+      "lost": {
+        "panel": "new",
+        "n": 175,
+        "setting": "fresh_real",
+        "hits": 101,
+        "issue": "django__django-10973",
+        "target_step": 3,
+        "target": "django/db/backends/postgresql/client.py",
+        "rank": 4
+      },
+      "recover": {
+        "panel": "new",
+        "n": 175,
+        "setting": "fresh_off",
+        "hits": 105,
+        "issue": "django__django-10973",
+        "target_step": 3,
+        "target": "django/db/backends/postgresql/client.py",
+        "rank": 2
+      },
+      "storage": {
+        "bytes": 16384,
+        "forecasts": 2481,
+        "snapshotBytes": 73728,
+        "traces": 107,
+        "versions": 300
+      },
+      "joint": {
+        "result": "Original top three: [1, 9, 14] · Reconstructed: [1, 2, 3]",
+        "summary": "Across 2,481 forecast steps, full records store 489 references. Preserving all four queries takes 381. Keeping only the combined answer takes 358 and changes an alternative result at 14 steps.",
+        "record": "joint",
+        "query": "imports only"
+      },
+      "restore": {
+        "result": "Original top three: [1, 9, 14] · Reconstructed: [1, 9, 14]",
+        "summary": "Across 2,481 forecast steps, full records store 489 references. Preserving all four queries takes 381. Keeping only the combined answer takes 358 and changes an alternative result at 14 steps.",
+        "record": "complete",
+        "query": "imports only"
+      }
+    },
+    "browser": "158.0.4370.45",
+    "archive_sha256": "a99c085d29875d154235a04328ed6aa3c61e91d26061897f52e5d737bde617ce",
+    "external_requests": 0,
+    "page_errors": []
+  },
+  "inputs": {
+    "record_demo.py": "bf2c4f4e00a1c5acc2ba2f300afd94e9056e01c1ad6a0a133f4d4cefa522b72b",
+    "scenes.json": "03199814b0641cff941d9a507a77cbbcaf82abdd7639e21f7c66e5edeb9273f7",
+    "record.py": "256eab83eb03db1a0488f8dd498b0e19a83cd7b58ef3447781b76c1a17971db7",
+    "capture.py": "5272571c3f57cb832cd3bf5280a93a66af74a46c1868a15b8782bc314b22419e",
+    "speak.ps1": "f910ffff395359605b1f122951d2372d430111396f024f42a488c974fb0f1349"
+  },
+  "voice": "Microsoft Zira Desktop",
+  "timeline": [
+    {
+      "id": "earlier",
+      "chapter": "Predict an agent’s next file",
+      "text": "Each row replays a recorded decision. With recent search results alone, the correct file appears in the first three on 94 of 179 earlier transitions.",
+      "start_frame": 0,
+      "frames": 304,
+      "steady_frames": 304,
+      "render_sha256": "84b95ea5e1ca73188f3c528803f8f72429b899ebccbd14b65727a04ac9f8cf1a"
+    },
+    {
+      "id": "earlier_graph",
+      "chapter": "Enable observed imports",
+      "text": "Add imports from the previous editor window. The same two suggestion slots now capture 99 next files, five more than search alone.",
+      "start_frame": 304,
+      "frames": 261,
+      "steady_frames": 261,
+      "render_sha256": "fc8f9f69408dab01264cfd0854efaeeb10a3da44464a0012111bc292d120ec04"
+    },
+    {
+      "id": "holdout",
+      "chapter": "Switch to held-out issues",
+      "text": "The same rule captures 101 of 175 next files on different issues. The displayed search and import signals were available before the next open.",
+      "start_frame": 565,
+      "frames": 291,
+      "steady_frames": 291,
+      "render_sha256": "3ef7a77e7bd202d77bacf6532aa7258b4130469bf7d5120966ceb371bd3c8d68"
+    },
+    {
+      "id": "lost",
+      "chapter": "Reveal the subsequent open",
+      "text": "In this Django case, the agent next opened the PostgreSQL client. With imports enabled, that file ranks fourth and falls outside the first three.",
+      "start_frame": 856,
+      "frames": 282,
+      "steady_frames": 282,
+      "render_sha256": "b4359bfb4d589daed22853a68bba431328ea297db207cfcf813b1e85902d2e96"
+    },
+    {
+      "id": "recover",
+      "chapter": "Remove import evidence",
+      "text": "Turn imports off. The observed file moves to second place. Across this panel, search alone captures 105 next files, four more than the combined rule.",
+      "start_frame": 1138,
+      "frames": 330,
+      "steady_frames": 330,
+      "render_sha256": "668b8095d5d7e95336642ba4de97a6e295770e8ea97512a4946f677987091b1f"
+    },
+    {
+      "id": "storage",
+      "chapter": "Inspect the stored forecast history",
+      "text": "Across 2,481 forecast steps in 107 traces, the replay stores 300 successive versions. The local SQLite database uses 16 kibibytes for those records.",
+      "start_frame": 1468,
+      "frames": 364,
+      "steady_frames": 358,
+      "render_sha256": "dffbb1ca233ee8fb493b412e2365ce8a8ec364e83bbc6f91372ae069b91b3f77"
+    },
+    {
+      "id": "joint",
+      "chapter": "Ask a different question of a saved answer",
+      "text": "This Astropy example asks for imports alone. The combined answer discarded two alternatives. It reconstructs positions one, two and three instead of one, nine and fourteen.",
+      "start_frame": 1832,
+      "frames": 336,
+      "steady_frames": 330,
+      "render_sha256": "6c4ebd5ac62df8e6ae31582fe12485842d3f7e6bda1186e8916e3bf7c6c5ed8d"
+    },
+    {
+      "id": "restore",
+      "chapter": "Retain the alternatives needed for replay",
+      "text": "Switch to both channel alternatives. The original top three are recovered. Across this panel, keeping every supported query takes 381 references.",
+      "start_frame": 2168,
+      "frames": 307,
+      "steady_frames": 301,
+      "render_sha256": "edcb5f861189345f46ef7b4f8574cf1fed2d6763e5f9bbd321b4616a797a7657"
+    }
+  ]
+}
