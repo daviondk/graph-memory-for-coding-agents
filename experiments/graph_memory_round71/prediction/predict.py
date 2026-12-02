@@ -40,7 +40,7 @@ def scores(groups, current, mode):
 def forecast(done, searches):
     # done contains only successful completed reads in order of completion.
     current = done[-1][1]
-    recent = unique(p for _, p in reversed(done) if p != current)
+    recent = unique(p for _, p in reversed(done) if p is not None and p != current)
     ends = [t for t, _ in done]
     groups = []
     prev = None
@@ -70,11 +70,11 @@ def replay(episode):
     reads = episode["reads"]
     out = {}
     for step, _, _, _ in reads:
-        if any(start < step <= end for start, end, _, _ in reads):
+        if any(start < step and (end is None or step <= end) for start, end, _, _ in reads):
             out[str(step)] = dict(exclude="pending_read")
             continue
-        done = sorted((end, p) for _, end, p, success in reads if success and end < step)
-        if not done:
+        done = sorted((end, p) for _, end, p, success in reads if success and end is not None and end < step)
+        if not done or done[-1][1] is None:
             out[str(step)] = dict(exclude="no_prior_complete")
             continue
         searches = [(t, paths) for t, paths in episode["searches"] if t < step]
