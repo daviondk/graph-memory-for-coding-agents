@@ -12,6 +12,7 @@ import time
 
 import psutil
 from search import HERE, COLD, query
+sys.path.insert(0,str(COLD))
 from bench import pct, seq
 from panel75 import digest
 from plans import verify
