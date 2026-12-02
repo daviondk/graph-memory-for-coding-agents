@@ -21,6 +21,9 @@ def get(path):
     return json.loads(gzip.decompress(raw) if path.endswith(".gz") else raw)
 
 def evidence(tex):
+    assert "when the latest block stayed pinned and optional searches could be withdrawn independently" in tex
+    assert "drafted the abstract and Sections~I--VII" in tex and "Final human review" in tex
+    assert "U-$k$Ranks" in tex and "10.1109/ICDE.2007.367935" in tex
     totals=get("slots/summary.json")
     for run,n,rule,hi,ok,windows in [(2,487,"independent",1749,1591,108),(3,435,"independent",1136,1021,83),(4,451,"independent",1225,1107,80),(3,435,"grouped",1017,900,87),(4,451,"grouped",1114,976,99)]:
         row=totals[f"{run}/{rule}"]["common"]
@@ -77,7 +80,7 @@ def verify(render):
         raster=p.get_pixmap(matrix=pymupdf.Matrix(1.4,1.4),alpha=False)
         if render:raster.save(out/f"page-{i}.png")
         pages.append(dict(words=len(words),raster=sig(raster.samples),bottom=round(max(w[3] for w in words),1)))
-    assert want==got
+    assert want==got and len(got)==9 and "https://cs.uwaterloo.ca/~ilyas/papers/SolimanICDE2007.pdf" in got
     assert "Overfull \\hbox" not in (HERE/"paper.log").read_text(encoding="utf8",errors="replace") if (HERE/"paper.log").exists() else True
     return dict(pages=pages,links=sorted(got),input_sha={f:sig((ROUND/f).read_bytes()) for f in FILES},
         pdf_sha=sig((HERE/"paper.pdf").read_bytes()),size=(HERE/"paper.pdf").stat().st_size,examples=examples)

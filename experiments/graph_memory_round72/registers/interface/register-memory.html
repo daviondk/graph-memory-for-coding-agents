@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What does a coding agent keep?</title><style>
+*{box-sizing:border-box}html{background:#f4f3ec;color:#162f32;font-family:"Segoe UI",sans-serif}body{margin:0}main{max-width:1070px;margin:auto;padding:28px 30px 35px}h1,h2,p{margin:0}h1{font:500 clamp(31px,5.6vw,53px)/1.07 Georgia,serif;letter-spacing:-.045em}h2{font:500 24px/1.18 Georgia,serif}.head{padding-bottom:14px;border-bottom:1px solid #9faea1}.head p,.desc{font-size:14px;line-height:1.55;color:#40584f}.head p{margin-top:7px}.toolbar{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:15px 0}.toolbar label{display:grid;gap:3px;font-size:13px;color:#40584f}.nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.counter{font-size:14px;font-variant-numeric:tabular-nums;margin:0 6px}select,button{font:inherit;background:#fff;color:#194139;border:1px solid #7d978a;border-radius:4px;padding:7px 10px}button{cursor:pointer}button:disabled{background:#f2f4ee;color:#68776c;cursor:default;border-color:#c3cdc2}button:focus-visible,select:focus-visible{outline:3px solid #ad6d32;outline-offset:2px}.panes{display:grid;grid-template-columns:1fr 1.04fr;gap:13px}.card{background:#fff;border:1px solid #bbcabd;border-radius:7px;padding:17px 18px}.desc{margin:6px 0 11px}.row{display:grid;grid-template-columns:minmax(130px,.88fr) 1.1fr;gap:8px;align-items:center;border-top:1px solid #d5ded2;min-height:44px;padding:7px 0}.key{font-size:14px}.key b{display:inline-block;width:19px;color:#285d4f}.values,.chips{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.chip{display:inline-block;font:600 14px/1.3 Consolas,monospace;color:#1b5148;background:#e7efe8;border:1px solid #cbdbcc;border-radius:3px;padding:3px 6px}.dash{color:#566a61;font-size:14px}.segment{display:inline-flex;gap:4px;margin:9px 0}.segment button{font-size:14px;padding:5px 13px}.segment button[aria-pressed=true],.primary{background:#245b4e;color:white;border-color:#245b4e}.rule{margin:0 0 9px;color:#465c52;font-size:13px}.targetPanel{margin-top:13px;padding:13px 15px;border-left:4px solid #ba8348;background:#fcf4e7}.targetPanel p{font-size:14px;line-height:1.5}.targetPanel button{margin-top:6px}.history{margin-top:13px}.history ol{list-style:none;padding:0;margin:6px 0 0}.event{display:grid;grid-template-columns:70px 1fr;align-items:start;gap:7px;padding:7px 0;border-top:1px solid #d5ded2}.node{font-size:12px;color:#54685e}.item{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:3px}.item .type{width:50px;font-size:13px}.foot{margin-top:13px;color:#55685d;font-size:12px;overflow-wrap:anywhere}[hidden]{display:none!important}
+@media(max-width:690px){main{padding:16px 12px}.panes{grid-template-columns:1fr}.card{padding:14px}.toolbar{gap:9px}.row{grid-template-columns:minmax(118px,.85fr) 1fr}.nav{gap:4px}.counter{margin:0 3px}.nav button{padding:6px 8px}}
+</style></head>
+<body><main><header class="head"><h1>What does a coding agent keep?</h1><p>Replay a recorded search and file-access history. Compare three short queues with a shared recency list.</p></header>
+<div class="toolbar"><label>Recorded example<select id="case"></select></label><div class="nav"><button id="restart">Start</button><button id="prev">Previous</button><span id="counter" class="counter"></span><button id="next">Next</button><button id="end">Decision point</button></div></div>
+<div class="panes"><section class="card"><h2>Memory after this prefix</h2><p class="desc">The most recent address comes first. Search results preserve their recorded order.</p>
+<div class="row"><span class="key"><b>T</b> Touched files</span><div class="values" id="T"></div></div>
+<div class="row"><span class="key"><b>R</b> Read files</span><div class="values" id="R"></div></div>
+<div class="row"><span class="key"><b>S</b> Search results</span><div class="values" id="S"></div></div>
+<div class="row"><span class="key"><b>c</b> Latest search count</span><div id="count"></div></div>
+<p class="desc">The first <i>c</i> entries of S came from the last nonempty search.</p></section>
+<section class="card"><h2>Next-file recommendations</h2><div class="segment" aria-label="Assumed next operation"><button id="read" aria-pressed="true">Read</button><button id="edit" aria-pressed="false">Edit</button></div><p id="rule" class="rule"></p>
+<div class="row"><strong class="key">Queues, capacity 3</strong><div class="values" id="k3"></div></div>
+<div class="row"><span class="key">Queues, capacity 2</span><div class="values" id="k2"></div></div>
+<div class="row"><span class="key">Shared LRU, capacity 9</span><div class="values" id="lru9"></div></div>
+<div class="row"><span class="key">Full-history policy</span><div class="values" id="full"></div></div></section></div>
+<section class="targetPanel"><p><b>Retrospective ground truth</b></p><button id="reveal" class="primary" aria-expanded="false" aria-controls="actual">Reveal recorded event</button><p id="actual" aria-live="polite" hidden></p></section>
+<section class="card history"><h2>Observed prefix</h2><p class="desc">Only completed searches and confirmed reads or edits on this branch appear below.</p><ol id="events"></ol><p id="empty" class="dash">No recorded evidence yet.</p></section><p id="source" class="foot"></p></main>
+<script>const SCENES=[{"tag":"capacity","title":"Queue capacity","trace":"80084e2a2e1ec2","events":[{"node":1,"search":[1,2,3],"action":null},{"node":2,"search":[],"action":["read",3]}],"type":"read","tie_order":[1,2,3]},{"tag":"coverage","title":"A ranked search","trace":"e44271603bbcbe","events":[{"node":2,"search":[],"action":["read",1]},{"node":3,"search":[1],"action":null},{"node":4,"search":[],"action":["read",1]},{"node":8,"search":[2,3,4],"action":null},{"node":9,"search":[3],"action":null},{"node":10,"search":[],"action":["read",3]},{"node":12,"search":[],"action":["edit",1]}],"type":"edit","tie_order":[4,3,1,2]},{"tag":"recent","title":"The latest address","trace":"ff4e0f17d82d8d","events":[{"node":1,"search":[],"action":["read",1]},{"node":2,"search":[2],"action":null},{"node":3,"search":[],"action":["read",2]}],"type":"read","tie_order":[2,1]},{"tag":"absent","title":"An unseen address","trace":"93cbc64ab0182a","events":[{"node":1,"search":[1,2,3,4,5,6,7,8,9,10,11,12,13],"action":null},{"node":3,"search":[],"action":["read",14]}],"type":"read","tie_order":[12,9,11,10,7,13,2,8,6,5,14,4,3,1]},{"tag":"different","title":"Full-history comparison","trace":"5218a1181b2f9d","events":[{"node":1,"search":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],"action":null},{"node":2,"search":[17,18,9,19,20,21],"action":null},{"node":3,"search":[17,22],"action":null},{"node":4,"search":[],"action":["read",23]}],"type":"read","tie_order":[23,15,11,13,14,18,12,8,20,7,16,2,22,21,17,10,9,6,19,5,4,3,1]}];const get=id=>document.getElementById(id);
+const uniq=xs=>[...new Set(xs)];
+const prefixOf=(a,k)=>a.slice(0,k);
+const file=p=>"F"+p;
+const integerGcd=(a,b)=>{while(b){[a,b]=[b,a%b]}return a;};
+let selected=0, step=0, kind="read", revealed=false;
+
+function slots(lists,reserve){
+  const out=[];
+  for(const list of lists){
+    const p=[...list,...reserve].find(v=>!out.includes(v));
+    if(p!==undefined)out.push(p);
+  }
+  return out;
+}
+function state(history,cap){
+  let t=[],r=[],s=[],n=0;
+  for(const e of history){
+    if(e.search.length){s=prefixOf(uniq([...e.search,...s]),cap);n=Math.min(cap,e.search.length);}
+    if(e.action){
+      const [type,p]=e.action;t=prefixOf(uniq([p,...t]),cap);
+      if(type==="read")r=prefixOf(uniq([p,...r]),cap);
+    }
+  }
+  return {t,r,s,n};
+}
+function limited(m,op){
+  const last=m.s.slice(0,m.n),reserve=uniq([...m.t,...last,...m.s]);
+  return slots(op==="read"?[m.r,last,last]:[m.t,m.t,m.t],reserve);
+}
+function shared(history){
+  let x=[];
+  for(const e of history){
+    if(e.search.length)x=prefixOf(uniq([...e.search,...x]),9);
+    if(e.action)x=prefixOf(uniq([e.action[1],...x]),9);
+  }
+  return x;
+}
+function unlimited(history,op,tie){
+  const m=state(history,Infinity),lists=[],keys=new Set();
+  for(const e of history)if(e.search.length){
+    const h=e.search.join("/");if(!keys.has(h)){keys.add(h);lists.push(e.search);}
+  }
+  let unit=1n;
+  for(const l of lists){const len=BigInt(l.length);unit=unit/integerGcd(unit,len)*len;}
+  const values=new Map();
+  for(const l of lists)for(let j=0;j<l.length;j++){
+    const p=l[j],v=values.get(p)||[0n,j];values.set(p,[v[0]+unit/BigInt(l.length),Math.min(j,v[1])]);
+  }
+  const votes=[...values.keys()].sort((a,b)=>{
+    const [va,pa]=values.get(a),[vb,pb]=values.get(b);
+    if(va!==vb)return va>vb?-1:1;
+    return pa-pb||tie.indexOf(a)-tie.indexOf(b);
+  });
+  const last=lists.at(-1)||[],reserve=uniq([...m.t,...last,...votes]);
+  return slots(op==="read"?[m.r,last,last]:[m.t,m.t,m.t],reserve);
+}
+function format(node,paths){
+  node.replaceChildren();
+  if(!paths.length){const v=document.createElement("span");v.className="dash";v.textContent="Empty";node.append(v);}
+  for(const p of paths){const v=document.createElement("span");v.className="chip";v.textContent=file(p);node.append(v);}
+}
+function observation(type,values){
+  const wrap=document.createElement("div");wrap.className="item";
+  const name=document.createElement("span");name.className="type";name.textContent=type;
+  const chips=document.createElement("span");chips.className="chips";format(chips,values);
+  wrap.append(name,chips);return wrap;
+}
+function render(){
+  const scene=SCENES[selected], history=scene.events.slice(0,step), next=scene.events[step];
+  const m=state(history,3),two=state(history,2),maximum=scene.events.length-1;
+  for(const [id,values] of [["T",m.t],["R",m.r],["S",m.s],["k3",limited(m,kind)],["k2",limited(two,kind)],["lru9",shared(history).slice(0,3)],["full",unlimited(history,kind,scene.tie_order)]])format(get(id),values);
+  get("count").textContent=String(m.n);
+  get("counter").textContent=step+" / "+maximum+" completed";
+  get("restart").disabled=get("prev").disabled=step===0;
+  get("end").disabled=get("next").disabled=step===maximum;
+  for(const t of ["read","edit"])get(t).setAttribute("aria-pressed",String(t===kind));
+  get("rule").textContent=kind==="read"?"Read uses R, then the latest search twice. Empty slots draw from T, the latest search and S.":"Edit draws three different files from T. Empty slots draw from T, the latest search and S.";
+  get("reveal").textContent=revealed?"Hide recorded event":"Reveal recorded event";
+  get("reveal").setAttribute("aria-expanded",String(revealed));get("actual").hidden=!revealed;
+  let outcome="";
+  if(revealed){
+    if(next.search.length)outcome+="Recorded search: "+next.search.map(file).join(", ")+". ";
+    if(next.action){
+      const [actual,p]=next.action;
+      const rs=limited(m,actual),i=rs.indexOf(p);
+      outcome+="Recorded "+actual+": "+file(p)+". Queues of three for "+actual+": "+(i<0?"outside the top three.":"position "+(i+1)+".");
+      if(kind!==actual)outcome+=" The recommendations above are set to "+kind+".";
+    }
+  }
+  get("actual").textContent=outcome;
+  const events=get("events");events.replaceChildren();get("empty").hidden=!!history.length;
+  for(const e of history){
+    const li=document.createElement("li");li.className="event";
+    const n=document.createElement("span");n.className="node";n.textContent="Node "+e.node;
+    const div=document.createElement("div");
+    if(e.search.length)div.append(observation("Search",e.search));
+    if(e.action)div.append(observation(e.action[0]==="read"?"Read":"Edit",[e.action[1]]));
+    li.append(n,div);events.append(li);
+  }
+  get("source").textContent="Moatless · SWE-bench · anonymized trace "+scene.trace+" · forecasting node "+next.node;
+}
+function move(value){step=value;revealed=false;render();}
+function openCase(index){selected=index;const s=SCENES[index];kind=s.type;get("case").value=index;move(s.events.length-1);}
+get("case").replaceChildren(...SCENES.map((s,i)=>new Option(s.title,String(i))));
+get("case").onchange=e=>openCase(Number(e.target.value));
+get("restart").onclick=()=>move(0);get("prev").onclick=()=>move(step-1);
+get("next").onclick=()=>move(step+1);get("end").onclick=()=>move(SCENES[selected].events.length-1);
+get("reveal").onclick=()=>{revealed=!revealed;render();};
+for(const t of ["read","edit"])get(t).onclick=()=>{kind=t;revealed=false;render();};
+openCase(0);
+</script></body></html>
