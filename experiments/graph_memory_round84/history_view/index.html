@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which searches contained this file? · Session archive</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/interface.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <span class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>Session archive</span>
+      <span class="mast-meta">Cursor3 <span aria-hidden="true">/</span> Historical retrieval</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Which searches contained this file?</h1>
+      <p>Replay an archived file read. Ask the same question about the latest search or every search recorded up to that read.</p>
+    </div>
+    <section class="controls" aria-label="Replay controls">
+      <label class="field"><span>Archived read</span>
+        <select id="example">
+          <option value="old">Earlier search only</option>
+          <option value="multiple">Multiple matching searches</option>
+          <option value="empty">No matching search</option>
+        </select>
+      </label>
+      <fieldset class="scope"><legend>Search scope</legend>
+        <div class="segment">
+          <label><input type="radio" name="scope" value="latest"><span>Latest search</span></label>
+          <label><input type="radio" name="scope" value="history" checked><span>Whole history</span></label>
+        </div>
+      </fieldset>
+    </section>
+    <p id="status" role="status" aria-live="polite">Loading the archive…</p>
+    <section id="workspace" hidden>
+      <article class="request" aria-label="Current request">
+        <div class="request-main">
+          <div class="small-caps">Observed read</div>
+          <h2 id="request-title"></h2>
+          <p id="request-meta"></p>
+        </div>
+        <div class="prefix">
+          <div class="prefix-info"><span>Searches available at this read</span><strong id="source-total"></strong></div>
+          <div id="strip" class="strip" role="img"></div>
+          <div class="strip-key"><span><i class="swatch result"></i>Returned</span><span><i class="swatch latest"></i>Latest</span></div>
+        </div>
+      </article>
+      <div class="columns">
+        <section class="answer" aria-labelledby="answer-title">
+          <div class="panel-top"><h2 id="answer-title">Matching searches</h2><strong id="answer-count" class="count"></strong></div>
+          <p id="answer-context"></p>
+          <div id="answer-list"></div>
+        </section>
+        <section class="cost" aria-labelledby="cost-title">
+          <div class="panel-top"><h2 id="cost-title">Query cost</h2></div>
+          <p>Select a plan to inspect how it delivered each match.</p>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">Results for the four plans on this read</caption>
+              <thead><tr><th scope="col">Plan</th><th scope="col">SQL</th><th scope="col">Rows</th><th scope="col">BLOB B</th><th scope="col">Key B</th><th scope="col">Total B</th></tr></thead>
+              <tbody id="plans"></tbody>
+            </table>
+          </div>
+          <p class="equation">Total = 16 B per SELECT + returned source keys + returned BLOBs.</p>
+          <p id="method" class="method"></p>
+        </section>
+      </div>
+      <footer><span>Anonymous historical search lists and file IDs.</span> This replay asks a hypothetical database question at a real read.</footer>
+    </section>
+  </main>
+</body>
+</html>

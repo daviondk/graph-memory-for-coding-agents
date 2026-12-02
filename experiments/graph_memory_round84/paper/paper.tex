@@ -1,0 +1,94 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,balance,iftex}
+\usepackage[hidelinks]{hyperref}
+\ifXeTeX
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\fi
+\hypersetup{pdftitle={When Can an Agent's Memory Skip the Archive?},pdfauthor={Working draft}}
+\title{When Can an Agent's Memory Skip the Archive?\\An Interactive Demonstration of Exact Search Provenance}
+\author{\IEEEauthorblockN{Working draft}\IEEEauthorblockA{Human author names and affiliations pending}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A coding agent opens a file after seeing it in several searches. Which earlier searches included the opened file, and which other files appeared alongside it? Our SQLite demonstration lets visitors recover the original ordered results and see when the client can rule out an archive lookup. A fixed-size sketch divides its bits between file fingerprints and differences between addresses. The query file supplies the anchor for exact reconstruction. With five distinct 52-bit addresses, a 26-byte sketch and a fixed one-byte positive reply, a counting bound leaves at least 1.9531\% of independent uniform probes compatible with a hit under uniform ordered sources. Our construction leaves 2.0452\%. For sources of varying width, many matching files can share the same stored reply. On a replay of 1,013 recorded Cursor opens querying the entire preceding search history, the method transferred 30,872 SQLite BLOB bytes versus 32,645 for a partial-word control, with the same 605 queries and exactly the same ordered evidence.
+\end{abstract}
+\begin{IEEEkeywords}provenance, agent memory, covering indexes, exact reconstruction, coded caching\end{IEEEkeywords}
+
+\section{What did the agent actually see?}
+At step 16 of one archived session, the agent opened F3. The file appeared among eleven files in search S0 and was absent from the latest search, S1. When the agent opens the file, a membership bit does not identify what evidence originally accompanied it. We model the log as a bipartite graph. A search node connects to file nodes through edges labeled with result positions. The query asks for every earlier search incident to the file, including its identifier and its complete ordered file-ID projection. A second query scope restricts the answer to the latest completed search. Observed file opens supply the targets; querying this provenance is the hypothetical intervention.
+
+A conventional plan maintains a posting index on (file, source) and issues one ordered join against the source table. It transmits the full lists for exactly the matching sources. Our client retains up to 26 bytes per immutable source plus a common catalog of widths and source identifiers. At query time it can exclude some file/source pairs and reconstruct some results from a short response. One server request returns all remaining hits. Visitors see the cost of each choice in the executed SQL, the bytes returned by SQLite, and the recovered evidence.
+
+Approximate membership and static function retrieval motivate the use of fingerprints~\cite{carter,pagh}. Coding for caching treats the request as side information available during delivery~\cite{wang}. Database work on late materialization makes row reconstruction a physical-plan choice~\cite{abadi}. Our contribution is a bounded placement and retrieval operator for ordered evidence, its ambiguity bound under an explicit channel model, and a working demonstration with file-level traces~\cite{artifact}. Checking a tag, using a position index and pooling identical values are established techniques. The interaction among them under one client budget is what visitors can inspect.
+
+\section{What the client and the archive retain}
+Let $X=(x_0,\ldots,x_{d-1})$ contain distinct $w=52$ bit words. The client already knows $q$. On a hit it must recover every word in order. With $d\le4$ a full copy fits. For $d\ge5$, retain the low $t$ bits of every word as tags. Let $y_i=\lfloor x_i/2^t\rfloor$ and concatenate the $d-1$ differences $y_i\oplus y_0$. With $b=208$ bits, $K=b-dt$ counts the remaining bits available for this concatenation. Store its first $K$ bits. The common missing suffix has length
+\[
+ L=(d-1)(w-t)-K=w(d-1)-b+t .
+\]
+An empty tag match proves absence. Otherwise, let $m$ be the number of positions whose tag matches the query. A positive reply carries the common suffix and a position among these $m$ candidates. The decoder recovers every high-part difference. The known upper bits of $q$ and its position determine $y_0$, and applying the differences and saved tags yields all addresses. Distinct sources with identical lists retain distinct source keys.
+
+\textit{Spending the reply budget.} Put $A=w(d-1)-b$ and $h=\lceil\log_2 d\rceil$. Let $B=\lceil(A+h)/8\rceil$. Choose the positive BLOB budget $C\in\{B,B+1\}$ bytes. Start at depth $t_0=\min(w,\lfloor b/d\rfloor,8C-A-h)$, which fits even if all tags collide. Each subsequent bit plane adds one bit per word. With current maximum tag multiplicity $M$, it is safe to extend while $t+1\le w$, $d(t+1)\le b$ and $A+t+1+\lceil\log_2 M\rceil\le8C$. Extending can only split tag groups. The decoder reads the same planes in the same order and needs no per-source depth indicator. At $d=5$ the tighter budget gives one byte. Its adaptive depth varies from five to eight bits. Giving every file a fixed eight-bit tag can require a second byte on a collision.
+
+\textit{Returning every historical source.} The client checks its local lists and tag sets. When every remaining source rules out $q$, it avoids SQL. Otherwise one lookup on (file, source) returns the source keys and reply BLOBs for all matching indexed sources in order. Records that fit locally have no server posting in this plan. No query ships a list of candidate source identifiers. The client merges recovered and local records by source key. The server may pool identical reply BLOBs within each source; many files with a unique tag share exactly the same missing suffix. An alternative stores just the original row and posting positions and computes the reply at read time. Both alternatives return the same evidence.
+
+\section{How often can a lookup be ruled out?}
+Consider $d=5$, $N=2^{52}$, a uniform ordered source without repetitions and an independent uniform probe. For any deterministic $b$-bit client sketch, let cell $c$ contain $s_c$ sources, and let $U_c$ be the union of all file addresses appearing in those sources. A client seeing only $c$ cannot certify absence for an address in $U_c$. If a successful response has at most $R$ distinguishable values, then $5s_c\le R|U_c|$. For a fixed query and positive reply at most one ordered source can be the answer. With $T=(N)_5$ possible sources, Cauchy--Schwarz gives
+\[
+ \Pr(q\in U_c)\ \ge\ {5\sum_c s_c^2\over RTN}
+ \ \ge\ {5T\over R\,2^b N}.
+\]
+At $b=208$ and $R=256$, the bound is $1.953125\%$ to the shown precision. It concerns a fixed one-byte positive channel. If successful empty BLOBs are also available and their length is free, there are 257 messages and the bound changes accordingly. It bounds single-source ambiguity when all source-dependent client state is charged. A compatible address need not occur in the actual source. A whole-history SQL call can cover many sources.
+
+For the tag/difference construction the tag test recognizes the entire union. For any tag-compatible $q$, choose one matching position and XOR the same constant into all high parts to place $q$ there. This bijection preserves all tags, differences, distinctness and the adaptive depth. Counting the occupancies of successive bit planes and the ordered distinct completions in each bucket gives $2.045158\%$ possible probes, $0.092033$ percentage points above the bound. A fixed five-bit tag leaves $14.678481\%$. A fixed eight-bit tag leaves $1.937926\%$ and spends two bytes on $1.553369\%$ of uniform hits. In a separate replay, 256 consistent reassignments of identifiers on each of four fixed trace panels test the effect of naming while preserving every repeat and hit.
+
+\section{Demonstration scenarios}
+\textit{Open a file, inspect the lookup.} The first screen loads a recorded search with five results from Cursor run 1. Visitors switch among the observed open of F32, the observed open of F33, and a constructed tag collision. F32 recovers the original five files from the sketch and a one-byte SQL response. F33 can be rejected locally. A constructed query with the same tag as F32 passes the screen but SQLite returns no row. The viewer can enter a custom 52-bit ID, inspect the exact 26-byte sketch, candidate positions and reply hex, compare four plans, and switch to a source whose five addresses share low bits. Fig.~\ref{fig:ui} shows an observed open that the client can rule out.
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{query.png}
+\caption{A recorded file open replayed against the preceding search. A local comparison and a SQLite lookup can produce the same empty answer. Visitors inspect the address, candidate positions, actual BLOB and modeled exchange.}
+\label{fig:ui}
+\end{figure*}
+
+\textit{Change the time horizon.} The historical view replays a separate session from Cursor run 3. Visitors select an open, switch between the latest source and the whole strictly preceding history, then inspect the sources and file order that each plan recovered. An empty latest-source result can become a nonempty answer without any change to the queried file. In Fig.~\ref{fig:history}, F3 occurred in search S0; S1 was the latest search. The fused join returns 72 BLOB bytes; partial words return 42 and the common suffix returns 41. When the visitor instead selects the open of F2, both S0 and S1 match, and the same three plans return 144, 84 and 82 bytes. Both screens run on loopback.
+\begin{figure}[ht]
+\centering\includegraphics[width=.73\columnwidth]{history.png}
+\caption{A file absent from the latest search still has an earlier source. The historical viewer returns S0 and its eleven files in order.}
+\label{fig:history}
+\end{figure} A verified English video covers the first screen~\cite{artifact}.
+
+\section{Evidence and limits}
+We derived inputs from archived SWE-rebench coding sessions~\cite{traces}. A read is associated only with searches completed before the start of its tool-call block. Sources are written whether or not a later file matches. For Cursor we retain successful complete, nonempty grep results with 1--20 distinct files, excluding truncated or offset results. Runs 3 and 4 supply 1,013 and 1,087 eligible opens. The all-width study reused the five-word experiment's panels and known control results. The primary panel covers 57 tasks in 34 projects. Dense file IDs are mapped consistently to wide pseudonyms. If the original dense numbering is available without paying for its dictionary, complete lists fit locally on both Cursor panels. We evaluate exact archive operations on recorded actions. Solving the historical software tasks is outside this endpoint.
+
+On the first execution, looking only at the latest source, the five-word scheme issued 333 instead of 367 SQL calls and returned exactly the same 10,977 BLOB bytes as ordinary XOR. The modeled exchange fell from 16,849 to 16,305 bytes. Only 56 reads had width five. A fixed eight-bit tag matched the observed call and BLOB counts here while lacking the worst-case one-byte guarantee.
+
+Historical retrieval is materially different. At 366 of 1,013 reads the only matches were in older sources. In total 424 reads had multiple matches; these two counts can overlap. The fused archival join issued 1,013 queries and returned 1,866 ordered source records. With a fixed client cap, wider sources made the five-word screen alone insufficient: it needed 962 queries. Screening every width with partial-word fingerprints needed 605. Table~\ref{tab:cost} compares matched computations on the same historical answers.
+\begin{table}[h]
+\centering\setlength{\tabcolsep}{4.5pt}\caption{Whole-history replay on 1,013 reads. Exchange charges 16 bytes per issued query, eight bytes per returned source key and the actual SQLite BLOB length.}\label{tab:cost}
+\begin{tabular}{lrrr}\toprule
+Plan & SELECTs & BLOB bytes & Exchange bytes\\\midrule
+Archive join & 1,013 & 73,740 & 104,876\\
+Five-word screen & 962 & 57,567 & 80,839\\
+Partial words, all widths & 605 & 32,645 & 50,205\\
+Tag/difference, extra byte & 605 & 30,872 & 48,432\\\bottomrule
+\end{tabular}
+\end{table}
+
+The registered all-width comparison saved 1,773 modeled bytes in aggregate. The difference per read averaged equally over tasks was $-1.682$ bytes (95\% project-cluster bootstrap interval $[-2.212,-1.152]$). For 54 of 57 tasks the exchange decreased; three were unchanged. The two all-width plans returned the same 985 server rows, reconstructing other matches locally. Reply pooling applied identically to both methods stored 6,358 versus 80,543 bytes of distinct reply payloads. Both also pay for keys and references. In a directly checked alternative, SQLite computed each reply from the original record and a stored ordinal. It transferred the same bytes and materialized no reply templates; on this panel the comparison methods accessed 61,407 bytes of raw records on their hits. Transport and storage counts do not establish wall-clock speed.
+
+The per-source cap isolates a placement decision. If allocation may move between sources, a paid shared dictionary is another admissible design. On the same historical workload it used 932 SQL queries and 58,220 modeled bytes. On latest-source-only queries, concentrating pooled memory on the latest complete record needed just 130 queries. The distinction between a catalog that preserves old explanations and a cache serving only the current result changes which plan is appropriate. Aggregate outcomes from repeated executions and previously examined traces are reported separately in the artifact.
+
+\section*{Acknowledgments}
+OpenAI Codex contributed to the design, proofs, software, analysis and drafting of this working manuscript. Human author names, independent originality review and submission approval remain pending.
+
+\begin{thebibliography}{6}
+\bibitem{carter} L. Carter, R. Floyd, J. Gill, G. Markowsky, and M. Wegman, \emph{Exact and Approximate Membership Testers}, STOC, 1978. \href{https://research.ibm.com/publications/exact-and-approximate-membership-testers}{IBM Research}.
+\bibitem{pagh} M. Dietzfelbinger and R. Pagh, \emph{Succinct Data Structures for Retrieval and Approximate Membership}, ICALP, 2008. \href{https://arxiv.org/abs/0803.3693}{Author manuscript}.
+\bibitem{wang} C.-Y. Wang, S. H. Lim, and M. Gastpar, \emph{Information-Theoretic Caching: Sequential Coding for Computing}, IEEE Trans. Inf. Theory, 2016. \href{https://arxiv.org/abs/1504.00553}{Author manuscript}.
+\bibitem{abadi} D. J. Abadi, D. S. Myers, D. J. DeWitt, and S. R. Madden, \emph{Materialization Strategies in a Column-Oriented DBMS}, ICDE, 2007. \href{https://www.cs.umd.edu/~abadi/papers/abadiicde2007.pdf}{Author manuscript}.
+\bibitem{traces} SWE-rebench, \href{https://huggingface.co/datasets/ibragim-bad/swe_rebench_07_2026_trajectories/tree/cdae27cdd16673f0c682871ad55d325f24cc7020}{Coding-agent trajectories, pinned dataset revision}.
+\bibitem{artifact} \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/research/graph-memory-round20/experiments/graph_memory_round84}{Interactive demos, source, video, protocols and measurements}.
+\end{thebibliography}
+\end{document}
