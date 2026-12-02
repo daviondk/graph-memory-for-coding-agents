@@ -66,6 +66,21 @@ def formula(events,fixed,groups,target):
     model=opt.model()
     dropped=sum(1<<j for j,bit in enumerate(keep) if not z3.is_true(model.eval(bit,model_completion=True)))
     assert retained.lower().as_long()==retained.upper().as_long()==len(groups)-dropped.bit_count()
+    # Prove the bound even when Optimize's reported bounds agree. The separately
+    # asserted cardinality is checked by the SAT/SMT solver on the same formula.
+    if dropped:
+        proof=z3.Solver()
+        proof.set(timeout=15000)
+        proof.add(opt.assertions())
+        while dropped:
+            proof.add(z3.PbGe([(bit,1) for bit in keep],len(keep)-dropped.bit_count()+1))
+            status=proof.check()
+            if status==z3.unknown:return "unknown",None
+            if status==z3.unsat:break
+            better=proof.model()
+            selected=sum(1<<j for j,bit in enumerate(keep) if not z3.is_true(better.eval(bit,model_completion=True)))
+            assert selected.bit_count()<dropped.bit_count()
+            dropped=selected
     return "sat",dropped
 
 
