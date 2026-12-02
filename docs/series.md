@@ -2,7 +2,9 @@
 
 [Краткий отчёт, 4 страницы](report.pdf). Ниже каждому этапу соответствует подробный первичный документ и каталог с кодом и данными. Номера серий — идентификаторы сохранённых комплектов. Часть наборов использовалась повторно для разработки и последующих сравнений.
 
-[Текущая серия R75](../experiments/graph_memory_round75/REPORT_RU.md) проверяет точный поиск причин изменений ранга, обслуживание отзывов исторических PR и полезность устойчивых файлов для следующей правки. [Краткий отчёт](progress-report-r75.md) · [Рукопись ICDE](../experiments/graph_memory_round75/paper/paper.pdf) · [Интерактивная демонстрация](../experiments/graph_memory_round75/exhibit/README.md).
+[Текущая серия R76](../experiments/graph_memory_round76/REPORT_RU.md) сравнивает цену объяснений одного ранга, воспроизводит файловые метрики LocAgent и проверяет, как модель использует связи исторических заметок с файлами. [Краткий отчёт](progress-report-r76.md) · [PDF](../experiments/graph_memory_round76/paper/paper.pdf) · [Видео](../experiments/graph_memory_round76/video/walkthrough.mp4).
+
+[Серия R75](../experiments/graph_memory_round75/REPORT_RU.md) проверяет точный поиск причин изменений ранга, обслуживание отзывов исторических PR и полезность устойчивых файлов для следующей правки. [Краткий отчёт](progress-report-r75.md) · [Рукопись ICDE](../experiments/graph_memory_round75/paper/paper.pdf) · [Интерактивная демонстрация](../experiments/graph_memory_round75/exhibit/README.md).
 
 [Серия R74](../experiments/graph_memory_round74/REPORT_RU.md) сравнивает хранение двух прошлых заданий на файл и объединение рекомендаций на ранних, поздних и официальных задачах VibeMemBench. [Краткий отчёт](progress-report-r74.md) · [Официальная панель](../experiments/graph_memory_round74/official/REPORT_RU.md).
 

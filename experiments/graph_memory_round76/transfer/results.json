@@ -1,0 +1,413 @@
+{
+  "eligible": 499,
+  "unlabeled": [
+    "astropy__astropy-13398"
+  ],
+  "panels": {
+    "disjoint": {
+      "eligible": 406,
+      "repositories": 12,
+      "empty": 9,
+      "target_sizes": {
+        "1": 336,
+        "2": 49,
+        "3": 12,
+        "4": 6,
+        "5": 1,
+        "6": 1,
+        "21": 1
+      },
+      "metrics": {
+        "BASE": {
+          "instances_scored": 406,
+          "recall_at_3": 0.769575416373446,
+          "hit_at_3": 0.8201970443349754,
+          "f1": 0.4353995621237,
+          "micro_f1": 0.43179122182680907,
+          "exact_match": 0.03201970443349754
+        },
+        "DIR": {
+          "instances_scored": 406,
+          "recall_at_3": 0.7480236922355149,
+          "hit_at_3": 0.8004926108374384,
+          "f1": 0.4238583939322855,
+          "micro_f1": 0.4199288256227758,
+          "exact_match": 0.03201970443349754
+        },
+        "FREQ": {
+          "instances_scored": 406,
+          "recall_at_3": 0.7246246774571898,
+          "hit_at_3": 0.7857142857142857,
+          "f1": 0.40918953788411916,
+          "micro_f1": 0.4033214709371292,
+          "exact_match": 0.03201970443349754
+        },
+        "MEM": {
+          "instances_scored": 406,
+          "recall_at_3": 0.7416608022519352,
+          "hit_at_3": 0.8004926108374384,
+          "f1": 0.41765384314645404,
+          "micro_f1": 0.4116251482799525,
+          "exact_match": 0.03201970443349754
+        },
+        "SHAM": {
+          "instances_scored": 406,
+          "recall_at_3": 0.7318085855031667,
+          "hit_at_3": 0.7881773399014779,
+          "f1": 0.4162151067323481,
+          "micro_f1": 0.4128113879003559,
+          "exact_match": 0.03201970443349754
+        }
+      },
+      "paired": {
+        "DIR": {
+          "tasks": 406,
+          "repositories": 12,
+          "mean_delta": -0.021551724137931036,
+          "wins": 1,
+          "losses": 11,
+          "ties": 394,
+          "cluster_percentile_95": [
+            -0.031082529474812434,
+            0.0
+          ],
+          "sign_test_descriptive_p": 0.00634765625,
+          "repo_delta_sums_n": {
+            "astropy__astropy": [
+              0.0,
+              17
+            ],
+            "django__django": [
+              -6.75,
+              188
+            ],
+            "matplotlib__matplotlib": [
+              0.0,
+              27
+            ],
+            "mwaskom__seaborn": [
+              0.0,
+              2
+            ],
+            "pallets__flask": [
+              0.0,
+              1
+            ],
+            "psf__requests": [
+              0.0,
+              7
+            ],
+            "pydata__xarray": [
+              0.0,
+              21
+            ],
+            "pylint-dev__pylint": [
+              0.0,
+              9
+            ],
+            "pytest-dev__pytest": [
+              0.0,
+              17
+            ],
+            "scikit-learn__scikit-learn": [
+              0.0,
+              23
+            ],
+            "sphinx-doc__sphinx": [
+              0.0,
+              41
+            ],
+            "sympy__sympy": [
+              -2.0,
+              53
+            ]
+          }
+        },
+        "MEM": {
+          "tasks": 406,
+          "repositories": 12,
+          "mean_delta": -0.027914614121510674,
+          "wins": 6,
+          "losses": 23,
+          "ties": 377,
+          "cluster_percentile_95": [
+            -0.04389312977099236,
+            -0.009776536312849162
+          ],
+          "sign_test_descriptive_p": 0.002315700054168701,
+          "repo_delta_sums_n": {
+            "astropy__astropy": [
+              0.0,
+              17
+            ],
+            "django__django": [
+              -4.916666666666667,
+              188
+            ],
+            "matplotlib__matplotlib": [
+              -1.5,
+              27
+            ],
+            "mwaskom__seaborn": [
+              0.0,
+              2
+            ],
+            "pallets__flask": [
+              0.0,
+              1
+            ],
+            "psf__requests": [
+              1.0,
+              7
+            ],
+            "pydata__xarray": [
+              -0.5,
+              21
+            ],
+            "pylint-dev__pylint": [
+              -0.75,
+              9
+            ],
+            "pytest-dev__pytest": [
+              0.0,
+              17
+            ],
+            "scikit-learn__scikit-learn": [
+              0.0,
+              23
+            ],
+            "sphinx-doc__sphinx": [
+              -1.3333333333333333,
+              41
+            ],
+            "sympy__sympy": [
+              -3.3333333333333335,
+              53
+            ]
+          }
+        }
+      },
+      "lengths": {
+        "0_to_3": {
+          "n": 37,
+          "recall3": {
+            "BASE": 0.7135135135135136,
+            "DIR": 0.7135135135135136,
+            "FREQ": 0.7135135135135136,
+            "MEM": 0.7135135135135136,
+            "SHAM": 0.7135135135135136
+          }
+        },
+        "4_to_5": {
+          "n": 369,
+          "recall3": {
+            "BASE": 0.7751967995870435,
+            "DIR": 0.7514840624596723,
+            "FREQ": 0.7257388050070976,
+            "MEM": 0.7444831591173054,
+            "SHAM": 0.7336430507162215
+          }
+        }
+      },
+      "changed_top3_sets": {
+        "BASE": 0,
+        "DIR": 65,
+        "FREQ": 220,
+        "MEM": 161,
+        "SHAM": 173
+      }
+    },
+    "overlap": {
+      "eligible": 93,
+      "repositories": 10,
+      "empty": 1,
+      "target_sizes": {
+        "1": 93
+      },
+      "metrics": {
+        "BASE": {
+          "instances_scored": 93,
+          "recall_at_3": 0.8172043010752689,
+          "hit_at_3": 0.8172043010752689,
+          "f1": 0.42473118279569894,
+          "micro_f1": 0.4222222222222222,
+          "exact_match": 0.021505376344086023
+        },
+        "DIR": {
+          "instances_scored": 93,
+          "recall_at_3": 0.8064516129032258,
+          "hit_at_3": 0.8064516129032258,
+          "f1": 0.41935483870967744,
+          "micro_f1": 0.4166666666666667,
+          "exact_match": 0.021505376344086023
+        },
+        "FREQ": {
+          "instances_scored": 93,
+          "recall_at_3": 0.7956989247311828,
+          "hit_at_3": 0.7956989247311828,
+          "f1": 0.41397849462365593,
+          "micro_f1": 0.4111111111111111,
+          "exact_match": 0.021505376344086023
+        },
+        "MEM": {
+          "instances_scored": 93,
+          "recall_at_3": 0.8064516129032258,
+          "hit_at_3": 0.8064516129032258,
+          "f1": 0.41935483870967744,
+          "micro_f1": 0.4166666666666667,
+          "exact_match": 0.021505376344086023
+        },
+        "SHAM": {
+          "instances_scored": 93,
+          "recall_at_3": 0.8172043010752689,
+          "hit_at_3": 0.8172043010752689,
+          "f1": 0.42473118279569894,
+          "micro_f1": 0.4222222222222222,
+          "exact_match": 0.021505376344086023
+        }
+      },
+      "paired": {
+        "DIR": {
+          "tasks": 93,
+          "repositories": 10,
+          "mean_delta": -0.010752688172043012,
+          "wins": 0,
+          "losses": 1,
+          "ties": 92,
+          "cluster_percentile_95": [
+            -0.0196078431372549,
+            0.0
+          ],
+          "sign_test_descriptive_p": 1.0,
+          "repo_delta_sums_n": {
+            "astropy__astropy": [
+              0.0,
+              4
+            ],
+            "django__django": [
+              -1.0,
+              43
+            ],
+            "matplotlib__matplotlib": [
+              0.0,
+              7
+            ],
+            "psf__requests": [
+              0.0,
+              1
+            ],
+            "pydata__xarray": [
+              0.0,
+              1
+            ],
+            "pylint-dev__pylint": [
+              0.0,
+              1
+            ],
+            "pytest-dev__pytest": [
+              0.0,
+              2
+            ],
+            "scikit-learn__scikit-learn": [
+              0.0,
+              9
+            ],
+            "sphinx-doc__sphinx": [
+              0.0,
+              3
+            ],
+            "sympy__sympy": [
+              0.0,
+              22
+            ]
+          }
+        },
+        "MEM": {
+          "tasks": 93,
+          "repositories": 10,
+          "mean_delta": -0.010752688172043012,
+          "wins": 1,
+          "losses": 2,
+          "ties": 90,
+          "cluster_percentile_95": [
+            -0.0196078431372549,
+            0.0
+          ],
+          "sign_test_descriptive_p": 1.0,
+          "repo_delta_sums_n": {
+            "astropy__astropy": [
+              0.0,
+              4
+            ],
+            "django__django": [
+              -1.0,
+              43
+            ],
+            "matplotlib__matplotlib": [
+              0.0,
+              7
+            ],
+            "psf__requests": [
+              0.0,
+              1
+            ],
+            "pydata__xarray": [
+              0.0,
+              1
+            ],
+            "pylint-dev__pylint": [
+              0.0,
+              1
+            ],
+            "pytest-dev__pytest": [
+              0.0,
+              2
+            ],
+            "scikit-learn__scikit-learn": [
+              0.0,
+              9
+            ],
+            "sphinx-doc__sphinx": [
+              0.0,
+              3
+            ],
+            "sympy__sympy": [
+              0.0,
+              22
+            ]
+          }
+        }
+      },
+      "lengths": {
+        "0_to_3": {
+          "n": 9,
+          "recall3": {
+            "BASE": 0.7777777777777778,
+            "DIR": 0.7777777777777778,
+            "FREQ": 0.7777777777777778,
+            "MEM": 0.7777777777777778,
+            "SHAM": 0.7777777777777778
+          }
+        },
+        "4_to_5": {
+          "n": 84,
+          "recall3": {
+            "BASE": 0.8214285714285714,
+            "DIR": 0.8095238095238095,
+            "FREQ": 0.7976190476190477,
+            "MEM": 0.8095238095238095,
+            "SHAM": 0.8214285714285714
+          }
+        }
+      },
+      "changed_top3_sets": {
+        "BASE": 0,
+        "DIR": 13,
+        "FREQ": 27,
+        "MEM": 23,
+        "SHAM": 21
+      }
+    }
+  },
+  "paired_jsonl_sha256": "58f5b26294155e3ecdda10ae5f4686fa14c637d2827e6f06f180157aa0fb3232"
+}
