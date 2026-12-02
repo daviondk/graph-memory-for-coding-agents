@@ -1,0 +1,153 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,balance,iftex}
+\usepackage[hidelinks]{hyperref}
+\ifXeTeX
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf]
+\fi
+\hypersetup{pdftitle={Which Searches Explain a File's Rank? Interactive Replay of Agent Memory},pdfauthor={Working draft, authorship pending}}
+\newcommand{\artifact}{\href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/2b9c7f5a59a763f938fd7c1151451f9dab4d1b91/experiments/graph_memory_round73/service}{demonstration artifact}}
+\title{Which Searches Explain a File's Rank?\\Interactive Replay of Agent Memory}
+\author{\IEEEauthorblockN{Working draft}\\\IEEEauthorblockA{Author names and affiliations pending}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A coding agent's recorded searches can change a file's rank even when its score stays fixed. Our SQLite exhibit lets visitors withdraw search evidence and replay the file order. Of 3,434 attainable changes to second place, 1,132 require a source that mentions neither the file nor the initial top two. Searching the smallest union of withdrawable sources for any two files ahead preserves every shortest witness distance. Across 30,071 file queries it extracted 81,055 states, against 519,155 using the current leaders. A cost explorer lets visitors price the evidence in each group. In one session the cheapest four-group witness covers 59 file mentions, while five groups cover 42. A longer witness strictly reduces mentions on 62 of 3,434 attainable changes. The exhibit shows when reviewing another group pays off and when pinned evidence makes a position impossible.
+
+\end{abstract}
+\begin{IEEEkeywords}ranked provenance, possible worlds, counterfactual queries, agent memory, bit-sliced arithmetic\end{IEEEkeywords}
+
+\section{A score can stay fixed while its rank changes}
+A practitioner investigating a coding agent can inspect the searches that mentioned a file. These sources explain its score. Which sources explain its position in the ranked file list? In one recorded session F8 keeps the same score, $1/5$, at four different ranks. Moving it from eighth to second requires withdrawing two searches. Neither mentioned F8, and one mentioned neither initial leader.
+
+Our \artifact{} stores a graph of searches and their ordered file mentions. A visitor selects a window and a file, asks whether any legal withdrawal makes it exactly second, and replays the retained sources. As a switch changes, SQLite recomputes the full order, including competitors' scores and tie-breaking evidence. This query concerns the recorded history. Identifying which file the agent should open next would require an outcome label and a separate evaluation.
+
+Exact positions matter here. Suppose an earlier search returns only $x$ and a required later search returns $y,z,x$. Keeping both puts $x$ first. Keeping only the required search puts $x$ third. These are all the legal histories. Treating every rank between the two extremes as attainable would offer the visitor a second-place explanation that cannot be replayed.
+
+We compare exposing sources of the target alone, exposing sources of the target and initial leaders, and recomputing eligible sources after each change. For the last option, any two files ahead of a target below second place define a sufficient set of actions to explore. Selecting the pair with the fewest distinct withdrawable sources can even certify impossibility before exploring a single withdrawal.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{../../graph_memory_round75/paper/guided.png}
+\caption{The guided exhibit after E1 is withdrawn. F8 keeps its score. F3 and F4 now lead, and E2 appears as a source the visitor can inspect next. Clearing \emph{Keep E2} makes F8 second. The archive uses per-session file aliases.}
+\label{fig:guided}
+\end{figure*}
+
+\section{The query and its execution}
+\textbf{Logical input.} Each event $j$ has a time order and an ordered list $L_j$ of distinct observed files, with original positive width $d_j$. We use the number of distinct addresses in the accepted search output. A window ends at a chosen event and contains up to 16 observations. Its mandatory set $M$ and disjoint, nonempty optional groups $G_1,\ldots,G_g$ partition the window. A world is the retained event set $A=M\cup\bigcup_{i\in I}G_i$ for a choice $I\subseteq\{1,\ldots,g\}$. Every observation in a group shares the same decision. In independent mode each optional observation has its own switch.
+
+A file present in $A$ has score
+\[
+  s_A(p)=\sum_{j\in A,\,p\in L_j}1/d_j.
+\]
+Ties favor the file whose latest retained mention is more recent, then the earlier position in that shared search. Every present file has a unique ranking key. A file without a retained source has no numeric rank. The named-file query asks for one $A$ satisfying $s_A(p)>0$ with exactly one present file ahead of $p$. The batch query materializes a Boolean function for each file, with one bit per legal world and a one at each world in which the file ranks second. Each set bit decodes to a replayable retained history.
+
+\textbf{Storage and replay.} An offline importer writes sessions, searches, files, ordered mentions, window boundaries and group masks into SQLite. A session's file aliases survive window changes. Indexes support scans by observation and by file. The 765,952 bytes of archived data come from recorded file addresses and searches. Ranking requires no prebuilt repository index. The browser requests a window and a point decision for a file. Each request opens the local database read-only.
+
+For a legal mask SQL joins active mentions to original search widths and computes integer scores using their least common multiple. A second aggregate gives the latest retained tag, encoding event number and reverse list position. SQL orders by both and evaluates \texttt{row\_number()}. The browser shows exact fractional scores. The denominators of retained events stay fixed. SQL independently verifies the second position for positive witnesses.
+
+\section{Which sources should be available next?}
+Let $K_A(q)$ be the complete ordering key of file $q$ in world $A$, including its score and its latest retained mention. Write $K_A(q)=-\infty$ when the file is absent. Removing a group leaves an unmentioned file's key unchanged. Every file's key weakly decreases: the contribution of a removed mention is positive and its recency tag cannot improve. Contributions of other retained sources stay fixed. A memory that admits an older, previously evicted observation when a recent one disappears can violate it.
+
+Start with all sources and allow only withdrawals of whole optional groups. Write $r$ for the current rank of the target $p$, and $k$ for the desired positive rank. Stop at $r=k$ and close a branch when $p$ disappears. At $r<k$, offer the active optional groups mentioning $p$. At $r>k$, choose \emph{any} $k$ files ahead of $p$ and offer the union of their active optional groups. An empty union closes the branch. For second place, compare all pairs of files ahead and choose the smallest such union, breaking ties by current rank order. Recompute it after every withdrawal. Up to $(r-1)(r-2)/2$ pairwise unions are examined at a state.
+
+\textbf{Shortest-path guarantee.} Let further withdrawals $D$ attain rank $k$. At $r>k$, $D$ must touch at least one of the chosen $k$ files. Otherwise all their keys stay fixed and the target's key can only decrease. At $r<k$, $D$ must touch $p$ since no lower file can overtake its unchanged key. Choose one such group in $D$ and remove it first. Groups commute, so the remaining withdrawals still reach the intended world unless we attain the rank earlier. Induction on a minimum-size $D$ yields a permitted path of the same length. Every permitted path is legal, hence breadth-first search (BFS) preserves minimum distance. Greedily following only one successor need not succeed. In partial-order reduction, a state-dependent disjunctive action landmark contains an action on every solution path from that state~\cite{wehrle}. Here the ordering supplies many such landmarks, and their source sets determine the branching choices. With positive additive group costs, the same reordering preserves cost. Dijkstra's algorithm can therefore use the same source restriction to return a minimum-cost witness.
+
+\textbf{Physical alternatives.} The deployed point solver fixes the target's last retained mention and a potential sole leader, prunes provable cases, then enumerates residual groups by Gray code. SQLite replays its witness. A bit-sliced compiler~\cite{bsi} represents the $2^g$ worlds as lanes and encodes the score and tie tag in bit planes. Two lane-wise comparisons keep the largest two keys. This prepares all files' second-place witnesses. The dynamic source rule instead addresses shortest and minimum-cost witnesses.
+
+\section{Demonstration scenarios}
+\textbf{Follow two withdrawals in the guided view.} Open \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/e75b6b04fbebbe60a58039052eee659b9261623c/experiments/graph_memory_round75/exhibit}{the guided exhibit} at \texttt{/case?mask=7}. The case uses archived session 3, run 2. Source E1 contains F1 and F2. E2 contains F3, F4, F5 and F6. Pinned E3 contains F7, F8, F3, F9 and F4 in that order. With both \emph{Keep E1} and \emph{Keep E2} selected, F1 and F2 lead, each at $1/2$. F8 is eighth at $1/5$. Uncheck \emph{Keep E1}. F8 reaches sixth. F3 and F4 are the new leaders, each at $1/4+1/5=9/20$. Their source E2 becomes eligible at this stage (Fig.~\ref{fig:guided}). Uncheck \emph{Keep E2} as well. F7 and F8 now lead: both score $1/5$ and F7 appeared first in E3. F3 is third. Restore E1 alone and F8 ranks fourth. A \href{https://github.com/daviondk/graph-memory-for-coding-agents/blob/b88cedb2758c033fcb5bed605e03f75528238f3e/experiments/graph_memory_round75/exhibit/video/walkthrough.mp4}{narrated demonstration} shows the sequence. The four masks cover every legal outcome. Only the two-withdrawal combination places F8 second.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{cost.png}
+\caption{Offline cost explorer after selecting the fewest file mentions. The visitor can expand each source group and inspect the recomputed ranking. All eight solutions in this ten-search window place F09 second.}
+\label{fig:ui}
+\end{figure}
+
+\textbf{Choose a different file or grouping.} In the archive explorer, select \emph{A grouped withdrawal}, run 3, window E4. F4 starts fourth. E1 and E2 share one optional switch. Select \emph{Replay witness}. Removing E3 leaves F5, F4, F10 first. F5 and F4 each score $13/36$, and E2 lists F5 before F4. Removing the first group instead makes F4 disappear. Visitors may select any archived session, window or file. The API rejects split groups and withdrawals of pinned sources.
+
+\textbf{Set a review price.} Open the offline \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/98e25f9dabdbf9b00f514f6f5cf3f7ef18effc18/experiments/graph_memory_round76/scale/demo}{cost explorer}. F09 starts fifteenth. Select \emph{Fewest groups}: four groups contain 59 file mentions. Select \emph{Fewest file mentions}: five groups contain 42 (Fig.~\ref{fig:ui}). The price sliders assign $a$ per withdrawn group and $b$ per mention. The browser checks all 128 subsets, ranks each retained history, and displays the withdrawn groups and file positions. Two of eight successful masks are undominated. Five groups are cheaper exactly when $a<17b$; a tie favors four. Each mention is one returned file in one search.
+
+\textbf{Inspect a negative certificate.} Open the \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/06b0112a2009909f14559b37a55a7526de0fb428/experiments/graph_memory_round75/exhibit}{rival-pair view} at \texttt{/rivals}. In its first case, run 2, F45 starts at rank 26. The files immediately ahead at positions 24 and 25, F43 and F44, have only pinned support. No legal removal can lower either key. The pair proves second place impossible in one queue removal, compared with 1,984 for the current top two and 8,192 for all withdrawals. Select the other case to see a limit of local pruning: for this session's F8 the minimum-pair search visits 35 states and the current-top-two search visits 22. Inspect an optional group in either panel to see the file positions it contributes. In the companion \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/5c13bb6f49c93812741c174f36a0a0a9707f34ea/experiments/graph_memory_round73/explain}{explanation view}, F40 instead has 7,104 assignments that make it second. Fixing four decisions at their all-on values excludes every witness~\cite{explanations}.
+
+\section{Evaluation and physical alternatives}
+The archive derives from three recorded SWE-rebench agent runs~\cite{rebench}. We retained file addresses exposed by eligible search results, with source widths and within-list order. Runs 3 and 4 also record completed reads, which delimit successive search blocks. These blocks support a possible joint-withdrawal policy. The traces do not record actual user requests to withdraw them. Each policy preserves the same latest block within a window. Across 308 sessions, 1,373 windows and 5,958 mentions give 2,259 window--policy combinations. These overlapping windows describe a fixed archive. We knew its aggregate reachability results and one grouped example when we registered the static comparison. Each successive search rule was registered after the earlier result was known and before its own outcomes.
+
+\begin{table}[t]
+\centering
+\caption{File cases starting outside rank two that can reach it. Counts are attainable changes from the all-on world.}
+\label{tab:scope}
+\begin{tabular}{lrrr}\toprule
+Sources that may be withdrawn & $g\leq 8$ & $g\geq9$ & Total\\\midrule
+Mention the target & 333 & 15 & 348\\
+Mention the target or initial top two & 2,182 & 120 & 2,302\\
+Current-rank rule / unrestricted & 3,029 & 405 & 3,434\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Scope of the result.} Among 30,071 file--window--policy cases, 2,161 files start second and 24,476 can never be second. The remaining 3,434 can move to second. Table~\ref{tab:scope} holds fixed the current world, scoring, legal groups and candidates. It changes only the set of sources the visitor may withdraw. Even when the target and both \emph{initial} leaders expose all their groups, every witness in 1,132 cases needs an additional group that mentions none of the three. These cases span 62 of 108 tasks (62 of the 97 with any attainable change), 109 sessions and 275 distinct windows. In 2,239 of the 3,086 changing cases missed by target-only exploration, the target did have an optional group of its own. Short histories also exhibit the effect: 847 of the 1,132 cases involved at most eight switches. The restrictions are ablations of this exhibit's actions. The outcome is coverage of interventions on this archive. We did not measure human completion time.
+
+\textbf{Dynamic exploration.} All searches start at the full mask, try groups in index order, deduplicate visited masks and check success when extracting a state. Every decision and minimum distance agreed with independent full-world bitmaps. Table~\ref{tab:bfs} excludes shared preparation of 167,444 policy--window worlds. A stronger control uses the top two except when two higher files have no withdrawable support, which immediately closes the branch. It required 298,700 queue removals. Selecting the minimum union still saved work on 8,089 queries, tied on 21,939 and extracted more states on 43. Multiple shortest witnesses and queue order within a layer can change the number examined.
+
+\begin{table}[t]
+\centering
+\caption{Queue removals across 30,071 file queries with a shared rank oracle. Each plan returns the same minimum distance.}
+\label{tab:bfs}
+\begin{tabular}{lrrr}\toprule
+Case & All groups & Current top two & Min.\ pair\\\midrule
+Already second & 2,161 & 2,161 & 2,161\\
+Changeable & 589,893 & 71,964 & 23,126\\
+Unreachable & 5,406,862 & 445,030 & 55,768\\
+All & 5,998,916 & 519,155 & 81,055\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Cost of evidence.} For each of the 3,434 attainable changes we compared the cheapest witness among those with fewest groups against the minimum number of file mentions over all witnesses. A longer witness reduced that count in 62 cases (1.81\%), across 17 tasks. Total mentions fell from 30,830 to 30,472 (1.16\%). The exhibit shows the largest saving, 17 mentions. Pricing each search event equally gave a strict improvement once. Both weighted searches matched exhaustive replay on all 30,071 cases. These counts measure the size of the evidence a visitor would inspect.
+
+\textbf{Verification.} Independent sorting confirmed the scopes in Table~\ref{tab:scope}. Of all legal worlds, 166,948 had a second file. A rational oracle checked SQLite's full ordering for all four F8 masks over HTTP. Point-solver checks covered 20,251 file cases; the service answered 93 additional target queries and five previously unseen IDs. The \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/e75b6b04fbebbe60a58039052eee659b9261623c/experiments/graph_memory_round75/prior}{protocols and per-window results} accompany the exhibit.
+
+\textbf{First query from raw events.} A stratified sample selected 76 queries from 36 tasks by hash within run, mode, window length and group count. Each plan starts from in-memory observations and returns a shortest mask or certifies that none exists. No index or per-world answers survive between queries. On one pinned logical CPU we included preparation and search, excluding JSON input and validation. Each query contributes its median of six timed runs. Independent replay covered 53,415 worlds. In the matched \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/415448f6c980e305be710c089512d0b94b301c91/experiments/graph_memory_round75/rivals_cold}{first-query benchmark} (Table~\ref{tab:cold}), the minimum pair was faster than the current top two on 40 of 76 queries. Common checks settled 55. On the other 21 its median was higher, 65.15 versus 61.55~$\mu$s, despite fewer queue removals. The pair retained a lower p95 in all 36 leave-one-task-out panels, but its advantage fell to 1.39~$\mu$s when a task contributing 14 queries was omitted. The panel does not weight queries by workload frequency.
+
+\begin{table}[t]
+\centering
+\caption{Shortest-witness latency from raw events, in $\mu$s. Percentiles are across query medians.}
+\label{tab:cold}
+\begin{tabular}{lrr}\toprule
+Plan & Median & 95th percentile\\\midrule
+Incremental cardinality layers & 51.33 & 494.01\\
+Current top two & 50.95 & 246.58\\
+Minimum-union pair & 50.95 & 160.85\\\bottomrule
+
+\end{tabular}
+\end{table}
+
+\textbf{Transfer across agents.} The three frozen plans agreed on all 148 shortest distances or infeasibilities in \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/639adf1da034cf169f36b63a440cf4f437793a38/experiments/graph_memory_round75/transfer}{two other trace families}; every returned mask replayed. Their issues were disjoint from the primary panel. The archives had been used for a different query. On 138 queries from 78 Moatless issues, minimum-pair and first-two p95 were 130.29 and 150.38~$\mu$s, with medians of 58.08 and 55.73. The p95 advantage persisted in all 78 leave-one-issue-out panels (10.11--27.77~$\mu$s). On ten queries from eight CodeStory issues, p95 was essentially tied (83.8425 versus 83.8350~$\mu$s). The longest windows contained nine searches for Moatless and five for CodeStory.
+
+\textbf{Other query plans.} Z3 4.15.4 independently certified the original 76 answers. In a separate matched series its p95 with shared checks was 11,002.11~$\mu$s versus 264.81 for first-two BFS. Whole-window bit slices support all-file witness queries, with a different output and cost~\cite{bsi}.
+
+\balance
+\section{Related work and scope}
+LineageX lets visitors trace column dependencies through SQL queries~\cite{lineagex}. GQBE displays ranked answer tuples and the graphs that justify their matches~\cite{gqbe}. Our experiment puts a concrete bound on limiting interaction to sources adjacent to a selected file or to the initial leaders. The next action can instead be chosen from a moving set of sources, with a shortest-path guarantee under the stated monotone file keys and the locality of their changes. Song et al.\ pose Why-rank questions for graph search by changing graph-query predicates and structure~\cite{whyrank}. Our visitor keeps the query rule fixed and changes retained evidence.
+
+Soliman, Ilyas and Chang's U-$k$Ranks query computes tuple probabilities at each rank and chooses the most probable tuple at that position~\cite{ranking}. When every legal history has positive probability, attainable positions here form the positive support of the file's rank distribution. One retained source can jointly change several aggregates and the ties between them. The original U-$k$Ranks execution uses a tuple order that is fixed across worlds. ProvSQL provides provenance and possible-world evaluation in PostgreSQL~\cite{provsql}. Bit-sliced top-$k$ processing is established~\cite{bsi}; the exhibit encodes world-dependent score and tie fields in those planes.
+
+Observed developer interactions have long been used to rank program elements in a task context~\cite{mylar}. The evaluated outcome is exact replay of retained evidence. An experiment on task completion would require a live agent and an independent task-level outcome.
+
+\section*{Acknowledgments}
+OpenAI Codex assisted with system design, proofs, code, data processing, experiments, exhibit figures, and drafting the abstract and Sections~I--VI. Human review and final authorship are pending.
+\begin{thebibliography}{10}
+\bibitem{wehrle} M.~Wehrle and M.~Helmert, “About partial order reduction in planning and computer aided verification,” \emph{ICAPS}, 2012. \href{https://ai.dmi.unibas.ch/papers/wehrle-helmert-icaps2012.pdf}{Author copy}.
+\bibitem{lineagex} S.~H. Zhang, Z.~Miao, and J.~Wang, “LineageX: A column lineage extraction system for SQL,” \emph{ICDE Demo}, 2025. \href{https://doi.org/10.1109/ICDE65448.2025.00363}{Proceedings}.
+\bibitem{gqbe} N.~Jayaram, M.~Gupta, A.~Khan, C.~Li, X.~Yan, and R.~Elmasri, “GQBE: Querying knowledge graphs by example entity tuples,” \emph{ICDE Demo}, 2014. \href{https://doi.org/10.1109/ICDE.2014.6816753}{Proceedings}.
+\bibitem{whyrank} Q.~Song, M.~H. Namaki, P.~Lin, and Y.~Wu, “Answering why-questions for subgraph queries,” \emph{IEEE TKDE}, vol.~34, no.~10, pp.~4636--4649, 2022. \href{https://doi.org/10.1109/TKDE.2020.3046436}{Journal}.
+\bibitem{bsi} D.~Rinfret, P.~O'Neil, and E.~O'Neil, “Bit-sliced index arithmetic,” \emph{SIGMOD}, 2001, pp.~47--57. \href{https://sigmodrecord.org/?download_id=6310&smd_process_download=1}{Proceedings}.
+\bibitem{explanations} A.~Ignatiev, N.~Narodytska, and J.~Marques-Silva, “On relating explanations and adversarial examples,” \emph{NeurIPS}, 2019. \href{https://proceedings.neurips.cc/paper/2019/hash/7392ea4ca76ad2fb4c9c3b6a5c6e31e3-Abstract.html}{Proceedings}.
+\bibitem{rebench} I.~Badertdinov et al., “SWE-rebench: An automated pipeline for task collection and decontaminated evaluation of software engineering agents,” 2025. \href{https://arxiv.org/abs/2505.20411}{Preprint} and \href{https://huggingface.co/datasets/ibragim-bad/swe_rebench_07_2026_trajectories/tree/cdae27cdd16673f0c682871ad55d325f24cc7020}{trajectory release}.
+\bibitem{ranking} M.~A. Soliman, I.~F. Ilyas, and K.~C.-C. Chang, “Top-$k$ query processing in uncertain databases,” \emph{ICDE}, 2007, pp.~896--905. \href{https://doi.org/10.1109/ICDE.2007.367935}{Proceedings}.
+\bibitem{provsql} P.~Senellart, L.~Jachiet, S.~Maniu, and Y.~Ramusat, “ProvSQL: Provenance and probability management in PostgreSQL,” \emph{PVLDB}, 11(12), 2018, pp.~2034--2037. \href{https://www.vldb.org/pvldb/vol11/p2034-senellart.pdf}{Proceedings}.
+\bibitem{mylar} M.~Kersten and G.~C. Murphy, “Using task context to improve programmer productivity,” \emph{FSE}, 2006. \href{https://www.cs.ubc.ca/~murphy/papers/mylar/2006-11-mylar-fse.pdf}{Author copy}.
+\end{thebibliography}
+\end{document}
