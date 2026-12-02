@@ -62,16 +62,30 @@ def main(render):
             assert number(packed[label]["plans"][method]["total_ms"],2) in tex
     assert packed["topics-64/all/lists"]["file_ids_returned"]==618933
     assert packed["topics-64/all/bits"]["queries"]==14368
-    sql=read("archive/pinned-results.json")["swe"]
-    default=read("archive/results.json")["swe"]
-    assert sql["request_answer_sha256"]==default["request_answer_sha256"] and sql["requests"]==1667
-    for name,key in [("Original events","raw"),("Threshold changes, packed","promotion_blob"),
-                     ("Threshold changes, rows","promotion_rows"),("Threshold snapshot","snapshot"),
-                     ("Materialized answers","answers")]:
-        info=sql["plans"][key]
-        assert (info["all"]["n"],info["lookup"]["n"])==(591,1076)
-        row(name,[info["file_bytes"]//1024,info["all"]["p95_us"],info["lookup"]["p95_us"]])
-    assert [(sql["plans"][m]["blob_bytes"]) for m in ("raw","promotion_blob")]==[1568,1176]
+    codec=read("codec/results.json")
+    swe=codec["swe"]
+    for title,key in [("Original events","raw"),("Length on every event","exceptions"),
+                      ("Tag on exceptions","tagged"),("All answers plus source","answers_raw")]:
+        plan=swe[key]
+        assert (plan["all"]["n"],plan["point"]["n"])==(591,1076)
+        row(title,[plan["db_bytes"]//1024,plan["all"]["p95_us"],plan["point"]["p95_us"]])
+    assert swe["tagged"]["marked_events"]==3 and swe["tagged"]["events"]==283
+    assert (swe["raw"]["payload"],swe["tagged"]["overhead"])==(1568,17)
+    assert swe["tagged"]["payload"]==swe["raw"]["payload"]+17
+    assert "17 bytes to the 1,568-byte payload" in tex and "3 of 283 events" in tex
+    lossless=read("lossless/results.json")
+    assert lossless["swe"]["plans"]["exceptions"]["pairs"]==4
+    assert lossless["swe"]["plans"]["exceptions"]["events_with_pairs"]==3
+    assert "Four pairs, three lengths and three tags" in tex
+    topics=codec["topics"]
+    assert (topics["tagged"]["marked_events"],topics["tagged"]["events"])==(254,256)
+    assert "254 of 256 events" in tex
+    for fmt,key in [("{}, {} and {}"+r"\,KiB","db_bytes"),("{}, {} and {}"+r"\,$\mu$s","p95")]:
+        plans=[topics[k] for k in ("raw","tagged","answers_raw")]
+        vals=[p["db_bytes"]//1024 if key=="db_bytes" else p["all"]["p95_us"] for p in plans]
+        assert fmt.format(*vals) in tex
+    plan=topics["exceptions"]
+    assert (str(plan["db_bytes"]//1024)+r"\,KiB and took "+str(plan["all"]["p95_us"])+r"\,$\mu$s") in tex
     js=read("demo/enumeration.json")
     assert [sum(v[key] for v in js.values()) for key in ("masks","uniqueWindows","perLatest")]==[8934,691,7990]
     browser=read("demo/browser.json")
