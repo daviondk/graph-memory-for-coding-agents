@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explain the second rank</title>
+<style>
+:root{color-scheme:light;--text:#202e27;--muted:#50635b;--green:#145b47;--edge:#c9d4ca;--paper:#f5f6ef;--warm:#82451a;--blue:#263f68}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--text);font:16px/1.48 "Segoe UI",Arial,sans-serif}main{max-width:1080px;margin:auto;padding:28px 28px 48px}header{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--edge);padding-bottom:14px}.mark{font-weight:650;letter-spacing:.01em}.mark:before{content:"";display:inline-block;width:11px;height:11px;background:var(--green);border-radius:2px;margin-right:8px}a{color:var(--green);text-underline-offset:3px}h1,h2,h3,p{margin:0}h1{font:500 clamp(32px,5vw,58px)/1.07 Georgia,serif;letter-spacing:-.037em;margin:28px 0 8px}h2{font-size:21px;line-height:1.2}h3{font-size:15px}.intro{max-width:710px;color:var(--muted)}.inputs{display:flex;gap:20px;align-items:end;flex-wrap:wrap;margin:23px 0 14px}.inputs label{font-size:13px;font-weight:650;display:grid;gap:3px}select,button{font:inherit;color:var(--text)}select{padding:7px 27px 7px 8px;border:1px solid var(--edge);border-radius:4px;background:white;max-width:100%}button{padding:7px 13px;border:1px solid #7f9688;background:white;border-radius:4px;cursor:pointer;font-size:14px}button:hover{background:#edf4ee}button:disabled{opacity:.5;cursor:default}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#0b4534}.metrics{display:flex;gap:34px;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}.metrics span{color:var(--muted);font-size:13px}.metrics b{display:block;color:var(--text);font-size:23px;font-variant-numeric:tabular-nums}.layout{display:grid;grid-template-columns:0.87fr 1.13fr;gap:18px;margin-top:18px}.panel{background:#fff;border:1px solid var(--edge);border-radius:7px;padding:20px;min-width:0}.panel p{font-size:14px;color:var(--muted);margin:7px 0 10px}.panel + .panel{margin-top:14px}.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0}.group{display:flex;gap:5px;align-items:center;align-self:stretch;border:1px solid var(--edge);padding:5px 6px;border-radius:4px;font-size:13px;font-weight:600}.group:has(input:checked){background:#e8f0e9;border-color:#aec6b3}.group input{accent-color:var(--green)}.source{font-family:Consolas,monospace;font-size:13px;overflow-wrap:anywhere;color:var(--muted)}.evidence{display:flex;flex-wrap:wrap;gap:4px;min-height:0}.pill{border-radius:3px;padding:2px 6px;font-size:12px;color:#234737;background:#e6f1e7;white-space:normal}.pill.off{color:#693b19;background:#f7ecdb}.measure{font-size:17px;font-weight:650;color:var(--blue);margin:8px 0}.compare{border-top:1px solid #e0e5de;color:var(--muted);padding-top:8px;margin-top:10px;font-size:14px}.panel button{margin-top:12px}.pinned{display:inline-block;border:1px solid var(--edge);border-radius:4px;font:13px Consolas,monospace;padding:4px 7px}.error{color:#8e2a1e}body[aria-busy=true] .layout{opacity:.75}#busy{font-size:13px;color:var(--muted);align-self:center}.hidden,[hidden]{display:none!important}:focus-visible{outline:2px solid #3d66a2;outline-offset:2px}
+@media(max-width:750px){main{padding:18px 14px 36px}.layout{grid-template-columns:1fr}.metrics{gap:15px}.panel{padding:16px}.inputs{gap:12px}.metrics b{font-size:19px}.groups{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:430px){header{font-size:13px}.inputs label{width:100%}.groups{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
+<body><main><header><span class="mark">Search memory</span><a id="sqlite" href="/">SQLite archive explorer ↗</a></header>
+<h1>Explain the second rank</h1><p class="intro">Change the search history to find the closest way a file can reach second place, or the fewest groups to hold fixed to rule it out.</p>
+<div class="inputs"><label>Observed window<select id="example"><option value="independent">Independent withdrawals · 16 events</option><option value="grouped">Grouped withdrawals · 4 events</option></select></label><label>File alias<select id="file"></select></label><span id="busy" role="status"></span></div>
+<p class="source" id="source"></p><div id="error" class="error" role="alert"></div>
+<div class="metrics"><div><span>Current rank</span><b id="rank">—</b></div><div><span>Current score</span><b id="score">—</b></div><div><span>Worlds with this file second</span><b id="world-count">—</b></div></div>
+<div class="layout"><div class="panel"><h2>Retained searches</h2><p>Each checkbox controls one group. Event numbers follow the recorded session.</p><div id="groups" class="groups"></div><div><span class="pinned" id="pinned"></span></div><button id="reset">Restore all groups</button></div>
+<div><section class="panel"><h2>Nearest witness</h2><p id="w-description">A witness is a group assignment that puts the selected file second.</p><div class="measure" id="distance"></div><div id="change-list" class="evidence"></div><button id="replay" class="primary">Replay nearest witness</button><div class="compare" id="arbitrary"></div></section>
+<section class="panel"><h2>Minimum locks</h2><p id="lock-description">Keep the listed values fixed and the file cannot reach second place, even if every other group changes.</p><div class="measure" id="lock-count"></div><div id="lock-list" class="evidence"></div><div class="compare" id="greedy"></div></section></div></div>
+</main><script>
+const el = id => document.getElementById(id);
+let record = null, version = 0;
+const bit = (v, i) => Boolean(v & (1 << i));
+const count = n => n.toLocaleString("en-US");
+const pop = n => n.toString(2).replaceAll("0", "").length;
+const events = a => a.map(i => "E" + i).join(" + ");
+const groups = n => n + (n === 1 ? " group" : " groups");
+
+function badges(container, mask, values) {
+  container.replaceChildren();
+  record.groups.forEach((g, i) => {
+    if (!bit(mask, i)) return;
+    const chip = document.createElement("span"), on = bit(values,i);
+    chip.className = "pill" + (on ? "" : " off");
+    chip.textContent = events(g) + (on ? " ON" : " OFF");
+    container.append(chip);
+  });
+}
+function render(s) {
+  const focusGroup = document.activeElement?.dataset?.group;
+  record=s;
+  const here = new URL(location.href);
+  here.search = new URLSearchParams({"case":s.case,file:s.file,world:String(s.world)});
+  history.replaceState(null,"",here);
+  el("example").value=s.case;
+  el("file").replaceChildren(...s.files.map(([raw,alias]) => new Option("F"+alias,raw)));
+  el("file").value=s.file;
+  el("source").textContent="Run "+s.run+" · Session "+s.session+" · Through event E"+s.stop+" · F"+s.alias+" (archived ID "+s.file+")";
+  el("rank").textContent=s.rank===null ? "Absent" : "#"+s.rank;
+  el("score").textContent=s.score===null ? "—" : s.score;
+  el("world-count").textContent=count(s.witnesses)+" / "+count(s.worlds);
+  el("groups").replaceChildren(...s.groups.map((g,i) => {
+    const label=document.createElement("label"), box=document.createElement("input");
+    label.className="group"; box.type="checkbox"; box.checked=bit(s.world,i); box.dataset.group=i;
+    box.onchange=() => fetchState(s.case,s.file,s.world^(1<<i));
+    label.append(box,events(g));return label;
+  }));
+  if(focusGroup!==undefined)el("groups").querySelectorAll("input")[Number(focusGroup)]?.focus();
+  el("pinned").textContent=events(s.pinned)+" always ON";
+  const reached=s.status==="already_second", none=s.status==="unreachable";
+  const delta=s.nearest===null ? 0 : (s.world^s.nearest);
+  el("distance").textContent=none ? "No witness in this window" : reached ? "Already at rank #2" : "Change "+groups(pop(delta));
+  badges(el("change-list"),delta,s.nearest??0);
+  el("replay").disabled=reached||none;
+  el("arbitrary").textContent=s.arbitrary===null ? "The reference search also found no witness." :
+    "The first witness from the reference solver changes "+groups(pop(s.world^s.arbitrary))+".";
+  el("lock-description").textContent=reached ? "The current assignment already makes this file second. Fixing values to their current settings keeps this assignment possible." :
+    "Keep the listed values fixed and the file cannot reach second place, even if every other group changes.";
+  el("lock-count").textContent=reached ? "No blocking certificate" : none ? "No locks needed" : "Hold "+groups(pop(s.pins));
+  badges(el("lock-list"),s.pins??0,s.world);
+  el("greedy").textContent=reached ? "Greedy locks are undefined at a witness." : "The greedy blocking set holds "+groups(pop(s.greedy))+".";
+  el("reset").disabled=s.world===s.worlds-1;
+  document.body.dataset.world=s.world;document.body.dataset.status=s.status;document.body.dataset.case=s.case;
+}
+async function fetchState(key,file,world) {
+  const serial=++version;
+  const u=new URLSearchParams({"case":key});
+  if(file!==null)u.set("file",file);
+  if(world!==null)u.set("world",world);
+  document.body.setAttribute("aria-busy","true");el("busy").textContent="Reading archive…";
+  document.querySelectorAll("#groups input,#file,#reset,#replay").forEach(control=>{control.dataset.wasDisabled=control.disabled?"1":"0";control.disabled=true;});
+  try {
+    const reply=await fetch("/explain/api?"+u);
+    const data=await reply.json();
+    if(serial!==version)return;
+    if(!reply.ok)throw new Error(data.error||"Could not load this window.");
+    el("error").textContent="";el("file").disabled=false;render(data);
+  } catch(e) {if(serial===version){el("error").textContent=e.message;document.querySelectorAll("[data-was-disabled]").forEach(c=>c.disabled=c.dataset.wasDisabled==="1");}}
+  finally {if(serial===version){el("busy").textContent="";document.body.setAttribute("aria-busy","false");}}
+}
+el("example").onchange=()=>fetchState(el("example").value,null,null);
+el("file").onchange=()=>fetchState(record.case,el("file").value,record.world);
+el("replay").onclick=()=>fetchState(record.case,record.file,record.nearest);
+el("reset").onclick=()=>fetchState(record.case,record.file,null);
+const initial = new URLSearchParams(location.search);
+fetchState(initial.get("case")??"independent",initial.get("file"),initial.get("world"));
+</script></body></html>
+
+
