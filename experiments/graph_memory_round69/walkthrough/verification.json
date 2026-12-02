@@ -1,0 +1,217 @@
+{
+  "file_sha256": "faa34faa02cb05da6579640cdca34e2cf809a2b8bc9665457b46d11538f3596d",
+  "captions_sha256": "53730839546299cd919f76594af717ad9c6c9a27033a73956c801e6d04760810",
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 816,
+        "pix_fmt": "yuv420p",
+        "nb_frames": "1581"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "22050",
+        "channels": 1,
+        "nb_frames": "1363"
+      }
+    ],
+    "format": {
+      "duration": "63.240000",
+      "size": "1451162"
+    }
+  },
+  "decoded_full_file": true,
+  "verified_scenes": [
+    {
+      "id": "initial",
+      "rgb_mean_absolute_error": 2.117,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3026.4
+    },
+    {
+      "id": "single",
+      "rgb_mean_absolute_error": 1.955,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 2940.5
+    },
+    {
+      "id": "both",
+      "rgb_mean_absolute_error": 1.961,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3118.9
+    },
+    {
+      "id": "witness",
+      "rgb_mean_absolute_error": 1.974,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 2789.3
+    },
+    {
+      "id": "blockers",
+      "rgb_mean_absolute_error": 2.008,
+      "decoded_to_speech_pcm_correlation": 0.99999,
+      "decoded_audio_rms_s16": 3135.3
+    },
+    {
+      "id": "heldout",
+      "rgb_mean_absolute_error": 2.281,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3116.1
+    }
+  ],
+  "ui": {
+    "initial": {
+      "panel": "swe",
+      "episode": "d224d385dc51ecd6/0",
+      "file": "12",
+      "end": "3",
+      "headline": "F12 can reach rank 1.",
+      "retained": [
+        "Retain E45",
+        "Retain E48",
+        "Retain E51"
+      ],
+      "placed": "Current rank of F12: 1.",
+      "top": "1 F129/40",
+      "proof": "Use E48\tE48\tF9, F10, F11\t4\nUse E51\tE48, E51\tNone\t1",
+      "context": "139 of 304 episodes contain accepted file searches. Current window: 3 of 3 searches in this episode."
+    },
+    "single": {
+      "panel": "swe",
+      "episode": "d224d385dc51ecd6/0",
+      "file": "12",
+      "end": "3",
+      "headline": "F12 can reach rank 1.",
+      "retained": [
+        "Retain E45",
+        "Retain E51"
+      ],
+      "placed": "Current rank of F12: 3.",
+      "top": "1 F191/8",
+      "proof": "Use E48\tE48\tF9, F10, F11\t4\nUse E51\tE48, E51\tNone\t1",
+      "context": "139 of 304 episodes contain accepted file searches. Current window: 3 of 3 searches in this episode."
+    },
+    "both": {
+      "panel": "swe",
+      "episode": "d224d385dc51ecd6/0",
+      "file": "12",
+      "end": "3",
+      "headline": "F12 can reach rank 1.",
+      "retained": [
+        "Retain E45"
+      ],
+      "placed": "Current rank of F12: absent.",
+      "top": "1 F11/8",
+      "proof": "Use E48\tE48\tF9, F10, F11\t4\nUse E51\tE48, E51\tNone\t1",
+      "context": "139 of 304 episodes contain accepted file searches. Current window: 3 of 3 searches in this episode."
+    },
+    "witness": {
+      "panel": "swe",
+      "episode": "d224d385dc51ecd6/0",
+      "file": "12",
+      "end": "3",
+      "headline": "F12 can reach rank 1.",
+      "retained": [
+        "Retain E48",
+        "Retain E51"
+      ],
+      "placed": "Current rank of F12: 1.",
+      "top": "1 F129/40",
+      "proof": "Use E48\tE48\tF9, F10, F11\t4\nUse E51\tE48, E51\tNone\t1",
+      "context": "139 of 304 episodes contain accepted file searches. Current window: 3 of 3 searches in this episode."
+    },
+    "blockers": {
+      "panel": "swe",
+      "episode": "65072c20f9ecd593/0",
+      "file": "12",
+      "end": "4",
+      "headline": "F12 cannot enter the top 1.",
+      "retained": [
+        "Retain E106",
+        "Retain E109"
+      ],
+      "placed": "Current rank of F12: 2.",
+      "top": "1 F132/3",
+      "proof": "Use E106\tE106\tF11\t2\nUse E109\tE106, E109\tF13\t2",
+      "context": "139 of 304 episodes contain accepted file searches. Current window: 3 of 4 searches in this episode."
+    },
+    "heldout": {
+      "panel": "mimo69",
+      "episode": "088bfcfed7620030c40795590581e8eef87bddc225c91540352fb7bca28f512c",
+      "file": "1",
+      "end": "1",
+      "headline": "F1 can reach rank 1.",
+      "retained": [
+        "Retain E4001"
+      ],
+      "placed": "Current rank of F1: 1.",
+      "top": "1 F11/13",
+      "proof": "Use E4001\tE4001\tNone\t1",
+      "context": "18 of 269 episodes contain accepted file searches. Current window: 1 of 1 searches in this episode."
+    }
+  },
+  "voice": "Microsoft Zira Desktop",
+  "timeline": [
+    {
+      "id": "initial",
+      "chapter": "A file supported by two searches",
+      "text": "File twelve ranks first with all three searches active. It appears fourth in search forty eight, and third in search fifty one.",
+      "start_frame": 0,
+      "frames": 227,
+      "steady_frames": 227,
+      "render_sha256": "65b6caf91003c3540f164d33ea268119cc18b19658645c97ca3724a177b88de0"
+    },
+    {
+      "id": "single",
+      "chapter": "Withdraw the first supporting search",
+      "text": "Uncheck search forty eight. File twelve now has one vote of one eighth. It drops from first to third.",
+      "start_frame": 227,
+      "frames": 216,
+      "steady_frames": 216,
+      "render_sha256": "9a8486661506a37ea2ff02c6d68dd8206585016b03b3adef5ef260f7973aba84"
+    },
+    {
+      "id": "both",
+      "chapter": "Withdraw both supporting searches",
+      "text": "Also uncheck search fifty one. Only search forty five remains, and file twelve disappears from the ranking.",
+      "start_frame": 443,
+      "frames": 217,
+      "steady_frames": 217,
+      "render_sha256": "72ca733166c8d0892fea27882ce74baee94a1e30c57b54435aa5ed7725561d19"
+    },
+    {
+      "id": "witness",
+      "chapter": "Replay the exact evidence",
+      "text": "Apply the certificate for search fifty one. It restores both supporting searches. Their votes sum to nine fortieths, bringing file twelve back to first.",
+      "start_frame": 660,
+      "frames": 293,
+      "steady_frames": 293,
+      "render_sha256": "9c682f9085e608178a3246079db8dca9ea23e293e39aabb55d82e14890eb3172"
+    },
+    {
+      "id": "blockers",
+      "chapter": "Check which file breaks the tie",
+      "text": "In another episode, file twelve can reach second. File eleven wins the tie with search one hundred six. With search one hundred nine, file thirteen wins.",
+      "start_frame": 953,
+      "frames": 310,
+      "steady_frames": 310,
+      "render_sha256": "0bf5b8c58834aeadc6a9dcb605f067b3c248d035efb2ba6af32ea6ff17d1b6a3"
+    },
+    {
+      "id": "heldout",
+      "chapter": "Read the limit of the evidence",
+      "text": "The held-out panel has accepted searches in eighteen of two hundred sixty-nine episodes. This replay measures attainable file ranks. Solving an issue requires a separate test.",
+      "start_frame": 1263,
+      "frames": 318,
+      "steady_frames": 318,
+      "render_sha256": "ba2f8d165954358840ecfc42e68338176284dc8b07fda1ca7aee89a18ad7da17"
+    }
+  ],
+  "html_sha256": "91483a5b5650d8010c67bd318dedc84006554500f09bbedc1079d7b4e1bfddfc"
+}

@@ -56,7 +56,7 @@ def take(db,mode,requests,capture):
     return samples
 
 
-def measure(label,streams,folder,verify,stored,handles):
+def measure(label,streams,folder,verify,stored,handles,pinned_reader=False):
     requests=workload(streams)
     digest=sha256(json.dumps(requests,separators=(",",":")).encode()).hexdigest()
     stats={}
@@ -79,6 +79,9 @@ def measure(label,streams,folder,verify,stored,handles):
         conns[mode].execute("PRAGMA cache_size=-4096")
         conns[mode].execute("PRAGMA query_only=ON")
         assert conns[mode].execute("PRAGMA integrity_check").fetchone()==("ok",)
+        if pinned_reader:
+            conns[mode].execute("BEGIN")
+            conns[mode].execute("SELECT COUNT(*) FROM state").fetchone()
         take(conns[mode],mode,requests,False)
         if not verify:
             timings[mode]={"prepare_ns":preparations,"write_ns":commits,"all":[],"lookup":[]}
@@ -108,12 +111,14 @@ def measure(label,streams,folder,verify,stored,handles):
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--verify",action="store_true")
+    cli.add_argument("--pinned-reader",action="store_true")
     args=cli.parse_args()
+    prefix="pinned-" if args.pinned_reader else ""
     facts={}
-    times=read(HERE/"times.json.gz") if args.verify else {}
+    times=read(HERE/(prefix+"times.json.gz")) if args.verify else {}
     for label,streams in data():
         with tempfile.TemporaryDirectory(dir=HERE,prefix=".sqlite-") as work, ExitStack() as handles:
-            facts[label],times[label]=measure(label,streams,Path(work),args.verify,times.get(label),handles)
-    save(HERE/"results.json",facts,args.verify)
+            facts[label],times[label]=measure(label,streams,Path(work),args.verify,times.get(label),handles,args.pinned_reader)
+    save(HERE/(prefix+"results.json"),facts,args.verify)
     if not args.verify:
-        save(HERE/"times.json.gz",times,False)
+        save(HERE/(prefix+"times.json.gz"),times,False)

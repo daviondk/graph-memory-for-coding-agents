@@ -1,0 +1,9 @@
+# Reachability under search withdrawal
+
+[Play the 63-second walkthrough](walkthrough.mp4) · [English captions](captions.srt) · [Open the offline demonstration](../demo/file-reachability.html)
+
+The six scenes use the real controls and search receipts in the public R69 demonstration. With all three searches retained, file F12 ranks first. Removing E48 moves it to third. Withdrawing both E48 and E51 leaves E45 active and F12 has no remaining support. Applying the certificate for E51 restores the two supporting searches, which give F12 an exact score of 9/40. A second episode demonstrates how the file winning a tie can change with the latest retained search. The final screen identifies the held-out trace panel and the scope of the result. The measurement concerns attainable file ranks under hypothetical withdrawals. Agent task completion requires a separately evaluated rollout.
+
+The movie contains six English voice segments and on-screen English captions. The rendering pipeline uses screenshots from offline Chrome and the Microsoft Zira Desktop synthesized voice. The H.264/AAC output is 1280 × 816, 25 frames per second, 1,451,162 bytes. Verification decodes the entire movie and checks one decoded steady frame plus the audio waveform of every scene against freshly generated references. No off-page network requests occurred during capture. [Verification data](verification.json) · [Narration and chapters](scenes.json) · [All measured browser cases](../demo/README.md).
+
+Reproduce on Windows with Python, Playwright, Chrome, ffmpeg and the English desktop voice. From this directory run `python -B record_demo.py` to rebuild or `python -B record_demo.py --verify` to audit the released recording. The implementation reuses the repository's [R68 encoding and verification pipeline](../../graph_memory_round68/walkthrough/record_demo.py). SHA-256 of the movie is `faa34faa02cb05da6579640cdca34e2cf809a2b8bc9665457b46d11538f3596d`.
