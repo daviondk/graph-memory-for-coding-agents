@@ -1,0 +1,454 @@
+{
+  "environment": {
+    "clock": "perf_counter_ns",
+    "os": "Windows-10-10.0.19045-SP0",
+    "page_bytes": 4096,
+    "python": "3.14.4",
+    "sqlite": "3.50.4",
+    "warm_rounds": 6
+  },
+  "panels": {
+    "swe": {
+      "build": {
+        "archive_lookup": {
+          "blob_bytes": 1176,
+          "bytes": 12288,
+          "end_to_end_bytes": 57344,
+          "index_rows": 283,
+          "prep_ms": 1.5970999374985695,
+          "required_complete_source_bytes": 45056,
+          "sqlite_build_and_check_ms": 5.177100072614849
+        },
+        "full_windows": {
+          "bytes": 73728,
+          "edge_rows": 2815,
+          "end_to_end_bytes": 73728,
+          "event_rows": 591,
+          "prep_ms": 0.23969996254891157,
+          "required_complete_source_bytes": 0,
+          "sqlite_build_and_check_ms": 9.487499948590994
+        },
+        "mask_table": {
+          "answer_rows": 4386,
+          "blob_bytes": 11663,
+          "bytes": 90112,
+          "end_to_end_bytes": 122880,
+          "prep_ms": 17.485299962572753,
+          "required_complete_source_bytes": 32768,
+          "sqlite_build_and_check_ms": 11.23659999575466
+        },
+        "normalized_archive": {
+          "bytes": 45056,
+          "edge_rows": 1285,
+          "end_to_end_bytes": 45056,
+          "event_rows": 283,
+          "prep_ms": 0.15950005035847425,
+          "required_complete_source_bytes": 0,
+          "sqlite_build_and_check_ms": 8.93410004209727
+        },
+        "packed_archive": {
+          "blob_bytes": 1285,
+          "bytes": 32768,
+          "edge_memberships": 1285,
+          "end_to_end_bytes": 32768,
+          "event_rows": 283,
+          "prep_ms": 0.1705000177025795,
+          "required_complete_source_bytes": 0,
+          "sqlite_build_and_check_ms": 7.728199940174818
+        },
+        "projected_windows": {
+          "bytes": 53248,
+          "edge_rows": 1295,
+          "end_to_end_bytes": 86016,
+          "event_rows": 591,
+          "prep_ms": 2.3000999353826046,
+          "required_complete_source_bytes": 32768,
+          "sqlite_build_and_check_ms": 9.235100005753338
+        }
+      },
+      "warm": {
+        "classify": {
+          "archive_lookup": {
+            "calls": 1536,
+            "p50_us": 106.45,
+            "p95_us": 339.925,
+            "round_p95_us": [
+              334.85,
+              342.7,
+              338.175,
+              344.7,
+              339.925,
+              337.375
+            ]
+          },
+          "full_windows": {
+            "calls": 1536,
+            "p50_us": 113.75,
+            "p95_us": 657.1,
+            "round_p95_us": [
+              652.975,
+              650.2,
+              647.875,
+              665.275,
+              670.35,
+              655.775
+            ]
+          },
+          "mask_table": {
+            "calls": 1536,
+            "p50_us": 46.5,
+            "p95_us": 115.65,
+            "round_p95_us": [
+              114.6,
+              118.925,
+              116.325,
+              112.9,
+              118.1,
+              115.075
+            ]
+          },
+          "normalized_archive": {
+            "calls": 1536,
+            "p50_us": 115.55,
+            "p95_us": 666.275,
+            "round_p95_us": [
+              669.85,
+              652.475,
+              665.275,
+              674.475,
+              669.925,
+              650.15
+            ]
+          },
+          "packed_archive": {
+            "calls": 1536,
+            "p50_us": 88.5,
+            "p95_us": 620.05,
+            "round_p95_us": [
+              617.975,
+              614.45,
+              620.825,
+              607.775,
+              623.4,
+              615.775
+            ]
+          },
+          "projected_windows": {
+            "calls": 1536,
+            "p50_us": 82.05,
+            "p95_us": 300.05,
+            "round_p95_us": [
+              299.85,
+              303.95,
+              297.375,
+              296.3,
+              296.85,
+              296.625
+            ]
+          }
+        },
+        "top": {
+          "archive_lookup": {
+            "calls": 3072,
+            "p50_us": 49.6,
+            "p95_us": 61.944999999999986,
+            "round_p95_us": [
+              60.445,
+              58.8,
+              59.535,
+              79.08,
+              59.79,
+              62.745
+            ]
+          },
+          "full_windows": {
+            "calls": 3072,
+            "p50_us": 20.4,
+            "p95_us": 31.444999999999983,
+            "round_p95_us": [
+              30.9,
+              30.089999999999996,
+              30.9,
+              32.99,
+              33.09,
+              31.90499999999999
+            ]
+          },
+          "mask_table": {
+            "calls": 3072,
+            "p50_us": 2.8,
+            "p95_us": 3.4,
+            "round_p95_us": [
+              3.3449999999999993,
+              3.944999999999999,
+              3.3,
+              3.3,
+              3.3449999999999993,
+              3.244999999999999
+            ]
+          },
+          "normalized_archive": {
+            "calls": 3072,
+            "p50_us": 26.2,
+            "p95_us": 38.4,
+            "round_p95_us": [
+              38.89,
+              38.49,
+              37.79,
+              39.645,
+              37.645,
+              38.545
+            ]
+          },
+          "packed_archive": {
+            "calls": 3072,
+            "p50_us": 12.6,
+            "p95_us": 23.8,
+            "round_p95_us": [
+              24.2,
+              23.445,
+              23.845,
+              23.4,
+              23.7,
+              24.0
+            ]
+          },
+          "projected_windows": {
+            "calls": 3072,
+            "p50_us": 18.2,
+            "p95_us": 21.5,
+            "round_p95_us": [
+              23.4,
+              21.5,
+              21.1,
+              21.689999999999998,
+              21.245,
+              21.245
+            ]
+          }
+        }
+      }
+    },
+    "swe-agent": {
+      "build": {
+        "archive_lookup": {
+          "blob_bytes": 356,
+          "bytes": 12288,
+          "end_to_end_bytes": 40960,
+          "index_rows": 95,
+          "prep_ms": 0.6118000019341707,
+          "required_complete_source_bytes": 28672,
+          "sqlite_build_and_check_ms": 5.1556999096646905
+        },
+        "full_windows": {
+          "bytes": 28672,
+          "edge_rows": 716,
+          "end_to_end_bytes": 28672,
+          "event_rows": 126,
+          "prep_ms": 0.06790005136281252,
+          "required_complete_source_bytes": 0,
+          "sqlite_build_and_check_ms": 7.768899900838733
+        },
+        "mask_table": {
+          "answer_rows": 278,
+          "blob_bytes": 397,
+          "bytes": 16384,
+          "end_to_end_bytes": 32768,
+          "prep_ms": 0.5826998967677355,
+          "required_complete_source_bytes": 16384,
+          "sqlite_build_and_check_ms": 7.270200061611831
+        },
+        "normalized_archive": {
+          "bytes": 28672,
+          "edge_rows": 482,
+          "end_to_end_bytes": 28672,
+          "event_rows": 95,
+          "prep_ms": 0.07019995246082544,
+          "required_complete_source_bytes": 0,
+          "sqlite_build_and_check_ms": 8.018400054425001
+        },
+        "packed_archive": {
+          "blob_bytes": 482,
+          "bytes": 16384,
+          "edge_memberships": 482,
+          "end_to_end_bytes": 16384,
+          "event_rows": 95,
+          "prep_ms": 0.09019998833537102,
+          "required_complete_source_bytes": 0,
+          "sqlite_build_and_check_ms": 7.728999946266413
+        },
+        "projected_windows": {
+          "bytes": 20480,
+          "edge_rows": 248,
+          "end_to_end_bytes": 36864,
+          "event_rows": 126,
+          "prep_ms": 0.7522000232711434,
+          "required_complete_source_bytes": 16384,
+          "sqlite_build_and_check_ms": 7.459299988113344
+        }
+      },
+      "warm": {
+        "classify": {
+          "archive_lookup": {
+            "calls": 1536,
+            "p50_us": 20.0,
+            "p95_us": 60.325,
+            "round_p95_us": [
+              60.925,
+              60.325,
+              58.6,
+              60.475,
+              60.575,
+              58.3
+            ]
+          },
+          "full_windows": {
+            "calls": 1536,
+            "p50_us": 11.3,
+            "p95_us": 60.675,
+            "round_p95_us": [
+              59.85,
+              59.15,
+              61.675,
+              61.7,
+              60.325,
+              60.725
+            ]
+          },
+          "mask_table": {
+            "calls": 1536,
+            "p50_us": 10.4,
+            "p95_us": 25.425,
+            "round_p95_us": [
+              23.825,
+              24.55,
+              25.125,
+              25.925,
+              24.95,
+              24.35
+            ]
+          },
+          "normalized_archive": {
+            "calls": 1536,
+            "p50_us": 11.6,
+            "p95_us": 61.7,
+            "round_p95_us": [
+              61.5,
+              61.475,
+              61.125,
+              60.175,
+              61.15,
+              62.075
+            ]
+          },
+          "packed_archive": {
+            "calls": 1536,
+            "p50_us": 9.1,
+            "p95_us": 39.625,
+            "round_p95_us": [
+              39.025,
+              39.8,
+              39.525,
+              39.1,
+              40.925,
+              39.1
+            ]
+          },
+          "projected_windows": {
+            "calls": 1536,
+            "p50_us": 14.15,
+            "p95_us": 38.35,
+            "round_p95_us": [
+              38.4,
+              37.45,
+              38.3,
+              38.0,
+              38.875,
+              37.775
+            ]
+          }
+        },
+        "top": {
+          "archive_lookup": {
+            "calls": 1668,
+            "p50_us": 29.9,
+            "p95_us": 42.52999999999997,
+            "round_p95_us": [
+              43.2,
+              42.629999999999995,
+              42.044999999999995,
+              41.704999999999984,
+              44.01999999999999,
+              41.389999999999986
+            ]
+          },
+          "full_windows": {
+            "calls": 1668,
+            "p50_us": 14.9,
+            "p95_us": 22.3,
+            "round_p95_us": [
+              21.729999999999997,
+              22.7,
+              21.814999999999998,
+              21.959999999999994,
+              22.6,
+              21.8
+            ]
+          },
+          "mask_table": {
+            "calls": 1668,
+            "p50_us": 2.6,
+            "p95_us": 2.9,
+            "round_p95_us": [
+              2.914999999999998,
+              2.8,
+              2.9,
+              2.9,
+              2.9,
+              2.9
+            ]
+          },
+          "normalized_archive": {
+            "calls": 1668,
+            "p50_us": 19.95,
+            "p95_us": 27.664999999999985,
+            "round_p95_us": [
+              28.4,
+              27.9,
+              26.7,
+              27.644999999999992,
+              27.229999999999997,
+              27.314999999999998
+            ]
+          },
+          "packed_archive": {
+            "calls": 1668,
+            "p50_us": 4.9,
+            "p95_us": 12.2,
+            "round_p95_us": [
+              11.889999999999985,
+              12.014999999999999,
+              12.789999999999985,
+              12.2,
+              11.604999999999984,
+              11.844999999999994
+            ]
+          },
+          "projected_windows": {
+            "calls": 1668,
+            "p50_us": 14.9,
+            "p95_us": 18.164999999999985,
+            "round_p95_us": [
+              18.529999999999998,
+              17.914999999999996,
+              17.5,
+              19.129999999999995,
+              18.314999999999998,
+              17.614999999999995
+            ]
+          }
+        }
+      }
+    }
+  }
+}
