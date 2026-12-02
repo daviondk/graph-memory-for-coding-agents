@@ -1,0 +1,192 @@
+{
+  "Spring4/128": {
+    "active": 99,
+    "contrasts": {
+      "HybridLRU-GlobalBloom16": {
+        "ci": [
+          -5.581357543017206,
+          -0.3057598039215686
+        ],
+        "losses": 0,
+        "mean": -2.2812438106555755,
+        "ties": 95,
+        "wins": 4
+      },
+      "PlusFused-GlobalBloom16": {
+        "ci": [
+          -2.8868016682941593,
+          0.0
+        ],
+        "losses": 0,
+        "mean": -0.9199841552782729,
+        "ties": 96,
+        "wins": 3
+      },
+      "PlusFused-RowBloom": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "mean": 0.0,
+        "ties": 99,
+        "wins": 0
+      },
+      "RowBloom-GlobalBloom16": {
+        "ci": [
+          -2.8868016682941593,
+          0.0
+        ],
+        "losses": 0,
+        "mean": -0.9199841552782729,
+        "ties": 96,
+        "wins": 3
+      }
+    },
+    "counts": {
+      "answers": 2344,
+      "only_PlusFused": 0,
+      "only_RowBloom": 0,
+      "reads": 1121
+    },
+    "projects": 75,
+    "sessions": 99,
+    "totals": {
+      "GlobalBloom16": {
+        "blob": 4102,
+        "exchange": 4854,
+        "peak": 436,
+        "rows": 52,
+        "sql": 21
+      },
+      "HybridLRU": {
+        "blob": 2530,
+        "exchange": 3098,
+        "peak": 436,
+        "rows": 41,
+        "sql": 15
+      },
+      "PlusFused": {
+        "blob": 3855,
+        "exchange": 4463,
+        "extra_sql": 0,
+        "lower_sql": 15,
+        "mixed_reads": 36,
+        "peak": 436,
+        "rows": 46,
+        "sql": 15,
+        "wide_checks": 51,
+        "wide_extra": 0,
+        "wide_true": 18
+      },
+      "RowBloom": {
+        "blob": 3855,
+        "exchange": 4463,
+        "extra_sql": 0,
+        "lower_sql": 15,
+        "mixed_reads": 36,
+        "peak": 436,
+        "rows": 46,
+        "sql": 15,
+        "wide_checks": 51,
+        "wide_extra": 0,
+        "wide_true": 18
+      }
+    }
+  },
+  "Spring4/32": {
+    "active": 99,
+    "contrasts": {
+      "HybridLRU-GlobalBloom16": {
+        "ci": [
+          -23.895872127239336,
+          -11.363952831027438
+        ],
+        "losses": 5,
+        "mean": -17.419700391824215,
+        "ties": 45,
+        "wins": 49
+      },
+      "PlusFused-GlobalBloom16": {
+        "ci": [
+          -6.618477776190047,
+          2.377831149083782
+        ],
+        "losses": 8,
+        "mean": -2.3252150222240817,
+        "ties": 66,
+        "wins": 25
+      },
+      "PlusFused-RowBloom": {
+        "ci": [
+          0.0,
+          0.05797101449275362
+        ],
+        "losses": 1,
+        "mean": 0.017957351290684622,
+        "ties": 98,
+        "wins": 0
+      },
+      "RowBloom-GlobalBloom16": {
+        "ci": [
+          -6.638969120075024,
+          2.366214869437081
+        ],
+        "losses": 7,
+        "mean": -2.3431723735147667,
+        "ties": 67,
+        "wins": 25
+      }
+    },
+    "counts": {
+      "answers": 2344,
+      "only_PlusFused": 1,
+      "only_RowBloom": 0,
+      "reads": 1121
+    },
+    "projects": 75,
+    "sessions": 99,
+    "totals": {
+      "GlobalBloom16": {
+        "blob": 37972,
+        "exchange": 50116,
+        "peak": 430,
+        "rows": 858,
+        "sql": 330
+      },
+      "HybridLRU": {
+        "blob": 18360,
+        "exchange": 26008,
+        "peak": 426,
+        "rows": 438,
+        "sql": 259
+      },
+      "PlusFused": {
+        "blob": 35911,
+        "exchange": 45847,
+        "extra_sql": 1,
+        "lower_sql": 258,
+        "mixed_reads": 509,
+        "peak": 426,
+        "rows": 724,
+        "sql": 259,
+        "wide_checks": 1135,
+        "wide_extra": 1,
+        "wide_true": 401
+      },
+      "RowBloom": {
+        "blob": 35911,
+        "exchange": 45831,
+        "extra_sql": 0,
+        "lower_sql": 258,
+        "mixed_reads": 509,
+        "peak": 426,
+        "rows": 724,
+        "sql": 258,
+        "wide_checks": 1135,
+        "wide_extra": 0,
+        "wide_true": 401
+      }
+    }
+  }
+}
