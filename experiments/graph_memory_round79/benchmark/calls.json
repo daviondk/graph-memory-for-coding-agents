@@ -1,0 +1,58 @@
+{
+  "0442b066c9a8e442a25414df00bd0cdec82e6fccede3e8234252fa25452140c8": {
+    "elapsed_s": 7.421688,
+    "n_input": 2400,
+    "n_output": 184,
+    "text": "[{\"slot\":\"A\",\"first\":270,\"last\":270,\"lines\":[\"        cols_to_include = self._schema._filter_cols(include)\",\"        return self._get_subset_df_with_schema(cols_to_include)\",\"\",\"    def drop(self, columns):\",\"        \\\"\\\"\\\"Create a DataFrame with Woodowork typing information initialized\",\"        that excludes the specified columns.\",\"\",\"        Args:\",\"            columns (str or list[str]): Column names to drop from the DataFrame.\",\"\",\"        Returns:\",\"            DataFrame: The original DataFrame without the specified columns. Has Woodwork typing\",\"            information initialized.\",\"        \\\"\\\"\\\"\",\"        cols_to_drop = columns if isinstance(columns, list) else [columns]\",\"        cols_to_keep = [col for col in self._schema.columns if col not in cols_to_drop]\",\"        return self._get_subset_df_with_schema(cols_to_keep)\"]}]",
+    "token_sha": "0442b066c9a8e442a25414df00bd0cdec82e6fccede3e8234252fa25452140c8",
+    "transport_errors": []
+  },
+  "2e8fa6dfe1f8854f2658d8f1dfd15718c09110026934ba70131269189efbc875": {
+    "elapsed_s": 6.999467,
+    "n_input": 2400,
+    "n_output": 179,
+    "text": "[{\"slot\":\"B\",\"first\":2192,\"last\":2206,\"lines\":[\"    def from_string(self, s):\",\"        if self.allow_none and s == 'None':\",\"            return None\",\"        s = os.path.expanduser(s)\",\"        if len(s) >= 2:\",\"            # handle deprecated \\\"1\\\"\",\"            for c in ('\\\"', \\\"'\\\"):\",\"                if s[0] == s[-1] == c:\",\"                    old_s = s\",\"                    s = s[1:-1]\",\"                    warn(\",\"                        \\\"Supporting extra quotes around strings is deprecated in traitlets 5.0. \\\",\",\"                        \\\"You can use %r instead of %r if you require traitlets >=5.\\\" % (s, old_s),\",\"                        FutureWarning)\",\"        return s\"]}]",
+    "token_sha": "2e8fa6dfe1f8854f2658d8f1dfd15718c09110026934ba70131269189efbc875",
+    "transport_errors": []
+  },
+  "40ceb0a2269406f44ef4d02c62025b5e3c66025a35319f29b585b114957f274b": {
+    "elapsed_s": 7.392905,
+    "n_input": 2400,
+    "n_output": 185,
+    "text": "[{\"slot\":\"A\",\"first\":270,\"last\":270,\"lines\":[\"        cols_to_include = self._schema._filter_cols(include)\",\"        return self._get_subset_df_with_schema(cols_to_include)\",\"\",\"    def drop(self, columns):\",\"        \\\"\\\"\\\"Create a DataFrame with Woodowork typing information initialized\",\"        that excludes the specified columns.\",\"\",\"        Args:\",\"            columns (str or list[str]): Column names to drop from the DataFrame.\",\"\",\"        Returns:\",\"            DataFrame: The original DataFrame without the specified columns. Has Woodwork typing\",\"            information initialized.\",\"        \\\"\\\"\\\"\",\"        cols_to_drop = [columns] if isinstance(columns, str) else columns\",\"        cols_to_include = [col for col in self._dataframe.columns if col not in cols_to_drop]\",\"        return self._get_subset_df_with_schema(cols_to_include)\"]}]",
+    "token_sha": "40ceb0a2269406f44ef4d02c62025b5e3c66025a35319f29b585b114957f274b",
+    "transport_errors": []
+  },
+  "766e9ed4c9b82998f31986526ba210dcaef34812fce6d1c20b36d0745ac2f125": {
+    "elapsed_s": 3.644181,
+    "n_input": 2400,
+    "n_output": 46,
+    "text": "[{\"slot\":\"A\",\"first\":290,\"last\":291,\"lines\":[\"        #: the descriptive information name\",\"        self.info_name = info_name if info_name is not None else command.name\"]}]",
+    "token_sha": "766e9ed4c9b82998f31986526ba210dcaef34812fce6d1c20b36d0745ac2f125",
+    "transport_errors": []
+  },
+  "8fbf14ef93465f147b9bc59ddbfa5059d1e2919b829e2ed3ac390d418ba4bb7d": {
+    "elapsed_s": 2.487604,
+    "n_input": 2400,
+    "n_output": 2,
+    "text": "[]",
+    "token_sha": "8fbf14ef93465f147b9bc59ddbfa5059d1e2919b829e2ed3ac390d418ba4bb7d",
+    "transport_errors": []
+  },
+  "a25f2081861a045ba3b2fc562b28f13870276ca00accef53ab9b8dabaac580a0": {
+    "elapsed_s": 4.081377,
+    "n_input": 2400,
+    "n_output": 64,
+    "text": "[{\"slot\":\"A\",\"first\":687,\"last\":688,\"lines\":[\"                    e = \\\"The '%s' trait of %s instance expected %s, not %s.\\\" % (\",\"                        self.name, class_of(obj), self.info(), describe(\\\"the\\\", value))\"]}]",
+    "token_sha": "a25f2081861a045ba3b2fc562b28f13870276ca00accef53ab9b8dabaac580a0",
+    "transport_errors": []
+  },
+  "fa90348085e2926a5e4e1c11c909440feea98c007c161da777e6f33ff88b6411": {
+    "elapsed_s": 3.22655,
+    "n_input": 2400,
+    "n_output": 34,
+    "text": "[{\"slot\":\"B\",\"first\":635,\"last\":636,\"lines\":[\"    def info(self):\",\"        return self.info_text\"]}]",
+    "token_sha": "fa90348085e2926a5e4e1c11c909440feea98c007c161da777e6f33ff88b6411",
+    "transport_errors": []
+  }
+}

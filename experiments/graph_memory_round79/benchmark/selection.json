@@ -1,0 +1,150 @@
+{
+  "history_sha256": "f6b75f3559135b3e7450e8531f71662a902924b1dd4be4f7e13e57fc364fa9ed",
+  "tasks": {
+    "alteryx__woodwork-640": {
+      "base": "7bde24e9c9b5c5a0e228b4c62c094fced9901c3b",
+      "edges": 84,
+      "functions": 113,
+      "history_recommendations": [
+        "woodwork/table_accessor.py",
+        "woodwork/datatable.py",
+        "woodwork/utils.py"
+      ],
+      "issue_sha": "3222919fc2556d2c3a2b540ff03a4901de4af6300a9ac7e81cd75062d5816482",
+      "modules": {
+        "woodwork/datatable.py": "549f6967f7ba83e6bfca20a37198d7f67fedd56c4f4ab7fa2a9060dd191a123f",
+        "woodwork/table_accessor.py": "8ba68e5fbe08b3f0c707af64427ae92dd2d4118a6e788973691bc840468006c7",
+        "woodwork/utils.py": "1c6330a5b90411846181e1a2aad2fc064fe067064125729d51083fca475b2e79"
+      },
+      "neighbor_lexical_rank": 2,
+      "seed_neighbors": [
+        "woodwork/table_accessor.py::WoodworkTableAccessor._get_subset_df_with_schema"
+      ],
+      "selected_cards": {
+        "woodwork/table_accessor.py::WoodworkTableAccessor._get_subset_df_with_schema": {
+          "end": 434,
+          "name": "WoodworkTableAccessor._get_subset_df_with_schema",
+          "path": "woodwork/table_accessor.py",
+          "start": 421
+        },
+        "woodwork/table_accessor.py::WoodworkTableAccessor.select": {
+          "end": 270,
+          "name": "WoodworkTableAccessor.select",
+          "path": "woodwork/table_accessor.py",
+          "start": 254
+        }
+      },
+      "selection": {
+        "EDGE": [
+          "woodwork/table_accessor.py::WoodworkTableAccessor.select",
+          "woodwork/table_accessor.py::WoodworkTableAccessor._get_subset_df_with_schema"
+        ],
+        "LEX": [
+          "woodwork/table_accessor.py::WoodworkTableAccessor.select",
+          "woodwork/table_accessor.py::WoodworkTableAccessor._get_subset_df_with_schema"
+        ],
+        "ONE": [
+          "woodwork/table_accessor.py::WoodworkTableAccessor.select"
+        ]
+      }
+    },
+    "ipython__traitlets-670": {
+      "base": "191ff75e93d56446b2c051f4dbb33e2f0e7be71d",
+      "edges": 124,
+      "functions": 265,
+      "history_recommendations": [
+        "traitlets/traitlets.py",
+        "traitlets/config/application.py",
+        "traitlets/config/configurable.py"
+      ],
+      "issue_sha": "e7123af453569e42e7cb10699cadfc4bab7f9b9c154b4c6734a6223a24175ff7",
+      "modules": {
+        "traitlets/config/application.py": "6377c961f40d20d0957d4cfcab067937dc832e5081213895e1b97ee0ee8d02d4",
+        "traitlets/config/configurable.py": "f6ec47dc47039a0484f226f883a65f3107e2912a059063025937ad4a46f0b431",
+        "traitlets/traitlets.py": "b74cb882e897a05658e3780b28a079a3c1e03e4aa7a44679c15d6b75481d81d3"
+      },
+      "neighbor_lexical_rank": 257,
+      "seed_neighbors": [
+        "traitlets/traitlets.py::TraitType.info"
+      ],
+      "selected_cards": {
+        "traitlets/traitlets.py::TraitType.error": {
+          "end": 692,
+          "name": "TraitType.error",
+          "path": "traitlets/traitlets.py",
+          "start": 638
+        },
+        "traitlets/traitlets.py::TraitType.info": {
+          "end": 636,
+          "name": "TraitType.info",
+          "path": "traitlets/traitlets.py",
+          "start": 635
+        },
+        "traitlets/traitlets.py::Unicode.from_string": {
+          "end": 2206,
+          "name": "Unicode.from_string",
+          "path": "traitlets/traitlets.py",
+          "start": 2192
+        }
+      },
+      "selection": {
+        "EDGE": [
+          "traitlets/traitlets.py::TraitType.error",
+          "traitlets/traitlets.py::TraitType.info"
+        ],
+        "LEX": [
+          "traitlets/traitlets.py::TraitType.error",
+          "traitlets/traitlets.py::Unicode.from_string"
+        ],
+        "ONE": [
+          "traitlets/traitlets.py::TraitType.error"
+        ]
+      }
+    },
+    "pallets__click-1915": {
+      "base": "329b1001755452c96dcefcf4a3c799a2463710e0",
+      "edges": 70,
+      "functions": 198,
+      "history_recommendations": [
+        "src/click/core.py",
+        "src/click/parser.py",
+        "src/click/types.py"
+      ],
+      "issue_sha": "46ad858d3f7e9f7761e74367ef207639961cc42aeb922879a91491f18250f0f0",
+      "modules": {
+        "src/click/core.py": "904406c6b82164857226fbda4f406ab29964b7db3fe88f64ebc945bbbf1e68ec",
+        "src/click/parser.py": "c790db9c157d3bc91788c74901db697533b6791517c3669be4f44c2f1a34a68e",
+        "src/click/types.py": "9e09f7a8e687703bf278c176513e5024d369240015ac0f41463e2df31d713993"
+      },
+      "neighbor_lexical_rank": 2,
+      "seed_neighbors": [],
+      "selected_cards": {
+        "src/click/core.py::Context.__init__": {
+          "end": 435,
+          "name": "Context.__init__",
+          "path": "src/click/core.py",
+          "start": 267
+        },
+        "src/click/core.py::MultiCommand.result_callback": {
+          "end": 1571,
+          "name": "MultiCommand.result_callback",
+          "path": "src/click/core.py",
+          "start": 1528
+        }
+      },
+      "selection": {
+        "EDGE": [
+          "src/click/core.py::Context.__init__",
+          "src/click/core.py::MultiCommand.result_callback"
+        ],
+        "LEX": [
+          "src/click/core.py::Context.__init__",
+          "src/click/core.py::MultiCommand.result_callback"
+        ],
+        "ONE": [
+          "src/click/core.py::Context.__init__"
+        ]
+      }
+    }
+  }
+}
