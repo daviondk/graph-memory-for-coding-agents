@@ -1,0 +1,255 @@
+{
+  "contrasts": {
+    "contrastive/empty": {
+      "all": {
+        "delta_itt_bounds": [
+          -1,
+          1
+        ],
+        "losses": 2,
+        "scored": 55,
+        "sign_p": 1.0,
+        "ties": 51,
+        "wins": 2
+      },
+      "different_models_edits": 13,
+      "distinct_inputs": {
+        "delta_itt_bounds": [
+          -1,
+          1
+        ],
+        "losses": 2,
+        "scored": 55,
+        "sign_p": 1.0,
+        "ties": 51,
+        "wins": 2
+      }
+    },
+    "contrastive/first_failure": {
+      "all": {
+        "delta_itt_bounds": [
+          -1,
+          1
+        ],
+        "losses": 0,
+        "scored": 55,
+        "sign_p": 1.0,
+        "ties": 55,
+        "wins": 0
+      },
+      "different_models_edits": 2,
+      "distinct_inputs": {
+        "delta_itt_bounds": [
+          0,
+          0
+        ],
+        "losses": 0,
+        "scored": 4,
+        "sign_p": 1.0,
+        "ties": 4,
+        "wins": 0
+      }
+    },
+    "contrastive/full": {
+      "all": {
+        "delta_itt_bounds": [
+          -1,
+          1
+        ],
+        "losses": 2,
+        "scored": 55,
+        "sign_p": 1.0,
+        "ties": 51,
+        "wins": 2
+      },
+      "different_models_edits": 10,
+      "distinct_inputs": {
+        "delta_itt_bounds": [
+          -1,
+          1
+        ],
+        "losses": 2,
+        "scored": 55,
+        "sign_p": 1.0,
+        "ties": 51,
+        "wins": 2
+      }
+    },
+    "contrastive/recent": {
+      "all": {
+        "delta_itt_bounds": [
+          1,
+          3
+        ],
+        "losses": 0,
+        "scored": 55,
+        "sign_p": 0.5,
+        "ties": 53,
+        "wins": 2
+      },
+      "different_models_edits": 6,
+      "distinct_inputs": {
+        "delta_itt_bounds": [
+          1,
+          3
+        ],
+        "losses": 0,
+        "scored": 37,
+        "sign_p": 0.5,
+        "ties": 35,
+        "wins": 2
+      }
+    },
+    "first_failure/recent": {
+      "all": {
+        "delta_itt_bounds": [
+          1,
+          3
+        ],
+        "losses": 0,
+        "scored": 55,
+        "sign_p": 0.5,
+        "ties": 53,
+        "wins": 2
+      },
+      "different_models_edits": 8,
+      "distinct_inputs": {
+        "delta_itt_bounds": [
+          1,
+          3
+        ],
+        "losses": 0,
+        "scored": 40,
+        "sign_p": 0.5,
+        "ties": 38,
+        "wins": 2
+      }
+    }
+  },
+  "descriptive_all_72": {
+    "contrastive": 56,
+    "empty": 55,
+    "first_failure": 56,
+    "full": 56,
+    "original": 0,
+    "recent": 54
+  },
+  "direct_assert_nodes": 450,
+  "logical_calls": 280,
+  "measured_completion_seconds": 218.634,
+  "n": 56,
+  "novel_assert_nodes": 294,
+  "official_unscorable": 1,
+  "physical_calls": 210,
+  "primary": {
+    "delta_itt_bounds": [
+      1,
+      3
+    ],
+    "losses": 0,
+    "scored": 55,
+    "sign_p": 0.5,
+    "ties": 53,
+    "wins": 2
+  },
+  "primary_two_holm": {
+    "contrastive/first_failure": {
+      "delta_itt_bounds": [
+        -1,
+        1
+      ],
+      "holm_p": 1.0,
+      "losses": 0,
+      "scored": 55,
+      "sign_p": 1.0,
+      "ties": 55,
+      "wins": 0
+    },
+    "contrastive/recent": {
+      "delta_itt_bounds": [
+        1,
+        3
+      ],
+      "holm_p": 1.0,
+      "losses": 0,
+      "scored": 55,
+      "sign_p": 0.5,
+      "ties": 53,
+      "wins": 2
+    }
+  },
+  "public_total": 189,
+  "suite_assert_nodes": 483,
+  "tokens_input": 87662,
+  "tokens_output": 3512,
+  "totals": {
+    "contrastive": {
+      "full": 44,
+      "novel_passed": 261,
+      "public": 45,
+      "public_passed": 173,
+      "statuses": {
+        "applied": 53,
+        "unchanged": 3
+      },
+      "valid": 56
+    },
+    "empty": {
+      "full": 44,
+      "novel_passed": 256,
+      "public": 45,
+      "public_passed": 171,
+      "statuses": {
+        "applied": 52,
+        "invalid_or_outside_pure_subset": 1,
+        "unchanged": 3
+      },
+      "valid": 55
+    },
+    "first_failure": {
+      "full": 44,
+      "novel_passed": 258,
+      "public": 45,
+      "public_passed": 170,
+      "statuses": {
+        "applied": 52,
+        "invalid_or_outside_pure_subset": 1,
+        "unchanged": 3
+      },
+      "valid": 55
+    },
+    "full": {
+      "full": 44,
+      "novel_passed": 261,
+      "public": 45,
+      "public_passed": 175,
+      "statuses": {
+        "applied": 53,
+        "unchanged": 3
+      },
+      "valid": 56
+    },
+    "original": {
+      "full": 0,
+      "novel_passed": 162,
+      "public": 0,
+      "public_passed": 99,
+      "statuses": {
+        "baseline": 56
+      },
+      "valid": 56
+    },
+    "recent": {
+      "full": 42,
+      "novel_passed": 260,
+      "public": 44,
+      "public_passed": 171,
+      "statuses": {
+        "applied": 53,
+        "unchanged": 3
+      },
+      "valid": 56
+    }
+  },
+  "transport_failures": 0
+}
