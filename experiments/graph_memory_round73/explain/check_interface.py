@@ -67,6 +67,7 @@ def get(root,path):
 
 
 def checks(path,root,folder,render):
+    render_dir = folder if "--verify" in sys.argv else HERE
     oracles={key:oracle(path,key) for key in EXAMPLES}
     large=get(root,"/explain/api")
     first=get(root,"/explain/api?case=grouped")
@@ -112,7 +113,7 @@ def checks(path,root,folder,render):
                 assert page.locator("#pinned").inner_text()=="E16 always ON"
                 assert "10 groups" in page.locator("#arbitrary").inner_text()
                 if render and name=="desktop":
-                    page.screenshot(path=str(HERE/"explain-desktop.png"))
+                    page.screenshot(path=str(render_dir/"explain-desktop.png"))
                 page.locator("#replay").click();settled(large["nearest"],"independent")
                 assert page.locator("#rank").inner_text()=="#2" and page.locator("#replay").is_disabled()
                 assert page.locator("#lock-count").inner_text()=="No blocking certificate"
@@ -129,7 +130,7 @@ def checks(path,root,folder,render):
                 page.goto(shared,wait_until="networkidle");settled(0,"grouped")
                 assert page.locator("#lock-list").inner_text()=="E1 + E2 OFF"
                 if render and name=="mobile":
-                    page.screenshot(path=str(HERE/"explain-mobile.png"),full_page=True)
+                    page.screenshot(path=str(render_dir/"explain-mobile.png"),full_page=True)
                 page.locator("#file").select_option(missing)
                 page.wait_for_function("document.body.dataset.status==='unreachable' && document.body.getAttribute('aria-busy')==='false'")
                 assert page.locator("#replay").is_disabled() and page.locator("#lock-count").inner_text()=="No locks needed"

@@ -119,6 +119,7 @@ def run(render):
 
 
 def browser_qa(address,folder,render):
+    render_dir = folder if "--verify" in sys.argv else HERE
     from playwright.sync_api import sync_playwright
     import os
     temp={"TEMP":str(folder),"TMP":str(folder)}
@@ -137,7 +138,7 @@ def browser_qa(address,folder,render):
             assert page.locator('#sources input').first.is_disabled()
             page.locator("#witness").click(); page.wait_for_function("document.querySelector('#now').textContent==='2'")
             assert page.locator("#mask").text_content()=="Mask 11 of 15"
-            if render:page.screenshot(path=str(HERE/"service-desktop.png"))
+            if render:page.screenshot(path=str(render_dir/"service-desktop.png"))
             page.locator("#restore").click();page.wait_for_function("document.querySelector('#now').textContent==='4'")
             page.locator('#sources input[data-group="2"]').uncheck()
             page.wait_for_function("document.querySelector('#now').textContent==='2'")
