@@ -1,0 +1,170 @@
+{
+  "file_sha256": "2e36760210c4fecba54d12f52e2d76f9b2692e15509b1d98da0196c8d71209dc",
+  "captions_sha256": "203477a71497a674ac70b11005fee75f6ae4e6a735a3deaa10cb2ab1f3c96a3b",
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 816,
+        "pix_fmt": "yuv420p",
+        "nb_frames": "1610"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "22050",
+        "channels": 1,
+        "nb_frames": "1388"
+      }
+    ],
+    "format": {
+      "duration": "64.400000",
+      "size": "1602420"
+    }
+  },
+  "decoded_full_file": true,
+  "verified_scenes": [
+    {
+      "id": "initial",
+      "rgb_mean_absolute_error": 2.106,
+      "decoded_to_speech_pcm_correlation": 0.99997,
+      "decoded_audio_rms_s16": 3290.6
+    },
+    {
+      "id": "withdraw",
+      "rgb_mean_absolute_error": 2.175,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3025.9
+    },
+    {
+      "id": "empty",
+      "rgb_mean_absolute_error": 2.126,
+      "decoded_to_speech_pcm_correlation": 0.99999,
+      "decoded_audio_rms_s16": 3063.2
+    },
+    {
+      "id": "refill",
+      "rgb_mean_absolute_error": 2.161,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3175.3
+    },
+    {
+      "id": "source",
+      "rgb_mean_absolute_error": 2.06,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3104.7
+    },
+    {
+      "id": "shared",
+      "rgb_mean_absolute_error": 2.195,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3089.7
+    }
+  ],
+  "ui": {
+    "initial": {
+      "full": "1 → 123 → 129",
+      "cheap": "1 → 123 → 129",
+      "case": "52233fa08a7cb32a/0/1",
+      "rule": "drop",
+      "counts": "3 of 7 event–file links retained"
+    },
+    "withdraw": {
+      "full": "1 → 129 → 130",
+      "cheap": "1 → 129 → 2",
+      "case": "52233fa08a7cb32a/0/1",
+      "rule": "drop",
+      "counts": "3 of 7 event–file links retained"
+    },
+    "empty": {
+      "full": "1 → 2 → 27",
+      "cheap": "1 → 2 → 27",
+      "case": "da61adb7d1dcbd4d/0/0",
+      "rule": "drop",
+      "counts": "8 of 20 event–file links retained"
+    },
+    "refill": {
+      "full": "1 → 53 → 134",
+      "cheap": "1 → 2 → 27",
+      "case": "da61adb7d1dcbd4d/0/0",
+      "rule": "refill",
+      "counts": "8 of 20 event–file links retained"
+    },
+    "source": {
+      "full": "1 → 53 → 134",
+      "cheap": "1 → 2 → 27",
+      "case": "da61adb7d1dcbd4d/0/0",
+      "rule": "refill",
+      "counts": "8 of 20 event–file links retained"
+    },
+    "shared": {
+      "full": "1 → 4947 → 5263",
+      "cheap": "1 → 5263 → 2",
+      "case": "6135c501abe22ebd/0/0",
+      "rule": "drop",
+      "counts": "4 of 6 event–file links retained"
+    }
+  },
+  "voice": "Microsoft Zira Desktop",
+  "timeline": [
+    {
+      "id": "initial",
+      "chapter": "Choose a recorded transition",
+      "text": "This offline replay shows what a coding agent could recommend from the searches it had already run. Each number identifies a file by its original rank.",
+      "start_frame": 0,
+      "frames": 257,
+      "steady_frames": 257,
+      "render_sha256": "e8cb641786dd378f78a08347bbdf6f5e425eb09447a067dbd087fe9bb9fb97a8"
+    },
+    {
+      "id": "withdraw",
+      "chapter": "Retract one search",
+      "text": "Withdraw the search at line sixty five. The full and compact graphs both bring file one thirty into the third slot. Keeping only the original winners misses it.",
+      "start_frame": 257,
+      "frames": 284,
+      "steady_frames": 284,
+      "render_sha256": "f68a1395c6cb034367f81b92eca3ac9e78a56f84a44ad74603848048fdd79d3d"
+    },
+    {
+      "id": "empty",
+      "chapter": "Leave the slot empty",
+      "text": "Here we withdraw line forty two. With the slot left empty, the surviving evidence recommends files one, two, and twenty seven.",
+      "start_frame": 541,
+      "frames": 237,
+      "steady_frames": 237,
+      "render_sha256": "519c56efedd0f4f22821873c7647027d55372b04c5fd8c6aa5645e24f46face0"
+    },
+    {
+      "id": "refill",
+      "chapter": "Restore an earlier search",
+      "text": "Keep the same event withdrawn, but refill the window. An earlier search brings files fifty three and one thirty four into the visible ranking.",
+      "start_frame": 778,
+      "frames": 246,
+      "steady_frames": 246,
+      "render_sha256": "cc4ac90533e88cbb9d881fc87fd44f0242987b30f83225664251dab6e09e7acc"
+    },
+    {
+      "id": "source",
+      "chapter": "Inspect the evidence",
+      "text": "Line thirty nine was already present in the archive. The table shows its vote weight, the original candidates, and the links kept in the compact graph.",
+      "start_frame": 1024,
+      "frames": 265,
+      "steady_frames": 265,
+      "render_sha256": "016e36f1ce2bd60c5fa73edeab2552581beec3eaac2486714136a25d0920f48b"
+    },
+    {
+      "id": "shared",
+      "chapter": "Check independent support",
+      "text": "A different search still supports a file after one source is withdrawn. Across five hundred twenty eight transitions, the exact graph kept two hundred one of six hundred sixty nine links.",
+      "start_frame": 1289,
+      "frames": 321,
+      "steady_frames": 321,
+      "render_sha256": "c3d4e51f97832b50d1fe263cc484526e39964eabf7a1901877beb3d28636a076"
+    }
+  ],
+  "html_sha256": "12e71ea9b857cbe49ee89b4461ccd4df06a25dbe2beb3173cc834d5707038053"
+}
