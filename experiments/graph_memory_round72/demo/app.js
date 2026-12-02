@@ -79,6 +79,8 @@ function render() {
     const bit=1<<j,expired=j<start,locked=Boolean(pins&bit);
     const row=document.createElement("div");row.className="source"+(expired||!(active&bit)?" off":"");
     const hdr=document.createElement("header");hdr.append("Search "+(j+1));
+    if(expired||!(active&bit)){const status=document.createElement("span");status.className="eventStatus";
+      status.textContent=expired?"Outside history":"Not kept";hdr.append(status);}
     hdr.append(checkbox(j,"Keep",Boolean(active&bit),expired||locked,on=>{active=on?active|bit:active&~bit;}));
     hdr.append(checkbox(j,"Pin",locked,expired,on=>{pins=on?pins|bit:pins&~bit;if(on)active|=bit;}));
     const lists=document.createElement("div");

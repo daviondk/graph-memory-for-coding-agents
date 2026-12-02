@@ -70,11 +70,13 @@ def audit(verify=False):
     for _ in range(20000):
         sample=rng.choices(groups,k=len(groups));draw.append(sum(map(sum,sample))/sum(map(len,sample)))
     draw.sort()
+    extra=read('generated-cases.json.gz')
+    all_three={m:sum(r['modes'][m]['union_success'] and set(rows[r['id']]['modes'][m]['public'])=={'pass'} for r in extra) for m in ('original',*MODES)}
     out=dict(confirmed_tasks=len(rows),confirmed_exposures=4*len(rows),confirmed_calls=raw_decisions,loss_of_stop_at_cap=sum(x==112 for x in bounded),rank_tables=len(obs),
              prompt_len_range=[min(len(v) for p in tokens.values() for v in p["prompts"].values()),max(len(v) for p in tokens.values() for v in p["prompts"].values())],
              functional=totals,contest_differences={g:sum(x) for g,x in contests.items()},cluster_case_weighted_delta_ci95=[draw[499],draw[19499]],
              chosen_line=response_line,changed_membership_vs_line=changed_set,pure_reordering_vs_line=changed_permutation,
-             public_one_failure=cases_one_failure,primary_disagreements=disagreements)
+             public_one_failure=cases_one_failure,primary_disagreements=disagreements,public_plus_all_hidden_types=all_three)
     write("audit.json",out,verify=verify)
     print(out)
 

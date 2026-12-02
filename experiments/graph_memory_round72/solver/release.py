@@ -16,17 +16,24 @@ def get(cols):
     return hashlib.sha256(raw).hexdigest(),pq.read_table(io.BytesIO(raw),columns=cols).to_pylist()
 
 if __name__=="__main__":
-    import argparse
-    parser=argparse.ArgumentParser();parser.add_argument("phase",choices=["inspect","public","private"])
-    phase=parser.parse_args().phase
-    fields=PUBLIC if phase!="private" else ["name","private_tests"]
+    import sys
+    from util72 import IDS,digest
+    phase=sys.argv[1]
+    assert phase in ("public","private")
+    fields=PUBLIC+["incorrect_solutions"] if phase=="public" else ["name","private_tests","solutions"]
     sha,rows=get(fields)
-    if phase=="inspect":
-        print(sha,len(rows))
-        from collections import Counter
-        print(Counter(r["cf_index"] for r in rows))
-        for r in rows:
-            if r["cf_index"] not in ("A","B","A1","A2","B1","B2","C"):continue
-            print(r["name"],r["cf_rating"],r["cf_tags"],len(r["public_tests"]["input"]))
-    else:
-        print(json.dumps({"sha256":sha,"rows":rows},ensure_ascii=True,separators=(",",":")))
+    assert sha=="aa426cbdb202bf8703b658bcb31fd1878ca7cfd33ca07d3b703dc94ca6a2b651"
+    result={}
+    for row in rows:
+        key=row["name"].split(".")[0]
+        if key not in IDS:continue
+        label="incorrect_solutions" if phase=="public" else "solutions"
+        submissions=row.pop(label)
+        row["python3"]=[v for lang,v in zip(submissions["language"],submissions["solution"]) if lang==3]
+        if phase=="private":
+            tests=row.pop("private_tests"); pairs=list(zip(tests["input"],tests["output"],strict=True))
+            eligible=[(i,x,y) for i,(x,y) in enumerate(pairs) if len(x)<=12000 and len(y)<=3000 and len(y.splitlines())<=256]
+            selected=sorted(eligible,key=lambda a:digest(f"R72/private/{key}/{a[0]}"))[:16]
+            row.update(selected=selected,total=len(pairs),eligible=len(eligible))
+        result[key]=row
+    print(json.dumps(result,ensure_ascii=True,separators=(",",":")))

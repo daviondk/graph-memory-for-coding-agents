@@ -1,0 +1,232 @@
+{
+  "file_sha256": "025ed8bcdbefec848504b3ebecf3d317fd53d0636dbc8b45535c5f84d47ffd7e",
+  "captions_sha256": "1ad41a67c813f9ef45ab6d404039564772606c9e9a9d53f3e75c9d8aa6c2e417",
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 816,
+        "pix_fmt": "yuv420p",
+        "nb_frames": "1112"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "22050",
+        "channels": 1,
+        "nb_frames": "959"
+      }
+    ],
+    "format": {
+      "duration": "44.480000",
+      "size": "915312"
+    }
+  },
+  "decoded_full_file": true,
+  "verified_scenes": [
+    {
+      "id": "rank",
+      "rgb_mean_absolute_error": 1.822,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 2930.4
+    },
+    {
+      "id": "hole",
+      "rgb_mean_absolute_error": 1.768,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 2939.2
+    },
+    {
+      "id": "recovered",
+      "rgb_mean_absolute_error": 1.837,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 2998.7
+    },
+    {
+      "id": "expired",
+      "rgb_mean_absolute_error": 1.812,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 2911.9
+    }
+  ],
+  "ui": {
+    "rank": {
+      "before": {
+        "case": "0",
+        "file": "1",
+        "start": "0",
+        "current": "F1 currently ranks 3.",
+        "note": "Solid positions have a replay witness. Dashed positions have none.",
+        "scope": "F1 across 2 legal states. Absent in 0. Select a position to inspect its evidence.",
+        "full": "F2 → F3 → F1",
+        "compact": "F2 → F3 → F1",
+        "simple": "F2 → F3 → F1",
+        "checked": [
+          "Keep search 2",
+          "Pin search 2"
+        ]
+      },
+      "after": {
+        "case": "0",
+        "file": "1",
+        "start": "0",
+        "current": "F1 currently ranks 1.",
+        "note": "Replayed a state in which F1 ranks 1.",
+        "scope": "F1 across 2 legal states. Absent in 0. Select a position to inspect its evidence.",
+        "full": "F1 → F2 → F3",
+        "compact": "F1 → F2 → F3",
+        "simple": "F1 → F2 → F3",
+        "checked": [
+          "Keep search 1",
+          "Keep search 2",
+          "Pin search 2"
+        ]
+      }
+    },
+    "hole": {
+      "before": {
+        "case": "0",
+        "file": "1",
+        "start": "0",
+        "current": "F1 currently ranks 3.",
+        "note": "Replayed a state in which F1 ranks 3.",
+        "scope": "F1 across 2 legal states. Absent in 0. Select a position to inspect its evidence.",
+        "full": "F2 → F3 → F1",
+        "compact": "F2 → F3 → F1",
+        "simple": "F2 → F3 → F1",
+        "checked": [
+          "Keep search 2",
+          "Pin search 2"
+        ]
+      },
+      "after": {
+        "case": "0",
+        "file": "1",
+        "start": "0",
+        "current": "F1 currently ranks 3.",
+        "note": "Position 2 is unavailable. Examined all 2 legal states.",
+        "scope": "F1 across 2 legal states. Absent in 0. Select a position to inspect its evidence.",
+        "full": "F2 → F3 → F1",
+        "compact": "F2 → F3 → F1",
+        "simple": "F2 → F3 → F1",
+        "checked": [
+          "Keep search 2",
+          "Pin search 2"
+        ]
+      }
+    },
+    "recovered": {
+      "before": {
+        "case": "0",
+        "file": "1",
+        "start": "0",
+        "current": "F1 currently ranks 3.",
+        "note": "Position 2 is unavailable. Examined all 2 legal states.",
+        "scope": "F1 across 2 legal states. Absent in 0. Select a position to inspect its evidence.",
+        "full": "F2 → F3 → F1",
+        "compact": "F2 → F3 → F1",
+        "simple": "F2 → F3 → F1",
+        "checked": [
+          "Keep search 2",
+          "Pin search 2"
+        ]
+      },
+      "after": {
+        "case": "1",
+        "file": "7",
+        "start": "0",
+        "current": "F7 currently ranks 2.",
+        "note": "Solid positions have a replay witness. Dashed positions have none.",
+        "scope": "F7 across 1 legal state. Absent in 0. Select a position to inspect its evidence.",
+        "full": "F2 → F7 → F9",
+        "compact": "F2 → F7 → F9",
+        "simple": "F2 → F9 → F10",
+        "checked": [
+          "Keep search 1",
+          "Pin search 1",
+          "Keep search 2",
+          "Pin search 2"
+        ]
+      }
+    },
+    "expired": {
+      "before": {
+        "case": "2",
+        "file": "2",
+        "start": "0",
+        "current": "F2 currently ranks 1.",
+        "note": "Solid positions have a replay witness. Dashed positions have none.",
+        "scope": "F2 across 4 legal states. Absent in 1. Select a position to inspect its evidence.",
+        "full": "F2 → F7 → F8",
+        "compact": "F2 → F7 → F8",
+        "simple": "F7 → F8 → F1",
+        "checked": [
+          "Keep search 1",
+          "Keep search 2",
+          "Keep search 3",
+          "Pin search 3"
+        ]
+      },
+      "after": {
+        "case": "2",
+        "file": "2",
+        "start": "1",
+        "current": "F2 currently ranks 6.",
+        "note": "Solid positions have a replay witness. Dashed positions have none.",
+        "scope": "F2 across 2 legal states. Absent in 1. Select a position to inspect its evidence.",
+        "full": "F7 → F8 → F4",
+        "compact": "F7 → F8 → F4",
+        "simple": "F7 → F8 → F4",
+        "checked": [
+          "Keep search 2",
+          "Keep search 3",
+          "Pin search 3"
+        ]
+      }
+    }
+  },
+  "voice": "Microsoft Zira Desktop",
+  "timeline": [
+    {
+      "id": "rank",
+      "chapter": "Replay a witness for first place",
+      "text": "This recorded search history admits two states. Keeping both searches puts file one first. The replay shows precisely which evidence supports that position.",
+      "start_frame": 0,
+      "frames": 290,
+      "steady_frames": 242,
+      "render_sha256": "8edc797a00029ab2bd9b4cbda30053fec76522af5939d4685dad8aac8c6c8800"
+    },
+    {
+      "id": "hole",
+      "chapter": "A gap in the attainable ranks",
+      "text": "Click second place. Neither legal state puts the file there. Keeping the pinned search alone places the same file third.",
+      "start_frame": 290,
+      "frames": 233,
+      "steady_frames": 185,
+      "render_sha256": "eeb53b98e61fcb377c7885f0fcefca64f416db8dadd48eeecd13a39c32f36f75"
+    },
+    {
+      "id": "recovered",
+      "chapter": "A file missed by per-search truncation",
+      "text": "In the second session, file seven is second by total support. Keeping only the first three paths from each search drops it. Compact memory preserves it.",
+      "start_frame": 523,
+      "frames": 290,
+      "steady_frames": 242,
+      "render_sha256": "acc7671a0cff87a89908b03e99eea31cf3025b613915519c7e8c3011b2ef6af5"
+    },
+    {
+      "id": "expired",
+      "chapter": "Expire an earlier search",
+      "text": "In the third session, start the history at search two. File two falls from first to sixth and disappears from the top three. Both exact rankings update together.",
+      "start_frame": 813,
+      "frames": 299,
+      "steady_frames": 251,
+      "render_sha256": "9bccb7b3d07c46269db0b450cdd6623410543cb8a771315a945e78232b19fe89"
+    }
+  ],
+  "html_sha256": "8e4eb09b193d2197b5f233089d07b59b47a9fe4fe47d93e8e0ff7a24111c2aa5"
+}
