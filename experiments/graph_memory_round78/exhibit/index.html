@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which searches conflict? · Graph memory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1b332f;background:#f3f5ef;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:#163c35;color:white;padding:13px max(5vw,20px);display:flex;align-items:center;justify-content:space-between;gap:12px}nav{display:flex;gap:18px}nav a{color:#daf2db;font-size:14px}
+main{max-width:1080px;padding:20px 24px 40px;margin:auto}h1{font-size:clamp(32px,5vw,52px);line-height:1.04;letter-spacing:-.045em;margin:16px 0 6px}p{margin:5px 0 12px}.lead,.muted{color:#52665e}
+.grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:16px;margin-top:18px}section{border:1px solid #c8d6ca;border-radius:12px;background:white;padding:18px 22px}h2{font-size:21px;margin:0 0 7px;letter-spacing:-.025em}h3{font-size:16px;margin:11px 0 3px}
+#choices,.actions{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0 12px}.choice,select,button{font:inherit;border:1px solid #adc1b4;border-radius:5px;padding:6px 10px}.choice,button{cursor:pointer}.choice:has(:checked){background:#dcebdd}.choice input{margin:0 4px 0 0;accent-color:#28734e}button{color:#194534;background:#eef5e9}button:hover,button:focus{background:#d9ecda}select{max-width:100%}#panel{border-top:5px solid #387a60}#panel[data-blocked=yes]{border-top-color:#a34a32}.status{font-size:27px;font-weight:650;letter-spacing:-.04em;margin:5px 0}
+.rank{width:100%;border-collapse:collapse}.rank td,.rank th{padding:3px 8px;text-align:left;border-bottom:1px solid #dfe7df}.rank th{font-weight:550;font-size:13px}.target{background:#e2eee3;font-weight:650}
+@media(max-width:680px){header{align-items:flex-start;flex-direction:column}main{padding:12px}.grid{grid-template-columns:1fr}section{padding:14px}}
+</style>
+<header><strong>Graph memory replay</strong><nav><a href="/stream">Growing memory</a><a href="/pins">Protect sources</a><a href="/case">Search history</a><a href="/">Archive</a></nav></header>
+<main><h1>Which searches conflict?</h1><p class="lead" id="lead">Loading the archive…</p>
+<div class="grid"><section><h2>Protect historical searches</h2><p>Checked groups must stay in memory while the file moves to exactly second place.</p>
+<div id="choices"></div><label>Withdrawal budget <select id="budget"><option value="unlimited">Unlimited</option><option value="minimum">Original minimum</option><option value="minimum_plus_one">Original minimum + 1 mention</option></select></label>
+<div class="actions"><button type="button" id="clear">Clear selection</button><button type="button" id="demo">Select the three-way conflict</button></div><p class="muted" id="base"></p></section>
+<section id="panel" aria-live="polite"><h2>Feasibility at rank 2</h2><div class="status" id="status"></div><div id="diagnosis"></div><div class="actions" id="actions"></div><div id="result"></div></section></div></main>
+<script>
+const el=id=>document.getElementById(id);
+const query=new URLSearchParams(location.search);
+const guided=!["sid","stop","mode","file"].some(key=>query.has(key));
+let keep=Number(query.get("keep")??(guided?25:0)),seq=0;
+el("budget").value=query.get("budget")||"unlimited";
+if(!el("budget").value)el("budget").value="unlimited";
+function create(tag,txt){const n=document.createElement(tag);n.textContent=txt;return n}
+function indices(mask){const result=[];for(let i=0;mask;i++,mask=Math.floor(mask/2)){if(mask%2)result.push(i)}return result}
+function groups(mask){return indices(mask).map(i=>"G"+(i+1)).join(", ")}
+function select(mask){keep=mask;refresh()}
+el("clear").onclick=()=>select(0);el("demo").hidden=!guided;el("demo").onclick=()=>select(25);el("budget").onchange=refresh;
+async function refresh(){
+  const stamp=++seq,p=new URLSearchParams(query);p.set("budget",el("budget").value);p.set("keep",keep);
+  try{
+    const reply=await fetch("/api/diagnose?"+p),r=await reply.json();if(stamp!==seq)return;if(!reply.ok)throw Error(r.error);
+    el("lead").textContent="File F"+r.alias+" starts at rank "+r.original_rank+".";
+    el("base").textContent=r.base===null?"The file cannot reach second place.":"Original minimum: "+r.original_cost+" file mentions.";
+    const choices=el("choices"),actions=el("actions"),diag=el("diagnosis"),res=el("result");
+    [choices,actions,diag,res].forEach(n=>n.replaceChildren());
+    for(const i of indices(r.base||0)){
+      const bit=2**i,label=create("label",""),ck=document.createElement("input");label.className="choice";ck.type="checkbox";
+      ck.checked=!!(keep&bit);ck.setAttribute("aria-label","Protect G"+(i+1));ck.onchange=()=>select(ck.checked?keep|bit:keep&~bit);label.append(ck,create("b","G"+(i+1)));choices.append(label)
+    }
+    const blocked=r.conflicts.length>0;el("panel").dataset.blocked=blocked?"yes":"no";
+    el("status").textContent=r.base===null?"No admissible withdrawal":blocked?"Incompatible protections":"Rank 2 is feasible";
+    if(!r.witness)return;
+    if(blocked){
+      diag.append(create("h3","Minimal conflicts"));
+      for(const mask of r.conflicts)diag.append(create("div",groups(mask)));
+      diag.append(create("p","Removing fewer than "+indices(r.release).length+" selected protection(s) cannot restore feasibility."));
+      for(const mask of r.alternatives){const b=create("button","Release "+groups(mask));b.type="button";b.onclick=()=>select(keep^mask);actions.append(b)}
+    }
+    const w=r.witness;res.append(create("h3",blocked?"SQL replay after releasing "+groups(r.release):"SQL replay"));
+    res.append(create("p","Withdraw "+(groups(w.removed)||"no groups")+" · "+w.price+" file mentions."));
+    const table=document.createElement("table");table.className="rank";const h=table.insertRow();["Rank","File","Score"].forEach(x=>h.append(create("th",x)));
+    for(const v of w.ranking){const tr=table.insertRow();if(v.rank===2)tr.className="target";[v.rank,"F"+v.alias,v.score].forEach(x=>tr.append(create("td",x)))}
+    res.append(table)
+  }catch(e){if(stamp===seq){el("status").textContent="Unable to load this query";el("diagnosis").textContent=e.message;["actions","result","choices"].forEach(k=>el(k).replaceChildren())}}
+}
+refresh()
+</script></html>

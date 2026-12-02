@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Replay a growing memory · Graph memory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1b332f;background:#f3f5ef;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:#163c35;color:white;padding:13px max(5vw,20px);display:flex;align-items:center;justify-content:space-between;gap:12px}nav{display:flex;gap:18px}nav a{color:#daf2db;font-size:14px}
+main{max-width:1080px;padding:20px 24px;margin:auto}h1{font-size:clamp(30px,5vw,50px);line-height:1.04;letter-spacing:-.045em;margin:16px 0 8px}p{margin:7px 0 12px}.muted{color:#54665d}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}section{border:1px solid #c8d6ca;border-radius:12px;background:white;padding:18px 22px}
+h2{font-size:23px;margin:0 0 8px}h3{font-size:17px;margin:10px 0 2px}.path{font-family:Consolas,monospace;color:#24513e}button{font:inherit;border:1px solid #adc1b4;border-radius:5px;padding:6px 12px;color:#194534;background:#eef5e9;cursor:pointer;margin-right:8px}button:hover,button:focus{background:#d9ecda}button:disabled{opacity:.5;cursor:default}
+strong{color:inherit}.rank{width:100%;border-collapse:collapse}.rank td,.rank th{padding:3px 8px;text-align:left;border-bottom:1px solid #dfe7df}.rank th{font-weight:550;font-size:13px}.target{background:#e2eee3;font-weight:650}
+@media(max-width:680px){main{padding:12px}.grid{grid-template-columns:1fr}section{padding:14px}header{align-items:flex-start;flex-direction:column}}
+</style>
+<header><strong>Graph memory replay</strong><nav><a href="/diagnose">Diagnose protections</a><a href="/pins">Protect sources</a></nav></header>
+<main><h1>Replay a growing memory</h1><p class="muted">Advance one archived search at a time. The newest search stays in memory. Earlier searches can be withdrawn.</p>
+<div class="grid"><section><h2 id="position">Loading…</h2><button id="back">Previous</button><button id="next">Next search</button>
+<h3>Files received</h3><div id="files" class="path"></div><h3>Index update</h3><p id="writes"></p><p id="size" class="muted"></p></section>
+<section aria-live="polite"><h2 id="rank"></h2><p id="answer"></p><div id="replay"></div></section></div></main>
+<script>
+const el=id=>document.getElementById(id);let stop=Number(new URLSearchParams(location.search).get("stop")||1),latest=0;
+function elem(tag,value){const n=document.createElement(tag);n.textContent=value;return n}
+el("back").onclick=()=>load(stop-1);el("next").onclick=()=>load(stop+1);
+async function load(step){
+  const stamp=++latest;try{
+    const reply=await fetch("/api/stream?stop="+step),r=await reply.json();if(stamp!==latest)return;if(!reply.ok)throw Error(r.error);stop=r.step;
+    el("position").textContent="Search "+stop+" of "+r.last;el("next").disabled=stop===r.last;el("back").disabled=stop===1;
+    el("files").textContent=r.received.map(x=>"F"+x).join(" · ");el("writes").textContent=r.received.length+" new file mentions indexed; "+r.previous_history_mentions+" earlier mentions already stored.";
+    el("size").textContent="Indexed so far: "+r.distinct_files+" distinct files, "+r.cumulative_mentions+" mentions.";
+    const prefix="F"+r.alias;el("rank").textContent=r.initial_rank===null?prefix+" has not appeared":prefix+" currently ranks "+r.initial_rank;
+    const container=el("replay");container.replaceChildren();
+    if(r.answer===null){el("answer").textContent=r.initial_rank===null?"A file must appear before it can have a rank.":"No admissible withdrawal makes the file second.";return}
+    const [cost,count,mask]=r.answer;const ids=[];for(let i=0;i<stop;i++)if(mask&(1<<i))ids.push("G"+(i+1));
+    el("answer").textContent=(count?"Withdraw "+ids.join(", "):"Keep all searches")+" · minimum cost "+cost+" file mentions.";
+    container.append(elem("h3","SQL replay"));const table=document.createElement("table");table.className="rank";
+    const head=table.insertRow();["Rank","File","Score"].forEach(x=>head.append(elem("th",x)));
+    for(const row of r.rank_after){const tr=table.insertRow();if(row.rank===2)tr.className="target";[row.rank,"F"+row.alias,row.score].forEach(x=>tr.append(elem("td",x)))}
+    container.append(table)
+  }catch(e){if(stamp===latest){el("rank").textContent="Unable to load this prefix";el("answer").textContent=e.message;el("replay").replaceChildren()}}}
+load(stop)
+</script></html>
