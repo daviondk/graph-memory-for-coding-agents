@@ -1,0 +1,393 @@
+{
+  "eligible": {
+    "loc": 274,
+    "iss": 93,
+    "eligible_both": 84
+  },
+  "locagent": {
+    "BASE": {
+      "Acc@1": 0.7774,
+      "Acc@3": 0.9197,
+      "Acc@5": 0.9416,
+      "Recall@1": 0.7774,
+      "Recall@3": 0.9197,
+      "Recall@5": 0.9416
+    },
+    "DIR": {
+      "Acc@1": 0.7774,
+      "Acc@3": 0.9307,
+      "Acc@5": 0.9453,
+      "Recall@1": 0.7774,
+      "Recall@3": 0.9307,
+      "Recall@5": 0.9453
+    },
+    "FREQ": {
+      "Acc@1": 0.7774,
+      "Acc@3": 0.9015,
+      "Acc@5": 0.9416,
+      "Recall@1": 0.7774,
+      "Recall@3": 0.9015,
+      "Recall@5": 0.9416
+    },
+    "MEM": {
+      "Acc@1": 0.7774,
+      "Acc@3": 0.9015,
+      "Acc@5": 0.938,
+      "Recall@1": 0.7774,
+      "Recall@3": 0.9015,
+      "Recall@5": 0.938
+    },
+    "SHAM": {
+      "Acc@1": 0.7774,
+      "Acc@3": 0.9051,
+      "Acc@5": 0.9453,
+      "Recall@1": 0.7774,
+      "Recall@3": 0.9051,
+      "Recall@5": 0.9453
+    }
+  },
+  "issueloc": {
+    "BASE": {
+      "instances_scored": 93,
+      "precision": 0.38530465949820786,
+      "recall": 0.9247311827956989,
+      "f1": 0.525089605734767,
+      "exact_match": 0.08602150537634409,
+      "hit_at_3": 0.9247311827956989,
+      "micro_f1": 0.49855072463768113,
+      "all_files_at_3": 0.9247311827956989
+    },
+    "DIR": {
+      "instances_scored": 93,
+      "precision": 0.38888888888888884,
+      "recall": 0.9354838709677419,
+      "f1": 0.5304659498207885,
+      "exact_match": 0.08602150537634409,
+      "hit_at_3": 0.9354838709677419,
+      "micro_f1": 0.5043478260869565,
+      "all_files_at_3": 0.9354838709677419
+    },
+    "FREQ": {
+      "instances_scored": 93,
+      "precision": 0.3817204301075269,
+      "recall": 0.9139784946236559,
+      "f1": 0.5197132616487455,
+      "exact_match": 0.08602150537634409,
+      "hit_at_3": 0.9139784946236559,
+      "micro_f1": 0.49275362318840576,
+      "all_files_at_3": 0.9139784946236559
+    },
+    "MEM": {
+      "instances_scored": 93,
+      "precision": 0.37813620071684584,
+      "recall": 0.9032258064516129,
+      "f1": 0.514336917562724,
+      "exact_match": 0.08602150537634409,
+      "hit_at_3": 0.9032258064516129,
+      "micro_f1": 0.48695652173913034,
+      "all_files_at_3": 0.9032258064516129
+    },
+    "SHAM": {
+      "instances_scored": 93,
+      "precision": 0.3817204301075269,
+      "recall": 0.9139784946236559,
+      "f1": 0.5197132616487455,
+      "exact_match": 0.08602150537634409,
+      "hit_at_3": 0.9139784946236559,
+      "micro_f1": 0.49275362318840576,
+      "all_files_at_3": 0.9139784946236559
+    },
+    "BASE_FULL": {
+      "instances_scored": 93,
+      "precision": 0.3274748250554702,
+      "recall": 0.946236559139785,
+      "f1": 0.45430960914831886,
+      "exact_match": 0.08602150537634409,
+      "hit_at_3": 0.9247311827956989,
+      "micro_f1": 0.3893805309734513
+    }
+  },
+  "paired": {
+    "loc_recall3": {
+      "tasks": 274,
+      "repositories": 12,
+      "mean_delta": -0.01824817518248175,
+      "wins": 2,
+      "losses": 7,
+      "ties": 265,
+      "cluster_percentile_95": [
+        -0.03821656050955414,
+        -0.005263157894736842
+      ],
+      "sign_test_descriptive_p": 0.1796875,
+      "repo_delta_sums_n": {
+        "astropy__astropy": [
+          0.0,
+          6
+        ],
+        "django__django": [
+          -2.0,
+          102
+        ],
+        "matplotlib__matplotlib": [
+          0.0,
+          22
+        ],
+        "mwaskom__seaborn": [
+          0.0,
+          4
+        ],
+        "pallets__flask": [
+          0.0,
+          3
+        ],
+        "psf__requests": [
+          0.0,
+          6
+        ],
+        "pydata__xarray": [
+          -1.0,
+          5
+        ],
+        "pylint-dev__pylint": [
+          0.0,
+          6
+        ],
+        "pytest-dev__pytest": [
+          -1.0,
+          16
+        ],
+        "scikit-learn__scikit-learn": [
+          -1.0,
+          22
+        ],
+        "sphinx-doc__sphinx": [
+          0.0,
+          16
+        ],
+        "sympy__sympy": [
+          0.0,
+          66
+        ]
+      }
+    },
+    "issue_f1": {
+      "tasks": 93,
+      "repositories": 10,
+      "mean_delta": -0.010752688172043012,
+      "wins": 0,
+      "losses": 2,
+      "ties": 91,
+      "cluster_percentile_95": [
+        -0.037037037037037035,
+        0.0
+      ],
+      "sign_test_descriptive_p": 0.5,
+      "repo_delta_sums_n": {
+        "astropy__astropy": [
+          0.0,
+          4
+        ],
+        "django__django": [
+          -0.5,
+          43
+        ],
+        "matplotlib__matplotlib": [
+          0.0,
+          7
+        ],
+        "psf__requests": [
+          0.0,
+          1
+        ],
+        "pydata__xarray": [
+          -0.5,
+          1
+        ],
+        "pylint-dev__pylint": [
+          0.0,
+          1
+        ],
+        "pytest-dev__pytest": [
+          0.0,
+          2
+        ],
+        "scikit-learn__scikit-learn": [
+          0.0,
+          9
+        ],
+        "sphinx-doc__sphinx": [
+          0.0,
+          3
+        ],
+        "sympy__sympy": [
+          0.0,
+          22
+        ]
+      }
+    }
+  },
+  "secondary_dir_paired": {
+    "loc_recall3": {
+      "tasks": 274,
+      "repositories": 12,
+      "mean_delta": 0.010948905109489052,
+      "wins": 4,
+      "losses": 1,
+      "ties": 269,
+      "cluster_percentile_95": [
+        0.0,
+        0.02040816326530612
+      ],
+      "sign_test_descriptive_p": 0.375,
+      "repo_delta_sums_n": {
+        "astropy__astropy": [
+          0.0,
+          6
+        ],
+        "django__django": [
+          1.0,
+          102
+        ],
+        "matplotlib__matplotlib": [
+          0.0,
+          22
+        ],
+        "mwaskom__seaborn": [
+          0.0,
+          4
+        ],
+        "pallets__flask": [
+          0.0,
+          3
+        ],
+        "psf__requests": [
+          0.0,
+          6
+        ],
+        "pydata__xarray": [
+          0.0,
+          5
+        ],
+        "pylint-dev__pylint": [
+          0.0,
+          6
+        ],
+        "pytest-dev__pytest": [
+          0.0,
+          16
+        ],
+        "scikit-learn__scikit-learn": [
+          0.0,
+          22
+        ],
+        "sphinx-doc__sphinx": [
+          0.0,
+          16
+        ],
+        "sympy__sympy": [
+          2.0,
+          66
+        ]
+      }
+    },
+    "issue_f1": {
+      "tasks": 93,
+      "repositories": 10,
+      "mean_delta": 0.005376344086021506,
+      "wins": 1,
+      "losses": 0,
+      "ties": 92,
+      "cluster_percentile_95": [
+        0.0,
+        0.00975609756097561
+      ],
+      "sign_test_descriptive_p": 1.0,
+      "repo_delta_sums_n": {
+        "astropy__astropy": [
+          0.0,
+          4
+        ],
+        "django__django": [
+          0.5,
+          43
+        ],
+        "matplotlib__matplotlib": [
+          0.0,
+          7
+        ],
+        "psf__requests": [
+          0.0,
+          1
+        ],
+        "pydata__xarray": [
+          0.0,
+          1
+        ],
+        "pylint-dev__pylint": [
+          0.0,
+          1
+        ],
+        "pytest-dev__pytest": [
+          0.0,
+          2
+        ],
+        "scikit-learn__scikit-learn": [
+          0.0,
+          9
+        ],
+        "sphinx-doc__sphinx": [
+          0.0,
+          3
+        ],
+        "sympy__sympy": [
+          0.0,
+          22
+        ]
+      }
+    }
+  },
+  "loc_input_length_descriptive": {
+    "one_to_three": {
+      "n": 96,
+      "correct": {
+        "BASE": 96.0,
+        "DIR": 96.0,
+        "FREQ": 96.0,
+        "MEM": 96.0,
+        "SHAM": 96.0
+      }
+    },
+    "four_to_five": {
+      "n": 120,
+      "correct": {
+        "BASE": 107.0,
+        "DIR": 108.0,
+        "FREQ": 107.0,
+        "MEM": 107.0,
+        "SHAM": 106.0
+      }
+    },
+    "six_plus": {
+      "n": 58,
+      "correct": {
+        "BASE": 49.0,
+        "DIR": 51.0,
+        "FREQ": 44.0,
+        "MEM": 44.0,
+        "SHAM": 46.0
+      }
+    }
+  },
+  "changed_top3_sets": {
+    "BASE": 0,
+    "DIR": 75,
+    "FREQ": 108,
+    "MEM": 106,
+    "SHAM": 102
+  },
+  "loc_label_sizes": {
+    "1": 274
+  },
+  "paired_jsonl_sha256": "20209ca5f54cc0655aeb684b55852802437c26a89506b6909e045812b776d783"
+}
