@@ -1,0 +1,1049 @@
+{
+  "Claude3": {
+    "coverage": {
+      "empty": 0,
+      "projects": 34,
+      "reads_per_source": {
+        "0": 62,
+        "1": 54,
+        "10": 1,
+        "11": 3,
+        "2": 47,
+        "3": 13,
+        "4": 18,
+        "5": 11,
+        "6": 10,
+        "7": 5,
+        "8": 2,
+        "9": 2
+      },
+      "requests": 486,
+      "sources": 228,
+      "tasks": 57,
+      "tasks_without_queries": 1,
+      "tasks_without_sources": 1,
+      "unqueried": 62,
+      "width_histogram": {
+        "1": 53,
+        "10": 4,
+        "11": 7,
+        "12": 5,
+        "13": 4,
+        "14": 1,
+        "15": 1,
+        "16": 1,
+        "17": 4,
+        "18": 1,
+        "2": 36,
+        "20": 1,
+        "3": 33,
+        "4": 26,
+        "5": 12,
+        "6": 7,
+        "7": 15,
+        "8": 9,
+        "9": 8
+      }
+    },
+    "deferred_minus": {
+      "Eager": {
+        "ci95_us": [
+          -17.134823534366575,
+          -10.838649764150945
+        ],
+        "losses": 5,
+        "mean_us": -13.728070175438596,
+        "projects": 34,
+        "tasks": 57,
+        "ties": 0,
+        "wins": 52
+      },
+      "Local": {
+        "ci95_us": [
+          8.614491477272725,
+          13.609239224137928
+        ],
+        "losses": 57,
+        "mean_us": 10.935964912280701,
+        "projects": 34,
+        "tasks": 57,
+        "ties": 0,
+        "wins": 0
+      },
+      "Never": {
+        "ci95_us": [
+          1.3093678977272731,
+          2.614705882352941
+        ],
+        "losses": 56,
+        "mean_us": 1.9,
+        "projects": 34,
+        "tasks": 57,
+        "ties": 0,
+        "wins": 1
+      }
+    },
+    "methods": {
+      "Deferred": {
+        "avg_task_us": 26.49035087719298,
+        "final_pages_bytes_by_order": [
+          20480,
+          20480,
+          20480,
+          20480,
+          20480,
+          20480,
+          20480,
+          20480
+        ],
+        "median_task_us": 21.65,
+        "operations": {
+          "archive_reads": 479,
+          "driver_blob_bytes": 8924,
+          "empty": 0,
+          "hits": 194,
+          "index_reads": 7,
+          "promotions": 6,
+          "requests": 486,
+          "returned_ordinals": 2,
+          "source_words": 1059,
+          "sources": 228,
+          "unqueried": 62
+        },
+        "outside_tasks_median_us": 106.3,
+        "panel_with_open_close_median_us": 1655.1,
+        "raw_latency_observations": 1944,
+        "request_p95_us": 2.2,
+        "storage": {
+          "additional_pages_bytes": 4096,
+          "archive_bytes": 4236,
+          "baseline_bytes": 12288,
+          "client_bytes": 40,
+          "client_codes": 6,
+          "dictionary_words": 951,
+          "final_bytes": 20480,
+          "indexed_sources": 6,
+          "live_counter_count": 160,
+          "modeled_posting_key_pos_bytes": 256,
+          "postings": 16,
+          "repacked_archive_bytes": 16384,
+          "sources": 228
+        }
+      },
+      "Eager": {
+        "avg_task_us": 40.21842105263158,
+        "final_pages_bytes_by_order": [
+          32768,
+          32768,
+          32768,
+          32768,
+          32768,
+          32768,
+          32768,
+          32768
+        ],
+        "median_task_us": 34.65,
+        "operations": {
+          "empty": 0,
+          "hits": 194,
+          "index_reads": 486,
+          "requests": 486,
+          "returned_ordinals": 194,
+          "source_words": 1059,
+          "sources": 228,
+          "unqueried": 62
+        },
+        "outside_tasks_median_us": 104.85,
+        "panel_with_open_close_median_us": 2446.8,
+        "raw_latency_observations": 1944,
+        "request_p95_us": 2.5,
+        "storage": {
+          "additional_pages_bytes": 16384,
+          "archive_bytes": 4236,
+          "baseline_bytes": 12288,
+          "client_bytes": 3324,
+          "client_codes": 228,
+          "dictionary_words": 951,
+          "final_bytes": 32768,
+          "indexed_sources": 228,
+          "live_counter_count": 0,
+          "modeled_posting_key_pos_bytes": 16944,
+          "postings": 1059,
+          "repacked_archive_bytes": 16384,
+          "sources": 228
+        }
+      },
+      "Local": {
+        "avg_task_us": 15.554385964912282,
+        "final_pages_bytes_by_order": [
+          16384,
+          16384,
+          16384,
+          16384,
+          16384,
+          16384,
+          16384,
+          16384
+        ],
+        "median_task_us": 13.0,
+        "operations": {
+          "empty": 0,
+          "hits": 194,
+          "requests": 486,
+          "source_words": 1059,
+          "sources": 228,
+          "unqueried": 62
+        },
+        "outside_tasks_median_us": 84.4,
+        "panel_with_open_close_median_us": 1000.25,
+        "raw_latency_observations": 1944,
+        "request_p95_us": 0.8,
+        "storage": {
+          "additional_pages_bytes": 0,
+          "archive_bytes": 4236,
+          "baseline_bytes": 8192,
+          "client_bytes": 4236,
+          "client_codes": 228,
+          "dictionary_words": 951,
+          "final_bytes": 16384,
+          "indexed_sources": 0,
+          "live_counter_count": 0,
+          "modeled_posting_key_pos_bytes": 0,
+          "postings": 0,
+          "repacked_archive_bytes": 16384,
+          "sources": 228
+        }
+      },
+      "Never": {
+        "avg_task_us": 24.590350877192982,
+        "final_pages_bytes_by_order": [
+          16384,
+          16384,
+          16384,
+          16384,
+          16384,
+          16384,
+          16384,
+          16384
+        ],
+        "median_task_us": 20.65,
+        "operations": {
+          "archive_reads": 486,
+          "driver_blob_bytes": 9000,
+          "empty": 0,
+          "hits": 194,
+          "requests": 486,
+          "source_words": 1059,
+          "sources": 228,
+          "unqueried": 62
+        },
+        "outside_tasks_median_us": 77.95,
+        "panel_with_open_close_median_us": 1518.95,
+        "raw_latency_observations": 1944,
+        "request_p95_us": 1.9,
+        "storage": {
+          "additional_pages_bytes": 0,
+          "archive_bytes": 4236,
+          "baseline_bytes": 8192,
+          "client_bytes": 0,
+          "client_codes": 0,
+          "dictionary_words": 951,
+          "final_bytes": 16384,
+          "indexed_sources": 0,
+          "live_counter_count": 0,
+          "modeled_posting_key_pos_bytes": 0,
+          "postings": 0,
+          "repacked_archive_bytes": 16384,
+          "sources": 228
+        }
+      }
+    }
+  },
+  "Claude4": {
+    "coverage": {
+      "empty": 0,
+      "projects": 34,
+      "reads_per_source": {
+        "0": 81,
+        "1": 49,
+        "10": 1,
+        "11": 1,
+        "13": 1,
+        "14": 1,
+        "17": 2,
+        "2": 35,
+        "3": 29,
+        "4": 11,
+        "5": 9,
+        "6": 10,
+        "7": 4,
+        "8": 4,
+        "9": 1
+      },
+      "requests": 506,
+      "sources": 239,
+      "tasks": 57,
+      "tasks_without_queries": 7,
+      "tasks_without_sources": 7,
+      "unqueried": 81,
+      "width_histogram": {
+        "1": 59,
+        "10": 1,
+        "11": 4,
+        "12": 5,
+        "13": 3,
+        "14": 1,
+        "15": 1,
+        "16": 2,
+        "17": 2,
+        "18": 3,
+        "19": 1,
+        "2": 53,
+        "3": 36,
+        "4": 19,
+        "5": 13,
+        "6": 13,
+        "7": 9,
+        "8": 8,
+        "9": 6
+      }
+    },
+    "deferred_minus": {
+      "Eager": {
+        "ci95_us": [
+          -17.434000496031747,
+          -10.499959016393445
+        ],
+        "losses": 0,
+        "mean_us": -13.692982456140351,
+        "projects": 34,
+        "tasks": 57,
+        "ties": 1,
+        "wins": 56
+      },
+      "Local": {
+        "ci95_us": [
+          8.866141581632654,
+          14.081691326530612
+        ],
+        "losses": 55,
+        "mean_us": 11.228947368421053,
+        "projects": 34,
+        "tasks": 57,
+        "ties": 2,
+        "wins": 0
+      },
+      "Never": {
+        "ci95_us": [
+          1.427926609322975,
+          2.72119249394673
+        ],
+        "losses": 53,
+        "mean_us": 2.0026315789473683,
+        "projects": 34,
+        "tasks": 57,
+        "ties": 4,
+        "wins": 0
+      }
+    },
+    "methods": {
+      "Deferred": {
+        "avg_task_us": 26.74473684210526,
+        "final_pages_bytes_by_order": [
+          20480,
+          20480,
+          20480,
+          20480,
+          20480,
+          20480,
+          20480,
+          20480
+        ],
+        "median_task_us": 21.55,
+        "operations": {
+          "archive_reads": 478,
+          "driver_blob_bytes": 9052,
+          "empty": 0,
+          "hits": 209,
+          "index_reads": 28,
+          "promotions": 7,
+          "requests": 506,
+          "returned_ordinals": 3,
+          "source_words": 994,
+          "sources": 239,
+          "unqueried": 81
+        },
+        "outside_tasks_median_us": 103.7,
+        "panel_with_open_close_median_us": 1663.5,
+        "raw_latency_observations": 2024,
+        "request_p95_us": 2.4,
+        "storage": {
+          "additional_pages_bytes": 4096,
+          "archive_bytes": 3976,
+          "baseline_bytes": 12288,
+          "client_bytes": 128,
+          "client_codes": 7,
+          "dictionary_words": 884,
+          "final_bytes": 20480,
+          "indexed_sources": 7,
+          "live_counter_count": 151,
+          "modeled_posting_key_pos_bytes": 624,
+          "postings": 39,
+          "repacked_archive_bytes": 16384,
+          "sources": 239
+        }
+      },
+      "Eager": {
+        "avg_task_us": 40.43771929824562,
+        "final_pages_bytes_by_order": [
+          32768,
+          32768,
+          32768,
+          32768,
+          32768,
+          32768,
+          32768,
+          32768
+        ],
+        "median_task_us": 34.7,
+        "operations": {
+          "empty": 0,
+          "hits": 209,
+          "index_reads": 506,
+          "requests": 506,
+          "returned_ordinals": 209,
+          "source_words": 994,
+          "sources": 239,
+          "unqueried": 81
+        },
+        "outside_tasks_median_us": 103.9,
+        "panel_with_open_close_median_us": 2471.5,
+        "raw_latency_observations": 2024,
+        "request_p95_us": 2.4,
+        "storage": {
+          "additional_pages_bytes": 16384,
+          "archive_bytes": 3976,
+          "baseline_bytes": 12288,
+          "client_bytes": 3020,
+          "client_codes": 239,
+          "dictionary_words": 884,
+          "final_bytes": 32768,
+          "indexed_sources": 239,
+          "live_counter_count": 0,
+          "modeled_posting_key_pos_bytes": 15904,
+          "postings": 994,
+          "repacked_archive_bytes": 16384,
+          "sources": 239
+        }
+      },
+      "Local": {
+        "avg_task_us": 15.51578947368421,
+        "final_pages_bytes_by_order": [
+          16384,
+          16384,
+          16384,
+          16384,
+          16384,
+          16384,
+          16384,
+          16384
+        ],
+        "median_task_us": 13.4,
+        "operations": {
+          "empty": 0,
+          "hits": 209,
+          "requests": 506,
+          "source_words": 994,
+          "sources": 239,
+          "unqueried": 81
+        },
+        "outside_tasks_median_us": 80.65,
+        "panel_with_open_close_median_us": 992.0,
+        "raw_latency_observations": 2024,
+        "request_p95_us": 0.8,
+        "storage": {
+          "additional_pages_bytes": 0,
+          "archive_bytes": 3976,
+          "baseline_bytes": 8192,
+          "client_bytes": 3976,
+          "client_codes": 239,
+          "dictionary_words": 884,
+          "final_bytes": 16384,
+          "indexed_sources": 0,
+          "live_counter_count": 0,
+          "modeled_posting_key_pos_bytes": 0,
+          "postings": 0,
+          "repacked_archive_bytes": 16384,
+          "sources": 239
+        }
+      },
+      "Never": {
+        "avg_task_us": 24.742105263157896,
+        "final_pages_bytes_by_order": [
+          16384,
+          16384,
+          16384,
+          16384,
+          16384,
+          16384,
+          16384,
+          16384
+        ],
+        "median_task_us": 20.55,
+        "operations": {
+          "archive_reads": 506,
+          "driver_blob_bytes": 9428,
+          "empty": 0,
+          "hits": 209,
+          "requests": 506,
+          "source_words": 994,
+          "sources": 239,
+          "unqueried": 81
+        },
+        "outside_tasks_median_us": 77.35,
+        "panel_with_open_close_median_us": 1527.55,
+        "raw_latency_observations": 2024,
+        "request_p95_us": 1.9,
+        "storage": {
+          "additional_pages_bytes": 0,
+          "archive_bytes": 3976,
+          "baseline_bytes": 8192,
+          "client_bytes": 0,
+          "client_codes": 0,
+          "dictionary_words": 884,
+          "final_bytes": 16384,
+          "indexed_sources": 0,
+          "live_counter_count": 0,
+          "modeled_posting_key_pos_bytes": 0,
+          "postings": 0,
+          "repacked_archive_bytes": 16384,
+          "sources": 239
+        }
+      }
+    }
+  },
+  "CursorRead1": {
+    "coverage": {
+      "empty": 0,
+      "projects": 34,
+      "reads_per_source": {
+        "0": 224,
+        "1": 222,
+        "10": 1,
+        "13": 1,
+        "15": 1,
+        "16": 1,
+        "2": 96,
+        "3": 74,
+        "4": 33,
+        "5": 17,
+        "6": 7,
+        "7": 7,
+        "8": 2,
+        "9": 1
+      },
+      "requests": 1023,
+      "sources": 687,
+      "tasks": 57,
+      "tasks_without_queries": 0,
+      "tasks_without_sources": 0,
+      "unqueried": 224,
+      "width_histogram": {
+        "1": 266,
+        "10": 12,
+        "11": 20,
+        "12": 8,
+        "13": 2,
+        "14": 6,
+        "15": 4,
+        "16": 4,
+        "17": 7,
+        "18": 4,
+        "19": 7,
+        "2": 98,
+        "20": 2,
+        "3": 66,
+        "4": 52,
+        "5": 49,
+        "6": 30,
+        "7": 15,
+        "8": 27,
+        "9": 8
+      }
+    },
+    "deferred_minus": {
+      "Eager": {
+        "ci95_us": [
+          -48.73894496434938,
+          -35.93798409018229
+        ],
+        "losses": 0,
+        "mean_us": -42.603508771929825,
+        "projects": 34,
+        "tasks": 57,
+        "ties": 0,
+        "wins": 57
+      },
+      "Local": {
+        "ci95_us": [
+          18.324372126436778,
+          25.6860544397463
+        ],
+        "losses": 57,
+        "mean_us": 22.010526315789473,
+        "projects": 34,
+        "tasks": 57,
+        "ties": 0,
+        "wins": 0
+      },
+      "Never": {
+        "ci95_us": [
+          2.095619360131255,
+          3.4166856060606072
+        ],
+        "losses": 53,
+        "mean_us": 2.739473684210527,
+        "projects": 34,
+        "tasks": 57,
+        "ties": 0,
+        "wins": 4
+      }
+    },
+    "methods": {
+      "Deferred": {
+        "avg_task_us": 57.96842105263158,
+        "final_pages_bytes_by_order": [
+          28672,
+          32768,
+          32768,
+          32768,
+          32768,
+          32768,
+          32768,
+          32768
+        ],
+        "median_task_us": 56.05,
+        "operations": {
+          "archive_reads": 1005,
+          "driver_blob_bytes": 18028,
+          "empty": 0,
+          "hits": 393,
+          "index_reads": 18,
+          "promotions": 5,
+          "requests": 1023,
+          "returned_ordinals": 1,
+          "source_words": 2720,
+          "sources": 687,
+          "unqueried": 224
+        },
+        "outside_tasks_median_us": 124.5,
+        "panel_with_open_close_median_us": 3496.2,
+        "raw_latency_observations": 4092,
+        "request_p95_us": 2.1,
+        "storage": {
+          "additional_pages_bytes": 8192,
+          "archive_bytes": 10880,
+          "baseline_bytes": 12288,
+          "client_bytes": 12,
+          "client_codes": 5,
+          "dictionary_words": 1788,
+          "final_bytes": 32768,
+          "indexed_sources": 5,
+          "live_counter_count": 458,
+          "modeled_posting_key_pos_bytes": 128,
+          "postings": 8,
+          "repacked_archive_bytes": 24576,
+          "sources": 687
+        }
+      },
+      "Eager": {
+        "avg_task_us": 100.57192982456141,
+        "final_pages_bytes_by_order": [
+          61440,
+          65536,
+          69632,
+          69632,
+          69632,
+          69632,
+          69632,
+          69632
+        ],
+        "median_task_us": 92.65,
+        "operations": {
+          "empty": 0,
+          "hits": 393,
+          "index_reads": 1023,
+          "requests": 1023,
+          "returned_ordinals": 393,
+          "source_words": 2720,
+          "sources": 687,
+          "unqueried": 224
+        },
+        "outside_tasks_median_us": 128.95,
+        "panel_with_open_close_median_us": 5962.25,
+        "raw_latency_observations": 4092,
+        "request_p95_us": 2.5,
+        "storage": {
+          "additional_pages_bytes": 45056,
+          "archive_bytes": 10880,
+          "baseline_bytes": 12288,
+          "client_bytes": 8132,
+          "client_codes": 687,
+          "dictionary_words": 1788,
+          "final_bytes": 69632,
+          "indexed_sources": 687,
+          "live_counter_count": 0,
+          "modeled_posting_key_pos_bytes": 43520,
+          "postings": 2720,
+          "repacked_archive_bytes": 24576,
+          "sources": 687
+        }
+      },
+      "Local": {
+        "avg_task_us": 35.95789473684211,
+        "final_pages_bytes_by_order": [
+          24576,
+          28672,
+          28672,
+          28672,
+          28672,
+          28672,
+          28672,
+          28672
+        ],
+        "median_task_us": 34.75,
+        "operations": {
+          "empty": 0,
+          "hits": 393,
+          "requests": 1023,
+          "source_words": 2720,
+          "sources": 687,
+          "unqueried": 224
+        },
+        "outside_tasks_median_us": 88.8,
+        "panel_with_open_close_median_us": 2182.2,
+        "raw_latency_observations": 4092,
+        "request_p95_us": 0.8,
+        "storage": {
+          "additional_pages_bytes": 4096,
+          "archive_bytes": 10880,
+          "baseline_bytes": 8192,
+          "client_bytes": 10880,
+          "client_codes": 687,
+          "dictionary_words": 1788,
+          "final_bytes": 28672,
+          "indexed_sources": 0,
+          "live_counter_count": 0,
+          "modeled_posting_key_pos_bytes": 0,
+          "postings": 0,
+          "repacked_archive_bytes": 24576,
+          "sources": 687
+        }
+      },
+      "Never": {
+        "avg_task_us": 55.22894736842105,
+        "final_pages_bytes_by_order": [
+          24576,
+          28672,
+          28672,
+          28672,
+          28672,
+          28672,
+          28672,
+          28672
+        ],
+        "median_task_us": 53.65,
+        "operations": {
+          "archive_reads": 1023,
+          "driver_blob_bytes": 18148,
+          "empty": 0,
+          "hits": 393,
+          "requests": 1023,
+          "source_words": 2720,
+          "sources": 687,
+          "unqueried": 224
+        },
+        "outside_tasks_median_us": 104.75,
+        "panel_with_open_close_median_us": 3313.75,
+        "raw_latency_observations": 4092,
+        "request_p95_us": 1.9,
+        "storage": {
+          "additional_pages_bytes": 4096,
+          "archive_bytes": 10880,
+          "baseline_bytes": 8192,
+          "client_bytes": 0,
+          "client_codes": 0,
+          "dictionary_words": 1788,
+          "final_bytes": 28672,
+          "indexed_sources": 0,
+          "live_counter_count": 0,
+          "modeled_posting_key_pos_bytes": 0,
+          "postings": 0,
+          "repacked_archive_bytes": 24576,
+          "sources": 687
+        }
+      }
+    }
+  },
+  "CursorRead2": {
+    "coverage": {
+      "empty": 0,
+      "projects": 34,
+      "reads_per_source": {
+        "0": 296,
+        "1": 238,
+        "10": 3,
+        "11": 2,
+        "2": 123,
+        "3": 62,
+        "4": 35,
+        "5": 20,
+        "6": 9,
+        "7": 6,
+        "8": 1,
+        "9": 1
+      },
+      "requests": 1075,
+      "sources": 796,
+      "tasks": 57,
+      "tasks_without_queries": 0,
+      "tasks_without_sources": 0,
+      "unqueried": 296,
+      "width_histogram": {
+        "1": 321,
+        "10": 11,
+        "11": 6,
+        "12": 16,
+        "13": 10,
+        "14": 8,
+        "15": 11,
+        "16": 6,
+        "17": 7,
+        "18": 6,
+        "19": 5,
+        "2": 106,
+        "20": 8,
+        "3": 64,
+        "4": 75,
+        "5": 42,
+        "6": 31,
+        "7": 22,
+        "8": 28,
+        "9": 13
+      }
+    },
+    "deferred_minus": {
+      "Eager": {
+        "ci95_us": [
+          -60.60800358464385,
+          -41.75313528703332
+        ],
+        "losses": 0,
+        "mean_us": -51.07719298245614,
+        "projects": 34,
+        "tasks": 57,
+        "ties": 0,
+        "wins": 57
+      },
+      "Local": {
+        "ci95_us": [
+          21.102919730392152,
+          28.303827550367767
+        ],
+        "losses": 57,
+        "mean_us": 24.7,
+        "projects": 34,
+        "tasks": 57,
+        "ties": 0,
+        "wins": 0
+      },
+      "Never": {
+        "ci95_us": [
+          3.732430253623188,
+          6.003063241106718
+        ],
+        "losses": 57,
+        "mean_us": 4.776315789473683,
+        "projects": 34,
+        "tasks": 57,
+        "ties": 0,
+        "wins": 0
+      }
+    },
+    "methods": {
+      "Deferred": {
+        "avg_task_us": 65.30350877192983,
+        "final_pages_bytes_by_order": [
+          32768,
+          32768,
+          36864,
+          32768,
+          32768,
+          32768,
+          36864,
+          32768
+        ],
+        "median_task_us": 60.95,
+        "operations": {
+          "archive_reads": 1068,
+          "driver_blob_bytes": 21952,
+          "empty": 0,
+          "hits": 464,
+          "index_reads": 7,
+          "promotions": 6,
+          "requests": 1075,
+          "returned_ordinals": 4,
+          "source_words": 3269,
+          "sources": 796,
+          "unqueried": 296
+        },
+        "outside_tasks_median_us": 141.3,
+        "panel_with_open_close_median_us": 3913.9,
+        "raw_latency_observations": 4300,
+        "request_p95_us": 2.2,
+        "storage": {
+          "additional_pages_bytes": 12288,
+          "archive_bytes": 13076,
+          "baseline_bytes": 12288,
+          "client_bytes": 176,
+          "client_codes": 6,
+          "dictionary_words": 2130,
+          "final_bytes": 40960,
+          "indexed_sources": 6,
+          "live_counter_count": 494,
+          "modeled_posting_key_pos_bytes": 800,
+          "postings": 50,
+          "repacked_archive_bytes": 28672,
+          "sources": 796
+        }
+      },
+      "Eager": {
+        "avg_task_us": 116.38070175438597,
+        "final_pages_bytes_by_order": [
+          73728,
+          73728,
+          81920,
+          77824,
+          73728,
+          77824,
+          86016,
+          81920
+        ],
+        "median_task_us": 98.35,
+        "operations": {
+          "empty": 0,
+          "hits": 464,
+          "index_reads": 1075,
+          "requests": 1075,
+          "returned_ordinals": 464,
+          "source_words": 3269,
+          "sources": 796,
+          "unqueried": 296
+        },
+        "outside_tasks_median_us": 122.3,
+        "panel_with_open_close_median_us": 6861.25,
+        "raw_latency_observations": 4300,
+        "request_p95_us": 2.7,
+        "storage": {
+          "additional_pages_bytes": 57344,
+          "archive_bytes": 13076,
+          "baseline_bytes": 12288,
+          "client_bytes": 9892,
+          "client_codes": 796,
+          "dictionary_words": 2130,
+          "final_bytes": 86016,
+          "indexed_sources": 796,
+          "live_counter_count": 0,
+          "modeled_posting_key_pos_bytes": 52304,
+          "postings": 3269,
+          "repacked_archive_bytes": 28672,
+          "sources": 796
+        }
+      },
+      "Local": {
+        "avg_task_us": 40.603508771929825,
+        "final_pages_bytes_by_order": [
+          28672,
+          28672,
+          32768,
+          28672,
+          28672,
+          28672,
+          32768,
+          28672
+        ],
+        "median_task_us": 35.75,
+        "operations": {
+          "empty": 0,
+          "hits": 464,
+          "requests": 1075,
+          "source_words": 3269,
+          "sources": 796,
+          "unqueried": 296
+        },
+        "outside_tasks_median_us": 99.65,
+        "panel_with_open_close_median_us": 2454.35,
+        "raw_latency_observations": 4300,
+        "request_p95_us": 0.8,
+        "storage": {
+          "additional_pages_bytes": 8192,
+          "archive_bytes": 13076,
+          "baseline_bytes": 8192,
+          "client_bytes": 13076,
+          "client_codes": 796,
+          "dictionary_words": 2130,
+          "final_bytes": 36864,
+          "indexed_sources": 0,
+          "live_counter_count": 0,
+          "modeled_posting_key_pos_bytes": 0,
+          "postings": 0,
+          "repacked_archive_bytes": 28672,
+          "sources": 796
+        }
+      },
+      "Never": {
+        "avg_task_us": 60.52719298245614,
+        "final_pages_bytes_by_order": [
+          28672,
+          28672,
+          32768,
+          28672,
+          28672,
+          28672,
+          32768,
+          28672
+        ],
+        "median_task_us": 57.15,
+        "operations": {
+          "archive_reads": 1075,
+          "driver_blob_bytes": 22224,
+          "empty": 0,
+          "hits": 464,
+          "requests": 1075,
+          "source_words": 3269,
+          "sources": 796,
+          "unqueried": 296
+        },
+        "outside_tasks_median_us": 95.05,
+        "panel_with_open_close_median_us": 3583.2,
+        "raw_latency_observations": 4300,
+        "request_p95_us": 1.9,
+        "storage": {
+          "additional_pages_bytes": 8192,
+          "archive_bytes": 13076,
+          "baseline_bytes": 8192,
+          "client_bytes": 0,
+          "client_codes": 0,
+          "dictionary_words": 2130,
+          "final_bytes": 36864,
+          "indexed_sources": 0,
+          "live_counter_count": 0,
+          "modeled_posting_key_pos_bytes": 0,
+          "postings": 0,
+          "repacked_archive_bytes": 28672,
+          "sources": 796
+        }
+      }
+    }
+  }
+}
