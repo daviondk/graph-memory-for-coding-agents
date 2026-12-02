@@ -1,0 +1,1928 @@
+{
+  "panels": {
+    "codestory": {
+      "cost": {
+        "DIRECT-LRU": {
+          "evictions": 0,
+          "inserts": 122,
+          "peak": 4,
+          "resident_writes": 285,
+          "writes": 407
+        },
+        "DIRECT-PROTECT": {
+          "evictions": 74,
+          "inserts": 289,
+          "peak": 8,
+          "resident_writes": 360,
+          "writes": 649
+        },
+        "FIRST3": {
+          "evictions": 0,
+          "inserts": 183,
+          "peak": 7,
+          "resident_writes": 354,
+          "writes": 537
+        },
+        "FIRSTK": {
+          "evictions": 16,
+          "inserts": 231,
+          "peak": 8,
+          "resident_writes": 358,
+          "writes": 589
+        },
+        "LAST3": {
+          "evictions": 0,
+          "inserts": 178,
+          "peak": 8,
+          "resident_writes": 359,
+          "writes": 537
+        },
+        "MIX-FIFO": {
+          "evictions": 75,
+          "inserts": 290,
+          "peak": 8,
+          "resident_writes": 359,
+          "writes": 649
+        },
+        "MIX-LRU": {
+          "evictions": 75,
+          "inserts": 290,
+          "peak": 8,
+          "resident_writes": 359,
+          "writes": 649
+        },
+        "READ-LRU": {
+          "evictions": 0,
+          "inserts": 88,
+          "peak": 3,
+          "resident_writes": 40,
+          "writes": 128
+        },
+        "SAMPLE3": {
+          "evictions": 0,
+          "inserts": 180,
+          "peak": 7,
+          "resident_writes": 357,
+          "writes": 537
+        },
+        "SEARCH+EDIT": {
+          "evictions": 73,
+          "inserts": 280,
+          "peak": 8,
+          "resident_writes": 241,
+          "writes": 521
+        },
+        "SEARCH+READ": {
+          "evictions": 70,
+          "inserts": 256,
+          "peak": 8,
+          "resident_writes": 114,
+          "writes": 370
+        },
+        "SEARCH-LRU": {
+          "evictions": 63,
+          "inserts": 216,
+          "peak": 8,
+          "resident_writes": 26,
+          "writes": 242
+        },
+        "SLRU": {
+          "evictions": 74,
+          "inserts": 289,
+          "peak": 8,
+          "resident_writes": 360,
+          "writes": 649
+        }
+      },
+      "deduplicated_calls": {
+        "all": {
+          "contrasts": {
+            "DIRECT-PROTECT vs MIX-LRU": {
+              "ci95_pp": [
+                0.0,
+                1.9230769230769231
+              ],
+              "delta_pp": 0.6410256410256411,
+              "harmed_tasks": 0,
+              "improved_tasks": 1
+            },
+            "FIRST3 vs LAST3": {
+              "ci95_pp": [
+                -9.203296703296703,
+                10.639360639360639
+              ],
+              "delta_pp": 0.06243756243756238,
+              "harmed_tasks": 4,
+              "improved_tasks": 2
+            },
+            "FIRST3 vs MIX-LRU": {
+              "ci95_pp": [
+                -7.142857142857143,
+                1.8315018315018317
+              ],
+              "delta_pp": -2.043789543789544,
+              "harmed_tasks": 3,
+              "improved_tasks": 2
+            },
+            "FIRST3 vs SAMPLE3": {
+              "ci95_pp": [
+                -6.730769230769231,
+                10.576923076923077
+              ],
+              "delta_pp": 0.9615384615384616,
+              "harmed_tasks": 2,
+              "improved_tasks": 1
+            },
+            "MIX-LRU vs SEARCH+EDIT": {
+              "ci95_pp": [
+                -1.098901098901099,
+                2.838827838827839
+              ],
+              "delta_pp": 0.6410256410256411,
+              "harmed_tasks": 1,
+              "improved_tasks": 2
+            },
+            "MIX-LRU vs SEARCH+READ": {
+              "ci95_pp": [
+                0.0,
+                2.503052503052503
+              ],
+              "delta_pp": 0.9768009768009768,
+              "harmed_tasks": 0,
+              "improved_tasks": 2
+            },
+            "MIX-LRU vs SEARCH-LRU": {
+              "ci95_pp": [
+                1.098901098901099,
+                5.830280830280831
+              ],
+              "delta_pp": 3.357753357753358,
+              "harmed_tasks": 0,
+              "improved_tasks": 6
+            }
+          },
+          "counts": {
+            "ambiguous_ids": 9,
+            "different_decisions": 0,
+            "reads": 119,
+            "repeat_occurrences": 0,
+            "tasks_all": 28,
+            "tasks_with_reads": 26,
+            "unique_ids": 128,
+            "without_id": 0
+          },
+          "hits": {
+            "DIRECT-LRU": 38,
+            "DIRECT-PROTECT": 76,
+            "FIRST3": 73,
+            "FIRSTK": 75,
+            "LAST3": 77,
+            "MIX-FIFO": 75,
+            "MIX-LRU": 75,
+            "READ-LRU": 35,
+            "SAMPLE3": 75,
+            "SEARCH+EDIT": 74,
+            "SEARCH+READ": 72,
+            "SEARCH-LRU": 68,
+            "SLRU": 76
+          },
+          "provenance": {
+            "e": 3,
+            "er": 1,
+            "erw": 12,
+            "new": 37,
+            "rw": 22,
+            "w": 44
+          },
+          "task_macro": {
+            "DIRECT-LRU": 0.19303613053613053,
+            "DIRECT-PROTECT": 0.5985958485958486,
+            "FIRST3": 0.5717476967476968,
+            "FIRSTK": 0.5921855921855922,
+            "LAST3": 0.5711233211233211,
+            "MIX-FIFO": 0.5921855921855922,
+            "MIX-LRU": 0.5921855921855922,
+            "READ-LRU": 0.18326812076812077,
+            "SAMPLE3": 0.5621323121323122,
+            "SEARCH+EDIT": 0.5857753357753358,
+            "SEARCH+READ": 0.5824175824175825,
+            "SEARCH-LRU": 0.5586080586080586,
+            "SLRU": 0.5985958485958486
+          }
+        },
+        "new": {
+          "contrasts": {
+            "DIRECT-PROTECT vs MIX-LRU": {
+              "ci95_pp": [
+                0.0,
+                5.2631578947368425
+              ],
+              "delta_pp": 1.7543859649122808,
+              "harmed_tasks": 0,
+              "improved_tasks": 1
+            },
+            "FIRST3 vs LAST3": {
+              "ci95_pp": [
+                -18.157894736842106,
+                12.631578947368421
+              ],
+              "delta_pp": -2.84688995215311,
+              "harmed_tasks": 4,
+              "improved_tasks": 1
+            },
+            "FIRST3 vs MIX-LRU": {
+              "ci95_pp": [
+                -9.728867623604465,
+                4.912280701754386
+              ],
+              "delta_pp": -2.0574162679425836,
+              "harmed_tasks": 3,
+              "improved_tasks": 2
+            },
+            "FIRST3 vs SAMPLE3": {
+              "ci95_pp": [
+                -11.842105263157896,
+                14.473684210526315
+              ],
+              "delta_pp": 0.43859649122806993,
+              "harmed_tasks": 2,
+              "improved_tasks": 1
+            },
+            "MIX-LRU vs SEARCH+EDIT": {
+              "ci95_pp": [
+                -2.1052631578947367,
+                6.666666666666667
+              ],
+              "delta_pp": 1.7543859649122808,
+              "harmed_tasks": 1,
+              "improved_tasks": 2
+            },
+            "MIX-LRU vs SEARCH+READ": {
+              "ci95_pp": [
+                0.0,
+                4.251012145748988
+              ],
+              "delta_pp": 1.686909581646424,
+              "harmed_tasks": 0,
+              "improved_tasks": 2
+            },
+            "MIX-LRU vs SEARCH-LRU": {
+              "ci95_pp": [
+                2.1052631578947367,
+                11.443994601889338
+              ],
+              "delta_pp": 6.59919028340081,
+              "harmed_tasks": 0,
+              "improved_tasks": 6
+            }
+          },
+          "counts": {
+            "ambiguous_ids": 3,
+            "different_decisions": 0,
+            "reads": 81,
+            "repeat_occurrences": 0,
+            "tasks_all": 28,
+            "tasks_with_reads": 19,
+            "unique_ids": 84,
+            "without_id": 0
+          },
+          "hits": {
+            "DIRECT-LRU": 29,
+            "DIRECT-PROTECT": 54,
+            "FIRST3": 51,
+            "FIRSTK": 53,
+            "LAST3": 56,
+            "MIX-FIFO": 53,
+            "MIX-LRU": 53,
+            "READ-LRU": 26,
+            "SAMPLE3": 53,
+            "SEARCH+EDIT": 52,
+            "SEARCH+READ": 50,
+            "SEARCH-LRU": 46,
+            "SLRU": 54
+          },
+          "provenance": {
+            "e": 3,
+            "er": 1,
+            "erw": 8,
+            "new": 21,
+            "rw": 17,
+            "w": 31
+          },
+          "task_macro": {
+            "DIRECT-LRU": 0.2180345969819654,
+            "DIRECT-PROTECT": 0.5880566801619433,
+            "FIRST3": 0.5499386578333947,
+            "FIRSTK": 0.5705128205128205,
+            "LAST3": 0.5784075573549258,
+            "MIX-FIFO": 0.5705128205128205,
+            "MIX-LRU": 0.5705128205128205,
+            "READ-LRU": 0.20116550116550116,
+            "SAMPLE3": 0.545552692921114,
+            "SEARCH+EDIT": 0.5529689608636977,
+            "SEARCH+READ": 0.5536437246963563,
+            "SEARCH-LRU": 0.5045209176788125,
+            "SLRU": 0.5880566801619433
+          }
+        }
+      },
+      "nodes": 1532,
+      "parents_with_siblings": 0,
+      "scope_nodes": {
+        "continuation": 0,
+        "lateral": 0,
+        "old": 537,
+        "other_section": 995
+      },
+      "scopes": {
+        "all": {
+          "contrasts": {
+            "DIRECT-PROTECT vs MIX-LRU": {
+              "ci95_pp": [
+                0.0,
+                1.9230769230769231
+              ],
+              "delta_pp": 0.6410256410256411,
+              "harmed_tasks": 0,
+              "improved_tasks": 1
+            },
+            "FIRST3 vs LAST3": {
+              "ci95_pp": [
+                -9.203296703296703,
+                10.639360639360639
+              ],
+              "delta_pp": 0.06243756243756238,
+              "harmed_tasks": 4,
+              "improved_tasks": 2
+            },
+            "FIRST3 vs MIX-LRU": {
+              "ci95_pp": [
+                -7.142857142857143,
+                1.8315018315018317
+              ],
+              "delta_pp": -2.043789543789544,
+              "harmed_tasks": 3,
+              "improved_tasks": 2
+            },
+            "FIRST3 vs SAMPLE3": {
+              "ci95_pp": [
+                -6.730769230769231,
+                10.576923076923077
+              ],
+              "delta_pp": 0.9615384615384616,
+              "harmed_tasks": 2,
+              "improved_tasks": 1
+            },
+            "MIX-LRU vs SEARCH+EDIT": {
+              "ci95_pp": [
+                -1.098901098901099,
+                2.838827838827839
+              ],
+              "delta_pp": 0.6410256410256411,
+              "harmed_tasks": 1,
+              "improved_tasks": 2
+            },
+            "MIX-LRU vs SEARCH+READ": {
+              "ci95_pp": [
+                0.0,
+                2.503052503052503
+              ],
+              "delta_pp": 0.9768009768009768,
+              "harmed_tasks": 0,
+              "improved_tasks": 2
+            },
+            "MIX-LRU vs SEARCH-LRU": {
+              "ci95_pp": [
+                1.098901098901099,
+                5.830280830280831
+              ],
+              "delta_pp": 3.357753357753358,
+              "harmed_tasks": 0,
+              "improved_tasks": 6
+            }
+          },
+          "counts": {
+            "reads": 128,
+            "tasks_all": 28,
+            "tasks_with_reads": 26
+          },
+          "hits": {
+            "DIRECT-LRU": 43,
+            "DIRECT-PROTECT": 84,
+            "FIRST3": 81,
+            "FIRSTK": 83,
+            "LAST3": 85,
+            "MIX-FIFO": 83,
+            "MIX-LRU": 83,
+            "READ-LRU": 40,
+            "SAMPLE3": 83,
+            "SEARCH+EDIT": 82,
+            "SEARCH+READ": 80,
+            "SEARCH-LRU": 76,
+            "SLRU": 84
+          },
+          "provenance": {
+            "e": 3,
+            "er": 1,
+            "erw": 12,
+            "new": 38,
+            "rw": 27,
+            "w": 47
+          },
+          "task_macro": {
+            "DIRECT-LRU": 0.2379079254079254,
+            "DIRECT-PROTECT": 0.6146214896214897,
+            "FIRST3": 0.5877733377733377,
+            "FIRSTK": 0.6082112332112332,
+            "LAST3": 0.5871489621489622,
+            "MIX-FIFO": 0.6082112332112332,
+            "MIX-LRU": 0.6082112332112332,
+            "READ-LRU": 0.22813991563991565,
+            "SAMPLE3": 0.5781579531579532,
+            "SEARCH+EDIT": 0.6018009768009768,
+            "SEARCH+READ": 0.5984432234432234,
+            "SEARCH-LRU": 0.5746336996336996,
+            "SLRU": 0.6146214896214897
+          }
+        },
+        "continuation": {
+          "contrasts": {
+            "DIRECT-PROTECT vs MIX-LRU": null,
+            "FIRST3 vs LAST3": null,
+            "FIRST3 vs MIX-LRU": null,
+            "FIRST3 vs SAMPLE3": null,
+            "MIX-LRU vs SEARCH+EDIT": null,
+            "MIX-LRU vs SEARCH+READ": null,
+            "MIX-LRU vs SEARCH-LRU": null
+          },
+          "counts": {
+            "reads": 0,
+            "tasks_all": 28
+          },
+          "hits": {},
+          "provenance": {},
+          "task_macro": {
+            "DIRECT-LRU": null,
+            "DIRECT-PROTECT": null,
+            "FIRST3": null,
+            "FIRSTK": null,
+            "LAST3": null,
+            "MIX-FIFO": null,
+            "MIX-LRU": null,
+            "READ-LRU": null,
+            "SAMPLE3": null,
+            "SEARCH+EDIT": null,
+            "SEARCH+READ": null,
+            "SEARCH-LRU": null,
+            "SLRU": null
+          }
+        },
+        "lateral": {
+          "contrasts": {
+            "DIRECT-PROTECT vs MIX-LRU": null,
+            "FIRST3 vs LAST3": null,
+            "FIRST3 vs MIX-LRU": null,
+            "FIRST3 vs SAMPLE3": null,
+            "MIX-LRU vs SEARCH+EDIT": null,
+            "MIX-LRU vs SEARCH+READ": null,
+            "MIX-LRU vs SEARCH-LRU": null
+          },
+          "counts": {
+            "reads": 0,
+            "tasks_all": 28
+          },
+          "hits": {},
+          "provenance": {},
+          "task_macro": {
+            "DIRECT-LRU": null,
+            "DIRECT-PROTECT": null,
+            "FIRST3": null,
+            "FIRSTK": null,
+            "LAST3": null,
+            "MIX-FIFO": null,
+            "MIX-LRU": null,
+            "READ-LRU": null,
+            "SAMPLE3": null,
+            "SEARCH+EDIT": null,
+            "SEARCH+READ": null,
+            "SEARCH-LRU": null,
+            "SLRU": null
+          }
+        },
+        "new": {
+          "contrasts": {
+            "DIRECT-PROTECT vs MIX-LRU": {
+              "ci95_pp": [
+                0.0,
+                5.2631578947368425
+              ],
+              "delta_pp": 1.7543859649122808,
+              "harmed_tasks": 0,
+              "improved_tasks": 1
+            },
+            "FIRST3 vs LAST3": {
+              "ci95_pp": [
+                -18.157894736842106,
+                12.631578947368421
+              ],
+              "delta_pp": -2.84688995215311,
+              "harmed_tasks": 4,
+              "improved_tasks": 1
+            },
+            "FIRST3 vs MIX-LRU": {
+              "ci95_pp": [
+                -9.728867623604465,
+                4.912280701754386
+              ],
+              "delta_pp": -2.0574162679425836,
+              "harmed_tasks": 3,
+              "improved_tasks": 2
+            },
+            "FIRST3 vs SAMPLE3": {
+              "ci95_pp": [
+                -11.842105263157896,
+                14.473684210526315
+              ],
+              "delta_pp": 0.43859649122806993,
+              "harmed_tasks": 2,
+              "improved_tasks": 1
+            },
+            "MIX-LRU vs SEARCH+EDIT": {
+              "ci95_pp": [
+                -2.1052631578947367,
+                6.666666666666667
+              ],
+              "delta_pp": 1.7543859649122808,
+              "harmed_tasks": 1,
+              "improved_tasks": 2
+            },
+            "MIX-LRU vs SEARCH+READ": {
+              "ci95_pp": [
+                0.0,
+                4.251012145748988
+              ],
+              "delta_pp": 1.686909581646424,
+              "harmed_tasks": 0,
+              "improved_tasks": 2
+            },
+            "MIX-LRU vs SEARCH-LRU": {
+              "ci95_pp": [
+                2.1052631578947367,
+                11.443994601889338
+              ],
+              "delta_pp": 6.59919028340081,
+              "harmed_tasks": 0,
+              "improved_tasks": 6
+            }
+          },
+          "counts": {
+            "reads": 84,
+            "tasks_all": 28,
+            "tasks_with_reads": 19
+          },
+          "hits": {
+            "DIRECT-LRU": 30,
+            "DIRECT-PROTECT": 56,
+            "FIRST3": 53,
+            "FIRSTK": 55,
+            "LAST3": 58,
+            "MIX-FIFO": 55,
+            "MIX-LRU": 55,
+            "READ-LRU": 27,
+            "SAMPLE3": 55,
+            "SEARCH+EDIT": 54,
+            "SEARCH+READ": 52,
+            "SEARCH-LRU": 48,
+            "SLRU": 56
+          },
+          "provenance": {
+            "e": 3,
+            "er": 1,
+            "erw": 8,
+            "new": 22,
+            "rw": 18,
+            "w": 32
+          },
+          "task_macro": {
+            "DIRECT-LRU": 0.22856091277143908,
+            "DIRECT-PROTECT": 0.5933198380566802,
+            "FIRST3": 0.5552018157281315,
+            "FIRSTK": 0.5757759784075573,
+            "LAST3": 0.5836707152496626,
+            "MIX-FIFO": 0.5757759784075573,
+            "MIX-LRU": 0.5757759784075573,
+            "READ-LRU": 0.21169181695497485,
+            "SAMPLE3": 0.5508158508158508,
+            "SEARCH+EDIT": 0.5582321187584346,
+            "SEARCH+READ": 0.5589068825910931,
+            "SEARCH-LRU": 0.5097840755735492,
+            "SLRU": 0.5933198380566802
+          }
+        },
+        "old": {
+          "contrasts": {
+            "DIRECT-PROTECT vs MIX-LRU": {
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "harmed_tasks": 0,
+              "improved_tasks": 0
+            },
+            "FIRST3 vs LAST3": {
+              "ci95_pp": [
+                0.0,
+                3.5714285714285716
+              ],
+              "delta_pp": 1.1904761904761905,
+              "harmed_tasks": 0,
+              "improved_tasks": 1
+            },
+            "FIRST3 vs MIX-LRU": {
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "harmed_tasks": 0,
+              "improved_tasks": 0
+            },
+            "FIRST3 vs SAMPLE3": {
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "harmed_tasks": 0,
+              "improved_tasks": 0
+            },
+            "MIX-LRU vs SEARCH+EDIT": {
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "harmed_tasks": 0,
+              "improved_tasks": 0
+            },
+            "MIX-LRU vs SEARCH+READ": {
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "harmed_tasks": 0,
+              "improved_tasks": 0
+            },
+            "MIX-LRU vs SEARCH-LRU": {
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "harmed_tasks": 0,
+              "improved_tasks": 0
+            }
+          },
+          "counts": {
+            "reads": 44,
+            "tasks_all": 28,
+            "tasks_with_reads": 21
+          },
+          "hits": {
+            "DIRECT-LRU": 13,
+            "DIRECT-PROTECT": 28,
+            "FIRST3": 28,
+            "FIRSTK": 28,
+            "LAST3": 27,
+            "MIX-FIFO": 28,
+            "MIX-LRU": 28,
+            "READ-LRU": 13,
+            "SAMPLE3": 28,
+            "SEARCH+EDIT": 28,
+            "SEARCH+READ": 28,
+            "SEARCH-LRU": 28,
+            "SLRU": 28
+          },
+          "provenance": {
+            "erw": 4,
+            "new": 16,
+            "rw": 9,
+            "w": 15
+          },
+          "task_macro": {
+            "DIRECT-LRU": 0.18253968253968253,
+            "DIRECT-PROTECT": 0.5912698412698413,
+            "FIRST3": 0.5912698412698413,
+            "FIRSTK": 0.5912698412698413,
+            "LAST3": 0.5793650793650793,
+            "MIX-FIFO": 0.5912698412698413,
+            "MIX-LRU": 0.5912698412698413,
+            "READ-LRU": 0.18253968253968253,
+            "SAMPLE3": 0.5912698412698413,
+            "SEARCH+EDIT": 0.5912698412698413,
+            "SEARCH+READ": 0.5912698412698413,
+            "SEARCH-LRU": 0.5912698412698413,
+            "SLRU": 0.5912698412698413
+          }
+        },
+        "other_section": {
+          "contrasts": {
+            "DIRECT-PROTECT vs MIX-LRU": {
+              "ci95_pp": [
+                0.0,
+                5.2631578947368425
+              ],
+              "delta_pp": 1.7543859649122808,
+              "harmed_tasks": 0,
+              "improved_tasks": 1
+            },
+            "FIRST3 vs LAST3": {
+              "ci95_pp": [
+                -18.157894736842106,
+                12.631578947368421
+              ],
+              "delta_pp": -2.84688995215311,
+              "harmed_tasks": 4,
+              "improved_tasks": 1
+            },
+            "FIRST3 vs MIX-LRU": {
+              "ci95_pp": [
+                -9.728867623604465,
+                4.912280701754386
+              ],
+              "delta_pp": -2.0574162679425836,
+              "harmed_tasks": 3,
+              "improved_tasks": 2
+            },
+            "FIRST3 vs SAMPLE3": {
+              "ci95_pp": [
+                -11.842105263157896,
+                14.473684210526315
+              ],
+              "delta_pp": 0.43859649122806993,
+              "harmed_tasks": 2,
+              "improved_tasks": 1
+            },
+            "MIX-LRU vs SEARCH+EDIT": {
+              "ci95_pp": [
+                -2.1052631578947367,
+                6.666666666666667
+              ],
+              "delta_pp": 1.7543859649122808,
+              "harmed_tasks": 1,
+              "improved_tasks": 2
+            },
+            "MIX-LRU vs SEARCH+READ": {
+              "ci95_pp": [
+                0.0,
+                4.251012145748988
+              ],
+              "delta_pp": 1.686909581646424,
+              "harmed_tasks": 0,
+              "improved_tasks": 2
+            },
+            "MIX-LRU vs SEARCH-LRU": {
+              "ci95_pp": [
+                2.1052631578947367,
+                11.443994601889338
+              ],
+              "delta_pp": 6.59919028340081,
+              "harmed_tasks": 0,
+              "improved_tasks": 6
+            }
+          },
+          "counts": {
+            "reads": 84,
+            "tasks_all": 28,
+            "tasks_with_reads": 19
+          },
+          "hits": {
+            "DIRECT-LRU": 30,
+            "DIRECT-PROTECT": 56,
+            "FIRST3": 53,
+            "FIRSTK": 55,
+            "LAST3": 58,
+            "MIX-FIFO": 55,
+            "MIX-LRU": 55,
+            "READ-LRU": 27,
+            "SAMPLE3": 55,
+            "SEARCH+EDIT": 54,
+            "SEARCH+READ": 52,
+            "SEARCH-LRU": 48,
+            "SLRU": 56
+          },
+          "provenance": {
+            "e": 3,
+            "er": 1,
+            "erw": 8,
+            "new": 22,
+            "rw": 18,
+            "w": 32
+          },
+          "task_macro": {
+            "DIRECT-LRU": 0.22856091277143908,
+            "DIRECT-PROTECT": 0.5933198380566802,
+            "FIRST3": 0.5552018157281315,
+            "FIRSTK": 0.5757759784075573,
+            "LAST3": 0.5836707152496626,
+            "MIX-FIFO": 0.5757759784075573,
+            "MIX-LRU": 0.5757759784075573,
+            "READ-LRU": 0.21169181695497485,
+            "SAMPLE3": 0.5508158508158508,
+            "SEARCH+EDIT": 0.5582321187584346,
+            "SEARCH+READ": 0.5589068825910931,
+            "SEARCH-LRU": 0.5097840755735492,
+            "SLRU": 0.5933198380566802
+          }
+        }
+      }
+    },
+    "independent": {
+      "cost": {
+        "DIRECT-LRU": {
+          "evictions": 0,
+          "inserts": 51,
+          "peak": 7,
+          "resident_writes": 120,
+          "writes": 171
+        },
+        "DIRECT-PROTECT": {
+          "evictions": 574,
+          "inserts": 681,
+          "peak": 8,
+          "resident_writes": 179,
+          "writes": 860
+        },
+        "FIRST3": {
+          "evictions": 62,
+          "inserts": 167,
+          "peak": 8,
+          "resident_writes": 180,
+          "writes": 347
+        },
+        "FIRSTK": {
+          "evictions": 214,
+          "inserts": 321,
+          "peak": 8,
+          "resident_writes": 182,
+          "writes": 503
+        },
+        "LAST3": {
+          "evictions": 65,
+          "inserts": 170,
+          "peak": 8,
+          "resident_writes": 177,
+          "writes": 347
+        },
+        "MIX-FIFO": {
+          "evictions": 578,
+          "inserts": 685,
+          "peak": 8,
+          "resident_writes": 175,
+          "writes": 860
+        },
+        "MIX-LRU": {
+          "evictions": 577,
+          "inserts": 684,
+          "peak": 8,
+          "resident_writes": 176,
+          "writes": 860
+        },
+        "READ-LRU": {
+          "evictions": 0,
+          "inserts": 44,
+          "peak": 7,
+          "resident_writes": 65,
+          "writes": 109
+        },
+        "SAMPLE3": {
+          "evictions": 66,
+          "inserts": 171,
+          "peak": 8,
+          "resident_writes": 176,
+          "writes": 347
+        },
+        "SEARCH+EDIT": {
+          "evictions": 567,
+          "inserts": 673,
+          "peak": 8,
+          "resident_writes": 78,
+          "writes": 751
+        },
+        "SEARCH+READ": {
+          "evictions": 570,
+          "inserts": 676,
+          "peak": 8,
+          "resident_writes": 122,
+          "writes": 798
+        },
+        "SEARCH-LRU": {
+          "evictions": 557,
+          "inserts": 662,
+          "peak": 8,
+          "resident_writes": 27,
+          "writes": 689
+        },
+        "SLRU": {
+          "evictions": 574,
+          "inserts": 681,
+          "peak": 8,
+          "resident_writes": 179,
+          "writes": 860
+        }
+      },
+      "nodes": 553,
+      "parents_with_siblings": 0,
+      "scope_nodes": {
+        "continuation": 15,
+        "lateral": 0,
+        "old": 538,
+        "other_section": 0
+      },
+      "scopes": {
+        "all": {
+          "contrasts": {
+            "DIRECT-PROTECT vs MIX-LRU": {
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "harmed_tasks": 0,
+              "improved_tasks": 0
+            },
+            "FIRST3 vs LAST3": {
+              "ci95_pp": [
+                -7.142857142857143,
+                2.3809523809523805
+              ],
+              "delta_pp": -1.5873015873015874,
+              "harmed_tasks": 1,
+              "improved_tasks": 1
+            },
+            "FIRST3 vs MIX-LRU": {
+              "ci95_pp": [
+                -7.142857142857143,
+                0.0
+              ],
+              "delta_pp": -2.380952380952381,
+              "harmed_tasks": 1,
+              "improved_tasks": 0
+            },
+            "FIRST3 vs SAMPLE3": {
+              "ci95_pp": [
+                -7.142857142857143,
+                2.142857142857143
+              ],
+              "delta_pp": -1.6666666666666667,
+              "harmed_tasks": 1,
+              "improved_tasks": 1
+            },
+            "MIX-LRU vs SEARCH+EDIT": {
+              "ci95_pp": [
+                8.639455782312925,
+                23.273809523809526
+              ],
+              "delta_pp": 15.768140589569162,
+              "harmed_tasks": 0,
+              "improved_tasks": 10
+            },
+            "MIX-LRU vs SEARCH+READ": {
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "harmed_tasks": 0,
+              "improved_tasks": 0
+            },
+            "MIX-LRU vs SEARCH-LRU": {
+              "ci95_pp": [
+                8.639455782312925,
+                23.273809523809526
+              ],
+              "delta_pp": 15.768140589569162,
+              "harmed_tasks": 0,
+              "improved_tasks": 10
+            }
+          },
+          "counts": {
+            "reads": 109,
+            "tasks_all": 14,
+            "tasks_with_reads": 14
+          },
+          "hits": {
+            "DIRECT-LRU": 65,
+            "DIRECT-PROTECT": 81,
+            "FIRST3": 80,
+            "FIRSTK": 81,
+            "LAST3": 80,
+            "MIX-FIFO": 81,
+            "MIX-LRU": 81,
+            "READ-LRU": 65,
+            "SAMPLE3": 80,
+            "SEARCH+EDIT": 65,
+            "SEARCH+READ": 81,
+            "SEARCH-LRU": 65,
+            "SLRU": 81
+          },
+          "provenance": {
+            "erw": 4,
+            "new": 26,
+            "r": 16,
+            "rw": 45,
+            "w": 18
+          },
+          "task_macro": {
+            "DIRECT-LRU": 0.5638038548752834,
+            "DIRECT-PROTECT": 0.714937641723356,
+            "FIRST3": 0.6911281179138322,
+            "FIRSTK": 0.714937641723356,
+            "LAST3": 0.707001133786848,
+            "MIX-FIFO": 0.714937641723356,
+            "MIX-LRU": 0.714937641723356,
+            "READ-LRU": 0.5638038548752834,
+            "SAMPLE3": 0.7077947845804988,
+            "SEARCH+EDIT": 0.5572562358276644,
+            "SEARCH+READ": 0.714937641723356,
+            "SEARCH-LRU": 0.5572562358276644,
+            "SLRU": 0.714937641723356
+          }
+        },
+        "continuation": {
+          "contrasts": {
+            "DIRECT-PROTECT vs MIX-LRU": null,
+            "FIRST3 vs LAST3": null,
+            "FIRST3 vs MIX-LRU": null,
+            "FIRST3 vs SAMPLE3": null,
+            "MIX-LRU vs SEARCH+EDIT": null,
+            "MIX-LRU vs SEARCH+READ": null,
+            "MIX-LRU vs SEARCH-LRU": null
+          },
+          "counts": {
+            "reads": 0,
+            "tasks_all": 14
+          },
+          "hits": {},
+          "provenance": {},
+          "task_macro": {
+            "DIRECT-LRU": null,
+            "DIRECT-PROTECT": null,
+            "FIRST3": null,
+            "FIRSTK": null,
+            "LAST3": null,
+            "MIX-FIFO": null,
+            "MIX-LRU": null,
+            "READ-LRU": null,
+            "SAMPLE3": null,
+            "SEARCH+EDIT": null,
+            "SEARCH+READ": null,
+            "SEARCH-LRU": null,
+            "SLRU": null
+          }
+        },
+        "lateral": {
+          "contrasts": {
+            "DIRECT-PROTECT vs MIX-LRU": null,
+            "FIRST3 vs LAST3": null,
+            "FIRST3 vs MIX-LRU": null,
+            "FIRST3 vs SAMPLE3": null,
+            "MIX-LRU vs SEARCH+EDIT": null,
+            "MIX-LRU vs SEARCH+READ": null,
+            "MIX-LRU vs SEARCH-LRU": null
+          },
+          "counts": {
+            "reads": 0,
+            "tasks_all": 14
+          },
+          "hits": {},
+          "provenance": {},
+          "task_macro": {
+            "DIRECT-LRU": null,
+            "DIRECT-PROTECT": null,
+            "FIRST3": null,
+            "FIRSTK": null,
+            "LAST3": null,
+            "MIX-FIFO": null,
+            "MIX-LRU": null,
+            "READ-LRU": null,
+            "SAMPLE3": null,
+            "SEARCH+EDIT": null,
+            "SEARCH+READ": null,
+            "SEARCH-LRU": null,
+            "SLRU": null
+          }
+        },
+        "new": {
+          "contrasts": {
+            "DIRECT-PROTECT vs MIX-LRU": null,
+            "FIRST3 vs LAST3": null,
+            "FIRST3 vs MIX-LRU": null,
+            "FIRST3 vs SAMPLE3": null,
+            "MIX-LRU vs SEARCH+EDIT": null,
+            "MIX-LRU vs SEARCH+READ": null,
+            "MIX-LRU vs SEARCH-LRU": null
+          },
+          "counts": {
+            "reads": 0,
+            "tasks_all": 14
+          },
+          "hits": {},
+          "provenance": {},
+          "task_macro": {
+            "DIRECT-LRU": null,
+            "DIRECT-PROTECT": null,
+            "FIRST3": null,
+            "FIRSTK": null,
+            "LAST3": null,
+            "MIX-FIFO": null,
+            "MIX-LRU": null,
+            "READ-LRU": null,
+            "SAMPLE3": null,
+            "SEARCH+EDIT": null,
+            "SEARCH+READ": null,
+            "SEARCH-LRU": null,
+            "SLRU": null
+          }
+        },
+        "old": {
+          "contrasts": {
+            "DIRECT-PROTECT vs MIX-LRU": {
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "harmed_tasks": 0,
+              "improved_tasks": 0
+            },
+            "FIRST3 vs LAST3": {
+              "ci95_pp": [
+                -7.142857142857143,
+                2.3809523809523805
+              ],
+              "delta_pp": -1.5873015873015874,
+              "harmed_tasks": 1,
+              "improved_tasks": 1
+            },
+            "FIRST3 vs MIX-LRU": {
+              "ci95_pp": [
+                -7.142857142857143,
+                0.0
+              ],
+              "delta_pp": -2.380952380952381,
+              "harmed_tasks": 1,
+              "improved_tasks": 0
+            },
+            "FIRST3 vs SAMPLE3": {
+              "ci95_pp": [
+                -7.142857142857143,
+                2.142857142857143
+              ],
+              "delta_pp": -1.6666666666666667,
+              "harmed_tasks": 1,
+              "improved_tasks": 1
+            },
+            "MIX-LRU vs SEARCH+EDIT": {
+              "ci95_pp": [
+                8.639455782312925,
+                23.273809523809526
+              ],
+              "delta_pp": 15.768140589569162,
+              "harmed_tasks": 0,
+              "improved_tasks": 10
+            },
+            "MIX-LRU vs SEARCH+READ": {
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "harmed_tasks": 0,
+              "improved_tasks": 0
+            },
+            "MIX-LRU vs SEARCH-LRU": {
+              "ci95_pp": [
+                8.639455782312925,
+                23.273809523809526
+              ],
+              "delta_pp": 15.768140589569162,
+              "harmed_tasks": 0,
+              "improved_tasks": 10
+            }
+          },
+          "counts": {
+            "reads": 109,
+            "tasks_all": 14,
+            "tasks_with_reads": 14
+          },
+          "hits": {
+            "DIRECT-LRU": 65,
+            "DIRECT-PROTECT": 81,
+            "FIRST3": 80,
+            "FIRSTK": 81,
+            "LAST3": 80,
+            "MIX-FIFO": 81,
+            "MIX-LRU": 81,
+            "READ-LRU": 65,
+            "SAMPLE3": 80,
+            "SEARCH+EDIT": 65,
+            "SEARCH+READ": 81,
+            "SEARCH-LRU": 65,
+            "SLRU": 81
+          },
+          "provenance": {
+            "erw": 4,
+            "new": 26,
+            "r": 16,
+            "rw": 45,
+            "w": 18
+          },
+          "task_macro": {
+            "DIRECT-LRU": 0.5638038548752834,
+            "DIRECT-PROTECT": 0.714937641723356,
+            "FIRST3": 0.6911281179138322,
+            "FIRSTK": 0.714937641723356,
+            "LAST3": 0.707001133786848,
+            "MIX-FIFO": 0.714937641723356,
+            "MIX-LRU": 0.714937641723356,
+            "READ-LRU": 0.5638038548752834,
+            "SAMPLE3": 0.7077947845804988,
+            "SEARCH+EDIT": 0.5572562358276644,
+            "SEARCH+READ": 0.714937641723356,
+            "SEARCH-LRU": 0.5572562358276644,
+            "SLRU": 0.714937641723356
+          }
+        },
+        "other_section": {
+          "contrasts": {
+            "DIRECT-PROTECT vs MIX-LRU": null,
+            "FIRST3 vs LAST3": null,
+            "FIRST3 vs MIX-LRU": null,
+            "FIRST3 vs SAMPLE3": null,
+            "MIX-LRU vs SEARCH+EDIT": null,
+            "MIX-LRU vs SEARCH+READ": null,
+            "MIX-LRU vs SEARCH-LRU": null
+          },
+          "counts": {
+            "reads": 0,
+            "tasks_all": 14
+          },
+          "hits": {},
+          "provenance": {},
+          "task_macro": {
+            "DIRECT-LRU": null,
+            "DIRECT-PROTECT": null,
+            "FIRST3": null,
+            "FIRSTK": null,
+            "LAST3": null,
+            "MIX-FIFO": null,
+            "MIX-LRU": null,
+            "READ-LRU": null,
+            "SAMPLE3": null,
+            "SEARCH+EDIT": null,
+            "SEARCH+READ": null,
+            "SEARCH-LRU": null,
+            "SLRU": null
+          }
+        }
+      }
+    },
+    "moatless": {
+      "cost": {
+        "DIRECT-LRU": {
+          "evictions": 1,
+          "inserts": 122,
+          "peak": 8,
+          "resident_writes": 241,
+          "writes": 363
+        },
+        "DIRECT-PROTECT": {
+          "evictions": 599,
+          "inserts": 791,
+          "peak": 8,
+          "resident_writes": 390,
+          "writes": 1181
+        },
+        "FIRST3": {
+          "evictions": 138,
+          "inserts": 325,
+          "peak": 8,
+          "resident_writes": 391,
+          "writes": 716
+        },
+        "FIRSTK": {
+          "evictions": 363,
+          "inserts": 555,
+          "peak": 8,
+          "resident_writes": 391,
+          "writes": 946
+        },
+        "LAST3": {
+          "evictions": 149,
+          "inserts": 336,
+          "peak": 8,
+          "resident_writes": 380,
+          "writes": 716
+        },
+        "MIX-FIFO": {
+          "evictions": 604,
+          "inserts": 796,
+          "peak": 8,
+          "resident_writes": 385,
+          "writes": 1181
+        },
+        "MIX-LRU": {
+          "evictions": 602,
+          "inserts": 794,
+          "peak": 8,
+          "resident_writes": 387,
+          "writes": 1181
+        },
+        "READ-LRU": {
+          "evictions": 1,
+          "inserts": 104,
+          "peak": 8,
+          "resident_writes": 132,
+          "writes": 236
+        },
+        "SAMPLE3": {
+          "evictions": 147,
+          "inserts": 334,
+          "peak": 8,
+          "resident_writes": 382,
+          "writes": 716
+        },
+        "SEARCH+EDIT": {
+          "evictions": 582,
+          "inserts": 764,
+          "peak": 8,
+          "resident_writes": 181,
+          "writes": 945
+        },
+        "SEARCH+READ": {
+          "evictions": 585,
+          "inserts": 774,
+          "peak": 8,
+          "resident_writes": 280,
+          "writes": 1054
+        },
+        "SEARCH-LRU": {
+          "evictions": 551,
+          "inserts": 722,
+          "peak": 8,
+          "resident_writes": 96,
+          "writes": 818
+        },
+        "SLRU": {
+          "evictions": 596,
+          "inserts": 788,
+          "peak": 8,
+          "resident_writes": 393,
+          "writes": 1181
+        }
+      },
+      "nodes": 1213,
+      "parents_with_siblings": 0,
+      "scope_nodes": {
+        "continuation": 247,
+        "lateral": 0,
+        "old": 966,
+        "other_section": 0
+      },
+      "scopes": {
+        "all": {
+          "contrasts": {
+            "DIRECT-PROTECT vs MIX-LRU": {
+              "ci95_pp": [
+                -1.6483516483516485,
+                0.0
+              ],
+              "delta_pp": -0.5494505494505495,
+              "harmed_tasks": 1,
+              "improved_tasks": 0
+            },
+            "FIRST3 vs LAST3": {
+              "ci95_pp": [
+                -4.752747252747254,
+                0.5769230769230769
+              ],
+              "delta_pp": -1.6391941391941394,
+              "harmed_tasks": 3,
+              "improved_tasks": 2
+            },
+            "FIRST3 vs MIX-LRU": {
+              "ci95_pp": [
+                -1.6483516483516485,
+                1.282051282051282
+              ],
+              "delta_pp": -0.12210012210012214,
+              "harmed_tasks": 1,
+              "improved_tasks": 1
+            },
+            "FIRST3 vs SAMPLE3": {
+              "ci95_pp": [
+                -4.70467032967033,
+                0.4807692307692308
+              ],
+              "delta_pp": -1.5911172161172162,
+              "harmed_tasks": 2,
+              "improved_tasks": 1
+            },
+            "MIX-LRU vs SEARCH+EDIT": {
+              "ci95_pp": [
+                10.330550859397013,
+                22.824483209098595
+              ],
+              "delta_pp": 16.407486744025206,
+              "harmed_tasks": 0,
+              "improved_tasks": 17
+            },
+            "MIX-LRU vs SEARCH+READ": {
+              "ci95_pp": [
+                0.0,
+                3.5897435897435903
+              ],
+              "delta_pp": 1.4102564102564104,
+              "harmed_tasks": 0,
+              "improved_tasks": 2
+            },
+            "MIX-LRU vs SEARCH-LRU": {
+              "ci95_pp": [
+                12.182891894430355,
+                27.360630822169284
+              ],
+              "delta_pp": 19.553854265392726,
+              "harmed_tasks": 1,
+              "improved_tasks": 18
+            }
+          },
+          "counts": {
+            "reads": 236,
+            "tasks_all": 26,
+            "tasks_with_reads": 26
+          },
+          "hits": {
+            "DIRECT-LRU": 134,
+            "DIRECT-PROTECT": 157,
+            "FIRST3": 158,
+            "FIRSTK": 158,
+            "LAST3": 159,
+            "MIX-FIFO": 158,
+            "MIX-LRU": 158,
+            "READ-LRU": 132,
+            "SAMPLE3": 159,
+            "SEARCH+EDIT": 124,
+            "SEARCH+READ": 156,
+            "SEARCH-LRU": 118,
+            "SLRU": 156
+          },
+          "provenance": {
+            "e": 2,
+            "er": 5,
+            "erw": 10,
+            "new": 75,
+            "r": 33,
+            "rw": 84,
+            "w": 27
+          },
+          "task_macro": {
+            "DIRECT-LRU": 0.484358323300631,
+            "DIRECT-PROTECT": 0.5631424665078512,
+            "FIRST3": 0.5674159707813554,
+            "FIRSTK": 0.5686369720023566,
+            "LAST3": 0.5838079121732968,
+            "MIX-FIFO": 0.5686369720023566,
+            "MIX-LRU": 0.5686369720023566,
+            "READ-LRU": 0.4702557591980669,
+            "SAMPLE3": 0.5833271429425275,
+            "SEARCH+EDIT": 0.40456210456210456,
+            "SEARCH+READ": 0.5545344078997925,
+            "SEARCH-LRU": 0.37309842934842935,
+            "SLRU": 0.5588689622343468
+          }
+        },
+        "continuation": {
+          "contrasts": {
+            "DIRECT-PROTECT vs MIX-LRU": {
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "harmed_tasks": 0,
+              "improved_tasks": 0
+            },
+            "FIRST3 vs LAST3": {
+              "ci95_pp": [
+                0.0,
+                4.545454545454546
+              ],
+              "delta_pp": 1.5151515151515154,
+              "harmed_tasks": 0,
+              "improved_tasks": 1
+            },
+            "FIRST3 vs MIX-LRU": {
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "harmed_tasks": 0,
+              "improved_tasks": 0
+            },
+            "FIRST3 vs SAMPLE3": {
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "harmed_tasks": 0,
+              "improved_tasks": 0
+            },
+            "MIX-LRU vs SEARCH+EDIT": {
+              "ci95_pp": [
+                1.9607843137254903,
+                14.341736694677872
+              ],
+              "delta_pp": 7.675070028011205,
+              "harmed_tasks": 0,
+              "improved_tasks": 3
+            },
+            "MIX-LRU vs SEARCH+READ": {
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "harmed_tasks": 0,
+              "improved_tasks": 0
+            },
+            "MIX-LRU vs SEARCH-LRU": {
+              "ci95_pp": [
+                1.9607843137254903,
+                23.92156862745098
+              ],
+              "delta_pp": 11.008403361344538,
+              "harmed_tasks": 0,
+              "improved_tasks": 3
+            }
+          },
+          "counts": {
+            "reads": 46,
+            "tasks_all": 26,
+            "tasks_with_reads": 6
+          },
+          "hits": {
+            "DIRECT-LRU": 34,
+            "DIRECT-PROTECT": 40,
+            "FIRST3": 40,
+            "FIRSTK": 40,
+            "LAST3": 39,
+            "MIX-FIFO": 40,
+            "MIX-LRU": 40,
+            "READ-LRU": 34,
+            "SAMPLE3": 40,
+            "SEARCH+EDIT": 36,
+            "SEARCH+READ": 40,
+            "SEARCH-LRU": 35,
+            "SLRU": 40
+          },
+          "provenance": {
+            "er": 1,
+            "erw": 8,
+            "new": 6,
+            "r": 4,
+            "rw": 21,
+            "w": 6
+          },
+          "task_macro": {
+            "DIRECT-LRU": 0.7718869365928189,
+            "DIRECT-PROTECT": 0.9024700789406672,
+            "FIRST3": 0.9024700789406672,
+            "FIRSTK": 0.9024700789406672,
+            "LAST3": 0.8873185637891521,
+            "MIX-FIFO": 0.9024700789406672,
+            "MIX-LRU": 0.9024700789406672,
+            "READ-LRU": 0.7718869365928189,
+            "SAMPLE3": 0.9024700789406672,
+            "SEARCH+EDIT": 0.8257193786605551,
+            "SEARCH+READ": 0.9024700789406672,
+            "SEARCH-LRU": 0.7923860453272218,
+            "SLRU": 0.9024700789406672
+          }
+        },
+        "lateral": {
+          "contrasts": {
+            "DIRECT-PROTECT vs MIX-LRU": null,
+            "FIRST3 vs LAST3": null,
+            "FIRST3 vs MIX-LRU": null,
+            "FIRST3 vs SAMPLE3": null,
+            "MIX-LRU vs SEARCH+EDIT": null,
+            "MIX-LRU vs SEARCH+READ": null,
+            "MIX-LRU vs SEARCH-LRU": null
+          },
+          "counts": {
+            "reads": 0,
+            "tasks_all": 26
+          },
+          "hits": {},
+          "provenance": {},
+          "task_macro": {
+            "DIRECT-LRU": null,
+            "DIRECT-PROTECT": null,
+            "FIRST3": null,
+            "FIRSTK": null,
+            "LAST3": null,
+            "MIX-FIFO": null,
+            "MIX-LRU": null,
+            "READ-LRU": null,
+            "SAMPLE3": null,
+            "SEARCH+EDIT": null,
+            "SEARCH+READ": null,
+            "SEARCH-LRU": null,
+            "SLRU": null
+          }
+        },
+        "new": {
+          "contrasts": {
+            "DIRECT-PROTECT vs MIX-LRU": {
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "harmed_tasks": 0,
+              "improved_tasks": 0
+            },
+            "FIRST3 vs LAST3": {
+              "ci95_pp": [
+                0.0,
+                4.545454545454546
+              ],
+              "delta_pp": 1.5151515151515154,
+              "harmed_tasks": 0,
+              "improved_tasks": 1
+            },
+            "FIRST3 vs MIX-LRU": {
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "harmed_tasks": 0,
+              "improved_tasks": 0
+            },
+            "FIRST3 vs SAMPLE3": {
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "harmed_tasks": 0,
+              "improved_tasks": 0
+            },
+            "MIX-LRU vs SEARCH+EDIT": {
+              "ci95_pp": [
+                1.9607843137254903,
+                14.341736694677872
+              ],
+              "delta_pp": 7.675070028011205,
+              "harmed_tasks": 0,
+              "improved_tasks": 3
+            },
+            "MIX-LRU vs SEARCH+READ": {
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "harmed_tasks": 0,
+              "improved_tasks": 0
+            },
+            "MIX-LRU vs SEARCH-LRU": {
+              "ci95_pp": [
+                1.9607843137254903,
+                23.92156862745098
+              ],
+              "delta_pp": 11.008403361344538,
+              "harmed_tasks": 0,
+              "improved_tasks": 3
+            }
+          },
+          "counts": {
+            "reads": 46,
+            "tasks_all": 26,
+            "tasks_with_reads": 6
+          },
+          "hits": {
+            "DIRECT-LRU": 34,
+            "DIRECT-PROTECT": 40,
+            "FIRST3": 40,
+            "FIRSTK": 40,
+            "LAST3": 39,
+            "MIX-FIFO": 40,
+            "MIX-LRU": 40,
+            "READ-LRU": 34,
+            "SAMPLE3": 40,
+            "SEARCH+EDIT": 36,
+            "SEARCH+READ": 40,
+            "SEARCH-LRU": 35,
+            "SLRU": 40
+          },
+          "provenance": {
+            "er": 1,
+            "erw": 8,
+            "new": 6,
+            "r": 4,
+            "rw": 21,
+            "w": 6
+          },
+          "task_macro": {
+            "DIRECT-LRU": 0.7718869365928189,
+            "DIRECT-PROTECT": 0.9024700789406672,
+            "FIRST3": 0.9024700789406672,
+            "FIRSTK": 0.9024700789406672,
+            "LAST3": 0.8873185637891521,
+            "MIX-FIFO": 0.9024700789406672,
+            "MIX-LRU": 0.9024700789406672,
+            "READ-LRU": 0.7718869365928189,
+            "SAMPLE3": 0.9024700789406672,
+            "SEARCH+EDIT": 0.8257193786605551,
+            "SEARCH+READ": 0.9024700789406672,
+            "SEARCH-LRU": 0.7923860453272218,
+            "SLRU": 0.9024700789406672
+          }
+        },
+        "old": {
+          "contrasts": {
+            "DIRECT-PROTECT vs MIX-LRU": {
+              "ci95_pp": [
+                -1.6483516483516485,
+                0.0
+              ],
+              "delta_pp": -0.5494505494505495,
+              "harmed_tasks": 1,
+              "improved_tasks": 0
+            },
+            "FIRST3 vs LAST3": {
+              "ci95_pp": [
+                -5.18925518925519,
+                0.3496503496503497
+              ],
+              "delta_pp": -1.9092019092019092,
+              "harmed_tasks": 3,
+              "improved_tasks": 1
+            },
+            "FIRST3 vs MIX-LRU": {
+              "ci95_pp": [
+                -1.6483516483516485,
+                1.282051282051282
+              ],
+              "delta_pp": -0.12210012210012214,
+              "harmed_tasks": 1,
+              "improved_tasks": 1
+            },
+            "FIRST3 vs SAMPLE3": {
+              "ci95_pp": [
+                -4.595404595404596,
+                0.6993006993006994
+              ],
+              "delta_pp": -1.4818514818514819,
+              "harmed_tasks": 2,
+              "improved_tasks": 1
+            },
+            "MIX-LRU vs SEARCH+EDIT": {
+              "ci95_pp": [
+                9.770357847280923,
+                22.5425749464211
+              ],
+              "delta_pp": 15.970685297608375,
+              "harmed_tasks": 0,
+              "improved_tasks": 15
+            },
+            "MIX-LRU vs SEARCH+READ": {
+              "ci95_pp": [
+                0.0,
+                3.5897435897435903
+              ],
+              "delta_pp": 1.4102564102564104,
+              "harmed_tasks": 0,
+              "improved_tasks": 2
+            },
+            "MIX-LRU vs SEARCH-LRU": {
+              "ci95_pp": [
+                11.340038166961243,
+                26.9398443436905
+              ],
+              "delta_pp": 18.87666820359128,
+              "harmed_tasks": 1,
+              "improved_tasks": 16
+            }
+          },
+          "counts": {
+            "reads": 190,
+            "tasks_all": 26,
+            "tasks_with_reads": 26
+          },
+          "hits": {
+            "DIRECT-LRU": 100,
+            "DIRECT-PROTECT": 117,
+            "FIRST3": 118,
+            "FIRSTK": 118,
+            "LAST3": 120,
+            "MIX-FIFO": 118,
+            "MIX-LRU": 118,
+            "READ-LRU": 98,
+            "SAMPLE3": 119,
+            "SEARCH+EDIT": 88,
+            "SEARCH+READ": 116,
+            "SEARCH-LRU": 83,
+            "SLRU": 116
+          },
+          "provenance": {
+            "e": 2,
+            "er": 4,
+            "erw": 2,
+            "new": 69,
+            "r": 29,
+            "rw": 63,
+            "w": 21
+          },
+          "task_macro": {
+            "DIRECT-LRU": 0.47670032958494496,
+            "DIRECT-PROTECT": 0.5572618620695544,
+            "FIRST3": 0.5615353663430587,
+            "FIRSTK": 0.5627563675640599,
+            "LAST3": 0.5806273854350777,
+            "MIX-FIFO": 0.5627563675640599,
+            "MIX-LRU": 0.5627563675640599,
+            "READ-LRU": 0.46259776548238085,
+            "SAMPLE3": 0.5763538811615735,
+            "SEARCH+EDIT": 0.4030495145879761,
+            "SEARCH+READ": 0.5486538034614957,
+            "SEARCH-LRU": 0.37398968552814704,
+            "SLRU": 0.5508516056592979
+          }
+        },
+        "other_section": {
+          "contrasts": {
+            "DIRECT-PROTECT vs MIX-LRU": null,
+            "FIRST3 vs LAST3": null,
+            "FIRST3 vs MIX-LRU": null,
+            "FIRST3 vs SAMPLE3": null,
+            "MIX-LRU vs SEARCH+EDIT": null,
+            "MIX-LRU vs SEARCH+READ": null,
+            "MIX-LRU vs SEARCH-LRU": null
+          },
+          "counts": {
+            "reads": 0,
+            "tasks_all": 26
+          },
+          "hits": {},
+          "provenance": {},
+          "task_macro": {
+            "DIRECT-LRU": null,
+            "DIRECT-PROTECT": null,
+            "FIRST3": null,
+            "FIRSTK": null,
+            "LAST3": null,
+            "MIX-FIFO": null,
+            "MIX-LRU": null,
+            "READ-LRU": null,
+            "SAMPLE3": null,
+            "SEARCH+EDIT": null,
+            "SEARCH+READ": null,
+            "SEARCH-LRU": null,
+            "SLRU": null
+          }
+        }
+      }
+    }
+  },
+  "plans": [
+    "SEARCH-LRU",
+    "READ-LRU",
+    "DIRECT-LRU",
+    "MIX-LRU",
+    "MIX-FIFO",
+    "SLRU",
+    "DIRECT-PROTECT",
+    "SEARCH+READ",
+    "SEARCH+EDIT",
+    "FIRST3",
+    "LAST3",
+    "SAMPLE3",
+    "FIRSTK"
+  ],
+  "sources": {
+    "graph_memory_round73/online/feedback.json.gz": "f83a9b0f21f9f47d0a829e6bc482825ce06d64e79eb07458736aa0ef42125846",
+    "graph_memory_round73/online/trees.json.gz": "56a71c94cc8da884840dcba7117e5738014597905fb13909bb71f8e6b97e91fa",
+    "graph_memory_round73/robust_external/actions.json.gz": "2b7154f0541e5528bb674727cd38c8740e907914354998ab023bea7570a9df27",
+    "graph_memory_round73/robust_external/sources.json.gz": "047ae1034cccdfeaec8c45f1ad5ef47183002c73e85289c187cd41e51b4b3617",
+    "graph_memory_round77/imports/aliases.json.gz": "b6977a73e9008dd42199574c0bd730c30b7e04b3c6e2e767448a13c5cad4a6b7",
+    "graph_memory_round77/imports/multiread/external-aliases.json.gz": "91c88c40648ecd903a2a806b5856dab4665c8a7c03ce7f21fd82f99f8ce38953"
+  }
+}
