@@ -1,0 +1,378 @@
+{
+  "versions": {
+    "node": "v24.14.1",
+    "platform": "win32",
+    "arch": "x64",
+    "sqlite": "3.53.4",
+    "icu": "78.2"
+  },
+  "wallSeconds": 44.666959299999995,
+  "publishedSha256": "dcb2d9b0e0dc67292c0a6fb560dbba2c74b6783cc9d9a2c55dc2dafde32bb88a",
+  "inspectedRevision": "0edc2ed728f71d4b986a39e5d56a9dca505b0ab3",
+  "original": {
+    "options": {
+      "source": "nebius",
+      "repos": 5,
+      "maxTasksPerRepo": 20,
+      "limitTrajectories": 100,
+      "embeddings": false,
+      "probes": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "seed": 42,
+      "json": false,
+      "engineOpts": {},
+      "engine": "new",
+      "split": "test",
+      "reposOffset": 0
+    },
+    "source": {
+      "dataset": "nebius/SWE-rebench-openhands-trajectories",
+      "catalog_rows": 67074,
+      "split": "test",
+      "split_method": "alternate global repository rank",
+      "repos_offset": 0,
+      "selected_resolved": 10,
+      "selected_unresolved": 30,
+      "selection": "global distinct instance counts; one earliest physical attempt per issue; PR-number ordering"
+    },
+    "coverage": {
+      "p1-edit": {
+        "gold": 298,
+        "eligible": 28,
+        "probes": 40,
+        "scored": 16
+      },
+      "p1-read": {
+        "gold": 374,
+        "eligible": 92,
+        "probes": 40,
+        "scored": 30
+      },
+      "p3": {
+        "gold": 2727,
+        "eligible": 2625,
+        "probes": 2727,
+        "scored": 2625
+      },
+      "p2": {
+        "gold": 1303,
+        "eligible": 221,
+        "probes": 1303,
+        "scored": 221
+      }
+    },
+    "methods": [
+      {
+        "method": "brainbox-off",
+        "samples": 221,
+        "metrics": {
+          "recall1": 0.34841628959276016,
+          "recall3": 0.42081447963800905,
+          "recall5": 0.5067873303167421,
+          "recall10": 0.5972850678733032,
+          "mrr": 0.4091215973568916,
+          "ndcg10": 0.4530452980429254,
+          "precision5": 0.1013574660633482
+        }
+      },
+      {
+        "method": "recency",
+        "samples": 221,
+        "metrics": {
+          "recall1": 0.36199095022624433,
+          "recall3": 0.4660633484162896,
+          "recall5": 0.497737556561086,
+          "recall10": 0.5972850678733032,
+          "mrr": 0.4304621848739497,
+          "ndcg10": 0.4694359618731362,
+          "precision5": 0.09954751131221698
+        }
+      },
+      {
+        "method": "frequency",
+        "samples": 221,
+        "metrics": {
+          "recall1": 0.05429864253393665,
+          "recall3": 0.1583710407239819,
+          "recall5": 0.2986425339366516,
+          "recall10": 0.4660633484162896,
+          "mrr": 0.15622890181713706,
+          "ndcg10": 0.2285116700453077,
+          "precision5": 0.05972850678733025
+        }
+      },
+      {
+        "method": "bm25",
+        "samples": 221,
+        "metrics": {
+          "recall1": 0.167420814479638,
+          "recall3": 0.3212669683257919,
+          "recall5": 0.38461538461538464,
+          "recall10": 0.4796380090497738,
+          "mrr": 0.25416936005171314,
+          "ndcg10": 0.30752914041587165,
+          "precision5": 0.07692307692307679
+        }
+      },
+      {
+        "method": "edgebank",
+        "samples": 221,
+        "metrics": {
+          "recall1": 0.15384615384615385,
+          "recall3": 0.27601809954751133,
+          "recall5": 0.4841628959276018,
+          "recall10": 0.6289592760180995,
+          "mrr": 0.27408065790418745,
+          "ndcg10": 0.35748284015660103,
+          "precision5": 0.09683257918552016
+        }
+      },
+      {
+        "method": "random",
+        "samples": 221,
+        "metrics": {
+          "recall1": 0,
+          "recall3": 0.049773755656108594,
+          "recall5": 0.08597285067873303,
+          "recall10": 0.13574660633484162,
+          "mrr": 0.035021187962364426,
+          "ndcg10": 0.058592360767335636,
+          "precision5": 0.01719457013574661
+        }
+      }
+    ]
+  },
+  "reproduced": {
+    "coverage": {
+      "p1-edit": {
+        "gold": 298,
+        "eligible": 28,
+        "probes": 40,
+        "scored": 16
+      },
+      "p1-read": {
+        "gold": 374,
+        "eligible": 92,
+        "probes": 40,
+        "scored": 30
+      },
+      "p3": {
+        "gold": 2727,
+        "eligible": 2625,
+        "probes": 2727,
+        "scored": 2625
+      },
+      "p2": {
+        "gold": 1303,
+        "eligible": 221,
+        "probes": 1303,
+        "scored": 221
+      }
+    },
+    "methods": [
+      {
+        "probe": "p2",
+        "method": "brainbox-off",
+        "samples": 221,
+        "metrics": {
+          "recall1": 0.34841628959276016,
+          "recall3": 0.42081447963800905,
+          "recall5": 0.5067873303167421,
+          "recall10": 0.5972850678733032,
+          "mrr": 0.4091215973568916,
+          "ndcg10": 0.4530452980429254,
+          "precision5": 0.1013574660633482
+        },
+        "abstentionRate": 0,
+        "latencyP50Ms": 22.346700000001874,
+        "latencyP95Ms": 35.29240000000209,
+        "meanInjectedTokens": 50.36199095022624
+      },
+      {
+        "probe": "p2",
+        "method": "recency",
+        "samples": 221,
+        "metrics": {
+          "recall1": 0.36199095022624433,
+          "recall3": 0.4660633484162896,
+          "recall5": 0.497737556561086,
+          "recall10": 0.5972850678733032,
+          "mrr": 0.4304621848739497,
+          "ndcg10": 0.4694359618731362,
+          "precision5": 0.09954751131221698
+        },
+        "abstentionRate": 0,
+        "latencyP50Ms": 0.037600000003294554,
+        "latencyP95Ms": 0.07029999999940628,
+        "meanInjectedTokens": 49.65610859728507
+      },
+      {
+        "probe": "p2",
+        "method": "frequency",
+        "samples": 221,
+        "metrics": {
+          "recall1": 0.05429864253393665,
+          "recall3": 0.1583710407239819,
+          "recall5": 0.2986425339366516,
+          "recall10": 0.4660633484162896,
+          "mrr": 0.15622890181713706,
+          "ndcg10": 0.2285116700453077,
+          "precision5": 0.05972850678733025
+        },
+        "abstentionRate": 0,
+        "latencyP50Ms": 0.05860000000393484,
+        "latencyP95Ms": 0.10510000000067521,
+        "meanInjectedTokens": 61.27149321266968
+      },
+      {
+        "probe": "p2",
+        "method": "bm25",
+        "samples": 221,
+        "metrics": {
+          "recall1": 0.167420814479638,
+          "recall3": 0.3212669683257919,
+          "recall5": 0.38461538461538464,
+          "recall10": 0.4796380090497738,
+          "mrr": 0.25416936005171314,
+          "ndcg10": 0.30752914041587165,
+          "precision5": 0.07692307692307679
+        },
+        "abstentionRate": 0,
+        "latencyP50Ms": 0.44170000000303844,
+        "latencyP95Ms": 0.8346999999994296,
+        "meanInjectedTokens": 52.411764705882355
+      },
+      {
+        "probe": "p2",
+        "method": "edgebank",
+        "samples": 221,
+        "metrics": {
+          "recall1": 0.15384615384615385,
+          "recall3": 0.27601809954751133,
+          "recall5": 0.4841628959276018,
+          "recall10": 0.6289592760180995,
+          "mrr": 0.27408065790418745,
+          "ndcg10": 0.35748284015660103,
+          "precision5": 0.09683257918552016
+        },
+        "abstentionRate": 0,
+        "latencyP50Ms": 0.0727000000042608,
+        "latencyP95Ms": 0.1309000000001106,
+        "meanInjectedTokens": 45.19457013574661
+      },
+      {
+        "probe": "p2",
+        "method": "random",
+        "samples": 221,
+        "metrics": {
+          "recall1": 0,
+          "recall3": 0.049773755656108594,
+          "recall5": 0.08597285067873303,
+          "recall10": 0.13574660633484162,
+          "mrr": 0.035021187962364426,
+          "ndcg10": 0.058592360767335636,
+          "precision5": 0.01719457013574661
+        },
+        "abstentionRate": 0,
+        "latencyP50Ms": 0.009100000002945308,
+        "latencyP95Ms": 0.020400000001245644,
+        "meanInjectedTokens": 53.3710407239819
+      }
+    ],
+    "comparisons": [
+      {
+        "probe": "p2",
+        "baseline": "recency",
+        "metric": "mrr",
+        "delta": -0.0213405875170581,
+        "low": -0.048963405257936514,
+        "high": 0.002500785321810164,
+        "tasks": 30
+      },
+      {
+        "probe": "p2",
+        "baseline": "recency",
+        "metric": "recall5",
+        "delta": 0.00904977375565611,
+        "low": -0.023255813953488372,
+        "high": 0.04302771688067647,
+        "tasks": 30
+      },
+      {
+        "probe": "p2",
+        "baseline": "frequency",
+        "metric": "mrr",
+        "delta": 0.2528926955397544,
+        "low": 0.1611274390511269,
+        "high": 0.3270189536631297,
+        "tasks": 30
+      },
+      {
+        "probe": "p2",
+        "baseline": "frequency",
+        "metric": "recall5",
+        "delta": 0.2081447963800905,
+        "low": 0.11706690221107818,
+        "high": 0.3054028928444481,
+        "tasks": 30
+      },
+      {
+        "probe": "p2",
+        "baseline": "bm25",
+        "metric": "mrr",
+        "delta": 0.15495223730517846,
+        "low": 0.08080218983886986,
+        "high": 0.2432664522197729,
+        "tasks": 30
+      },
+      {
+        "probe": "p2",
+        "baseline": "bm25",
+        "metric": "recall5",
+        "delta": 0.12217194570135746,
+        "low": 0.009075500770416025,
+        "high": 0.2333457711442786,
+        "tasks": 30
+      },
+      {
+        "probe": "p2",
+        "baseline": "edgebank",
+        "metric": "mrr",
+        "delta": 0.13504093945270415,
+        "low": 0.035516969842971584,
+        "high": 0.20176794393296954,
+        "tasks": 30
+      },
+      {
+        "probe": "p2",
+        "baseline": "edgebank",
+        "metric": "recall5",
+        "delta": 0.02262443438914027,
+        "low": -0.06793242710795902,
+        "high": 0.11553716477565755,
+        "tasks": 30
+      },
+      {
+        "probe": "p2",
+        "baseline": "random",
+        "metric": "mrr",
+        "delta": 0.3741004093945271,
+        "low": 0.27753455806144767,
+        "high": 0.45574940906879885,
+        "tasks": 30
+      },
+      {
+        "probe": "p2",
+        "baseline": "random",
+        "metric": "recall5",
+        "delta": 0.42081447963800905,
+        "low": 0.30095833903094943,
+        "high": 0.5304999042329056,
+        "tasks": 30
+      }
+    ]
+  }
+}
