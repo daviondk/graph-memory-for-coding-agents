@@ -1,0 +1,268 @@
+{
+  "audit": {
+    "real": {
+      "file_bounds": 3325,
+      "physical_orders": 3845,
+      "reference_orders": 769,
+      "windows": 378
+    },
+    "source_roundtrip_all_three": true,
+    "synthetic": {
+      "cases": 123,
+      "orders": 533
+    }
+  },
+  "build": {
+    "raw": {
+      "base_ns": {
+        "n": 5,
+        "p50_ns": 20414800,
+        "p95_ns": 26625840.0
+      },
+      "derived_and_close_ns": {
+        "n": 5,
+        "p50_ns": 80900,
+        "p95_ns": 89580.0
+      },
+      "total_ns": {
+        "n": 5,
+        "p50_ns": 20497500,
+        "p95_ns": 26703140.0
+      }
+    },
+    "shared": {
+      "base_ns": {
+        "n": 5,
+        "p50_ns": 18337600,
+        "p95_ns": 20850720.0
+      },
+      "derived_and_close_ns": {
+        "n": 5,
+        "p50_ns": 6409700,
+        "p95_ns": 7446100.0
+      },
+      "total_ns": {
+        "n": 5,
+        "p50_ns": 24664800,
+        "p95_ns": 28280420.0
+      }
+    },
+    "window": {
+      "base_ns": {
+        "n": 5,
+        "p50_ns": 17642600,
+        "p95_ns": 18587440.0
+      },
+      "derived_and_close_ns": {
+        "n": 5,
+        "p50_ns": 6923400,
+        "p95_ns": 7046620.0
+      },
+      "total_ns": {
+        "n": 5,
+        "p50_ns": 24566000,
+        "p95_ns": 25634060.0
+      }
+    }
+  },
+  "corpus": {
+    "lite": {
+      "groups": 424,
+      "masks": 639,
+      "sessions": 139,
+      "windows": 283
+    },
+    "swe_agent": {
+      "groups": 121,
+      "masks": 130,
+      "sessions": 73,
+      "windows": 95
+    }
+  },
+  "input_sha256": {
+    "R71_groups": "678b0b0a716e2d3fe1525a2ccbefcb120b6d0f3d57a708ee421881d348739898",
+    "streams": "c8890d1bd5dd28c27a2031a2ed3d22029387cf43229e019631925097d711f957"
+  },
+  "machine": "AMD64",
+  "omitted_64bit": [],
+  "parse_ns": 2715800,
+  "platform": "Windows-10-10.0.19045-SP0",
+  "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+  "python": "3.14.4",
+  "query": {
+    "lite": {
+      "python_group": {
+        "bounds": {
+          "n": 1981,
+          "p50_ns": 137700,
+          "p95_ns": 206000.0
+        },
+        "one_mask": {
+          "n": 1981,
+          "p50_ns": 135600,
+          "p95_ns": 174500.0
+        }
+      },
+      "raw_replay": {
+        "bounds": {
+          "n": 1981,
+          "p50_ns": 136300,
+          "p95_ns": 213500.0
+        },
+        "one_mask": {
+          "n": 1981,
+          "p50_ns": 132900,
+          "p95_ns": 169900.0
+        }
+      },
+      "shared": {
+        "bounds": {
+          "n": 1981,
+          "p50_ns": 73500,
+          "p95_ns": 121900.0
+        },
+        "one_mask": {
+          "n": 1981,
+          "p50_ns": 69800,
+          "p95_ns": 95000.0
+        }
+      },
+      "sql_group": {
+        "bounds": {
+          "n": 1981,
+          "p50_ns": 79500,
+          "p95_ns": 141600.0
+        },
+        "one_mask": {
+          "n": 1981,
+          "p50_ns": 76300,
+          "p95_ns": 111400.0
+        }
+      },
+      "window": {
+        "bounds": {
+          "n": 1981,
+          "p50_ns": 71700,
+          "p95_ns": 120700.0
+        },
+        "one_mask": {
+          "n": 1981,
+          "p50_ns": 69300,
+          "p95_ns": 92500.0
+        }
+      }
+    },
+    "swe_agent": {
+      "python_group": {
+        "bounds": {
+          "n": 665,
+          "p50_ns": 135100,
+          "p95_ns": 182919.9999999998
+        },
+        "one_mask": {
+          "n": 665,
+          "p50_ns": 132700,
+          "p95_ns": 167379.99999999994
+        }
+      },
+      "raw_replay": {
+        "bounds": {
+          "n": 665,
+          "p50_ns": 132700,
+          "p95_ns": 177519.99999999994
+        },
+        "one_mask": {
+          "n": 665,
+          "p50_ns": 129400,
+          "p95_ns": 166580.0
+        }
+      },
+      "shared": {
+        "bounds": {
+          "n": 665,
+          "p50_ns": 70700,
+          "p95_ns": 99080.0
+        },
+        "one_mask": {
+          "n": 665,
+          "p50_ns": 67900,
+          "p95_ns": 87639.99999999999
+        }
+      },
+      "sql_group": {
+        "bounds": {
+          "n": 665,
+          "p50_ns": 75500,
+          "p95_ns": 120259.9999999999
+        },
+        "one_mask": {
+          "n": 665,
+          "p50_ns": 72900,
+          "p95_ns": 101119.99999999996
+        }
+      },
+      "window": {
+        "bounds": {
+          "n": 665,
+          "p50_ns": 69300,
+          "p95_ns": 93299.99999999997
+        },
+        "one_mask": {
+          "n": 665,
+          "p50_ns": 67400,
+          "p95_ns": 84300.0
+        }
+      }
+    }
+  },
+  "rounds": 7,
+  "rows": {
+    "raw": {
+      "bytes": 118784,
+      "freelist": 0,
+      "page_size": 4096,
+      "pages": 29,
+      "tables": {
+        "block": 545,
+        "edge": 1767,
+        "event": 378,
+        "observed_read": 895,
+        "session": 212,
+        "win": 378
+      }
+    },
+    "shared": {
+      "bytes": 163840,
+      "freelist": 0,
+      "page_size": 4096,
+      "pages": 40,
+      "tables": {
+        "block": 545,
+        "edge": 1767,
+        "event": 378,
+        "observed_read": 895,
+        "session": 212,
+        "vote_shared": 2249,
+        "win": 378
+      }
+    },
+    "window": {
+      "bytes": 180224,
+      "freelist": 0,
+      "page_size": 4096,
+      "pages": 44,
+      "tables": {
+        "block": 545,
+        "edge": 1767,
+        "event": 378,
+        "observed_read": 895,
+        "session": 212,
+        "vote_window": 3442,
+        "win": 378
+      }
+    }
+  },
+  "seed": 71072,
+  "sqlite": "3.50.4",
+  "timing_sha256": "3c5c94056bb88feb1534faaccc269463ffe2254d573e90441118aa2913f61939"
+}
