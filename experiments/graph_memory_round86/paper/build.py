@@ -92,6 +92,16 @@ def claims():
                 / r["reads"] for r in push]
         require(np.allclose(paired(diff,[r["project"] for r in push],860711), interval, atol=.005),
                 "canonical project intervals")
+    clock = read(R86 / "clock_storage/results.json.gz")
+    cohort = clock["cohort"]
+    require([cohort[k] for k in ("old","added_after","strict_more_sources","accepted_after","strict_answer_occurrences")]
+            == [1121,292,438,1413,3024], "event-time availability")
+    online = clock["online"]["accepted_after"]
+    require([online["totals"]["32/"+plan+"/pushdown"]["wire"] for plan in ("HybridLRU","InternPool")]
+            == [53419,32105], "event-time pushed frames")
+    c = online["contrasts"]["32/HybridLRU/pushdown - 32/InternPool/pushdown"]
+    require(np.allclose([c["mean"],*c["ci95"]], [10.915,6.060,16.098], atol=.0005,rtol=0),
+            "event-time task-weighted contrast")
     bloom = read(R86 / "codec/bloom/results.json")
     codecs = read(R86 / "codec/results.json")
     budgets = read(R86 / "budget/results.json")["runs"]
@@ -152,7 +162,7 @@ def render(pdf, preview):
             pages.append(im)
         content=unicodedata.normalize("NFKC"," ".join(p.get_text() for p in doc))
         for needle in ("1,790","4,544","2,344","2,530","35,911","37,972","39,022","22,242","16.37",
-                       "19.76","1,172","76,947","62,737","31,369","29,780","241.86","427.93","584.08","920.32","OpenAI Codex","REFERENCES"):
+                       "53,419","32,105","3,024","1,413","10.915","6.060","16.098","19.76","1,172","76,947","62,737","31,369","29,780","241.86","427.93","584.08","920.32","OpenAI Codex","REFERENCES"):
             require(needle in content,"missing printed value " + needle)
         require("??" not in content and "\ufffd" not in content,"broken reference or glyph")
         links = [x.get("uri","") for p in doc for x in p.get_links()]

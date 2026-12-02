@@ -81,7 +81,6 @@ def simulate(records,clock):
     seen=[]
     opened=[]
     feedback=[]
-    past=[]
     params=list(PRIOR)
     nupdates=0
     assert len(records)==len(clock)
@@ -159,7 +158,6 @@ def simulate(records,clock):
             e=finished[s]
             assert e is not None and s<e
             opened.append((s,e,f,row[0]))
-            past.append(f)
     return dict(counts=dict(stats),methods={k:dict(v) for k,v in scores.items()},last_weights=weights(params)),ledger
 
 
@@ -240,7 +238,7 @@ def main():
     assert set(metrics)==set(clocks)
     out={p:summary([r for r in metrics.values() if r["panel"]==p]) for p in sorted({r["panel"] for r in metrics.values()})}
     out["registered_transfer"]=all(out[p]["contrast_hit5"]["Static"]["ci95"][0]>0 for p in ("Claude3","Claude4"))
-    save("predictions.json.gz",{"methods":METHODS if not args.verify else list(METHODS),"sessions":events},args.verify)
+    save("predictions.json.gz",{"methods":list(METHODS),"sessions":events},args.verify)
     save("task_metrics.json.gz",metrics,args.verify)
     save("results.json",out,args.verify)
     for p,r in out.items():
