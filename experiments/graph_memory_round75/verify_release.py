@@ -12,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 MANIFEST = HERE / "artifact-digests.json"
 LOCAL = (
     "prior/scope.py", "prior/audit.py", "prior/adaptive.py", "cold/panel75.py", "cold/bench.py",
+    "transfer/panel_transfer.py", "transfer/transfer_study.py",
     "multirank/panel_general.py", "multirank/general.py", "withdraw/predict.py", "withdraw/grade.py",
     "withdraw/timing.py", "withdraw/audit.py", "withdraw/guard/measure_guard.py",
     "rivals/rivals.py", "rivals/zero.py", "rivals_cold/influence.py", "rivals_cold/pair_audit.py", "rivals_cold/measure.py",
