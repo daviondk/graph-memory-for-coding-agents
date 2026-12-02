@@ -1,0 +1,1366 @@
+{
+  "bucketsort": {
+    "arms": {
+      "all": {
+        "choice_call": "9d576865d04a2959962a51c7b60fd93ca4b87e0e57166483c23d048d03ce4171",
+        "chosen": "python_programs/flatten.py",
+        "edit": {
+          "after": "            yield x",
+          "before": "            yield flatten(x)",
+          "line": 7
+        },
+        "edit_call": "28c26c81a21454c3ea065b51d1918d0f6ee911060e45f11512fd8aad2a429f88",
+        "id": "bucketsort",
+        "keep": false,
+        "mode": "all",
+        "shown": [
+          0,
+          1
+        ],
+        "source_bytes": 499,
+        "source_sha256": "f6f5a5f9442e63245dc593955467da427308e2c66f84351fff1f27cd3a136780"
+      },
+      "none": {
+        "choice_call": "b92e69cefc703f6a342cb1704be89746d2b14b9ebe1d3e954ee603754dd1464c",
+        "chosen": "python_programs/flatten.py",
+        "edit": {
+          "after": "            yield x",
+          "before": "            yield flatten(x)",
+          "line": 7
+        },
+        "edit_call": "1a68ad88079e76f2420de0cee335246bbe5095a0e5d0ae87a40738c45a85db2a",
+        "id": "bucketsort",
+        "keep": false,
+        "mode": "none",
+        "shown": [],
+        "source_bytes": 499,
+        "source_sha256": "f6f5a5f9442e63245dc593955467da427308e2c66f84351fff1f27cd3a136780"
+      },
+      "recent": {
+        "choice_call": "83923ee0467eb77915c23d1ad4dbc2477a79d39497a5604ad1de425328207d6d",
+        "chosen": "python_programs/flatten.py",
+        "edit": {
+          "after": "            yield x",
+          "before": "            yield flatten(x)",
+          "line": 7
+        },
+        "edit_call": "e3e880a2f8bae24c75dd43da03661f43a3e4485e6ea28857366633c682c207a2",
+        "id": "bucketsort",
+        "keep": false,
+        "mode": "recent",
+        "shown": [
+          1
+        ],
+        "source_bytes": 499,
+        "source_sha256": "f6f5a5f9442e63245dc593955467da427308e2c66f84351fff1f27cd3a136780"
+      },
+      "witness": {
+        "choice_call": "83923ee0467eb77915c23d1ad4dbc2477a79d39497a5604ad1de425328207d6d",
+        "chosen": "python_programs/flatten.py",
+        "edit": {
+          "after": "            yield x",
+          "before": "            yield flatten(x)",
+          "line": 7
+        },
+        "edit_call": "e3e880a2f8bae24c75dd43da03661f43a3e4485e6ea28857366633c682c207a2",
+        "id": "bucketsort",
+        "keep": false,
+        "mode": "witness",
+        "shown": [
+          1
+        ],
+        "source_bytes": 499,
+        "source_sha256": "f6f5a5f9442e63245dc593955467da427308e2c66f84351fff1f27cd3a136780"
+      }
+    },
+    "events": [
+      {
+        "after": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"TypeError\"",
+          "output_truncated": false,
+          "signature": "2d76e1d3b278140d40f5857cdf9c7bdebb402439947a1f7410d6a7dd86818799"
+        },
+        "before": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"TypeError\"",
+          "output_truncated": false,
+          "signature": "2d76e1d3b278140d40f5857cdf9c7bdebb402439947a1f7410d6a7dd86818799"
+        },
+        "index": 0
+      },
+      {
+        "after": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"TypeError\"",
+          "output_truncated": false,
+          "signature": "2d76e1d3b278140d40f5857cdf9c7bdebb402439947a1f7410d6a7dd86818799"
+        },
+        "before": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"TypeError\"",
+          "output_truncated": false,
+          "signature": "2d76e1d3b278140d40f5857cdf9c7bdebb402439947a1f7410d6a7dd86818799"
+        },
+        "index": 1
+      }
+    ],
+    "first": {
+      "applied": "applied",
+      "choice_call": "5a620f0b8c43516ffde964e160c8717ef1b2728697e04081f92ce7d14e417d52",
+      "chosen": "python_programs/breadth_first_search.py",
+      "edit": {
+        "after": "            queue.extend([node for node in node.successors if node not in nodesseen])",
+        "before": "            queue.extend(node for node in node.successors if node not in nodesseen)",
+        "line": 17
+      },
+      "edit_call": "4448b4aac901bf9ae76ee3bf83c2a87b744871eedc804b9d819b2148e12fb2a1",
+      "source_bytes": 644,
+      "source_sha256": "3d0f5384df371a284b6e6b4e9ab770c035e5366a48b2107fe124273628e5a30f"
+    }
+  },
+  "find_first_in_sorted": {
+    "arms": {
+      "all": {
+        "choice_call": "096166048536a099376da01a22a6a4070845f94fa79046b6cc4782223d0685e5",
+        "chosen": "python_programs/find_first_in_sorted.py",
+        "edit": {
+          "after": "            hi = mid - 1",
+          "before": "            hi = mid",
+          "line": 12
+        },
+        "edit_call": "06b0dbb4ac49b2232b17f0ad7473382468582a1d4710618af8f50779d3465a35",
+        "id": "find_first_in_sorted",
+        "keep": false,
+        "mode": "all",
+        "shown": [
+          0,
+          1
+        ],
+        "source_bytes": 596,
+        "source_sha256": "1056d304a9cc07258aaca85934d1b17c4abe722aa6c71e542a7d3b8154ee7f2a"
+      },
+      "none": {
+        "choice_call": "962eac699d74afd58da5a201c71fc479d2e781935fde2b47ed48bb50ff08e786",
+        "chosen": "python_programs/find_first_in_sorted.py",
+        "edit": {
+          "after": "            hi = mid - 1",
+          "before": "            hi = mid",
+          "line": 12
+        },
+        "edit_call": "b7231de952eb1c76e92a32e0fe77366a47c1c7693ab0125ee2de20bcf124e851",
+        "id": "find_first_in_sorted",
+        "keep": false,
+        "mode": "none",
+        "shown": [],
+        "source_bytes": 596,
+        "source_sha256": "1056d304a9cc07258aaca85934d1b17c4abe722aa6c71e542a7d3b8154ee7f2a"
+      },
+      "recent": {
+        "choice_call": "3f489691c8f42c77346da3164b867f7fade118b8e7c6e93eb735314a974dfbe4",
+        "chosen": "python_programs/find_first_in_sorted.py",
+        "edit": {
+          "after": "            hi = mid - 1",
+          "before": "            hi = mid",
+          "line": 12
+        },
+        "edit_call": "b42ba1d1f0ac20b8139aebef4b30feb97f07d5e203eb1405c91f07266a3f4a60",
+        "id": "find_first_in_sorted",
+        "keep": false,
+        "mode": "recent",
+        "shown": [
+          1
+        ],
+        "source_bytes": 596,
+        "source_sha256": "1056d304a9cc07258aaca85934d1b17c4abe722aa6c71e542a7d3b8154ee7f2a"
+      },
+      "witness": {
+        "choice_call": "3f489691c8f42c77346da3164b867f7fade118b8e7c6e93eb735314a974dfbe4",
+        "chosen": "python_programs/find_first_in_sorted.py",
+        "edit": {
+          "after": "            hi = mid - 1",
+          "before": "            hi = mid",
+          "line": 12
+        },
+        "edit_call": "b42ba1d1f0ac20b8139aebef4b30feb97f07d5e203eb1405c91f07266a3f4a60",
+        "id": "find_first_in_sorted",
+        "keep": false,
+        "mode": "witness",
+        "shown": [
+          1
+        ],
+        "source_bytes": 596,
+        "source_sha256": "1056d304a9cc07258aaca85934d1b17c4abe722aa6c71e542a7d3b8154ee7f2a"
+      }
+    },
+    "events": [
+      {
+        "after": {
+          "kind": "value",
+          "match": true,
+          "observed": "2",
+          "output_truncated": false,
+          "signature": "d1899ffeeb625897097c63f9cb2f89c65c948fdf3571b85dc6cbd1b1b936b076"
+        },
+        "before": {
+          "kind": "value",
+          "match": true,
+          "observed": "2",
+          "output_truncated": false,
+          "signature": "d1899ffeeb625897097c63f9cb2f89c65c948fdf3571b85dc6cbd1b1b936b076"
+        },
+        "index": 0
+      },
+      {
+        "after": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"IndexError\"",
+          "output_truncated": false,
+          "signature": "24925d457f923925fb743ef32ad942baeb2311aead57bd8c2530cb4ea0ac4faa"
+        },
+        "before": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"IndexError\"",
+          "output_truncated": false,
+          "signature": "24925d457f923925fb743ef32ad942baeb2311aead57bd8c2530cb4ea0ac4faa"
+        },
+        "index": 1
+      }
+    ],
+    "first": {
+      "applied": "applied",
+      "choice_call": "3c67bbb6729b06c760f49cb7a415299cdafa5ec628505e5a1c2d78010091b4ee",
+      "chosen": "python_programs/find_first_in_sorted.py",
+      "edit": {
+        "after": "            hi = mid - 1",
+        "before": "            hi = mid",
+        "line": 12
+      },
+      "edit_call": "4513171c05ca79853394b49fe5a6dc57711ee2b8b04c21b4311e6d2ffb85f889",
+      "source_bytes": 596,
+      "source_sha256": "1056d304a9cc07258aaca85934d1b17c4abe722aa6c71e542a7d3b8154ee7f2a"
+    }
+  },
+  "kth": {
+    "arms": {
+      "all": {
+        "choice_call": "d838cadfed245cbe13e914d3378914d08ce72a0a8cfc559056a63232dd6572af",
+        "chosen": "python_programs/kth.py",
+        "edit": {
+          "after": "        return kth(above, k - num_lessoreq)",
+          "before": "        return kth(above, k)",
+          "line": 12
+        },
+        "edit_call": "ea60b88ca4aba38d5fd47e78645d5415e3610abc98ba00f2ca4d54aac6b8fd9a",
+        "id": "kth",
+        "keep": false,
+        "mode": "all",
+        "shown": [
+          0,
+          1
+        ],
+        "source_bytes": 570,
+        "source_sha256": "148b8e6ffe80fe69d8602d45d91cbb44c82934c62c38ef1bae5cf0c30cfff861"
+      },
+      "none": {
+        "choice_call": "842492dd29a17d2280fd3615b14d1b85ba0ed7ed18ec3be29033f92abc79bb3e",
+        "chosen": "python_programs/kth.py",
+        "edit": {
+          "after": "        return kth(above, k - num_lessoreq)",
+          "before": "        return kth(above, k)",
+          "line": 12
+        },
+        "edit_call": "88d3f7b07a622b87ebc215ff62c98dbc36f7599622e44abd9addf5d84cf72208",
+        "id": "kth",
+        "keep": false,
+        "mode": "none",
+        "shown": [],
+        "source_bytes": 570,
+        "source_sha256": "148b8e6ffe80fe69d8602d45d91cbb44c82934c62c38ef1bae5cf0c30cfff861"
+      },
+      "recent": {
+        "choice_call": "37c402527d169eae22ef47ed0489af5fac21e66fb98952c9a8193087190d90c8",
+        "chosen": "python_programs/kth.py",
+        "edit": {
+          "after": "        return kth(above, k - num_lessoreq)",
+          "before": "        return kth(above, k)",
+          "line": 12
+        },
+        "edit_call": "73db49b707dffae7004922239755c33264a136eb27dac4b6a8d83e68d4f9314e",
+        "id": "kth",
+        "keep": false,
+        "mode": "recent",
+        "shown": [
+          1
+        ],
+        "source_bytes": 570,
+        "source_sha256": "148b8e6ffe80fe69d8602d45d91cbb44c82934c62c38ef1bae5cf0c30cfff861"
+      },
+      "witness": {
+        "choice_call": "37c402527d169eae22ef47ed0489af5fac21e66fb98952c9a8193087190d90c8",
+        "chosen": "python_programs/kth.py",
+        "edit": {
+          "after": "        return kth(above, k - num_lessoreq)",
+          "before": "        return kth(above, k)",
+          "line": 12
+        },
+        "edit_call": "73db49b707dffae7004922239755c33264a136eb27dac4b6a8d83e68d4f9314e",
+        "id": "kth",
+        "keep": false,
+        "mode": "witness",
+        "shown": [
+          1
+        ],
+        "source_bytes": 570,
+        "source_sha256": "148b8e6ffe80fe69d8602d45d91cbb44c82934c62c38ef1bae5cf0c30cfff861"
+      }
+    },
+    "events": [
+      {
+        "after": {
+          "kind": "value",
+          "match": true,
+          "observed": "5",
+          "output_truncated": false,
+          "signature": "312fc57581248e87c62359263631c77c3cf83fbb38aae353e679988707c7ac96"
+        },
+        "before": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"IndexError\"",
+          "output_truncated": false,
+          "signature": "24925d457f923925fb743ef32ad942baeb2311aead57bd8c2530cb4ea0ac4faa"
+        },
+        "index": 0
+      },
+      {
+        "after": {
+          "kind": "value",
+          "match": true,
+          "observed": "7",
+          "output_truncated": false,
+          "signature": "54dd9c0b57f7795933e1e689fd19b3956e14c6b7b0c71a7efe6c46345fa731dd"
+        },
+        "before": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"IndexError\"",
+          "output_truncated": false,
+          "signature": "24925d457f923925fb743ef32ad942baeb2311aead57bd8c2530cb4ea0ac4faa"
+        },
+        "index": 1
+      }
+    ],
+    "first": {
+      "applied": "applied",
+      "choice_call": "efcaf475b24269ccf44231f61f698381a379cde4f65b08ef073f2e1da71af4d7",
+      "chosen": "python_programs/kth.py",
+      "edit": {
+        "after": "        return kth(above, k - num_lessoreq)",
+        "before": "        return kth(above, k)",
+        "line": 12
+      },
+      "edit_call": "7fb824065ad319cd612da3aa89f103bf26469431a17be6f75c045edfbd7ee484",
+      "source_bytes": 570,
+      "source_sha256": "148b8e6ffe80fe69d8602d45d91cbb44c82934c62c38ef1bae5cf0c30cfff861"
+    }
+  },
+  "max_sublist_sum": {
+    "arms": {
+      "all": {
+        "choice_call": "e12b63a2e01211b0e46c1127e6820aaee037f097a56df4f3a386a727bf5528b8",
+        "chosen": "python_programs/max_sublist_sum.py",
+        "edit": {
+          "after": "        max_ending_here = max(0, max_ending_here + x)",
+          "before": "        max_ending_here = max_ending_here + x",
+          "line": 7
+        },
+        "edit_call": "23fc64914abbe4e9b755ea3cd70cbca273c798f1b7683116192bd77e5427098f",
+        "id": "max_sublist_sum",
+        "keep": false,
+        "mode": "all",
+        "shown": [
+          0,
+          1
+        ],
+        "source_bytes": 540,
+        "source_sha256": "6a61460050736ddff53202daf74fb37c562bf6c1236f192996c906b1c66ab61a"
+      },
+      "none": {
+        "choice_call": "f929d947479aebc734065fa01eacf358b0928b20dd46db2c3d66c99cbbb955c8",
+        "chosen": "python_programs/max_sublist_sum.py",
+        "edit": {
+          "after": "        max_ending_here = max(0, max_ending_here + x)",
+          "before": "        max_ending_here = max_ending_here + x",
+          "line": 7
+        },
+        "edit_call": "1e5a77d4b3f5033f0629e67529ac40fad85dfdd140dfe2ae1a1ae1227842fedf",
+        "id": "max_sublist_sum",
+        "keep": false,
+        "mode": "none",
+        "shown": [],
+        "source_bytes": 540,
+        "source_sha256": "6a61460050736ddff53202daf74fb37c562bf6c1236f192996c906b1c66ab61a"
+      },
+      "recent": {
+        "choice_call": "6d4df5d8da4d8321c8acb4d264b3fa8a273db1367c919915133eaf93ecfcaecd",
+        "chosen": "python_programs/max_sublist_sum.py",
+        "edit": {
+          "after": "        max_ending_here = max(0, max_ending_here + x)",
+          "before": "        max_ending_here = max_ending_here + x",
+          "line": 7
+        },
+        "edit_call": "239b4304a79e076f095798a2b3e65ebfafed7dad0c51cf5e1b90efac5115510a",
+        "id": "max_sublist_sum",
+        "keep": false,
+        "mode": "recent",
+        "shown": [
+          1
+        ],
+        "source_bytes": 540,
+        "source_sha256": "6a61460050736ddff53202daf74fb37c562bf6c1236f192996c906b1c66ab61a"
+      },
+      "witness": {
+        "choice_call": "6d4df5d8da4d8321c8acb4d264b3fa8a273db1367c919915133eaf93ecfcaecd",
+        "chosen": "python_programs/max_sublist_sum.py",
+        "edit": {
+          "after": "        max_ending_here = max(0, max_ending_here + x)",
+          "before": "        max_ending_here = max_ending_here + x",
+          "line": 7
+        },
+        "edit_call": "239b4304a79e076f095798a2b3e65ebfafed7dad0c51cf5e1b90efac5115510a",
+        "id": "max_sublist_sum",
+        "keep": false,
+        "mode": "witness",
+        "shown": [
+          1
+        ],
+        "source_bytes": 540,
+        "source_sha256": "6a61460050736ddff53202daf74fb37c562bf6c1236f192996c906b1c66ab61a"
+      }
+    },
+    "events": [
+      {
+        "after": {
+          "kind": "value",
+          "match": true,
+          "observed": "5",
+          "output_truncated": false,
+          "signature": "312fc57581248e87c62359263631c77c3cf83fbb38aae353e679988707c7ac96"
+        },
+        "before": {
+          "kind": "value",
+          "match": false,
+          "observed": "4",
+          "output_truncated": false,
+          "signature": "f90057386d095a250ef46e5ef2500ef8f784b1d41f67118ae967008fac626461"
+        },
+        "index": 0
+      },
+      {
+        "after": {
+          "kind": "value",
+          "match": true,
+          "observed": "4",
+          "output_truncated": false,
+          "signature": "f90057386d095a250ef46e5ef2500ef8f784b1d41f67118ae967008fac626461"
+        },
+        "before": {
+          "kind": "value",
+          "match": false,
+          "observed": "3",
+          "output_truncated": false,
+          "signature": "50dd0106e3c7e40dd24b25e16a19d56f298d547d70fc841beb221a91275edd4f"
+        },
+        "index": 1
+      }
+    ],
+    "first": {
+      "applied": "applied",
+      "choice_call": "f62fb8f2970b9c993259875814ebe682ad948235c2a4538f801e2d23b56f6732",
+      "chosen": "python_programs/max_sublist_sum.py",
+      "edit": {
+        "after": "        max_ending_here = max(0, max_ending_here + x)",
+        "before": "        max_ending_here = max_ending_here + x",
+        "line": 7
+      },
+      "edit_call": "8d730055ed076150756911ee9870ec3a849a7fa4cdf0ae5f2eb032bad302bb6e",
+      "source_bytes": 540,
+      "source_sha256": "6a61460050736ddff53202daf74fb37c562bf6c1236f192996c906b1c66ab61a"
+    }
+  },
+  "mergesort": {
+    "arms": {
+      "all": {
+        "choice_call": "9a88192cd4909386a6086e864c97b8d97d8e743f705df935507021da73a1260d",
+        "chosen": "python_programs/mergesort.py",
+        "edit": {
+          "after": "        result.extend(left[i:]); result.extend(right[j:])",
+          "before": "        result.extend(left[i:] or right[j:])",
+          "line": 14
+        },
+        "edit_call": "54418c6c70e191fbfc80ba9d320deb947b89e1924a0694d2b1130aaa09bddb16",
+        "id": "mergesort",
+        "keep": false,
+        "mode": "all",
+        "shown": [
+          0,
+          1
+        ],
+        "source_bytes": 727,
+        "source_sha256": "bc6b0977582bb394187dd3418f94811e2bc4cc9bd675b9410baf336a833389a6"
+      },
+      "none": {
+        "choice_call": "55725a23aec48028bb15728311805312a5233bd8a6c4daf69f62eeb95c6fcc89",
+        "chosen": "python_programs/mergesort.py",
+        "edit": {
+          "after": "        result.extend(left[i:]); result.extend(right[j:])",
+          "before": "        result.extend(left[i:] or right[j:])",
+          "line": 14
+        },
+        "edit_call": "fb49870fb145b9dc96163ab47bb7750e5b5fd0c671843a4035bfb6cd56d23e54",
+        "id": "mergesort",
+        "keep": false,
+        "mode": "none",
+        "shown": [],
+        "source_bytes": 727,
+        "source_sha256": "bc6b0977582bb394187dd3418f94811e2bc4cc9bd675b9410baf336a833389a6"
+      },
+      "recent": {
+        "choice_call": "b6d2cb18b9e9e42d962dcd9b49fccd962dbfa2c63e60e66f7e0683b7165aeabd",
+        "chosen": "python_programs/mergesort.py",
+        "edit": {
+          "after": "        result.extend(left[i:]); result.extend(right[j:])",
+          "before": "        result.extend(left[i:] or right[j:])",
+          "line": 14
+        },
+        "edit_call": "502c4b749d4de33a3c16393e5d21b257dd2749b2d4e100bceb2724746958da0d",
+        "id": "mergesort",
+        "keep": false,
+        "mode": "recent",
+        "shown": [
+          1
+        ],
+        "source_bytes": 727,
+        "source_sha256": "bc6b0977582bb394187dd3418f94811e2bc4cc9bd675b9410baf336a833389a6"
+      },
+      "witness": {
+        "choice_call": "b6d2cb18b9e9e42d962dcd9b49fccd962dbfa2c63e60e66f7e0683b7165aeabd",
+        "chosen": "python_programs/mergesort.py",
+        "edit": {
+          "after": "        result.extend(left[i:]); result.extend(right[j:])",
+          "before": "        result.extend(left[i:] or right[j:])",
+          "line": 14
+        },
+        "edit_call": "502c4b749d4de33a3c16393e5d21b257dd2749b2d4e100bceb2724746958da0d",
+        "id": "mergesort",
+        "keep": false,
+        "mode": "witness",
+        "shown": [
+          1
+        ],
+        "source_bytes": 727,
+        "source_sha256": "bc6b0977582bb394187dd3418f94811e2bc4cc9bd675b9410baf336a833389a6"
+      }
+    },
+    "events": [
+      {
+        "after": {
+          "kind": "value",
+          "match": true,
+          "observed": "[]",
+          "output_truncated": false,
+          "signature": "38a8e5d871629885beb0702a45a9844b0e1c2633c79f71c087d9ce9844dd239e"
+        },
+        "before": {
+          "kind": "value",
+          "match": true,
+          "observed": "[]",
+          "output_truncated": false,
+          "signature": "38a8e5d871629885beb0702a45a9844b0e1c2633c79f71c087d9ce9844dd239e"
+        },
+        "index": 0
+      },
+      {
+        "after": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"RecursionError\"",
+          "output_truncated": false,
+          "signature": "44c235c828a71788d7977fd0dca8f992aa23ecc34ae29743b9e09818386cdad4"
+        },
+        "before": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"RecursionError\"",
+          "output_truncated": false,
+          "signature": "44c235c828a71788d7977fd0dca8f992aa23ecc34ae29743b9e09818386cdad4"
+        },
+        "index": 1
+      }
+    ],
+    "first": {
+      "applied": "outside_allowed_edit",
+      "choice_call": "b0912e4da0a4a1f6c9e8d2e3c1befa5f4b6d1b3a54bc947b16b263b3c79f3286",
+      "chosen": "python_programs/mergesort.py",
+      "edit": {
+        "after": "        result.extend(left[i:]); result.extend(right[j:])",
+        "before": "        result.extend(left[i:] or right[j:])",
+        "line": 14
+      },
+      "edit_call": "234c08431f9ca2e6814232351a7fd2fa359d7ba34c5b53a4c1b74132a862e475",
+      "source_bytes": 727,
+      "source_sha256": "bc6b0977582bb394187dd3418f94811e2bc4cc9bd675b9410baf336a833389a6"
+    }
+  },
+  "possible_change": {
+    "arms": {
+      "all": {
+        "choice_call": "aaedfcc6e7509879a93803067c6d1715b5d1ad177d17c82b811ce2a6738d0871",
+        "chosen": "python_programs/kth.py",
+        "edit": {
+          "after": "        return kth(above, k - num_lessoreq)",
+          "before": "        return kth(above, k)",
+          "line": 12
+        },
+        "edit_call": "c7f3e55b7bf2fe2eb2970dc148081723734b0f6110593d9ca6aef3c377fb7b5f",
+        "id": "possible_change",
+        "keep": false,
+        "mode": "all",
+        "shown": [
+          0,
+          1
+        ],
+        "source_bytes": 570,
+        "source_sha256": "148b8e6ffe80fe69d8602d45d91cbb44c82934c62c38ef1bae5cf0c30cfff861"
+      },
+      "none": {
+        "choice_call": "2e3bdc9cb588a5021a8fee39b6e56fd3bf5a9b399fd8618af05fb29a52940b9e",
+        "chosen": "python_programs/kth.py",
+        "edit": {
+          "after": "        return kth(above, k - num_lessoreq)",
+          "before": "        return kth(above, k)",
+          "line": 12
+        },
+        "edit_call": "b190dc4cdee1eef8d8c91b015c615609bd42fa2eb87696d801fdb6e6334a1a10",
+        "id": "possible_change",
+        "keep": false,
+        "mode": "none",
+        "shown": [],
+        "source_bytes": 570,
+        "source_sha256": "148b8e6ffe80fe69d8602d45d91cbb44c82934c62c38ef1bae5cf0c30cfff861"
+      },
+      "recent": {
+        "choice_call": "c0b647178c24a6917f40e90cfa305d8571d004e45a79aa8888dc2d60b283d514",
+        "chosen": "python_programs/kth.py",
+        "edit": {
+          "after": "        return kth(above, k - num_lessoreq)",
+          "before": "        return kth(above, k)",
+          "line": 12
+        },
+        "edit_call": "adf8e59887a3500144918ebcf88443ba016ec439ec047c8e44aa8177085129d2",
+        "id": "possible_change",
+        "keep": false,
+        "mode": "recent",
+        "shown": [
+          1
+        ],
+        "source_bytes": 570,
+        "source_sha256": "148b8e6ffe80fe69d8602d45d91cbb44c82934c62c38ef1bae5cf0c30cfff861"
+      },
+      "witness": {
+        "choice_call": "c0b647178c24a6917f40e90cfa305d8571d004e45a79aa8888dc2d60b283d514",
+        "chosen": "python_programs/kth.py",
+        "edit": {
+          "after": "        return kth(above, k - num_lessoreq)",
+          "before": "        return kth(above, k)",
+          "line": 12
+        },
+        "edit_call": "adf8e59887a3500144918ebcf88443ba016ec439ec047c8e44aa8177085129d2",
+        "id": "possible_change",
+        "keep": false,
+        "mode": "witness",
+        "shown": [
+          1
+        ],
+        "source_bytes": 570,
+        "source_sha256": "148b8e6ffe80fe69d8602d45d91cbb44c82934c62c38ef1bae5cf0c30cfff861"
+      }
+    },
+    "events": [
+      {
+        "after": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"IndexError\"",
+          "output_truncated": false,
+          "signature": "24925d457f923925fb743ef32ad942baeb2311aead57bd8c2530cb4ea0ac4faa"
+        },
+        "before": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"IndexError\"",
+          "output_truncated": false,
+          "signature": "24925d457f923925fb743ef32ad942baeb2311aead57bd8c2530cb4ea0ac4faa"
+        },
+        "index": 0
+      },
+      {
+        "after": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"IndexError\"",
+          "output_truncated": false,
+          "signature": "24925d457f923925fb743ef32ad942baeb2311aead57bd8c2530cb4ea0ac4faa"
+        },
+        "before": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"IndexError\"",
+          "output_truncated": false,
+          "signature": "24925d457f923925fb743ef32ad942baeb2311aead57bd8c2530cb4ea0ac4faa"
+        },
+        "index": 1
+      }
+    ],
+    "first": {
+      "applied": "applied",
+      "choice_call": "9a2d532ce15da1db1c85e1177c1942ccbf74c09ac665bfd3e91155bcbf3e0906",
+      "chosen": "python_programs/kth.py",
+      "edit": {
+        "after": "        return kth(above, k - num_lessoreq)",
+        "before": "        return kth(above, k)",
+        "line": 12
+      },
+      "edit_call": "44ffa7bda2b8e159df40d3c03717f0f4ed598ef297dccb76f23cb583b7aeac09",
+      "source_bytes": 570,
+      "source_sha256": "148b8e6ffe80fe69d8602d45d91cbb44c82934c62c38ef1bae5cf0c30cfff861"
+    }
+  },
+  "quicksort": {
+    "arms": {
+      "all": {
+        "choice_call": "def2bb5a01aaee31430e21b13de5f0e59927e08e1aeb78ffa528fefbce8e58bd",
+        "chosen": "python_programs/mergesort.py",
+        "edit": {
+          "after": "        result.extend(left[i:]); result.extend(right[j:])",
+          "before": "        result.extend(left[i:] or right[j:])",
+          "line": 14
+        },
+        "edit_call": "ddd42f9022698ff8482651944b8a4566ecaf2f4efd5a267e043d475abf3543bc",
+        "id": "quicksort",
+        "keep": false,
+        "mode": "all",
+        "shown": [
+          0,
+          1
+        ],
+        "source_bytes": 727,
+        "source_sha256": "bc6b0977582bb394187dd3418f94811e2bc4cc9bd675b9410baf336a833389a6"
+      },
+      "none": {
+        "choice_call": "324256a08f330e48b1ea7a4a951aa3d09a16064ec351c144af8d7b3ec2239f4f",
+        "chosen": "python_programs/mergesort.py",
+        "edit": {
+          "after": "        result.extend(left[i:]); result.extend(right[j:])",
+          "before": "        result.extend(left[i:] or right[j:])",
+          "line": 14
+        },
+        "edit_call": "548f89e9591719c46806772c251e3e5dc565635d87e8354e9176390441bb5025",
+        "id": "quicksort",
+        "keep": false,
+        "mode": "none",
+        "shown": [],
+        "source_bytes": 727,
+        "source_sha256": "bc6b0977582bb394187dd3418f94811e2bc4cc9bd675b9410baf336a833389a6"
+      },
+      "recent": {
+        "choice_call": "b74e078f686972d5134b52b10125a2f187029b27131fca43679bce27cac1c984",
+        "chosen": "python_programs/mergesort.py",
+        "edit": {
+          "after": "        result.extend(left[i:]); result.extend(right[j:])",
+          "before": "        result.extend(left[i:] or right[j:])",
+          "line": 14
+        },
+        "edit_call": "aa6055cbf5a427acea146a78b1eac9145b8e39f1350ef3215d2fe83bd1b70f63",
+        "id": "quicksort",
+        "keep": false,
+        "mode": "recent",
+        "shown": [
+          1
+        ],
+        "source_bytes": 727,
+        "source_sha256": "bc6b0977582bb394187dd3418f94811e2bc4cc9bd675b9410baf336a833389a6"
+      },
+      "witness": {
+        "choice_call": "b74e078f686972d5134b52b10125a2f187029b27131fca43679bce27cac1c984",
+        "chosen": "python_programs/mergesort.py",
+        "edit": {
+          "after": "        result.extend(left[i:]); result.extend(right[j:])",
+          "before": "        result.extend(left[i:] or right[j:])",
+          "line": 14
+        },
+        "edit_call": "aa6055cbf5a427acea146a78b1eac9145b8e39f1350ef3215d2fe83bd1b70f63",
+        "id": "quicksort",
+        "keep": false,
+        "mode": "witness",
+        "shown": [
+          1
+        ],
+        "source_bytes": 727,
+        "source_sha256": "bc6b0977582bb394187dd3418f94811e2bc4cc9bd675b9410baf336a833389a6"
+      }
+    },
+    "events": [
+      {
+        "after": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"RecursionError\"",
+          "output_truncated": false,
+          "signature": "44c235c828a71788d7977fd0dca8f992aa23ecc34ae29743b9e09818386cdad4"
+        },
+        "before": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"RecursionError\"",
+          "output_truncated": false,
+          "signature": "44c235c828a71788d7977fd0dca8f992aa23ecc34ae29743b9e09818386cdad4"
+        },
+        "index": 0
+      },
+      {
+        "after": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"RecursionError\"",
+          "output_truncated": false,
+          "signature": "44c235c828a71788d7977fd0dca8f992aa23ecc34ae29743b9e09818386cdad4"
+        },
+        "before": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"RecursionError\"",
+          "output_truncated": false,
+          "signature": "44c235c828a71788d7977fd0dca8f992aa23ecc34ae29743b9e09818386cdad4"
+        },
+        "index": 1
+      }
+    ],
+    "first": {
+      "applied": "outside_allowed_edit",
+      "choice_call": "d1d3062e46c962c25186b4339bd59502cfe79f9256b2885cc018df43ddf2e988",
+      "chosen": "python_programs/mergesort.py",
+      "edit": {
+        "after": "        result.extend(left[i:]); result.extend(right[j:])",
+        "before": "        result.extend(left[i:] or right[j:])",
+        "line": 14
+      },
+      "edit_call": "9020f7a2e9c000b88d5de589da082f8161cfb3e37cf8d25d991fe20d478e6462",
+      "source_bytes": 727,
+      "source_sha256": "bc6b0977582bb394187dd3418f94811e2bc4cc9bd675b9410baf336a833389a6"
+    }
+  },
+  "rpn_eval": {
+    "arms": {
+      "all": {
+        "choice_call": "e45e5ab9016182beef11c2a580f98b753ac49cea25cb4fd38b34d8a47195225f",
+        "chosen": "python_programs/rpn_eval.py",
+        "edit": {
+          "after": "            stack.append(op(token, b, a))",
+          "before": "            stack.append(",
+          "line": 19
+        },
+        "edit_call": "f174144dfcde80dd32563ecf19de92229d0f14bc4ec4911af803d9fcc9b7c6d1",
+        "id": "rpn_eval",
+        "keep": false,
+        "mode": "all",
+        "shown": [
+          0,
+          1
+        ],
+        "source_bytes": 920,
+        "source_sha256": "52002ae22f8f2eb7dbc6dfabfb6e5bf21807b21805bcaf60248ae9630673dffe"
+      },
+      "none": {
+        "choice_call": "fc8bb604a0be0519a657be61a951f418033603869e59b348149b36b84af54e7a",
+        "chosen": "python_programs/rpn_eval.py",
+        "edit": {
+          "after": "            stack.append(op(token, b, a))",
+          "before": "            stack.append(",
+          "line": 19
+        },
+        "edit_call": "93912983057ef9701f58f2a2380015ea07d8d48f4dbaa0fd0c16383f27e12a9e",
+        "id": "rpn_eval",
+        "keep": false,
+        "mode": "none",
+        "shown": [],
+        "source_bytes": 920,
+        "source_sha256": "52002ae22f8f2eb7dbc6dfabfb6e5bf21807b21805bcaf60248ae9630673dffe"
+      },
+      "recent": {
+        "choice_call": "6befaceb8050629722135bc108c37ab990d922cff034eff43a38094b9caeda2e",
+        "chosen": "python_programs/rpn_eval.py",
+        "edit": {
+          "after": "            stack.append(op(token, b, a))",
+          "before": "            stack.append(",
+          "line": 19
+        },
+        "edit_call": "f52ea62957639311250d98b11a59301f22ae470e8e1271841a84d1837d30c015",
+        "id": "rpn_eval",
+        "keep": false,
+        "mode": "recent",
+        "shown": [
+          1
+        ],
+        "source_bytes": 920,
+        "source_sha256": "52002ae22f8f2eb7dbc6dfabfb6e5bf21807b21805bcaf60248ae9630673dffe"
+      },
+      "witness": {
+        "choice_call": "d5e4e38bb1e41e273ce367b3188142e23a1879b1f58514dc29ffbdc403f5dc7c",
+        "chosen": "python_programs/rpn_eval.py",
+        "edit": {
+          "after": "            stack.append(op(token, b, a))",
+          "before": "            stack.append(",
+          "line": 19
+        },
+        "edit_call": "e4f44d2842981850933499bc5cf84841caffef2448a834904d5c8d7b5570ed14",
+        "id": "rpn_eval",
+        "keep": false,
+        "mode": "witness",
+        "shown": [
+          0
+        ],
+        "source_bytes": 920,
+        "source_sha256": "52002ae22f8f2eb7dbc6dfabfb6e5bf21807b21805bcaf60248ae9630673dffe"
+      }
+    },
+    "events": [
+      {
+        "after": {
+          "kind": "value",
+          "match": false,
+          "observed": "0.25",
+          "output_truncated": false,
+          "signature": "f13dafe1b142954ef3a1619e403a9ee6b101162afbab33a7dbe2144df9dcc795"
+        },
+        "before": {
+          "kind": "value",
+          "match": false,
+          "observed": "0.25",
+          "output_truncated": false,
+          "signature": "f13dafe1b142954ef3a1619e403a9ee6b101162afbab33a7dbe2144df9dcc795"
+        },
+        "index": 0
+      },
+      {
+        "after": {
+          "kind": "value",
+          "match": true,
+          "observed": "4.0",
+          "output_truncated": false,
+          "signature": "e564b87fb01678c5a5716b458fa3ea7173942785728187834b4f35b5bafc3e59"
+        },
+        "before": {
+          "kind": "value",
+          "match": true,
+          "observed": "4.0",
+          "output_truncated": false,
+          "signature": "e564b87fb01678c5a5716b458fa3ea7173942785728187834b4f35b5bafc3e59"
+        },
+        "index": 1
+      }
+    ],
+    "first": {
+      "applied": "syntax",
+      "choice_call": "f1d51cd45edf79f3e251a474c1397f7a8d2a8fa6972f9fcbeab1eb365da430b3",
+      "chosen": "python_programs/rpn_eval.py",
+      "edit": {
+        "after": "            stack.append(op(token, b, a))",
+        "before": "            stack.append(",
+        "line": 19
+      },
+      "edit_call": "eb9232be97f3ed0d4b5b8b279fb9e9bcc80e47008824fb29c44b0632f11f9daa",
+      "source_bytes": 920,
+      "source_sha256": "52002ae22f8f2eb7dbc6dfabfb6e5bf21807b21805bcaf60248ae9630673dffe"
+    }
+  },
+  "shunting_yard": {
+    "arms": {
+      "all": {
+        "choice_call": "621443c29ff0ee31eda65fa1644cbab3f6445dd87626f32133567156a587bbc6",
+        "chosen": "python_programs/flatten.py",
+        "edit": {
+          "after": "            yield x",
+          "before": "            yield flatten(x)",
+          "line": 7
+        },
+        "edit_call": "d20e86609f3be6432ceea5048195bc55e4c87b7eb02e8da62fb8b2a54e623a03",
+        "id": "shunting_yard",
+        "keep": false,
+        "mode": "all",
+        "shown": [
+          0,
+          1
+        ],
+        "source_bytes": 499,
+        "source_sha256": "f6f5a5f9442e63245dc593955467da427308e2c66f84351fff1f27cd3a136780"
+      },
+      "none": {
+        "choice_call": "f86e29f07e99cd1e46385f679ba7c8c67cec9fa108d5e7d7869ca4d2ac6705d2",
+        "chosen": "python_programs/flatten.py",
+        "edit": {
+          "after": "            yield x",
+          "before": "            yield flatten(x)",
+          "line": 7
+        },
+        "edit_call": "5243107e9584a6c68786c38a88aa0f2949a79291213e84b4a6ebaf8db1c2a92a",
+        "id": "shunting_yard",
+        "keep": false,
+        "mode": "none",
+        "shown": [],
+        "source_bytes": 499,
+        "source_sha256": "f6f5a5f9442e63245dc593955467da427308e2c66f84351fff1f27cd3a136780"
+      },
+      "recent": {
+        "choice_call": "012a20985cde43854eb1053022b6b54fd960c96833375ecb51374510e29ae855",
+        "chosen": "python_programs/flatten.py",
+        "edit": {
+          "after": "            yield x",
+          "before": "            yield flatten(x)",
+          "line": 7
+        },
+        "edit_call": "d4cdaaf2ac7a72fac29342203cf1fe5b1b32cd4430c1cd0262a3c2798474f70c",
+        "id": "shunting_yard",
+        "keep": false,
+        "mode": "recent",
+        "shown": [
+          1
+        ],
+        "source_bytes": 499,
+        "source_sha256": "f6f5a5f9442e63245dc593955467da427308e2c66f84351fff1f27cd3a136780"
+      },
+      "witness": {
+        "choice_call": "012a20985cde43854eb1053022b6b54fd960c96833375ecb51374510e29ae855",
+        "chosen": "python_programs/flatten.py",
+        "edit": {
+          "after": "            yield x",
+          "before": "            yield flatten(x)",
+          "line": 7
+        },
+        "edit_call": "d4cdaaf2ac7a72fac29342203cf1fe5b1b32cd4430c1cd0262a3c2798474f70c",
+        "id": "shunting_yard",
+        "keep": false,
+        "mode": "witness",
+        "shown": [
+          1
+        ],
+        "source_bytes": 499,
+        "source_sha256": "f6f5a5f9442e63245dc593955467da427308e2c66f84351fff1f27cd3a136780"
+      }
+    },
+    "events": [
+      {
+        "after": {
+          "kind": "value",
+          "match": true,
+          "observed": "[]",
+          "output_truncated": false,
+          "signature": "38a8e5d871629885beb0702a45a9844b0e1c2633c79f71c087d9ce9844dd239e"
+        },
+        "before": {
+          "kind": "value",
+          "match": true,
+          "observed": "[]",
+          "output_truncated": false,
+          "signature": "38a8e5d871629885beb0702a45a9844b0e1c2633c79f71c087d9ce9844dd239e"
+        },
+        "index": 0
+      },
+      {
+        "after": {
+          "kind": "value",
+          "match": true,
+          "observed": "[30]",
+          "output_truncated": false,
+          "signature": "2880ff31cba23f3f4f0c1481553aeb0318ef464c0efe211f6f9f6d71cb59a3f7"
+        },
+        "before": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"TypeError\"",
+          "output_truncated": false,
+          "signature": "2d76e1d3b278140d40f5857cdf9c7bdebb402439947a1f7410d6a7dd86818799"
+        },
+        "index": 1
+      }
+    ],
+    "first": {
+      "applied": "applied",
+      "choice_call": "53a775cf2189258a19fdf9573e8fef633d5c2d60b31313308437f64126456f3e",
+      "chosen": "python_programs/flatten.py",
+      "edit": {
+        "after": "            yield x",
+        "before": "            yield flatten(x)",
+        "line": 7
+      },
+      "edit_call": "e9f5296345c56e2158aa1eabc28924ec72c1cfff9874d04b71017f481ccecd52",
+      "source_bytes": 499,
+      "source_sha256": "f6f5a5f9442e63245dc593955467da427308e2c66f84351fff1f27cd3a136780"
+    }
+  },
+  "sieve": {
+    "arms": {
+      "all": {
+        "choice_call": "457326996f0456db2a1743b3ee2b1d7d77457354b54e88f45c458fd5e06e0ab7",
+        "chosen": "python_programs/breadth_first_search.py",
+        "edit": {
+          "after": "            queue.extend([node for node in node.successors if node not in nodesseen])",
+          "before": "            queue.extend(node for node in node.successors if node not in nodesseen)",
+          "line": 17
+        },
+        "edit_call": "0d194bf5ca6edb7565c8ad120a8412b8f18fa44e12548c5ecc5a35960eb6326c",
+        "id": "sieve",
+        "keep": false,
+        "mode": "all",
+        "shown": [
+          0,
+          1
+        ],
+        "source_bytes": 644,
+        "source_sha256": "3d0f5384df371a284b6e6b4e9ab770c035e5366a48b2107fe124273628e5a30f"
+      },
+      "none": {
+        "choice_call": "581a642221ba4b79f7bd7c4e2da520c5772fac2257f4cd71bd60b729e4f27438",
+        "chosen": "python_programs/breadth_first_search.py",
+        "edit": {
+          "after": "            queue.extend([node for node in node.successors if node not in nodesseen])",
+          "before": "            queue.extend(node for node in node.successors if node not in nodesseen)",
+          "line": 17
+        },
+        "edit_call": "6d71095f355ede1efd4cb08c36a09cca778a82923087eb87093bdebbf1c325ca",
+        "id": "sieve",
+        "keep": false,
+        "mode": "none",
+        "shown": [],
+        "source_bytes": 644,
+        "source_sha256": "3d0f5384df371a284b6e6b4e9ab770c035e5366a48b2107fe124273628e5a30f"
+      },
+      "recent": {
+        "choice_call": "9e8be0ec851ad6995597f171bec507ae40d73d60abbce809fd6686fe5ac6d5fe",
+        "chosen": "python_programs/shortest_path_length.py",
+        "edit": {
+          "after": "                continue",
+          "before": "                continue",
+          "line": 17
+        },
+        "edit_call": "f98584009417f178b59655c82b920a9e407b43301fb88ca2ae37092267b2d3ce",
+        "id": "sieve",
+        "keep": false,
+        "mode": "recent",
+        "shown": [
+          1
+        ],
+        "source_bytes": 1775,
+        "source_sha256": "d9ac1034ba04d7a58cd6dcf780b52e9cd68b9e503821d0821b30869f38008278"
+      },
+      "witness": {
+        "choice_call": "9e8be0ec851ad6995597f171bec507ae40d73d60abbce809fd6686fe5ac6d5fe",
+        "chosen": "python_programs/shortest_path_length.py",
+        "edit": {
+          "after": "                continue",
+          "before": "                continue",
+          "line": 17
+        },
+        "edit_call": "f98584009417f178b59655c82b920a9e407b43301fb88ca2ae37092267b2d3ce",
+        "id": "sieve",
+        "keep": false,
+        "mode": "witness",
+        "shown": [
+          1
+        ],
+        "source_bytes": 1775,
+        "source_sha256": "d9ac1034ba04d7a58cd6dcf780b52e9cd68b9e503821d0821b30869f38008278"
+      }
+    },
+    "events": [
+      {
+        "after": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"TypeError\"",
+          "output_truncated": false,
+          "signature": "2d76e1d3b278140d40f5857cdf9c7bdebb402439947a1f7410d6a7dd86818799"
+        },
+        "before": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"TypeError\"",
+          "output_truncated": false,
+          "signature": "2d76e1d3b278140d40f5857cdf9c7bdebb402439947a1f7410d6a7dd86818799"
+        },
+        "index": 0
+      },
+      {
+        "after": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"TypeError\"",
+          "output_truncated": false,
+          "signature": "2d76e1d3b278140d40f5857cdf9c7bdebb402439947a1f7410d6a7dd86818799"
+        },
+        "before": {
+          "kind": "exception",
+          "match": false,
+          "observed": "\"TypeError\"",
+          "output_truncated": false,
+          "signature": "2d76e1d3b278140d40f5857cdf9c7bdebb402439947a1f7410d6a7dd86818799"
+        },
+        "index": 1
+      }
+    ],
+    "first": {
+      "applied": "applied",
+      "choice_call": "666e7932653d9c3cd83e7d011f9d003e86826a36e1e88f2fcc20f0f1eea0c6e6",
+      "chosen": "python_programs/breadth_first_search.py",
+      "edit": {
+        "after": "            queue.extend([node for node in node.successors if node not in nodesseen])",
+        "before": "            queue.extend(node for node in node.successors if node not in nodesseen)",
+        "line": 17
+      },
+      "edit_call": "f4b7e1bc9c3bab5dc527daa6cfae4ba99b6e2465a198b63754dc0ba8326ce587",
+      "source_bytes": 644,
+      "source_sha256": "3d0f5384df371a284b6e6b4e9ab770c035e5366a48b2107fe124273628e5a30f"
+    }
+  },
+  "to_base": {
+    "arms": {
+      "all": {
+        "choice_call": "c07842f83a3e8d1109dbc4009f0194bc909283e458a36f737fb930f6ddc893a1",
+        "chosen": "python_programs/to_base.py",
+        "edit": {
+          "after": "    return result[::-1]",
+          "before": "    return result",
+          "line": 10
+        },
+        "edit_call": "2afc74f27f1a2d105f1340a6fe772e8d19b701e636bd83f14cab1bdbdea9eac6",
+        "id": "to_base",
+        "keep": false,
+        "mode": "all",
+        "shown": [
+          0,
+          1
+        ],
+        "source_bytes": 544,
+        "source_sha256": "4eadb54e2cc5d6854c1034c5667381061915719c4cd84da72428a590182d2dae"
+      },
+      "none": {
+        "choice_call": "7b2ad8741074737895da9a8edae253bf6f1c8d62953bc0010e0aa7ad4a0dd8a8",
+        "chosen": "python_programs/to_base.py",
+        "edit": {
+          "after": "    return result[::-1]",
+          "before": "    return result",
+          "line": 10
+        },
+        "edit_call": "705f761a6d47a4b57ef679f23ffb719bf294ce1d4bc4fad5549cd1a17123ddd1",
+        "id": "to_base",
+        "keep": false,
+        "mode": "none",
+        "shown": [],
+        "source_bytes": 544,
+        "source_sha256": "4eadb54e2cc5d6854c1034c5667381061915719c4cd84da72428a590182d2dae"
+      },
+      "recent": {
+        "choice_call": "34432b92f47de7f23981d3a0bdd70edaa780fcc75343a18647f7d36cebe48d13",
+        "chosen": "python_programs/to_base.py",
+        "edit": {
+          "after": "    return result[::-1]",
+          "before": "    return result",
+          "line": 10
+        },
+        "edit_call": "04792a1103661a8e9ca7af28e91fa6c35c4ed1350f344b58684c55e4f7015bf0",
+        "id": "to_base",
+        "keep": false,
+        "mode": "recent",
+        "shown": [
+          1
+        ],
+        "source_bytes": 544,
+        "source_sha256": "4eadb54e2cc5d6854c1034c5667381061915719c4cd84da72428a590182d2dae"
+      },
+      "witness": {
+        "choice_call": "34432b92f47de7f23981d3a0bdd70edaa780fcc75343a18647f7d36cebe48d13",
+        "chosen": "python_programs/to_base.py",
+        "edit": {
+          "after": "    return result[::-1]",
+          "before": "    return result",
+          "line": 10
+        },
+        "edit_call": "04792a1103661a8e9ca7af28e91fa6c35c4ed1350f344b58684c55e4f7015bf0",
+        "id": "to_base",
+        "keep": false,
+        "mode": "witness",
+        "shown": [
+          1
+        ],
+        "source_bytes": 544,
+        "source_sha256": "4eadb54e2cc5d6854c1034c5667381061915719c4cd84da72428a590182d2dae"
+      }
+    },
+    "events": [
+      {
+        "after": {
+          "kind": "value",
+          "match": true,
+          "observed": "\"1771\"",
+          "output_truncated": false,
+          "signature": "e124e3334b5ec3622664d9693a76be91e8808fe6cae8684d4684dd971a6f553c"
+        },
+        "before": {
+          "kind": "value",
+          "match": true,
+          "observed": "\"1771\"",
+          "output_truncated": false,
+          "signature": "e124e3334b5ec3622664d9693a76be91e8808fe6cae8684d4684dd971a6f553c"
+        },
+        "index": 0
+      },
+      {
+        "after": {
+          "kind": "value",
+          "match": true,
+          "observed": "\"111\"",
+          "output_truncated": false,
+          "signature": "d48884c45e9fd3fc558c3a43874dc3464f583ddf83b88683c37b3ab0fd79e87e"
+        },
+        "before": {
+          "kind": "value",
+          "match": true,
+          "observed": "\"111\"",
+          "output_truncated": false,
+          "signature": "d48884c45e9fd3fc558c3a43874dc3464f583ddf83b88683c37b3ab0fd79e87e"
+        },
+        "index": 1
+      }
+    ],
+    "first": {
+      "applied": "applied",
+      "choice_call": "e7a91084b1f6d6b98597280b9e7e5f84fdf7f198a10ea166172eafed41269aaa",
+      "chosen": "python_programs/to_base.py",
+      "edit": {
+        "after": "    return result[::-1]",
+        "before": "    return result",
+        "line": 10
+      },
+      "edit_call": "48f5392f0cf446af26c52f1557dfc9cfdf6c121910ff390cff460377a2a1d243",
+      "source_bytes": 544,
+      "source_sha256": "4eadb54e2cc5d6854c1034c5667381061915719c4cd84da72428a590182d2dae"
+    }
+  }
+}
