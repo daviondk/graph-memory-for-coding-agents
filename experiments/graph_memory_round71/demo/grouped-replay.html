@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Grouped evidence replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ed;color:#17302a;font:16px/1.45 "Segoe UI",sans-serif}main{max-width:1120px;margin:auto;padding:28px 32px 38px}h1{font:500 clamp(30px,5vw,55px)/1.07 Georgia,serif;letter-spacing:-.03em;margin:0 0 8px}h2{font:500 24px/1.2 Georgia,serif;margin:0 0 14px}p{margin:7px 0 16px}.head{border-bottom:1px solid #81978a;padding:0 0 16px}.settings{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:18px 0}.settings label{display:flex;flex-direction:column;gap:4px}select,button{font:inherit;color:#17302a;padding:.4em .65em;border:1px solid #8a9d8b;border-radius:4px;background:white}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #eaa63c;outline-offset:2px}.panes{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:white;border:1px solid #c1ccbf;border-radius:8px;padding:18px}.value{font:600 26px/1.24 Georgia,serif}.sub{color:#45594f;font-size:14px}.buttons,.mode{display:flex;flex-wrap:wrap;gap:7px}.mode{margin:10px 0}.mode button[aria-pressed=true]{background:#184e3e;color:white}.timeline{margin-top:16px}.group{margin:10px 0;padding:10px 14px;border:1px solid #b1c2af;border-radius:5px}.group-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.source{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin:6px 0;align-items:baseline}.paths{font:13px/1.6 Consolas,monospace;overflow-wrap:anywhere;color:#55685d}.target{color:#174c3d;font-weight:bold;background:#e1edde}.current{background:#e2edde;border-left:4px solid #34765c;padding:12px 16px;margin-top:12px;font-size:17px}.badge{display:inline-block;padding:2px 6px;background:#edf1e8;border-radius:3px}input{accent-color:#236648}a{color:#174c3d}.hidden{display:none}@media(max-width:680px){main{padding:18px 14px}.panes{grid-template-columns:1fr}.card{padding:13px}.source{display:block}}
+</style></head><body><main>
+<header class="head"><h1>Grouped evidence replay</h1><p>Which files stay in the top three when a set of searches must be kept or withdrawn together?</p></header>
+<div class="settings"><label>Recorded case<select id="scene"></select></label><label>File to inspect<select id="file"></select></label><span id="corpus" class="sub"></span></div>
+<div class="panes"><section class="card"><h2>Independent searches</h2><div class="value" id="stat0"></div><p class="sub" id="scope0"></p><div class="buttons"><button id="best0">Replay best</button><button id="worst0">Replay worst</button></div></section>
+<section class="card"><h2>Searches kept together</h2><div class="value" id="stat1"></div><p class="sub" id="scope1"></p><div class="buttons"><button id="best1">Replay best</button><button id="worst1">Replay worst</button></div></section></div>
+<section class="card timeline"><h2>Source events</h2><div class="mode"><button id="indMode">Change one search</button><button id="grpMode">Change whole group</button></div>
+<div id="groups"></div><div class="current" id="current" aria-live="polite"></div><p id="validity" class="sub"></p></section>
+</main><script>const scenes=[{"title":"A guarantee appears","corpus":"SWE-ContextBench Lite","events":[[8,[1,2,3,4,5,6,7,8]],[7,[9,10,11,12,13,2,14]],[14,[4,15,16,17,18,19,20,21,22,23,24,25,26,27]]],"stamps":[95,98,104],"blocks":[3,4],"fixed":2,"file":4,"independent":{"best_mask":5,"can_be_absent":false,"high":8,"low":1,"single_adverse_rank":8,"worst_mask":6},"expected":[1,2,false,4,7],"session":"fe6b3d044be242f0/0"},{"title":"A possibility disappears","corpus":"SWE-ContextBench Lite","events":[[8,[1,2,3,4,5,6,7,8]],[1,[9]],[1,[10]]],"stamps":[60,65,70],"blocks":[3,4],"fixed":2,"file":2,"independent":{"best_mask":5,"can_be_absent":true,"high":4,"low":3,"single_adverse_rank":null,"worst_mask":7},"expected":[4,4,true,7,7],"session":"52233fa08a7cb32a/0"},{"title":"An external trace","corpus":"SWE-agent","events":[[6,[1,2,3,4,5,6]],[20,[7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26]],[2,[27,28]]],"stamps":[5,7,11],"blocks":[3,4],"fixed":2,"file":7,"independent":{"best_mask":6,"can_be_absent":true,"high":9,"low":3,"single_adverse_rank":null,"worst_mask":7},"expected":[9,9,true,7,7],"session":"astropy__astropy-14369/20240402_sweagent_gpt4"}];
+const get = id => document.getElementById(id);
+let scene, file, pins, active, grouped;
+function rank(mask) {
+  const values = new Map();
+  scene.events.forEach(([den, paths], i) => {
+    if (!(mask & (1 << i))) return;
+    paths.forEach((p, pos) => {
+      const current = values.get(p);
+      values.set(p, [(current ? current[0] : 0) + 232792560 / den, i, -pos]);
+    });
+  });
+  return [...values].sort((a,b) => b[1][0]-a[1][0] || b[1][1]-a[1][1] || b[1][2]-a[1][2]).map(x => x[0]);
+}
+function groupedLegal(mask) {
+  return scene.blocks.every(b => !(mask & b) || (mask & b) === b);
+}
+function extremes(isGrouped) {
+  let low = Infinity, high = 0, best, worst, absent = false, worlds = 0;
+  for (let m=0; m<(1<<scene.events.length); m++) {
+    if ((m & pins) !== pins || (isGrouped && !groupedLegal(m))) continue;
+    worlds++;
+    const pos = rank(m).indexOf(file) + 1;
+    if (!pos) { absent = true; continue; }
+    if (pos < low) {low = pos; best = m;}
+    if (pos > high) {high = pos; worst = m;}
+  }
+  return {low, high, best, worst, absent, worlds};
+}
+function refresh() {
+  [false,true].forEach((groupMode,i) => {
+    const v = extremes(groupMode);
+    const status = v.low > 3 ? 'Unreachable' : v.high <= 3 && !v.absent ? 'Guaranteed' : 'Possible';
+    get('stat'+i).textContent = status+' in top 3';
+    get('scope'+i).textContent = 'Rank when present: '+v.low+'–'+v.high+'. '+(v.absent ? 'Absence possible.' : 'Always present.')+' '+v.worlds+(v.worlds===1?' legal replay.':' legal replays.');
+    for(const which of ['best','worst']) get(which+i).onclick = () => {active=v[which]; grouped=groupMode; refresh();};
+  });
+  get('indMode').setAttribute('aria-pressed',String(!grouped));
+  get('grpMode').setAttribute('aria-pressed',String(grouped));
+  const box=get('groups');
+  box.replaceChildren();
+  scene.blocks.forEach((bits,g) => {
+    const panel=document.createElement('div'); panel.className='group';
+    const head=document.createElement('div'); head.className='group-head';
+    const name=document.createElement('b'); name.textContent='Group '+(g+1);
+    const label=document.createElement('label');
+    const lock=document.createElement('input'); lock.type='checkbox'; lock.checked=(pins & bits) === bits;
+    lock.setAttribute('aria-label','Require group '+(g+1));
+    lock.onchange=() => {if(lock.checked){pins|=bits; active|=bits;} else pins&=~bits; refresh();};
+    label.append(lock,' Require group');
+    head.append(name,label);
+    if(grouped){
+      const on=(active & bits)===bits, button=document.createElement('button');
+      button.textContent=on?'Withdraw group':'Restore group'; button.disabled=!!(pins & bits);
+      button.onclick=() => {active=on?active & ~bits:active | bits; refresh();}; head.append(button);
+    }
+    panel.append(head);
+    scene.events.forEach(([,paths],j) => {
+      const bit=1<<j; if(!(bits&bit)) return;
+      const row=document.createElement('div'); row.className='source';
+      const l=document.createElement('label'); const c=document.createElement('input');c.type='checkbox'; c.checked=!!(active&bit);
+      c.disabled=grouped || !!(pins&bit); c.onchange=()=>{active^=bit;refresh();};
+      l.append(c,' E'+scene.stamps[j]);const list=document.createElement('span'); list.className='paths';
+      paths.forEach((p,i)=>{const a=document.createElement('span');a.textContent='F'+p;if(p===file)a.className='target';list.append(a,i+1===paths.length?'':' · ');});
+      row.append(l,list);panel.append(row);
+    });
+    box.append(panel);
+  });
+  const order=rank(active), position=order.indexOf(file)+1;
+  get('current').textContent='Top 3: '+(order.slice(0,3).map(p=>'F'+p).join(', ') || 'empty')+'. F'+file+(position ? ' ranks '+position+'.' : ' is absent.');
+  get('validity').textContent=groupedLegal(active)?'This selection is legal under both policies.':'This selection splits a group. It is legal only under independent withdrawals.';
+}
+function initScene(i) {
+  get('scene').value=String(i); scene=scenes[i]; file=scene.file; active=(1<<scene.events.length)-1; grouped=true; pins=0;
+  scene.blocks.forEach((b,j)=>{if(scene.fixed & (1<<j))pins|=b;});
+  get('file').replaceChildren(); [...new Set(scene.events.flatMap(e=>e[1]))].sort((a,b)=>a-b).forEach(p=>get('file').add(new Option('F'+p,p)));
+  get('file').value=String(file); get('corpus').textContent=scene.corpus+' · '+scene.session; refresh();
+}
+scenes.forEach((s,i)=>get('scene').add(new Option(s.title,i)));
+get('scene').onchange=()=>initScene(Number(get('scene').value));
+get('file').onchange=()=>{file=Number(get('file').value);refresh();};
+get('indMode').onclick=()=>{grouped=false;refresh();};
+get('grpMode').onclick=()=>{scene.blocks.forEach(b=>{if(active&b)active|=b;});grouped=true;refresh();};
+initScene(0);
+</script></body></html>
