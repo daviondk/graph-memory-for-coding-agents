@@ -55,6 +55,7 @@ def validate(render):
     assert all(v in tex for v in ("30,830","30,472","1.16","1.81","17 tasks","$a<17b$",
                                   "four groups contain 59","five groups contain 42","all 128 subsets"))
     assert "98e25f9dabdbf9b00f514f6f5cf3f7ef18effc18" in tex
+    assert "75a52e0c4756346fd2ee2ad38d4e4e934aac7ba1" in tex and "2588555.2588578" in tex
     if render:
         out=HERE/".preview"
         out.mkdir(exist_ok=True)
