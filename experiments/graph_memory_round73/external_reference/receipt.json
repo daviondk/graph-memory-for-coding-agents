@@ -1,0 +1,124 @@
+{
+  "gemma": {
+    "panels": {
+      "all": {
+        "exact_p": 1.0,
+        "losses": 7,
+        "n": 98,
+        "none": 48,
+        "recap": 47,
+        "wins": 6
+      },
+      "extension": {
+        "exact_p": 0.125,
+        "losses": 6,
+        "n": 50,
+        "none": 23,
+        "recap": 18,
+        "wins": 1
+      },
+      "initial": {
+        "exact_p": 0.21875,
+        "losses": 1,
+        "n": 48,
+        "none": 25,
+        "recap": 29,
+        "wins": 5
+      }
+    },
+    "revision": "2eea9c6678a63ebe94850326d21ab722a868bdce",
+    "sha256": "04ca5ab272ed5d89086f2c91e2354a53eca6fce9f4c4f10eab00075b76891b57",
+    "source_rows": 283
+  },
+  "rem": {
+    "mcnemar_exact_p": 0.21532714972272515,
+    "paired_discordances": [
+      20,
+      12
+    ],
+    "resolved": {
+      "No memory": 74,
+      "REM": 82
+    },
+    "table": "https://arxiv.org/html/2610.27377v1#A3.T4",
+    "total": 297
+  },
+  "swe": {
+    "cases_with_missing_candidate": {
+      "scikit-learn__scikit-learn-25365": [
+        "scikit-learn__scikit-learn-25500",
+        "scikit-learn__scikit-learn-26323"
+      ],
+      "scikit-learn__scikit-learn-25763": [
+        "scikit-learn__scikit-learn-25500",
+        "scikit-learn__scikit-learn-26323"
+      ]
+    },
+    "multilink": 3,
+    "n": 99,
+    "pool": 300,
+    "revision": "12c65bd15e2559bc808065565e941ee7bbbd008f",
+    "rules": {
+      "any": {
+        "missing": [],
+        "targets_with_available_label": 99,
+        "top1": {
+          "recent": 76,
+          "rrf": 60,
+          "selected": 76,
+          "text": 75
+        }
+      },
+      "first": {
+        "missing": [],
+        "targets_with_available_label": 99,
+        "top1": {
+          "recent": 76,
+          "rrf": 60,
+          "selected": 76,
+          "text": 75
+        }
+      },
+      "last": {
+        "missing": [
+          "scikit-learn__scikit-learn-25365",
+          "scikit-learn__scikit-learn-25763"
+        ],
+        "targets_with_available_label": 97,
+        "top1": {
+          "recent": 74,
+          "rrf": 58,
+          "selected": 74,
+          "text": 73
+        }
+      }
+    },
+    "sha256": {
+      "SWEContextBench_Lite_Experience.parquet": "7a21f37b8bc179c7db5beeb14e88ac538ba283455c776e6b2535bbfb6e3551b4",
+      "SWEContextBench_Related_Lite.parquet": "1930b392f7beb17a0d87c2e79d1eb889af2c5996b23a003386651ba64a68b8f3",
+      "SWEContextBench_Relationship.parquet": "f59b1a0fd021c6608bd185f15113cbbd26f804c20494da6d4827adb9ea70edb5",
+      "evaluation_library.csv": "36b912b1c7b3821568961d9a0b5b525dfeedc99bed098b7e583cdcf3b9c523ad",
+      "per-target.json.gz": "2bebab60a91dca1c4cfb95e781eb261ca77808c12c01cf5d51ab1edb72731e13"
+    }
+  },
+  "vibe": {
+    "baseline_resolved": 244,
+    "buckets_sha256": "0e0634c4ad7de0458b34e2d89e732a1d868123164f4b39686be3bb92077d98c7",
+    "data_revision": "11164976b4f920cdb0d0cd570ca572e49acea1e8",
+    "delta_pp": 2.027027027027027,
+    "gained_seeds_on_improved_targets": 45,
+    "improved_targets": 29,
+    "lost_seeds_on_regressed_targets": 36,
+    "memory_resolved": 253,
+    "method": "MemoryOS",
+    "model": "glm-5",
+    "net_seeds": 9,
+    "regressed_targets": 25,
+    "repos": 90,
+    "seeds": 444,
+    "table": "https://arxiv.org/html/2609.23570v1#A18.T23",
+    "target_table_sha256": "22238743ca143276e3ff4616f569b3921c42945bfee1a6aa8fa376a02feebb98",
+    "targets": 111,
+    "unchanged_targets": 57
+  }
+}

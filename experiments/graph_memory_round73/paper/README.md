@@ -1,6 +1,6 @@
 # Can This File Rank Second?
 
-Four-page English working draft for the IEEE ICDE Demonstrations Track, including references. A visitor selects a real coding-agent session and file, changes the retained searches and verifies the resulting rank. The companion explanation view asks which minimum change reaches second place and which minimum set of current decisions would rule it out. Author names, affiliations and final human review are pending. [Paper](paper.pdf) · [LaTeX](paper.tex) · [Official call](https://icde2027.github.io/cf-demonstrations.html)
+Four-page English working draft for the IEEE ICDE Demonstrations Track, including references. A visitor selects a real coding-agent session and file, changes the retained searches and verifies the resulting rank. The companion explanation view asks which minimum change reaches second place and which minimum set of current decisions would rule it out. Author names, affiliations and final human review are pending. [Paper](paper.pdf) · [Narrated demonstration, 64 s](../video/walkthrough.mp4) · [LaTeX](paper.tex) · [Official call](https://icde2027.github.io/cf-demonstrations.html)
 
 ## Run both views
 

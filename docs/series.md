@@ -2,7 +2,11 @@
 
 [Краткий отчёт, 4 страницы](report.pdf). Ниже каждому этапу соответствует подробный первичный документ и каталог с кодом и данными. Номера серий — идентификаторы сохранённых комплектов. Часть наборов использовалась повторно для разработки и последующих сравнений.
 
-[Текущая серия](../experiments/graph_memory_round60/REPORT_RU.md) проверяет точное восстановление нескольких вытесненных событий, сильные кодеки и политики вытеснения, воспроизведение редакторских действий и условное чтение эпизодов на полном SWE-ContextBench Lite. [Краткий отчёт](progress-report-r60.md) · [Рукопись и демопакет](../experiments/graph_memory_round60/release/README.md).
+[Текущая серия R73](../experiments/graph_memory_round73/REPORT_RU.md) исследует минимальное изменение графовой памяти, повторную проверку источников и точное чтение с досрочной остановкой. [Краткий отчёт](progress-report-r73.md) · [Рукопись](../experiments/graph_memory_round73/paper/paper.pdf) · [Рабочая демонстрация](../experiments/graph_memory_round73/explain/INTERFACE.md).
+
+Предыдущие комплекты с отчётами — [R72](progress-report-r72.md), [R71](progress-report-r71.md), [R70](progress-report-r70.md), [R69](progress-report-r69.md), [R68](progress-report-r68.md), [R67](progress-report-r67.md), [R66](progress-report-r66.md), [R65](progress-report-r65.md), [R64](progress-report-r64.md), [R63](progress-report-r63.md), [R62](progress-report-r62.md), [R61](progress-report-r61.md).
+
+[Серия R60](../experiments/graph_memory_round60/REPORT_RU.md) проверяет точное восстановление нескольких вытесненных событий, сильные кодеки и политики вытеснения, воспроизведение редакторских действий и условное чтение эпизодов на полном SWE-ContextBench Lite. [Краткий отчёт](progress-report-r60.md) · [Рукопись и демопакет](../experiments/graph_memory_round60/release/README.md).
 
 [Серия R59](../experiments/graph_memory_round59/REPORT_RU.md) сравнивает восстановление истории по адресам, общий кеш событий и компактное описание недостающих связей. Включены шесть новых Git-историй, реальный обмен с SQLite по TCP, 108 сессий SWE-agent и две выборки SWE-ContextBench Lite. [Краткий отчёт](progress-report-r59.md) · [Демонстрация и рукопись](../experiments/graph_memory_round59/release/README.md).
 
