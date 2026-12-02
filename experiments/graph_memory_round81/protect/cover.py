@@ -3,7 +3,7 @@ from fractions import Fraction
 from math import lcm
 
 
-def compile_cover(events, fixed, groups):
+def file_values(events, fixed, groups):
     owner = {}
     for g, event_mask in enumerate([fixed, *groups], -1):
         for i in range(len(events)):
@@ -29,6 +29,11 @@ def compile_cover(events, fixed, groups):
         for pos, path in enumerate(paths):
             row = by_file.setdefault(path, {})
             row[group] = row.get(group, 0) + weight + (1 << (offset - pos - 1))
+    return by_file, prices, fixed_price
+
+
+def compile_cover(events, fixed, groups):
+    by_file, prices, fixed_price = file_values(events, fixed, groups)
     leader = max(by_file, key=lambda p: sum(by_file[p].values()))
     base = by_file[leader]
     constraints = []
