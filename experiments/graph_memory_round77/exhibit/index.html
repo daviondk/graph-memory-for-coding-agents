@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which searches must change? · Graph memory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f2;color:#182b28;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:#183c36;color:#fff;padding:14px max(5vw,20px);display:flex;justify-content:space-between;align-items:center;gap:15px}
+header b{font-size:18px}nav{display:flex;gap:18px}header a{color:#def0da;font-size:14px}main{max-width:1120px;padding:24px 30px 32px;margin:auto}h1{font-size:clamp(29px,4.7vw,50px);line-height:1.04;letter-spacing:-.043em;font-weight:650;margin:10px 0 8px}p{margin:4px 0 12px}.lead{color:#475b54}.panel{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}section{border:1px solid #c4d2c9;background:#fff;border-radius:12px;padding:20px 24px}h2{font-size:20px;letter-spacing:-.025em;margin:0 0 5px}h3{font-size:15px;margin:12px 0 3px}.rows{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}.choice{display:flex;align-items:center;gap:6px;border:1px solid #d6ded7;padding:8px;border-radius:6px;cursor:pointer}.choice:has(:checked){background:#d9ecda;border-color:#528767}.choice small{color:#516158}input{width:17px;height:17px;accent-color:#24634e}button{font:inherit;padding:5px 12px;border:1px solid #adc1b4;background:#f0f6ed;color:#173b2b;border-radius:5px;cursor:pointer}.buttons{display:flex;flex-wrap:wrap;gap:8px}button:hover,button:focus{background:#d9ecda}.result{border-top:5px solid #35775d}.result[data-status=no]{border-top-color:#a6472c}.big{font-size:32px;line-height:1.12;font-weight:630;letter-spacing:-.045em;margin:10px 0}.muted{color:#58685f}.token{font-family:Consolas,monospace;font-size:15px}.rank{border-collapse:collapse;width:100%;margin-top:5px}.rank th,.rank td{text-align:left;padding:3px 6px;border-bottom:1px solid #e0e7e1}.rank th{font-weight:500;color:#4f6257;font-size:13px}.target{background:#e2eee3;font-weight:650}footer{margin-top:15px;color:#51665a;font-size:14px}.msg{min-height:1.5em}
+@media(max-width:720px){header{align-items:flex-start;flex-direction:column}main{padding:18px 14px}.panel{grid-template-columns:1fr;gap:12px}section{padding:15px}.rows{grid-template-columns:1fr 1fr}}
+</style>
+<header><b>Graph memory replay</b><nav><a href="/case?mask=7">Search history</a><a href="/cost">Price of evidence</a><a href="/">Archive</a></nav></header>
+<main><h1>Which searches must change?</h1><p class="lead" id="lead">Loading archived searches…</p>
+<div class="panel"><section><h2>Keep searches in the archive</h2><p>Choose groups from the cheapest explanation. Each checked group must stay active.</p>
+<div id="choices" class="rows"></div><div class="buttons" id="presets"></div>
+<h3>Original explanation</h3><div id="base" class="muted"></div></section>
+<section class="result" id="panel" aria-live="polite"><h2>Cheapest feasible explanation</h2><div class="big" id="headline"></div><p id="detail" class="msg"></p><div id="evidence"></div><div id="ranking"></div></section></div>
+<footer>Cost counts file mentions in withdrawn searches. A file's rank is replayed from the retained observations in SQLite.</footer></main>
+<script>
+const el=id=>document.getElementById(id);
+const query=new URLSearchParams(location.search);
+let keep=Number(query.get("keep")||0),generation=0;
+function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
+function show(next){keep=next;refresh()}
+function button(label,action){const b=node("button",label);b.type="button";b.onclick=action;return b}
+function names(mask,groups){return groups.filter(g=>mask&(1<<(g.group-1))).map(g=>"G"+g.group).join(", ")}
+async function refresh(){
+  const stamp=++generation,p=new URLSearchParams(query);p.set("keep",keep);
+  try{
+    const reply=await fetch("/api/pins?"+p), r=await reply.json();
+    if(stamp!==generation)return;if(!reply.ok)throw Error(r.error);
+    el("lead").textContent="File F"+r.alias+" starts at rank "+r.original_rank+". The requested rank is exactly 2.";
+    const br=r.base, choices=el("choices"),presets=el("presets");choices.replaceChildren();presets.replaceChildren();
+    for(const g of r.groups.filter(v=>br&&br.removed&(1<<(v.group-1)))){
+      const bit=1<<(g.group-1),label=node("label",""),ck=document.createElement("input");label.className="choice";
+      ck.type="checkbox";ck.checked=!!(keep&bit);ck.setAttribute("aria-label","Keep G"+g.group);
+      ck.onchange=()=>show(ck.checked?keep|bit:keep&~bit);label.append(ck,node("b","G"+g.group),node("small",g.mentions+" mention"+(g.mentions===1?"":"s")));choices.append(label)
+    }
+    presets.append(button("Reset",()=>show(0)));
+    if(!query.has("sid")&&!query.has("file")&&!query.has("stop")&&!query.has("mode")){
+      presets.append(button("Keep G4",()=>show(8)),button("Keep G6",()=>show(32)),button("Keep both",()=>show(40)))
+    }
+    el("base").textContent=br?br.cost+" mentions · withdraw "+(names(br.removed,r.groups)||"no groups"):"Rank 2 is unavailable in this window.";
+    const a=r.answer;el("panel").dataset.status=a?"yes":"no";el("ranking").replaceChildren();el("evidence").replaceChildren();
+    if(!a){el("headline").textContent="Rank 2 is unreachable";el("detail").textContent="No admissible combination reaches second place while keeping "+(names(keep,r.groups)||"these sources")+".";return}
+    const delta=a.cost-br.cost;
+    el("headline").textContent=a.cost+" file mentions";
+    el("detail").textContent=delta?"Keeping "+names(keep,r.groups)+" costs "+delta+" extra mentions.":(keep?"Same minimum cost with "+names(keep,r.groups)+" kept.":"All optional searches are available for withdrawal.");
+    el("evidence").append(node("h3","Withdraw"),node("div",names(a.removed,r.groups)||"No groups"));
+    el("ranking").append(node("h3","SQL replay"));const table=document.createElement("table");table.className="rank";
+    const head=table.insertRow();["Rank","File","Score"].forEach(x=>head.append(node("th",x)));
+    for(const row of r.top){let tr=table.insertRow();if(row.rank===2)tr.className="target";[row.rank,"F"+row.alias,row.score].forEach(x=>tr.append(node("td",x)))}
+    el("ranking").append(table);
+  }catch(e){if(stamp===generation){el("headline").textContent="Unable to load this query";el("detail").textContent=e.message}}
+}
+refresh()
+</script></html>
