@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Когда конкурент обгонит лидера? · Графовая память</title>
+  <link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap"><span class="brand"><svg aria-hidden="true" viewBox="0 0 34 24"><path d="M5 6L17 17L29 6M5 6H29"/><circle cx="5" cy="6" r="3"/><circle cx="29" cy="6" r="3"/><circle cx="17" cy="17" r="3"/></svg>Графовая память</span><span class="edition">Исследование R80</span></div></header>
+<main class="wrap">
+  <section class="intro"><h1>Когда конкурент обгонит лидера?</h1>
+    <p>Какие источники удерживают файл на первом месте? Проверьте два архивных примера. В одном из них отзыв одной группы удаляет больше упоминаний, чем отзыв двух.</p>
+    <div class="presets" aria-label="Архивные примеры"><button class="secondary" type="button" id="example-rank" disabled>Обгон в Moatless</button><button class="secondary" type="button" id="example-price" disabled>Цена отзыва в Claude Code</button></div>
+  </section>
+  <section class="selectors" aria-label="Выбор запроса">
+    <label>Архивное окно<select id="window" disabled></select></label>
+    <label>Конкурент исходного лидера<select id="rival" disabled></select></label>
+    <label>Что минимизировать<select id="objective" disabled><option value="groups">Число групп</option><option value="mentions">Число упоминаний файлов</option></select></label>
+  </section>
+  <p id="error" class="error" role="alert" hidden></p>
+  <section id="answer" class="answer" aria-live="polite">
+    <div><p class="label">Минимальный отзыв</p><h2 id="minimum">Загрузка окна…</h2><p id="tradeoff"></p><p id="proof"></p></div>
+    <div class="actions"><button id="apply" type="button" disabled>Применить свидетель</button><button type="button" id="reset" class="secondary" disabled>Вернуть все</button></div>
+  </section>
+  <div class="columns">
+    <section class="panel graph-panel">
+      <div class="heading"><h2>Источники голосов</h2><span id="event-count"></span></div>
+      <p class="sub">Линия связывает группу с файлом, который получил от неё голоса. Толщина отражает суммарный вклад.</p>
+      <svg id="graph" role="img" aria-label="Граф источников, исходного лидера и выбранного конкурента"></svg>
+      <div class="legend"><span><i class="lead"></i>Исходный лидер</span><span><i class="rival"></i>Конкурент</span><span><i class="off"></i>Отозвано</span></div>
+    </section>
+    <section class="panel ranks" aria-live="polite">
+      <div class="heading"><h2>Места и голоса</h2></div>
+      <p class="sub" id="unit"></p>
+      <table class="score-table"><thead><tr><th>Файл</th><th>Исходно</th><th>Сейчас</th></tr></thead><tbody id="positions"></tbody></table>
+      <div id="verdict" class="verdict"></div>
+      <p id="top"></p>
+    </section>
+  </div>
+  <section class="panel sources">
+    <div class="heading"><h2>Управление источниками</h2><span id="mask"></span></div>
+    <p class="sub">Снимите отметку, чтобы отозвать всю группу. Последняя выдача сохраняется. Номера групп и событий начинаются с нуля.</p>
+    <div class="scroll"><table><thead><tr><th>Группа</th><th>События</th><th>Цена отзыва¹</th><th id="leader-col">Лидер</th><th id="rival-col">Конкурент</th></tr></thead><tbody id="source-table"></tbody></table></div>
+    <p class="sub">¹ Цена — число упоминаний всех файлов в группе.</p>
+  </section>
+  <details class="panel"><summary>Полный порядок файлов в выбранном состоянии</summary>
+    <p class="sub">При равном числе голосов выше стоит файл с более поздним упоминанием, внутри одной выдачи — с меньшим номером позиции. Отсутствующий файл уступает любому присутствующему.</p>
+    <div class="scroll"><table><thead><tr><th>Место</th><th>Файл</th><th>Счёт в единицах окна</th><th>Метка последнего упоминания</th></tr></thead><tbody id="all-ranks"></tbody></table></div>
+  </details>
+  <footer><span>Графовая память · R80</span><nav><a href="/notes/margin">Запрос об обгоне</a><a href="/notes/previous">R79 · Второе место</a><a href="/notes/planner">R80 · Выбор плана</a><a id="raw" href="/api/catalog">Ответ JSON</a></nav></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,456 @@
+{
+  "arms": {
+    "BAG": {
+      "delivery_slots": 18,
+      "nonempty": 18,
+      "resolved": 6,
+      "task_mean_f2p": 0.3333333333333333,
+      "task_mean_p2p": 1.0
+    },
+    "JOIN": {
+      "delivery_slots": 18,
+      "nonempty": 16,
+      "resolved": 6,
+      "task_mean_f2p": 0.3333333333333333,
+      "task_mean_p2p": 1.0
+    },
+    "LOG": {
+      "delivery_slots": 18,
+      "nonempty": 18,
+      "resolved": 6,
+      "task_mean_f2p": 0.3333333333333333,
+      "task_mean_p2p": 1.0
+    },
+    "mechanical": {
+      "delivery_slots": 18,
+      "nonempty": 14,
+      "resolved": 6,
+      "task_mean_f2p": 0.3333333333333333,
+      "task_mean_p2p": 1.0
+    }
+  },
+  "contrasts": {
+    "JOIN-BAG": {
+      "native_task_differences": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "paired_slots": {
+        "loss": 0,
+        "tie": 18,
+        "win": 0
+      },
+      "task_mean": 0.0
+    },
+    "JOIN-LOG": {
+      "native_task_differences": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "paired_slots": {
+        "loss": 0,
+        "tie": 18,
+        "win": 0
+      },
+      "task_mean": 0.0
+    }
+  },
+  "independent_tasks": 3,
+  "tasks": {
+    "alteryx__woodwork-640": {
+      "arms": {
+        "BAG": {
+          "choices": [
+            "first",
+            "second",
+            "first",
+            "first",
+            "second",
+            "second"
+          ],
+          "counts": {
+            "first": 3,
+            "second": 3
+          },
+          "f2p": 18,
+          "f2p_total": 18,
+          "nonempty": 6,
+          "p2p": 312,
+          "p2p_total": 312,
+          "resolved": 6
+        },
+        "JOIN": {
+          "choices": [
+            "first",
+            "second",
+            "first",
+            "first",
+            "second",
+            "second"
+          ],
+          "counts": {
+            "first": 3,
+            "second": 3
+          },
+          "f2p": 18,
+          "f2p_total": 18,
+          "nonempty": 6,
+          "p2p": 312,
+          "p2p_total": 312,
+          "resolved": 6
+        },
+        "LOG": {
+          "choices": [
+            "first",
+            "second",
+            "first",
+            "first",
+            "second",
+            "second"
+          ],
+          "counts": {
+            "first": 3,
+            "second": 3
+          },
+          "f2p": 18,
+          "f2p_total": 18,
+          "nonempty": 6,
+          "p2p": 312,
+          "p2p_total": 312,
+          "resolved": 6
+        },
+        "mechanical": {
+          "choices": [
+            "first",
+            "second",
+            "first",
+            "first",
+            "second",
+            "second"
+          ],
+          "counts": {
+            "first": 3,
+            "second": 3
+          },
+          "f2p": 18,
+          "f2p_total": 18,
+          "nonempty": 6,
+          "p2p": 312,
+          "p2p_total": 312,
+          "resolved": 6
+        }
+      },
+      "candidates": {
+        "base": {
+          "f2p": [
+            0,
+            3
+          ],
+          "p2p": [
+            52,
+            52
+          ],
+          "patch_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public": 0,
+          "public_total": 2,
+          "resolved": false
+        },
+        "first": {
+          "f2p": [
+            3,
+            3
+          ],
+          "p2p": [
+            52,
+            52
+          ],
+          "patch_sha": "72f49be3befef54669da489ca9748126b71c9e00c7797d137a88fb7a1b7f8cf6",
+          "public": 2,
+          "public_total": 2,
+          "resolved": true
+        },
+        "second": {
+          "f2p": [
+            3,
+            3
+          ],
+          "p2p": [
+            52,
+            52
+          ],
+          "patch_sha": "72f49be3befef54669da489ca9748126b71c9e00c7797d137a88fb7a1b7f8cf6",
+          "public": 2,
+          "public_total": 2,
+          "resolved": true
+        }
+      },
+      "distinct_native_f2p": 2,
+      "distinct_native_resolutions": 2
+    },
+    "ipython__traitlets-670": {
+      "arms": {
+        "BAG": {
+          "choices": [
+            "second",
+            "second",
+            "first",
+            "first",
+            "second",
+            "first"
+          ],
+          "counts": {
+            "first": 3,
+            "second": 3
+          },
+          "f2p": 0,
+          "f2p_total": 12,
+          "nonempty": 6,
+          "p2p": 360,
+          "p2p_total": 360,
+          "resolved": 0
+        },
+        "JOIN": {
+          "choices": [
+            "first",
+            "first",
+            "first",
+            "base",
+            "second",
+            "base"
+          ],
+          "counts": {
+            "base": 2,
+            "first": 3,
+            "second": 1
+          },
+          "f2p": 0,
+          "f2p_total": 12,
+          "nonempty": 4,
+          "p2p": 360,
+          "p2p_total": 360,
+          "resolved": 0
+        },
+        "LOG": {
+          "choices": [
+            "second",
+            "second",
+            "second",
+            "first",
+            "second",
+            "first"
+          ],
+          "counts": {
+            "first": 2,
+            "second": 4
+          },
+          "f2p": 0,
+          "f2p_total": 12,
+          "nonempty": 6,
+          "p2p": 360,
+          "p2p_total": 360,
+          "resolved": 0
+        },
+        "mechanical": {
+          "choices": [
+            "base",
+            "base",
+            "first",
+            "first",
+            "second",
+            "second"
+          ],
+          "counts": {
+            "base": 2,
+            "first": 2,
+            "second": 2
+          },
+          "f2p": 0,
+          "f2p_total": 12,
+          "nonempty": 4,
+          "p2p": 360,
+          "p2p_total": 360,
+          "resolved": 0
+        }
+      },
+      "candidates": {
+        "base": {
+          "f2p": [
+            0,
+            2
+          ],
+          "p2p": [
+            60,
+            60
+          ],
+          "patch_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public": 2,
+          "public_total": 2,
+          "resolved": false
+        },
+        "first": {
+          "f2p": [
+            0,
+            2
+          ],
+          "p2p": [
+            60,
+            60
+          ],
+          "patch_sha": "c1fd6c4934906d890cac691be6ddb728e82b8bfc2b9a15219fef7dc3c6b8806b",
+          "public": 2,
+          "public_total": 2,
+          "resolved": false
+        },
+        "second": {
+          "f2p": [
+            0,
+            2
+          ],
+          "p2p": [
+            60,
+            60
+          ],
+          "patch_sha": "c1fd6c4934906d890cac691be6ddb728e82b8bfc2b9a15219fef7dc3c6b8806b",
+          "public": 2,
+          "public_total": 2,
+          "resolved": false
+        }
+      },
+      "distinct_native_f2p": 1,
+      "distinct_native_resolutions": 1
+    },
+    "pallets__click-1915": {
+      "arms": {
+        "BAG": {
+          "choices": [
+            "first",
+            "second",
+            "first",
+            "first",
+            "second",
+            "second"
+          ],
+          "counts": {
+            "first": 3,
+            "second": 3
+          },
+          "f2p": 0,
+          "f2p_total": 6,
+          "nonempty": 6,
+          "p2p": 90,
+          "p2p_total": 90,
+          "resolved": 0
+        },
+        "JOIN": {
+          "choices": [
+            "first",
+            "second",
+            "first",
+            "first",
+            "second",
+            "second"
+          ],
+          "counts": {
+            "first": 3,
+            "second": 3
+          },
+          "f2p": 0,
+          "f2p_total": 6,
+          "nonempty": 6,
+          "p2p": 90,
+          "p2p_total": 90,
+          "resolved": 0
+        },
+        "LOG": {
+          "choices": [
+            "first",
+            "second",
+            "first",
+            "first",
+            "second",
+            "first"
+          ],
+          "counts": {
+            "first": 4,
+            "second": 2
+          },
+          "f2p": 0,
+          "f2p_total": 6,
+          "nonempty": 6,
+          "p2p": 90,
+          "p2p_total": 90,
+          "resolved": 0
+        },
+        "mechanical": {
+          "choices": [
+            "base",
+            "base",
+            "first",
+            "first",
+            "second",
+            "second"
+          ],
+          "counts": {
+            "base": 2,
+            "first": 2,
+            "second": 2
+          },
+          "f2p": 0,
+          "f2p_total": 6,
+          "nonempty": 4,
+          "p2p": 90,
+          "p2p_total": 90,
+          "resolved": 0
+        }
+      },
+      "candidates": {
+        "base": {
+          "f2p": [
+            0,
+            1
+          ],
+          "p2p": [
+            15,
+            15
+          ],
+          "patch_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public": 0,
+          "public_total": 2,
+          "resolved": false
+        },
+        "first": {
+          "f2p": [
+            0,
+            1
+          ],
+          "p2p": [
+            15,
+            15
+          ],
+          "patch_sha": "80adfd4e7bc0818324e08ae37ca7a82d325144143df6caf24be7df0481582f96",
+          "public": 0,
+          "public_total": 2,
+          "resolved": false
+        },
+        "second": {
+          "f2p": [
+            0,
+            1
+          ],
+          "p2p": [
+            15,
+            15
+          ],
+          "patch_sha": "80adfd4e7bc0818324e08ae37ca7a82d325144143df6caf24be7df0481582f96",
+          "public": 0,
+          "public_total": 2,
+          "resolved": false
+        }
+      },
+      "distinct_native_f2p": 1,
+      "distinct_native_resolutions": 1
+    }
+  }
+}
