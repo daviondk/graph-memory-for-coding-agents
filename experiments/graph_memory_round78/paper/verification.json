@@ -6,10 +6,13 @@
     "exhibit/verification.json": "5e8c974a16a73cbeeec8792a90bcdeabc6683a359648305927f3b1b82ca5257e",
     "incremental/ablation/summary.json": "9c21444a115c0d70fe931b6c5d86cd60f256e775845f251cef56f1f9b3fbb420",
     "incremental/ablation/timings.json.gz": "e6f1fb413067fb7350907bced6db8d34d5d8ff9350adb98cc14f42fe54cd090a",
+    "incremental/observed/projection.json.gz": "d4db08869b1e2d4843bbe90c1a1bc92187e5fa73ed2a77ab2dbcedd14c637903",
+    "incremental/observed/summary.json": "ed189ea401d37f2f8e833573412cbaceba0f69093a9de8156f5e3147d78b4464",
+    "incremental/observed/timings.json.gz": "3a2006eb56986044f4e6643705e644b1121d2a44851f9f1f4ca826fe149ccc39",
     "incremental/prefixes.json.gz": "a6e1ad9bc6bd671de11bcb13b352d0a08c87f8de6aa4c926f8792b25fc361454",
     "paper/conflict.png": "d8d66b2076d7b6fed2253b201477e8f570c180a748386a5ca14c96d954303e1a",
-    "paper/paper.pdf": "345d87be3306b3cadbe13a279c8ce1924e2286f37c1c9e07372dbb6aef29bab1",
-    "paper/paper.tex": "cd874599d627906849a7f41d87c5b2fb1757a5a5ae881f4f613e9b75e5daaf3d",
+    "paper/paper.pdf": "586e4114ff130e6fb4a23ad7bed5c9ace02d0ffe9346c9ab6a290a97bf4167a2",
+    "paper/paper.tex": "a5a5bc2e373459f4592ad6dc96d89a1af129ed448df480192f0ae7b5447d46cf",
     "paper/stream.pdf": "4b7de476c3057b752a8bf7b77061bee3a93f1880d5e8a74b84441da888f05448"
   },
   "links": [
@@ -23,11 +26,23 @@
     "https://github.com/daviondk/graph-memory-for-coding-agents/tree/9c73d91ddd26a1ed646d65535c90fa50c746601f/experiments/graph_memory_round78/conflicts",
     "https://github.com/daviondk/graph-memory-for-coding-agents/tree/afed2383245adcbde3e4562c571c555c8d670356/experiments/graph_memory_round77/exhibit",
     "https://github.com/daviondk/graph-memory-for-coding-agents/tree/afed2383245adcbde3e4562c571c555c8d670356/experiments/graph_memory_round77/external_solver",
+    "https://github.com/daviondk/graph-memory-for-coding-agents/tree/c23c104b7c01ecca4a339f65ef0fdbbb76ca8f95/experiments/graph_memory_round78/incremental/observed",
     "https://homes.cs.washington.edu/~suciu/main_explanation.pdf",
     "https://huggingface.co/datasets/ibragim-bad/swe_rebench_07_2026_trajectories/tree/cdae27cdd16673f0c682871ad55d325f24cc7020",
     "https://www.cs.ru.nl/~peterl/teaching/KeR/reiter.pdf",
     "https://www.vldb.org/pvldb/vol18/p943-mohammed.pdf"
   ],
+  "observed_file_reads": {
+    "branches": 68,
+    "mean_deferred_minus_eager_us": {
+      "codestory": 0.13,
+      "independent": -4.26,
+      "moatless": -2.39
+    },
+    "missing": 162,
+    "no_reads": 7,
+    "reads": 343
+  },
   "pages": [
     {
       "lowest": 718.7,
@@ -46,8 +61,8 @@
     },
     {
       "lowest": 718.7,
-      "render_sha256": "2379c714e55eddcd345e4d3db52b740bfafed7f564619caf6d94a7eba1662957",
-      "words": 802
+      "render_sha256": "85057e52a026f7065759bab7b92211342d5618bb678a90556b6dd2171266777e",
+      "words": 767
     }
   ],
   "panel_p95_us": {

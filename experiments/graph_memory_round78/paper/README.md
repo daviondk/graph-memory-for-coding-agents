@@ -22,4 +22,6 @@ The check requires Python, psutil, PyMuPDF and the archived inputs. It replays t
 
 Six minimal triples occur in three fixed archival tasks. The paired stream experiment uses at most ten events per task and returns a minimum-cost exact-rank witness or infeasibility. The measurements cover CPU-side writes and queries from parsed events. They do not measure browser or SQLite latency, coding task resolution or human review time. The 224-query Z3 comparison in the manuscript is a separate earlier single-query experiment.
 
+A separate replay places explanation requests at 343 actual file reads on a panel of 68 archival branches. The verifier reconstructs read visibility from the ordered events and the paired time difference per complete stream from raw timings. [Observed-read protocol and measurements](../incremental/observed/REPORT_RU.md)
+
 The author block and PDF metadata are marked as a working draft. Human authors should supply their names and affiliations, review the scientific claims and attribution, and confirm the GenAI disclosure before submission. [ICDE Demonstrations call](https://icde2027.github.io/cf-demonstrations.html) · [ICDE GenAI guidelines](https://icde2027.github.io/cf-research-papers.html)

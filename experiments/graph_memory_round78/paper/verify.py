@@ -155,6 +155,56 @@ def streams(tex):
     return panels
 
 
+def observed_reads(tex):
+    directory = ROUND / "incremental/observed"
+    projection = read(directory / "projection.json.gz")
+    measurements = read(directory / "timings.json.gz")
+    summary = read(directory / "summary.json")
+    units = defaultdict(list)
+    reads = missing = empty = 0
+    for branch in projection:
+        units[branch["family"]].append(branch["uid"])
+        visible = set()
+        branch_reads = 0
+        for action, target in branch["ops"]:
+            if action == "w":
+                visible.update(target)
+            else:
+                assert action == "r"
+                branch_reads += 1
+                missing += target not in visible
+        reads += branch_reads
+        empty += branch_reads == 0
+    assert (len(projection), reads, missing, empty) == (68, 343, 162, 7)
+    by_unit = defaultdict(list)
+    for rep, family, uid, order, *times in measurements["raw"]:
+        assert 0 <= rep < 6 and set(order) == set("BDE")
+        for arm, elapsed in zip(order, times, strict=True):
+            by_unit[family, uid, arm].append(elapsed)
+    means = {}
+    for family, n in {"moatless": 26, "independent": 14, "codestory": 28}.items():
+        ids = units[family]
+        assert len(set(ids)) == len(ids) == n
+        deltas = []
+        for uid in ids:
+            deferred, eager = (by_unit[family, uid, arm] for arm in "DE")
+            assert len(deferred) == len(eager) == 6
+            deltas.append((median(deferred) - median(eager)) / 1000)
+        effect = summary["families"][family]["D_minus"]["E"]
+        avg = sum(deltas) / n
+        assert abs(avg - effect["mean_delta"]) < 1e-10
+        means[family] = round(avg, 2)
+        lo, hi = effect["mean_delta_ci"]
+        if family == "codestory":
+            assert lo < 0 < hi
+        else:
+            assert hi < 0 and f"${-avg:.2f}$" in tex
+    for text in ("replay of 68 archived branches", "343 actual file reads", "162 reads", "Seven branches had no reads",
+                 "microseconds per complete stream", "26 Moatless", "14 tasks", "28 CodeStory"):
+        assert text in tex
+    return dict(branches=len(projection), reads=reads, missing=missing, no_reads=empty, mean_deferred_minus_eager_us=means)
+
+
 def verify_link(url):
     headers = {"Range":"bytes=0-2047", "User-Agent":"Mozilla/5.0 (compatible; research artifact link verification)"}
     with urlopen(Request(url, headers=headers),timeout=15) as result:
@@ -193,7 +243,7 @@ def layout(tex, render, online):
                         render_sha256=sha256(page.get_pixmap(alpha=False).samples).hexdigest()))
     assert urls==links
     for needle in ("83,154","5,953","5,945","17,480","53.77","41.54","50.38","37.74","32.35","24.61",
-                   "13,716","16,372","5.254","/diagnose","/stream","Reiter","PRINCE","FaDE","OpenAI Codex"):
+                   "343 actual","162 reads","2.39","4.26","13,716","16,372","5.254","/diagnose","/stream","Reiter","PRINCE","FaDE","OpenAI Codex"):
         assert needle in "\n".join(full), needle
     assert "REFERENCES" in full[-1]
     log = HERE/"paper.log"
@@ -218,11 +268,14 @@ def main():
     conflict_counts(tex)
     example()
     panels=streams(tex)
+    observed=observed_reads(tex)
     links,pages=layout(tex,args.render,args.online)
     named=(HERE/"paper.tex",HERE/"paper.pdf",HERE/"conflict.png",HERE/"stream.pdf",ROUND/"conflicts/summary.json",
            ROUND/"conflicts/example.json",ROUND/"conflicts/diagnoses.json.gz",ROUND/"exhibit/verification.json",
-           ROUND/"incremental/prefixes.json.gz",ROUND/"incremental/ablation/summary.json",ROUND/"incremental/ablation/timings.json.gz")
-    result=dict(pages=pages,links=links,panel_p95_us=panels,
+           ROUND/"incremental/prefixes.json.gz",ROUND/"incremental/ablation/summary.json",ROUND/"incremental/ablation/timings.json.gz",
+           ROUND/"incremental/observed/projection.json.gz",ROUND/"incremental/observed/timings.json.gz",
+           ROUND/"incremental/observed/summary.json")
+    result=dict(pages=pages,links=links,panel_p95_us=panels,observed_file_reads=observed,
                 files={p.relative_to(ROUND).as_posix():digest(p) for p in named})
     raw=(json.dumps(result,sort_keys=True,indent=2)+"\n").encode()
     file=HERE/"verification.json"
@@ -230,7 +283,7 @@ def main():
         assert raw==file.read_bytes()
     else:
         file.write_bytes(raw)
-    print(f"Verified {len(pages)} pages, {len(links)} destinations, 83,154 protection choices and all 501 chronological queries.")
+    print(f"Verified {len(pages)} pages, {len(links)} destinations, 83,154 protection choices, 501 constructed prefix queries and 343 observed file reads.")
 
 
 if __name__=="__main__":
