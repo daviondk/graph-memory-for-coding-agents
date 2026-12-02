@@ -1,0 +1,130 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,balance,iftex}
+\usepackage[hidelinks]{hyperref}
+\ifXeTeX
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf]
+\fi
+\hypersetup{pdftitle={Can This File Rank Second? Replaying Search Evidence in Agent Memory},pdfauthor={Working draft, authorship pending}}
+\newcommand{\artifact}{\href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/2b9c7f5a59a763f938fd7c1151451f9dab4d1b91/experiments/graph_memory_round73/service}{demonstration artifact}}
+\title{Can This File Rank Second?\\Replaying Search Evidence in Agent Memory}
+\author{\IEEEauthorblockN{Working draft}\\\IEEEauthorblockA{Author names and affiliations pending}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A coding agent's memory can rank a file first under one history and third under another without ever putting it second. We demonstrate a database query that takes an observed search window, a withdrawal policy and a file, and returns a set of retained sources that puts the file exactly second, if one exists. Visitors can replay that witness, withdraw different sources and inspect the new ranking and its provenance in SQLite. Across 308 recorded sessions, a shortest witness required fewer group changes than the first witness on 2,127 of 3,434 changeable cases starting outside second place. Against exhaustive ranking, the point operator agreed on 20,251 file queries with removable support. Incremental Gray-code enumeration was the faster point-query baseline. A separate bit-sliced operator materializes every satisfying world for every file. On four timing windows in the longest stratum it had lower median build time than three scalar controls, while scalar execution was faster on the two shorter-window strata.
+\end{abstract}
+\begin{IEEEkeywords}ranked provenance, possible worlds, counterfactual queries, agent memory, bit-sliced arithmetic\end{IEEEkeywords}
+
+\section{An explanation that can be replayed}
+In a recorded coding session, withdrawing one search moves a file from fourth to second even though the search never mentioned it. The file that finishes second has the same score as the leader. A list of its own supporting sources explains its score. It takes the competitors' sources and the order inside an earlier observation to explain its \emph{position}.
+
+A reviewer of an agent's memory might ask whether the same file would still be offered as a particular alternative if one search were discounted. An interval from best to worst rank can give a misleading answer. Consider an earlier search returning only $x$ and a required later search returning $y,z,x$. Keeping both puts $x$ first. Keeping only the required search puts $x$ third. These are all the legal histories. A button offering to replay second place would have no evidence to display.
+
+Our \artifact{} makes this question executable over an event--file graph. Its edges are ordered mentions in completed search results. The only sources it needs are observations the agent has already produced. For a chosen history the database returns the entire ordered ranking, the selected file's retained and withdrawn mentions and its movement from the full-window ranking. For a named file it finds an admissible source mask that makes the file the runner-up, or determines that none exists. The user can reproduce the replay from the command line.
+
+The unit of withdrawal determines which counterfactuals the visitor can explore. The point operator can stop at its first witness. An alternative physical operator computes the complete set of witnesses for every file. We show where a general exact search is necessary, where exhaustive methods are competitive and what a visitor can verify directly from the displayed evidence.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{interface.png}
+\caption{The live SQLite service in a recorded run after replaying mask 11. The visitor has withdrawn E3 and F4 moves from fourth to second. E4 stays pinned and the first optional group keeps E1 and E2 together. The ranking and source positions are computed on demand. F-numbers are per-session aliases for the archived anonymous file addresses.}
+\label{fig:ui}
+\end{figure*}
+
+\section{The query and its execution}
+\textbf{Logical input.} Each event $j$ has a time order and an ordered list $L_j$ of distinct observed files, with original positive width $d_j$. We use the number of distinct addresses in the accepted search output. A window ends at a chosen event and contains up to 16 observations. Its mandatory set $M$ and disjoint, nonempty optional groups $G_1,\ldots,G_g$ partition the window. A world is the retained event set $A=M\cup\bigcup_{i\in I}G_i$ for a choice $I\subseteq\{1,\ldots,g\}$. Every observation in a group shares the same decision. In independent mode each optional observation has its own switch.
+
+A file present in $A$ has score
+\[
+  s_A(p)=\sum_{j\in A,\,p\in L_j}1/d_j.
+\]
+Ties favor the file whose latest retained mention is more recent, then the earlier position in that shared search. Every present file has a unique ranking key. A file without a retained source has no numeric rank. The named-file query asks for one $A$ satisfying $s_A(p)>0$ with exactly one present file ahead of $p$. The batch query materializes a Boolean function for each file, with one bit per legal world and a one at each world in which the file ranks second. Each set bit decodes to a replayable retained history.
+
+\textbf{Storage and replay.} An offline importer writes sessions, observations, files, ordered mentions, window boundaries and group masks into SQLite. A session's display aliases survive changes of window. The primary mention order supports range scans by session and observation. A covering index on session, file, observation and list position retrieves the evidence for one file. The archive occupies 765,952 bytes. Building it requires the recorded sources and their file addresses. A repository index and a stored table of witness answers are unnecessary. The browser requests a window by key, then a point decision for the chosen file. Each request opens the local database read-only.
+
+For an admissible submitted mask the SQL query joins active mentions to their original widths, groups by file and computes an integer score using the least common multiple of the widths in the window. A second aggregate gives the latest retained tag, an integer encoding event number and reverse list position. SQL orders by both aggregates and evaluates \texttt{row\_number()}. The browser shows the resulting exact rational score. Masking an event leaves all other events' denominators fixed. The same SQL query verifies the actual second position for every positive witness. Keeping the replay separate from the point solver makes a witness check possible even if the solver's search strategy changes.
+
+\section{One witness or all witnesses?}
+\textbf{One named file.} The visitor-facing solver first tries the required-only and all-active worlds. For the remaining cases it fixes the group providing the latest retained mention of $p$ and a candidate $q$ for its sole leader. It retains the group providing the proposed last mention, excludes optional groups that would give $p$ a later tag, and discards a candidate leader when its best possible score margin cannot clear $p$ under the tie rule. The implementation then identifies groups that can only help or only hurt the required comparisons.
+
+For example, consider an optional single search earlier than $p$'s fixed latest mention that supports both $p$ and $q$. Keeping it changes their scores equally. Other files gain at most as much as $p$, and this search cannot give any of them a newer tag than $p$. Keeping it is therefore safe for a world in which $q$ alone leads. A group with unequal per-file increments requires the full score-difference and tie checks. Groups that pass neither sufficient condition remain free. A Gray-code traversal enumerates their settings. Each accepted mask is evaluated against every competitor. Conversely, every positive world has a last retained mention and a sole leader, and fixing a group under these conditions preserves a positive world for that pair. The search can be exponential in the number of groups.
+
+\textbf{Scope of the hardness result.} The unit of withdrawal changes what can be computed efficiently in unbounded histories. For independently removable lists of width at most two, guess the leader, latest mention and final score of $p$. In units of half a vote that score is at most twice the number of events. After dropping optional lists that support neither $p$ nor the proposed leader, every remaining list contains at most one other file. Partition by that third file, enumerate its attainable pair of score contributions and tie flags, and reject local states where it overtakes $p$. A dynamic program combines the local states at the guessed final score. The state ranges and number of guesses are polynomial.
+
+For grouped withdrawal the exact-second problem is NP-complete even with singleton lists and optional groups of at most seven. To see the key step, start from our width-seven independent construction. Each list becomes a block of seven singleton events in \emph{reverse} list order. Keeping a block multiplies its file contributions by seven, and the last mention in a retained block reproduces the original tie order. Mandatory lists expand into mandatory blocks. This mapping preserves the whole ranked order in each world. The underlying independent-set reduction permits a growing mandatory suffix and uses graphs of maximum degree three. These results pertain to unbounded histories. The exhibit caps its window explicitly. The \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/2b9c7f5a59a763f938fd7c1151451f9dab4d1b91/experiments/graph_memory_round73/prior}{proofs and executable constructions} accompany the artifact.
+
+\textbf{Every world for every file.} For repeated conditions on one window a bitmap can store each file's rank-two support. We apply bit-sliced arithmetic~\cite{bsi} with one lane per legal world. For each file, add each group's score in the lanes that retain it. Visiting the groups in descending order of that file's latest mention assigns the tie tag in the first eligible group in each lane. The resulting bit planes encode the integer score followed in significance by the tie tag. A pair of lane-wise comparisons keeps the two largest keys. A file's map is the equality of its key with the second key intersected with its presence mask. This last operation handles worlds with a single active file. The lanes number $2^g$. Compiling all worlds pays that cost even when a point query could stop immediately. This compiler is evaluated separately from the interactive witness path.
+
+\section{Demonstration scenarios}
+\textbf{Reconstruct a real decision.} Open \emph{A grouped withdrawal}, run 3, session \texttt{0c0c9303ff9033d80f4b}, window ending at E4. F4 starts fourth. Visitors see its two supporting observations, both in the first optional group. The second optional group consists of E3, which lists F9 and F8. Select \emph{Replay witness}. E3 disappears, E1 and E2 remain together, and E4 remains pinned. The active mask changes from 15 to 11. The retained order starts F5, F4, F10 (Fig.~\ref{fig:ui}). F5 and F4 each score $1/9+1/4=13/36$. Their shared most recent mention is E2, which lists F5 third and F4 fourth. F4 is the runner-up even though neither of its own edges was withdrawn.
+
+\textbf{Test the counterfactual.} Restore all sources to return F4 to fourth. Try withdrawing the first group instead. F4 loses both of its mentions and disappears altogether. The interface distinguishes an absent file under this specific mask, a file with no support anywhere in the window, and a known file that can never be second. The API rejects any mask that splits the first group or removes the pinned block. Visitors can compare the same session under individual-event withdrawal. An independent example in run 2 puts F1 third with all three observations and second with E2 removed. Any session, window and anonymous archive ID can replace the opening examples.
+
+\textbf{Find the smallest change and the smallest lock.} A second interaction uses the full per-file bitmap to answer two questions about the currently selected mask $a$. Let $W$ be the set of witnesses and let $D_w$ contain the group decisions on which $a$ and $w$ differ. The fewest changes needed to reach second place is $\min_{w\in W}|D_w|$. In the other direction, fixing a set $K$ of groups at their current values rules out every witness exactly when $K$ meets every $D_w$. A minimum-cardinality hitting set gives the shortest such explanation~\cite{explanations}. These questions use one unit per group. When $a\in W$, a zero-change witness exists and no lock can exclude it. When $W$ is empty, the empty lock suffices.
+
+In the companion \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/5c13bb6f49c93812741c174f36a0a0a9707f34ea/experiments/graph_memory_round73/explain}{explanation view}, select the 16-event independent example and file F40. The display is scoped to two recorded windows. Starting with all groups active, compare the nearest witness to the minimum locks, then select \emph{Replay nearest witness}. The file ranks second in 7,104 assignments. The replay changes one group, while the point solver first found a ten-change witness. A greedy lock that repeatedly eliminates the most surviving witnesses fixes 14 groups. Four carefully chosen locks already exclude all 7,104. A visitor can toggle the other groups to challenge this certificate.
+
+\section{Evaluation and physical alternatives}
+The archive derives from three recorded SWE-rebench agent runs~\cite{rebench}. We retained file addresses exposed by eligible search results, with source widths and within-list order. Runs 3 and 4 also record completed reads, which delimit successive search blocks. These blocks support a possible joint-withdrawal policy. The traces do not record actual user requests to withdraw them. Each policy preserves the same latest block within a window. Across 308 sessions, 1,373 windows and 5,958 mentions give 2,259 window--policy combinations. These overlapping windows describe a fixed archive, so each count below identifies its own unit explicitly.
+
+\begin{table}[t]
+\centering
+\caption{One witness for a named file. Build plus decision time in $\mu$s on 53 queries. Each method starts from the same events.}
+\label{tab:point}
+\begin{tabular}{lrr}\toprule
+Point-query implementation & Median & 95th percentile\\\midrule
+Incremental Gray code & 93.1 & 667.4\\
+Latest mention and leader & 218.1 & 7,421.0\\
+Same, with group fixing & 208.1 & 1,225.6\\
+General solver (Z3) & 4,964.7 & 9,945.9\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Correctness.} For 20,251 file--window--policy queries whose target occurs in at least one optional source, the point decision agreed with the existence of second place under full sorting across all allowed worlds. Each returned mask also had the required membership and rank. The bitmap audit covered all 30,071 file--window--policy combinations, including files confined to pinned sources. Across 167,444 policy--window worlds, 166,948 had a second file. Checking only one attainable mask would be insufficient to establish the other zero and one bits. Independently of those offline experiments, the running HTTP service was tested on five fixed window--policy cases covering all three runs. An exact rational-arithmetic oracle compared complete orderings at 24 masks and point answers for 93 targets (14 positive, 79 negative). Five further requests covered previously unseen IDs. The browser replay, manual toggles, unavailable-rank states and invalid mask requests were exercised through the normal entry points.
+
+\textbf{Point cost.} The timing panel stratified by run, mode, removable-group count and whether the file also had pinned support, selecting examples by hash. All 53 queries had at least two optional groups. Fourteen were positive. Table~\ref{tab:point} reports Python 3.14.4 on a Ryzen 7 8700F, with one warm-up and five shuffled measured runs per case. The statistics aggregate per-query medians. Group fixing reduced residual mask evaluations from 67,808 to 1,967 across the panel versus the same anchored operator without fixing. Gray traversal examined 5,320 masks. It had the lowest elapsed time because it avoids constructing cases for different leaders and latest mentions. The timings cover index construction and decision in process. The browser, HTTP and SQL replay have separate costs.
+
+\begin{table}[t]
+\centering
+\caption{All rank-two bitmaps. Median full build time in $\mu$s by number of removable groups $g$. $n$ counts timing windows.}
+\label{tab:bitmap}
+\begin{tabular}{lr rrrr}\toprule
+$g$ & $n$ & Sort & Gray & Cohort & Bit slices\\\midrule
+2--4 & 15 & 19.2 & 46.5 & 28.2 & 128.2\\
+5--8 & 13 & 130.9 & 164.2 & 136.0 & 443.7\\
+9--15 & 4 & 1,636.1 & 1,443.0 & 2,118.5 & 841.8\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Materialization cost.} The batch timing panel excludes the point panel's tasks. Table~\ref{tab:bitmap} compares four compilers from the same raw window to the identical set of per-file bitmaps. Scalar Gray updates changed keys between masks and finds the two largest in one scan. The cohort control prunes candidates sharing an event-incidence signature before scalar ranking. Repeated sorting was fastest in both shorter strata. Bit slices had the lowest median in the four longest-stratum windows. These four observations cannot establish a general crossover threshold. Each method produced the same output layout, so reading an already-built map does not measure the cost of constructing it.
+
+\textbf{Transfer.} Separate trace projections supplied four additional Moatless tasks with $g=9$ or 10. Bit slices beat the fastest of three scalar controls on three of the four tasks. The median of per-task speed ratios was $1.247\times$. The separate median build times were 1.510 and 1.496 ms for bit slices and the per-task best scalar control. Across the thirteen shorter external windows, with $g\leq 8$, a scalar control won every time. CodeStory contributed no long window under the registered selection. This replication tests another input distribution for the same physical query.
+
+\textbf{Cost in user decisions.} From the all-sources state, 3,434 file--window--policy cases could reach second place and did not already occupy it. The point solver's first witness called for 3.81 group changes on average. A nearest witness called for 2.33 and strictly shortened 2,127 explanations. One fixed decision sufficed to rule out every witness in 2,789 cases. The greedy locking rule exceeded the minimum size in 131 cases. These counts describe the number of switches in a replay, with no assumption that shorter explanations improve human performance.
+
+\balance
+\section{Related work and scope}
+Soliman, Ilyas and Chang's U-$k$Ranks query computes tuple probabilities at each rank and chooses the most probable tuple at a position~\cite{ranking}. If every legal history has positive probability, the attainable positions here form exactly the positive support of the file's rank distribution. We expose source masks from that support when one decision jointly changes several aggregate scores and recency-dependent ties. Feng, Glavic and Kennedy develop upper and lower approximations for ranking and window operators on uncertain data~\cite{bounds}. ProvSQL records data provenance and supports possible-world evaluation in PostgreSQL~\cite{provsql}. These systems establish the broader setting for explaining a query under uncertainty.
+
+Rinfret, O'Neil and O'Neil developed bit-sliced arithmetic and top-$k$ operations over numeric bit planes~\cite{bsi}. Our assignment of world indices to lanes and construction of the latest-mention tie planes specialize that machinery to runner-up provenance. Ranked votes and bundled voter decisions also have established complexity results~\cite{lin,groups}. The restrictions on source width, the tie order, and the request for exactly one preceding file are necessary to interpret our bounds. We compare execution plans only when their outputs and legal masks agree. The results describe replay of the archived evidence.
+
+\textbf{Interaction memory.} Kersten and Murphy used a developer's observed interactions to rank program elements in a task context~\cite{mylar}. Lindenbauer et al.\ measured observation masking and summarization through an agent's solve rate and cost on software tasks~\cite{masking}. Here the endpoint is an independently replayable position. Measuring effects on live coding success would require a separate intervention.
+
+\section*{Acknowledgments}
+OpenAI Codex assisted with system and experiment design, proof drafting, code, data processing, experiments, figures and drafting the abstract and Sections~I--VI. Human review and final authorship are pending.
+\begin{thebibliography}{10}
+\bibitem{bsi} D.~Rinfret, P.~O'Neil, and E.~O'Neil, “Bit-sliced index arithmetic,” \emph{SIGMOD}, 2001, pp.~47--57. \href{https://sigmodrecord.org/?download_id=6310&smd_process_download=1}{Proceedings}.
+\bibitem{explanations} A.~Ignatiev, N.~Narodytska, and J.~Marques-Silva, “On relating explanations and adversarial examples,” \emph{NeurIPS}, 2019. \href{https://proceedings.neurips.cc/paper/2019/hash/7392ea4ca76ad2fb4c9c3b6a5c6e31e3-Abstract.html}{Proceedings}.
+\bibitem{rebench} I.~Badertdinov et al., “SWE-rebench: An automated pipeline for task collection and decontaminated evaluation of software engineering agents,” 2025. \href{https://arxiv.org/abs/2505.20411}{Preprint} and \href{https://huggingface.co/datasets/ibragim-bad/swe_rebench_07_2026_trajectories/tree/cdae27cdd16673f0c682871ad55d325f24cc7020}{trajectory release}.
+\bibitem{ranking} M.~A. Soliman, I.~F. Ilyas, and K.~C.-C. Chang, “Top-$k$ query processing in uncertain databases,” \emph{ICDE}, 2007, pp.~896--905. \href{https://doi.org/10.1109/ICDE.2007.367935}{Proceedings}.
+\bibitem{bounds} S.~Feng, B.~Glavic, and O.~Kennedy, “Efficient approximation of certain and possible answers for ranking and window queries over uncertain data,” \emph{PVLDB}, 16(6), 2023, pp.~1346--1358. \href{https://www.vldb.org/pvldb/vol16/p1346-feng.pdf}{Proceedings}.
+\bibitem{provsql} P.~Senellart, L.~Jachiet, S.~Maniu, and Y.~Ramusat, “ProvSQL: Provenance and probability management in PostgreSQL,” \emph{PVLDB}, 11(12), 2018, pp.~2034--2037. \href{https://www.vldb.org/pvldb/vol11/p2034-senellart.pdf}{Proceedings}.
+\bibitem{lin} A.~Lin, “The complexity of manipulating $k$-approval elections,” \emph{ICAART}, 2011. \href{https://arxiv.org/abs/1005.4159}{Full version}.
+\bibitem{groups} L.~Bulteau, J.~Chen, P.~Faliszewski, R.~Niedermeier, and N.~Talmon, “Combinatorial voter control in elections,” \emph{Theoretical Computer Science}, 2015. \href{https://arxiv.org/abs/1406.6859}{Author copy}.
+\bibitem{mylar} M.~Kersten and G.~C. Murphy, “Using task context to improve programmer productivity,” \emph{FSE}, 2006. \href{https://www.cs.ubc.ca/~murphy/papers/mylar/2006-11-mylar-fse.pdf}{Author copy}.
+\bibitem{masking} T.~Lindenbauer, I.~Slinko, L.~Felder, E.~Bogomolov, and Y.~Zharov, “The complexity trap: Simple observation masking is as efficient as LLM summarization for agent context management,” 2025. \href{https://arxiv.org/abs/2508.21433}{Preprint}.
+\end{thebibliography}
+\end{document}
