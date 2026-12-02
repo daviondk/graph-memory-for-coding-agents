@@ -95,7 +95,7 @@ The independent reference sorts scalar keys in every world and assigns the runne
 
 \begin{table}[t]
 \centering
-\caption{Task p95 for a cold map build, in microseconds, on the same 97 Claude Code windows. The file count sums requested maps summed over windows. Each row times one complete batch per window.}
+\caption{Task p95 for a cold map build, in microseconds, on the same 97 Claude Code windows. The file count is the total number of requested maps across windows. Each row times one complete batch per window.}
 \label{tab:cost}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
@@ -108,9 +108,9 @@ All visible & 1,560 & \textbf{634.35} & 2,912.75 & 2,369.90\\
 \end{tabular}
 \end{table}
 
-\textbf{Timing design.} A fresh operator instance builds all of its structures in a running Python 3.14.4 process on one pinned logical CPU. Each window and query shape is measured once under each of the six possible plan orders. We take each task's median across those repetitions, and report the nearest-rank 95th percentile across tasks. Timing includes building the representation and returning the batch. Archive decoding, SQLite reads, result checks, HTTP and the allocation profiler are outside the timed interval. Peak allocations are measured in a separate run. The bootstrap resamples whole tasks, pairing plans within task. Sampled worlds from the same window would give artificially narrow intervals.
+\textbf{Timing design.} A fresh operator instance builds all of its structures in a running Python 3.14.4 process on one pinned logical CPU. Each window and query shape is measured once under each of the six possible plan orders. We take each task's median across those repetitions, and report the nearest-rank 95th percentile across tasks. Timing includes building the representation and returning the batch. Archive decoding, SQLite reads, result checks, HTTP and the allocation profiler are outside the timed interval. A separate run measures peak traced Python memory in bytes with \texttt{tracemalloc}. The bootstrap resamples whole tasks to preserve shared evidence and pair plans.
 
-For a single target, Relative lowers p95 by 36.7\% against One and wins 85/97 task medians. The paired mean time difference is $-42.93\,\mu$s, with a 95\% interval of $[-77.30,-23.33]$ from 2,000 task resamples. Python peak tracked allocations at p95 are 32,584 bytes for All, 28,324 for One and 14,796 for Relative. In 1,463 single-target comparisons, the interval settles the winner for 416 pairs before threshold evaluation. Across unresolved comparisons the threshold recurrence visits 7,782 memoized states. These operation counts explain a possible source of savings, but independently enabling only the interval short circuit would be needed to isolate its contribution.
+For a single target, Relative lowers p95 by 36.7\% against One and wins 85/97 task medians. The paired mean time difference is $-42.93\,\mu$s, with a 95\% interval of $[-77.30,-23.33]$ from 2,000 task resamples. The p95 of peak traced Python memory is 32,584 bytes for All, 28,324 for One and 14,796 for Relative. In 1,463 single-target comparisons, the interval settles the winner for 416 pairs before threshold evaluation. Across unresolved comparisons the threshold recurrence visits 7,782 memoized states. These operation counts explain a possible source of savings, but independently enabling only the interval short circuit would be needed to isolate its contribution.
 
 As Table~\ref{tab:cost} shows, All has the lowest p95 on both broader workloads. Even in the middle row the median across tasks favors One at 90.15 microseconds, followed by Relative at 108.70 and All at 123.85. Thus the preferred plan also depends on which part of the latency distribution matters. Windows differ in group count, overlap and file count. Comparing three workload shapes locates an observed change in plan ordering; it does not identify a universal numerical batch-size threshold. On the five Moatless tasks the single-file p95 is 309.15 for One and 192.15 for Relative, but the paired mean interval includes zero. The one CodeStory task provides an additional exactness check.
 

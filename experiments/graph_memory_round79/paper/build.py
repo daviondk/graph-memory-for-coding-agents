@@ -80,6 +80,7 @@ def checks(pdf):
         assert [round(row["timing_us"][m]["p95"],2) for m in order]==expected
         assert row["tasks"]==97 and row["work"]["files"]==n
     q=cohort["single"]
+    assert [q["peak_bytes"][m]["p95"] for m in order]==[32584,28324,14796]
     assert q["paired_us"]["Relative-One"]["wins"]==85 and q["work"]["worlds"]==20062
     out=json.loads((ROUND/"cert/routing/summary.json").read_bytes())["prospective"]
     for k,data in out.items():
