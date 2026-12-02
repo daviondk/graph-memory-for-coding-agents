@@ -14,7 +14,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A coding agent's memory can rank files by how often they appear in its searches. If several searches belong to a single operation, an explanation that withdraws just one may be impossible to reproduce under the operator's rollback policy. We demonstrate a system that returns the best and worst attainable ranks of a file and replays the original supporting events. Visitors compare independent and grouped withdrawals while holding required events fixed. A file in a recorded session can fall to eighth under independent withdrawals, yet stays first or second when two searches switch together. An exact evaluation rule isolates the groups that require branching. With independent events its endpoint queries take polynomial time. With consecutive optional pairs, deciding whether one file can rank first is NP-complete for growing windows and list lengths, even with equal weights. On 283 historical windows, inferred groups removed 26 possible top-three memberships and added one guarantee. On two external runs, a grouping derived from tool dispatch exposed only singletons, so the two policies agreed throughout.
+A coding agent's memory can rank files by how often they appear in its searches. If several searches belong to a single operation, an explanation that withdraws just one may be impossible to reproduce under the operator's rollback policy. We demonstrate a system that returns the best and worst attainable ranks of a file and replays the original supporting events. Visitors compare independent and grouped withdrawals while holding required events fixed. A file in a recorded session can fall to eighth under independent withdrawals, yet stays first or second when two searches switch together. An exact evaluation rule isolates the groups that require branching. With independent events its endpoint queries take polynomial time. With consecutive optional pairs, deciding whether one file can rank first is NP-complete for growing windows and list lengths, even with equal weights. On 283 historical windows, inferred groups removed 26 possible top-three memberships and added one guarantee. On two external runs the same grouping between completed reads removed 145 and 130 possibilities and added six and nine guarantees.
 \end{abstract}
 \begin{IEEEkeywords}ranked queries, provenance, possible answers, exact cover, agent memory\end{IEEEkeywords}
 
@@ -23,11 +23,11 @@ Suppose an agent lists files matching a name, refines its search and then opens 
 
 The \demo{} opens a historical window containing three completed searches, E95, E98 and E104. The last is required and contains the file of interest, F4. If E98 survives and E95 is withdrawn, seven files precede F4. If the first two searches must be retained or withdrawn together, F4 ranks at worst second. The visitor can move from the rank interval to the exact source checkboxes and inspect why a witness legal under one policy is unavailable under the other.
 
-The system answers a database question about a recorded event--file relation. It keeps an original result's order, denominator and identity, as well as which sources share a decision. A possible file has a witness that brings it into the displayed prefix. A guaranteed file survives every legal replay. We expose the absence condition separately, since a file can rank first whenever seen and still disappear when its entire support is withdrawn. The demonstration uses complete source lists for its three scenes and works locally without access to the underlying repositories.
+The system answers a database question about a recorded event--file relation. It retains source order, denominators, identifiers and group assignments. A possible file has a witness that brings it into the displayed prefix. A guaranteed file survives every legal replay. We expose the absence condition separately, since a file can rank first whenever seen and still disappear when its entire support is withdrawn. All three scenes run offline.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.98\textwidth]{witness.png}
+\includegraphics[width=.94\textwidth]{witness.png}
 \caption{A recorded replay. The visitor requested the worst independent rank for F4. The checked E98 and unchecked E95 split group 1. Group 2 keeps E104 mandatory under both policies. The right-hand interval excludes that intervention.}
 \label{fig:ui}
 \end{figure*}
@@ -57,7 +57,7 @@ For \(r\) remaining mixed groups at a fixed \((p,j)\), at most \(2\cdot2^r\) wit
 
 Now replay the grouped worst. All three searches survive. F4 earns \(1/8+1/14\). Only F2, supported by E95 and E98, is ahead. Switch the whole pair off and F4 ranks first on E104 alone. These two masks account for every grouped replay. The independent panel has four legal masks and permits ranks from one to eight. The interval specifies attainable extremes. Interior ranks can be skipped. The operator can also pin the first group and compare the resulting single replay under both policies.
 
-\emph{Watch a possibility disappear.} In the second scene F2 can appear third only when one member of a pair is kept without its partner. Under grouped withdrawal its best and worst ranks when present are both four. Removal of the pair makes it absent. The third scene comes from a different SWE-agent trace. File F7 can reach third under independent withdrawal but ranks ninth whenever present under the grouped policy. The visitor can inspect other files in each scene, toggle allowed groups, or step into an independent mask to see the conflicting group membership.
+\emph{Watch a possibility disappear.} In the second scene F2 can appear third only when one member of a pair is kept without its partner. Under grouped withdrawal its best and worst ranks when present are both four. Removal of the pair makes it absent. The third scene comes from a different SWE-agent trace. File F7 can reach third under independent withdrawal but ranks ninth whenever present under the grouped policy. Both scenes support other files and pin settings.
 
 \emph{Inspect the implementation.} Each event row carries its ordinal, original denominator and ordered file identifiers. The window also carries bit masks for groups and required events. A separate preparation step selects recorded examples, anonymizes file addresses and embeds their rows in a self-contained HTML artifact. The small browser evaluator enumerates every admissible mask in each scene and returns a witness for each endpoint. Pressing a replay button materializes that exact mask in the source timeline. The more general offline evaluator implements selective branching for the full historical panels. We cross-check the browser witnesses against this offline evaluator.
 
@@ -79,7 +79,7 @@ We constructed one window after each accepted completed search, retaining at mos
 
 \begin{table}[t]
 \centering
-\caption{Top-three file--window incidences. Both policies keep the identical set of required events. The last two rows use dispatch bursts on a separate release.}
+\caption{Top-three file--window incidences. Both policies keep the identical set of required events. Runs 0 and 1 use dispatch bursts. Runs 3 and 4 replicate the original grouping between completed reads on the same SWE-rebench issues.}
 \label{tab:panels}
 \small\setlength{\tabcolsep}{3.3pt}
 \begin{tabular}{@{}lrrrrr@{}}\toprule
@@ -88,7 +88,9 @@ Panel & & Indep. & Grouped & Indep. & Grouped\\\midrule
 SWE-ContextBench & 283 & 830 & 804 & 552 & 553\\
 SWE-agent & 95 & 208 & 207 & 171 & 171\\
 SWE-rebench run 0 & 174 & 659 & 659 & 344 & 344\\
-SWE-rebench run 1 & 151 & 505 & 505 & 301 & 301\\\bottomrule
+SWE-rebench run 1 & 151 & 505 & 505 & 301 & 301\\
+SWE-rebench run 3 & 435 & 2012 & 1867 & 770 & 776\\
+SWE-rebench run 4 & 451 & 2123 & 1993 & 781 & 790\\\bottomrule
 \end{tabular}
 \end{table}
 
@@ -98,7 +100,9 @@ On 283 windows from 139 SWE-ContextBench Lite tasks~\cite{context}, 43 windows h
 
 \emph{Algorithm checks.} On Lite the selective evaluator computed 501 distinct orders across windows versus 639 legal group masks for exhaustive replay. On SWE-agent the respective counts were 126 and 130. Counting orders leaves group analysis, candidate iteration and caching unpriced. The verifier compared endpoint ranks, absence and witness legality with exact rational replay. It also checked 400 synthetic windows, including interleaved groups and score ties. A separate browser audit compared 520 combinations of file, pin setting and policy across the three scenes.
 
-\emph{A different trace format.} We examined two Claude Code runs on the same SWE-rebench issue panel~\cite{rebench}. Each contributed 110 eligible trajectories. Neither shares issue IDs with the first two corpora. In the released tool-call schema a call ID links one request to its response. The export has no explicit parent operation or batch. As a sensitivity check, we grouped consecutive dispatches before the first result or message boundary. Every accepted search was the only accepted search in its dispatch burst. The two plans therefore agreed over all 516 and 333 legal masks respectively. The release may serialize operations that were concurrent. This experiment documents which grouping decisions can be reconstructed from the log.
+\emph{Replication on two further runs.} For runs 3 and 4 of SWE-rebench we recovered the end of each successful read, even when its path was unknown, and applied the original between-reads rule. The search stream includes full file lists and file addresses extracted from visible matching lines. The final group is mandatory under both policies. Free groups with at least two events occurred in 128 of 435 and 136 of 451 windows. Grouping removed 145 and 130 possible incidences and introduced 6 and 9 guarantees. Membership changed in 70 and 69 windows, spanning 31 and 32 issues respectively. The same issue panel was used twice, with 14 affected issues in common. Independent enumeration checked every mask under both policies. For 705 and 761 file--window pairs, interior rank positions disappeared even though the best and worst ranks stayed the same.
+
+\emph{A different trace format.} We examined two Claude Code runs on the same SWE-rebench issue panel~\cite{rebench}. Each contributed 110 eligible trajectories. Neither shares issue IDs with the first two corpora. In the released tool-call schema a call ID links one request to its response. The export has no explicit parent operation or batch. As a sensitivity check, we grouped consecutive dispatches before the first result or message boundary. Every accepted search was the only accepted search in its dispatch burst. The two plans agreed over all 516 and 333 legal masks. The release may serialize concurrent operations.
 
 With only the latest individual search required on these two panels, testing only the removal of one optional search at a time incorrectly classified three and four files, respectively, as guaranteed. Removing two sources supplied a counterexample in all seven cases. Thus even a workload with singleton dispatch bursts can require examining a joint intervention. Here multiple independent choices are free to switch simultaneously. Under grouped rollback two particular choices must switch together.
 

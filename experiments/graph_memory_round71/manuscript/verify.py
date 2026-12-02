@@ -14,7 +14,7 @@ HERE=Path(__file__).resolve().parent
 ROUND=HERE.parent
 FILES=("groups/results.json","groups/cover.json","groups/cover.py","groups/group_rank.py","external/results.json",
        "external_groups/results.json","external_groups/audit.json","external_groups/source.json",
-       "external_content/results.json","storage/results.json","storage/control-results.json","demo/verification.json","demo/preview.png","demo/grouped-replay.html",
+       "external_content/results.json","groups_external/results.json","groups_external/exhaustive.json","storage/results.json","storage/control-results.json","demo/verification.json","demo/preview.png","demo/grouped-replay.html",
        "manuscript/proof-audit.json","manuscript/proof_audit.py","manuscript/witness.png")
 def sha(data):
     return hashlib.sha256(data).hexdigest()
@@ -71,6 +71,14 @@ def numerics(tex):
         panels["rebench/"+run]=row("SWE-rebench run "+run,v)
         assert v["informative_windows"]==0 and v["included_trajectories"]==110
         assert ext[run]["H16"]["counts"]["loss_files"]==nloss
+    replications=read("groups_external/results.json")
+    enumeration=read("groups_external/exhaustive.json")
+    for run,n in (("3",(435,2012,1867,770,776,128,70,31,705)),("4",(451,2123,1993,781,790,136,69,32,761))):
+        c=replications[run]["counts"]
+        counts=[c[k] for k in ("windows","ind_possible","group_possible","ind_guaranteed","group_guaranteed","informative_windows","windows_membership_changed")]
+        assert counts+[replications[run]["tasks"]["membership_changed"],enumeration[run]["interior_change_equal_endpoints"]]==list(n)
+        assert " & ".join(["SWE-rebench run "+run,*map(str,n[:5])])+r"\\" in tex
+        panels["rebench/"+run]=list(n[:5])
     assert read("external_groups/audit.json")==dict(group_masks=849,independent_masks=849,windows=325)
     expanded=read("external_content/results.json")["expanded/H16"]["counts"]
     assert [expanded[k] for k in ("windows","initial","safe_one","safe_all","loss_files","loss_tasks","loss_projects")]==[487,1408,763,660,103,33,25]
