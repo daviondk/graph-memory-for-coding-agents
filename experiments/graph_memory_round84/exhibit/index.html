@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Position archive · SQLite memory probe</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><main>
+<header><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Position archive</div><span class="live" id="engine">SQLite · localhost</span></header>
+<section class="intro"><h1>Can this query skip SQLite?</h1><p>Compare four 26-byte sketches of the same five file IDs. A missing tag proves absence locally. Each unresolved query makes one exact archive lookup.</p></section>
+<section class="controls" aria-label="Source and query">
+<div class="field"><label for="source">Source record</label><select id="source"><option value="archive">Archived Cursor search</option><option value="collision">Constructed tag collision</option></select></div>
+<div class="field"><span id="probe-label">Query preset</span><div class="seg" role="group" aria-labelledby="probe-label"><button data-probe="hit">Exact hit</button><button data-probe="miss">Local miss</button><button data-probe="false">Tag false positive</button></div></div>
+<form class="field custom" id="custom"><label for="q">Custom 52-bit file ID</label><div class="entry"><span aria-hidden="true">0x</span><input id="q" name="q" placeholder="0000000000000" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="15"><button type="submit">Run</button></div></form>
+</section>
+<p id="error" role="alert" hidden></p>
+<section class="source" aria-label="Source record and candidate positions">
+<div class="source-head"><div><h2 id="source-name">Source record</h2><p id="provenance"></p></div><div class="method"><label for="mode">Inspect method</label><select id="mode"><option value="Adaptive">Adaptive</option><option value="Fixed5">Fixed 5</option><option value="Xor">XOR</option><option value="Partial">Partial word</option></select></div></div>
+<div class="slots" id="slots"></div><div class="queryline"><span>Query <code id="query"></code></span><span id="origin"></span></div>
+</section>
+<section class="comparison"><div class="title-row"><h2>Lookup comparison</h2></div><div class="scroll"><table><thead><tr><th>Method</th><th>Sketch</th><th>Tag bits</th><th>Possible slots</th><th>SELECTs</th><th>Reply BLOB</th><th>Modeled exchange</th></tr></thead><tbody id="rows"></tbody></table></div><p class="note">Exchange model per SELECT: 8 B source key + 7 B query + 1 B status + the returned BLOB. A local rejection costs 0 B in this model.</p></section>
+<section class="details"><article><div class="title-row"><h2>Decoded answer</h2><span id="selected-method"></span></div><p id="decision"></p><ol id="answer"></ol><p id="empty" hidden>Empty list <code>[]</code></p><details><summary>Inspect sketch and SQL</summary><dl><dt>26-byte client sketch</dt><dd><code id="code"></code></dd><dt>SQLite statement</dt><dd><code id="statement"></code></dd><dt>Reply BLOB</dt><dd><code id="blob"></code></dd></dl></details></article>
+<article><div class="title-row"><h2>Adaptive tag depth</h2><strong id="depth"></strong></div><div class="steps" id="steps"></div><p id="reason"></p><p class="note">Each extension adds one bit per tag. The remaining reply bits must identify a position within the largest matching group.</p></article></section>
+<footer>Graph memory for coding agents · Round 84 <span>Live SQLite queries on local fixtures</span></footer>
+</main></body></html>
+
