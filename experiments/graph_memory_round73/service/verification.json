@@ -1,0 +1,92 @@
+{
+  "browser": {
+    "absent_target_disabled_witness": true,
+    "desktop": "1280x920",
+    "external_requests": 0,
+    "known_negative": true,
+    "manual_group_withdrawal": true,
+    "mobile": "390x844",
+    "replayed_masks": [
+      11,
+      5
+    ],
+    "restored_all": true,
+    "script_errors": 0
+  },
+  "catalog": {
+    "mention": 5958,
+    "observation": 1373,
+    "session": 308,
+    "source_group": 6797,
+    "window": 1373
+  },
+  "errors_tested": [
+    "missing pinned source",
+    "negative mask",
+    "beyond window",
+    "partial group",
+    "unknown session",
+    "unavailable mode"
+  ],
+  "http_checks": [
+    {
+      "count": 1,
+      "path": "/",
+      "status": 200
+    },
+    {
+      "count": 1,
+      "path": "/api/catalog",
+      "status": 200
+    },
+    {
+      "count": 129,
+      "path": "/api/query",
+      "status": 200
+    },
+    {
+      "count": 4,
+      "path": "/api/query",
+      "status": 400
+    },
+    {
+      "count": 5,
+      "path": "/api/window",
+      "status": 200
+    },
+    {
+      "count": 1,
+      "path": "/api/window",
+      "status": 400
+    },
+    {
+      "count": 1,
+      "path": "/api/window",
+      "status": 404
+    }
+  ],
+  "oracle": {
+    "exact_sql_mask_orders": 24,
+    "known_file_withdrawn_from_active_mask": 5,
+    "named_http_queries_against_exhaustive_masks": 93,
+    "positive_second_witnesses": 14,
+    "reconstructed_policy_windows": 2259,
+    "unattainable_known_targets": 79,
+    "unknown_file_queries": 5
+  },
+  "proof_example": {
+    "archive_file": "4339409859939438",
+    "full_rank": 4,
+    "run": "3",
+    "session": "0c0c9303ff9033d80f4b",
+    "stop": 4,
+    "witness_mask": 11,
+    "witness_rank": 2
+  },
+  "sha256": {
+    "app.py": "cec1914486a0e9075bbe36fe51a737e6155d9b9a7d1ada0ea855c5305237e5cb",
+    "database.py": "135b3acccbb37fc909b4676aca8de1f7dff5d6fc06b348d78b0b86d105f806c0",
+    "index.html": "1a97028bac6eddc92f94f94404f504ccb7e93261582b9cc979a132b7ad39fef2"
+  },
+  "sqlite_bytes": 765952
+}

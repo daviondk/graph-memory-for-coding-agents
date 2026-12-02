@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Second place · Search memory</title>
+<style>
+:root{color-scheme:light;--bg:#f4f3ef;--sheet:#fffefa;--ink:#172e35;--muted:#526569;--line:#cbd2cc;--green:#006954;--wash:#e1f3eb;--orange:#93400d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 "Inter","Segoe UI",sans-serif}main{max-width:1220px;margin:0 auto;padding:32px clamp(14px,4vw,54px) 50px}header,.row,.summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;margin:0 0 24px}h1,h2,h3,p{margin:0 0 7px}h1{font-size:clamp(29px,4vw,49px);line-height:1.04;letter-spacing:-.04em}h2{font-size:22px;letter-spacing:-.023em}h3{font-size:16px}button,input,select{font:inherit;color:inherit}button{background:var(--sheet);border:1px solid #9aaca4;border-radius:5px;padding:7px 11px;cursor:pointer}button:disabled{opacity:.52;cursor:default}button.primary{color:white;background:var(--green);border-color:var(--green)}input,select{background:white;border:1px solid #aeb9b1;border-radius:4px;padding:7px;min-width:0;width:100%;height:37px}:focus-visible{outline:3px solid #c76519;outline-offset:2px}.muted,small{color:var(--muted)}.samples{display:flex;flex-wrap:wrap;gap:7px}.samples button{font-size:13px}.selectors,.card{background:var(--sheet);border:1px solid var(--line);border-radius:8px}.selectors{display:grid;grid-template-columns:2.1fr .8fr 1.15fr 1.5fr;gap:14px;padding:15px 19px;margin-bottom:16px}label.control{font-size:13px;font-weight:650}label.control span{display:block;margin-bottom:4px}.grid{display:grid;grid-template-columns:1.12fr .88fr;gap:15px;align-items:start}.card{padding:18px;margin-bottom:15px}.hero{background:var(--wash);border-color:#a9cdbf}.rank{font-size:30px;font-weight:650;line-height:1.15}.metric{border-left:1px solid #adc6b9;padding-left:13px;min-width:100px}.metric:first-child{padding-left:0;border-left:none}.metric span{display:block;color:#36564b;font-size:12px}.summary{margin:15px 0}.mono,code{font:13px "Cascadia Mono",Consolas,monospace}.file{display:inline-block;background:#e8eeea;color:#26433b;padding:1px 5px;border-radius:3px;margin:1px;font:13px Consolas,monospace}.file.chosen{color:#fff;background:#006954}.file.off{opacity:.62}.status{font-size:13px;margin:8px 0}.g{padding:9px 0;border-top:1px solid var(--line)}.g label{display:flex;align-items:center;gap:8px;font-weight:600}.g input{width:17px;height:17px;accent-color:var(--green)}.ev{font-size:12px;margin:4px 0 0 25px}.withdraw{color:var(--orange)}.left{display:flex;justify-content:space-between;align-items:center}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{font-size:13px;text-align:left;border-bottom:1px solid #dfe3dd;padding:5px 4px}th{color:var(--muted)}tr.selected{background:#e2f1e8}.wrap{overflow-wrap:anywhere}details{margin-top:7px}details summary{cursor:pointer;color:var(--green)}#error{background:#f9e3da;color:#7c2d0b;padding:8px}#error:empty{display:none}.loader{font-size:13px;min-height:20px}section>*:last-child{margin-bottom:0}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.selectors{grid-template-columns:1fr 1fr}.card{padding:14px}.samples{margin-top:4px}}
+@media(max-width:440px){main{padding-top:17px}.selectors{padding:10px;gap:8px}.metric{min-width:72px}button{padding:6px 8px}header{margin-bottom:13px}}
+</style></head>
+<body><main><header><div><h1>Can this file rank second?</h1><p id="catalog" class="muted">Opening the local SQLite archive…</p></div><div class="samples" id="samples"></div></header>
+<div id="error" role="alert"></div><div class="selectors">
+<label class="control"><span>Recorded session</span><select id="session"></select></label>
+<label class="control"><span>Window ending at</span><select id="stop"></select></label>
+<label class="control"><span>Withdrawal rule</span><select id="mode"></select></label>
+<label class="control"><span>Target file</span><input id="target" list="files" placeholder="F3 or numeric archive ID" autocomplete="off"><datalist id="files"></datalist></label></div>
+<div class="grid"><div>
+<section class="card hero" aria-live="polite"><h2 id="answer">Checking reachable positions…</h2><p id="reason"></p>
+<div class="summary"><div class="metric"><span>All sources</span><b class="rank" id="full">–</b></div><div class="metric"><span>Current selection</span><b class="rank" id="now">–</b></div><div class="metric"><span>Legal masks</span><b class="rank" id="worlds">–</b></div></div>
+<div class="row"><button id="witness" class="primary" disabled>Replay witness</button><button id="restore">Keep all sources</button></div><p id="witnessInfo" class="status"></p></section>
+<section class="card"><h2>Sources</h2><p class="muted">Toggle an optional group to recalculate scores. The latest block stays pinned.</p><div id="sources"></div></section>
+</div><div>
+<section class="card"><h2>Replayed ranking</h2><p id="mask" class="mono"></p><table><thead><tr><th>Rank</th><th>File</th><th>With all</th><th>Score</th></tr></thead><tbody id="rankings"></tbody></table><button id="show" hidden></button><p id="gone" class="status"></p></section>
+<section class="card"><h2>Evidence for this file</h2><p id="support"></p><details><summary>Inspect query</summary><p id="inspect" class="mono wrap"></p></details></section>
+</div></div><p id="status" class="loader muted" role="status"></p><p class="muted">F-labels are stable within each session. The source archive anonymizes file paths. A retained search contributes one divided by its original width; the most recent mention and its position break score ties.</p>
+</main><script>
+"use strict";
+const $=q=>document.getElementById(q);
+const el=(tag,txt)=>{const a=document.createElement(tag);if(txt!==undefined)a.textContent=txt;return a;};
+const option=(select,v,t)=>{const o=el("option",t);o.value=String(v);select.append(o);};
+let C,W,A,mask=0,epoch=0,showAll=false;
+async function get(path,q){const u=new URL(path,location.href);for(const [k,v] of Object.entries(q||{}))u.searchParams.set(k,v);
+const res=await fetch(u,{cache:"no-store"});const data=await res.json();if(!res.ok)throw Error(data.error||String(res.status));return data;}
+function error(err){$("error").textContent=String(err.message||err);$("status").textContent="";}
+function label(f){return W.names[f]===undefined?"ID "+f:"F"+W.names[f];}
+function raw(value){value=value.trim();if(/^f[0-9]+$/i.test(value)){const alias=Number(value.slice(1));return Object.keys(W.names).find(id=>W.names[id]===alias);}
+return /^[0-9]+$/.test(value)?value:undefined;}
+function fmt(x){return x===null?"Absent":String(x);}
+function drawRanking(){const body=$("rankings");body.replaceChildren();let visible=showAll?A.ranking:A.ranking.slice(0,8);
+if(!showAll&&A.rank>8)visible=visible.concat(A.ranking[A.rank-1]);
+for(const r of visible){const tr=el("tr");if(r.file===A.file)tr.className="selected";[r.rank,label(r.file),r.full_rank,r.score].forEach(t=>tr.append(el("td",t)));body.append(tr);}
+const b=$("show");b.hidden=A.ranking.length<=8;b.textContent=showAll?"Show first eight":"Show all "+A.ranking.length+" files";
+$("gone").textContent=A.absent_files.length?"Absent after withdrawal: "+A.absent_files.map(label).join(", "):"Every file from the full ranking is present.";}
+function render(){const ok=A.witness!==null;const f=label(A.file);
+$("answer").textContent=ok?f+" can rank second":A.known?f+" cannot rank second":"File absent from this window";
+$("reason").textContent=ok?"A legal source mask places exactly one file ahead of the target.":A.known?"No permitted choice of groups places this file at rank two.":"No search in this window contains that archive ID.";
+$("full").textContent=fmt(A.full_rank);$("now").textContent=fmt(A.rank);$("worlds").textContent=String(W.worlds);
+$("witness").disabled=!ok;$("witnessInfo").textContent=ok?"Witness mask "+A.witness+" · "+A.witness_ranking.map(x=>label(x.file)).join(" → "):"";
+$("mask").textContent="Mask "+mask+" of "+W.full;
+$("sources").replaceChildren();
+W.masks.forEach((g,k)=>{const active=(mask&g)===g;const box=el("div");box.className="g";const line=el("label");
+const cb=el("input");cb.type="checkbox";cb.checked=active;cb.disabled=k===0;cb.dataset.group=String(k);cb.addEventListener("change",()=>{const v=cb.checked?(mask|g):(mask&~g);query(v);});
+line.append(cb,el("span",k===0?"Pinned block":"Optional group "+k),el("small",active?"kept":"withdrawn"));box.append(line);
+W.events.forEach((ev,i)=>{if(!(g&(1<<i)))return;const p=el("div");p.className="ev";p.append(el("span","E"+ev.seq+" · 1/"+ev.width+"  "));
+for(const id of ev.files){const t=el("span",label(id));t.className="file"+(id===A.file?" chosen":"")+(active?"":" off");p.append(t);}box.append(p);});$("sources").append(box);});
+$("support").textContent=A.support.length?A.support.map(s=>"E"+s.seq+" position "+s.position+" ("+(s.active?"kept":"withdrawn")+")").join(" · "):"No supporting source in this window.";
+const stats=Object.entries(A.counters).map(([k,v])=>k+"="+v).join(", ");
+$("inspect").textContent="Run "+W.run+" · session "+W.session+" · task "+W.task+" · archive file "+A.file+" · window E"+W.start+"–E"+W.stop+" · "+(stats||"target absent");
+$("status").textContent="Result recomputed from the local database.";drawRanking();}
+async function query(v){const token=++epoch;try{const id=raw($("target").value);
+if(id===undefined)throw Error("Choose an F-label from this window or enter a numeric archive ID.");
+const res=await get("/api/query",{sid:W.sid,stop:W.stop,mode:W.mode,file:id,mask:v});if(token!==epoch)return;
+A=res;mask=res.mask;$("error").textContent="";render();}catch(e){if(token===epoch)error(e);}}
+async function setWindow(wanted){const token=++epoch;try{const w=await get("/api/window",{sid:$("session").value,stop:$("stop").value,mode:$("mode").value});if(token!==epoch)return;
+W=w;showAll=false;const list=$("files");list.replaceChildren();const ids=Object.keys(w.names).sort((a,b)=>w.names[a]-w.names[b]);
+ids.forEach(id=>{const o=el("option");o.value=label(id);o.label="archive ID "+id;list.append(o);});
+const f=(wanted!==undefined?String(wanted):ids[0]);$("target").value=label(f).replace(/^ID /,"");await query(w.full);
+}catch(e){if(token===epoch)error(e);}}
+function selectSession(stop,mode,file){const s=C.sessions.find(x=>x.id===Number($("session").value));$("stop").replaceChildren();
+for(let i=1;i<=s.stops;i++)option($("stop"),i,"E"+i);$("stop").value=String(stop||s.stops);
+$("mode").replaceChildren();option($("mode"),"independent","Independent");if(s.run!=="2")option($("mode"),"grouped","Grouped");
+$("mode").value=mode||"independent";return setWindow(file);}
+function sample(s){$("session").value=String(s.sid);return selectSession(s.stop,s.mode,s.file);}
+$("session").onchange=()=>selectSession();$("stop").onchange=()=>setWindow();$("mode").onchange=()=>setWindow();
+$("target").onchange=()=>query(mask);$("target").onkeydown=e=>{if(e.key==="Enter")query(mask);};
+$("show").onclick=()=>{showAll=!showAll;drawRanking();};$("witness").onclick=()=>{if(A.witness!==null)query(A.witness);};$("restore").onclick=()=>query(W.full);
+(async()=>{try{C=await get("/api/catalog");$("catalog").textContent=C.stats.session+" recorded sessions · "+C.stats.window.toLocaleString("en-US")+" windows · SQLite replay";
+C.sessions.forEach(s=>option($("session"),s.id,"Run "+s.run+" · "+s.token));C.examples.forEach(s=>{const b=el("button",s.label);b.onclick=()=>sample(s);$("samples").append(b);});await sample(C.examples[1]);}catch(e){error(e);}})();
+</script></body></html>
