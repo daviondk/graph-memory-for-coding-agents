@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caching a search or its answer</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div class="shell mast"><div><p class="dataset">SWE-rebench · Spring 2026</p><h1>Caching a search or its answer</h1></div>
+<div class="meta">Cursor · Composer 2.5<br>Observed session · run 0</div></div></header>
+<main class="shell" aria-live="polite">
+<p id="error" role="alert" hidden></p>
+<nav aria-label="Observed examples"><div class="case-row"><h2>Trace examples</h2><div id="cases"></div></div>
+<div class="step-row"><label for="open">Observed file open</label><select id="open"></select><div id="steps"></div></div></nav>
+<section class="grid">
+<article class="answer"><div class="title-row"><h2 id="read"></h2><span id="scope"></span></div>
+<p id="history"></p><h3>Matching searches in original order</h3><div id="answers"></div>
+<details><summary>Show 52-bit file identifiers</summary><div id="identifiers"></div></details></article>
+<article class="cache"><h2>Cache before this open</h2><div class="memory"><strong id="use"></strong><span id="cap"></span></div>
+<div class="gauge"><i id="bar"></i></div><p id="budget"></p>
+<div class="line"><strong>Full search lists</strong><span id="local"></span></div>
+<div class="line" id="memo-line"><strong>Memoized file queries</strong><span id="memo"></span></div>
+<div class="line" id="dictionary-line" hidden><strong>Paid dictionary</strong><span id="dictionary"></span></div>
+<div class="line" id="sketch-line" hidden><strong>Wide-list sketches</strong><span id="sketches"></span></div></article>
+</section>
+<section class="policies"><div class="title-row"><h2>Compare placement policies</h2><span>Costs for this open</span></div>
+<div class="table-wrap"><table><thead><tr><th>Selected policy</th><th>Client used</th><th>SELECTs</th><th>SQL rows</th><th>SQL BLOB</th><th>Modeled exchange</th></tr></thead><tbody id="comparison"></tbody></table></div></section>
+<section class="receipt"><h2 id="receipt-title"></h2><p id="receipt-text"></p><div id="wire"></div>
+<details id="sql-details"><summary>Inspect executed SELECT and returned BLOBs</summary><pre id="statement"></pre><div id="bodies"></div></details></section>
+<footer>Source and query IDs are anonymous. Exchanges include actual returned BLOBs and keys, plus a modeled 16 B per SELECT.</footer>
+</main></body></html>
