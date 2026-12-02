@@ -39,6 +39,9 @@ def run():
     from log_parsers import parse_log_pytest
     assert h((BENCH/"scripts/vendor/log_parsers.py").read_bytes())=="818560dab8da86cecc31cd9484a0f2b770359e59c51613316a391b58a73885e1"
     all_dec=read("decisions.json")
+    normalized=read("format-decisions.json")
+    for iid in all_dec:
+        all_dec[iid].update({"format_"+a:d for a,d in normalized[iid].items()})
     columns=["instance_id","base_commit","patch","test_patch","FAIL_TO_PASS","PASS_TO_PASS","install_config"]
     records=pl.scan_parquet(BENCH/"benchmark/test.parquet").filter(pl.col("instance_id").is_in(list(TASKS))).select(columns).collect().to_dicts()
     results={};logs={}
