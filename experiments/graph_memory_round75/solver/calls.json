@@ -1,0 +1,90 @@
+{
+  "2540497153ea2c7c347103c57407338050fe784bf639032982b6d19e378a4883": {
+    "elapsed_s": 2.624693,
+    "n_input": 2048,
+    "n_output": 8,
+    "text": "9,23,34",
+    "token_sha": "2540497153ea2c7c347103c57407338050fe784bf639032982b6d19e378a4883",
+    "transport_errors": []
+  },
+  "592bb0609596f0fac2b47338be699c42a2266d5028a15d00049e6f610d7b4a2d": {
+    "elapsed_s": 0.686996,
+    "n_input": 447,
+    "n_output": 2,
+    "text": "1",
+    "token_sha": "592bb0609596f0fac2b47338be699c42a2266d5028a15d00049e6f610d7b4a2d",
+    "transport_errors": []
+  },
+  "59f35eee0c3e19ffa701523c875688b5bd8f4499a5dc43322fc065a84abe289b": {
+    "elapsed_s": 0.725571,
+    "n_input": 229,
+    "n_output": 2,
+    "text": "3",
+    "token_sha": "59f35eee0c3e19ffa701523c875688b5bd8f4499a5dc43322fc065a84abe289b",
+    "transport_errors": []
+  },
+  "7492340789804d7df0c0145e0988ce8c5dc97775065decb352201b5a51b8af0d": {
+    "elapsed_s": 0.601096,
+    "n_input": 447,
+    "n_output": 2,
+    "text": "1",
+    "token_sha": "7492340789804d7df0c0145e0988ce8c5dc97775065decb352201b5a51b8af0d",
+    "transport_errors": []
+  },
+  "9179b37c435501cf60e3dcffbccf98a7008548211e2cee7db9b964c4877e62f7": {
+    "elapsed_s": 2.637493,
+    "n_input": 2048,
+    "n_output": 9,
+    "text": "14,29,54",
+    "token_sha": "9179b37c435501cf60e3dcffbccf98a7008548211e2cee7db9b964c4877e62f7",
+    "transport_errors": []
+  },
+  "9eb5febf6d5dcf99869f8422e87b0011bf07cd9897ef4b7f890761d58711eb65": {
+    "elapsed_s": 4.579039,
+    "n_input": 2600,
+    "n_output": 77,
+    "text": "[{\"first\":1810,\"last\":1814,\"lines\":[\"        name = name or cmd.name\\n        if name is None:\\n            raise TypeError(\\\"Command has no name.\\\")\\n        _check_multicommand(self, name, cmd, register=True)\\n        self.commands[name] = cmd\\n        cmd.name = name\"]}]",
+    "token_sha": "9eb5febf6d5dcf99869f8422e87b0011bf07cd9897ef4b7f890761d58711eb65",
+    "transport_errors": []
+  },
+  "a6132342ec58cc8071e2fd2dfc7181a325113382b6bbae5e95c36af750bc66bd": {
+    "elapsed_s": 5.150019,
+    "n_input": 2600,
+    "n_output": 99,
+    "text": "[{\"first\":917,\"last\":922,\"lines\":[\"        for k, v in vars(self.parsed_data).items():\\n            *path, key = k.split(\\\".\\\")\\n            section = self.config\\n            for p in path:\\n                section = section[p]\\n            if isinstance(v, str) and not v.startswith(\\\"[\\\"):\\n                v = [v]\\n            setattr(section, key, v)\"]}]",
+    "token_sha": "a6132342ec58cc8071e2fd2dfc7181a325113382b6bbae5e95c36af750bc66bd",
+    "transport_errors": []
+  },
+  "c64ab01b512e433ed3fdd167bd485366f688630bc62709108123d8729b63d565": {
+    "elapsed_s": 12.843102,
+    "n_input": 2600,
+    "n_output": 400,
+    "text": "[{\"first\":2548,\"last\":2578,\"lines\":[\"        if len(s_list) == 1:\\n            # check for deprecated --Class.trait=\\\"['a', 'b', 'c']\\\"\\n            r = s_list[0]\\n            if r == \\\"None\\\" and self.allow_none:\\n                return None\\n            if len(r) >= 2 and any(\\n                r.startswith(start) and r.endswith(end)\\n                for start, end in self._literal_from_string_pairs\\n            ):\\n                if self.this_class:\\n                    clsname = self.this_class.__name__ + \\\".\\\"\\n                else:\\n                    clsname = \\\"\\\"\\n\\n                warn(\\n                    \\\"--{0}={1} for containers is deprecated in traitlets 5.0. \\\"\\n                    \\\"You can pass `--{0} item` ... multiple times to add items to a list.\\\".format(\\n                        clsname + self.name, r\\n                    ),\\n                    FutureWarning,\\n                )\\n                return self.klass(literal_eval(r))\\n            # If the single item is not a literal list, treat it as a single item\\n            # This fixes the issue where a single string was interpreted as a list of characters\\n            # or failed validation when it should be a single element.\\n            # However, the standard behavior for `--trait=value` is to pass `value` as the single item.\\n            # The bug was likely that `item_from_string` was not being called correctly or\\n            # the logic above was skipping the single item case if it didn't look like a literal.\\n            # Actually, looking at the code, if it doesn't match the literal check, it falls through to the list comprehension.\\n            # The list comprehension `[item_from_string(s, index=idx) for idx,",
+    "token_sha": "c64ab01b512e433ed3fdd167bd485366f688630bc62709108123d8729b63d565",
+    "transport_errors": []
+  },
+  "d186cb536c84ffe38a6de3d6e28ee4569f1019c2e6c66873b5c7d6100c513f23": {
+    "elapsed_s": 0.400359,
+    "n_input": 229,
+    "n_output": 2,
+    "text": "3",
+    "token_sha": "d186cb536c84ffe38a6de3d6e28ee4569f1019c2e6c66873b5c7d6100c513f23",
+    "transport_errors": []
+  },
+  "e7655b1b3e1341d2b42a821b3c4fe785865dd64d6e2f78aae74f284166fa79f6": {
+    "elapsed_s": 2.961485,
+    "n_input": 2048,
+    "n_output": 9,
+    "text": "35,45,51",
+    "token_sha": "e7655b1b3e1341d2b42a821b3c4fe785865dd64d6e2f78aae74f284166fa79f6",
+    "transport_errors": []
+  },
+  "ebeb2faf909c2514f741aeb0cb49b443d9e4547b0f4849d8e32468ca39b887a3": {
+    "elapsed_s": 0.593598,
+    "n_input": 447,
+    "n_output": 2,
+    "text": "2",
+    "token_sha": "ebeb2faf909c2514f741aeb0cb49b443d9e4547b0f4849d8e32468ca39b887a3",
+    "transport_errors": []
+  }
+}
