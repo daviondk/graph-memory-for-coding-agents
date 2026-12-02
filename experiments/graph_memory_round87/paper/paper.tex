@@ -1,0 +1,99 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{amsmath,booktabs,graphicx,balance,iftex}
+\usepackage[hidelinks]{hyperref}
+\ifXeTeX
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\fi
+\hypersetup{pdftitle={Agent Memory Replay},pdfauthor={Working draft}}
+\title{Agent Memory Replay\\Which File Will a Coding Agent Open Next?}
+\author{\IEEEauthorblockN{Working draft}\IEEEauthorblockA{Human author names and affiliations pending}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A coding agent's latest search can return a single file while its next open revisits an earlier result. Agent Memory Replay lets a visitor stop at a completed search, rank previously seen files, inspect the SQL and reveal the next observed open. Two SQLite tables maintain the per-file statistics needed for ten ranking features. In a separate audit their values reproduced a full-history calculation for 161,550 candidates. On one execution of 108 tasks from repositories outside training, learned history placed the observed file among the first five on 494 of 925 occasions, compared with 439 for a newest-search-first ordering. Four additional features measuring common neighbors between searches changed no hit on that execution. Transfer to Claude Code varied between two executions. The exhibit makes both successful and harmful reorderings reproducible from the events available at the time.
+\end{abstract}
+\begin{IEEEkeywords}agent memory, incremental view maintenance, event streams, learning to rank, SQLite\end{IEEEkeywords}
+
+\section{Remembering a file after a search}
+At the fifth search in one Cursor session, seventeen files have appeared in earlier or current search results. The latest result names only file F2. A visitor ranking candidates by their most recent appearance would put F15 twelfth. Its earlier search position is weak, but the agent has already opened it twice. A ranking that accounts for this evidence puts F15 third. Revealing the next open shows that the agent returned to F15. In another session that same policy displaces the file that the chronological rule correctly places third.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{view.png}
+\caption{Live SQLite replay of Cursor run 4, session 013, search 5. Only F2 appears in the current search. F15 has appeared in one search and two confirmed opens. It moves from chronological rank 12 to learned rank 3. The lower-left panel displays the actual open after the visitor reveals it.}
+\label{fig:ui}
+\end{figure*}
+
+A memory service must decide what to retain from tool activity and what it can recommend at the next search. Logging every event preserves the evidence but leaves each reader to reconstruct it. Task-context systems have long used programmer interactions to assign interest to software artifacts \cite{task}. Incremental view maintenance provides a general approach to updating derived data as records arrive \cite{ivm}. Public trajectories also expose how coding agents search and inspect repositories \cite{traces}. BrainBox evaluates next access on OpenHands trajectories using files from prior tasks and conditions its top-ten metrics on prior coverage \cite{brainbox}. Here the pool grows within the active session, and every observed next file contributes to evaluation. Our demonstration brings these lines of work together in an executable comparison. For each actual search the visitor can inspect a compact relational representation, see the contribution of every feature to a candidate's score, and compare the prediction with the agent's next observed action \cite{demo}. The state is initialized from the first observed events and grows as the agent works.
+
+\section{From tool events to a ranked view}
+\textit{Prediction boundary.} A completed, accepted file search yields an ordered list of distinct session-local file identifiers. The logical graph records each search, the files it returned and their positions. The candidate set is the union of lists received through the current search. A successful file open has a start event and a completion event. Its evidence is admitted once the completion precedes the prediction boundary and its start follows the first accepted search. The target is the first subsequently started successful open before the next search completes, or through session end for the final search. A target outside the candidate set is always a miss. An interval with no qualifying target can be explored in the interface and is omitted from accuracy denominators.
+
+\textit{Materialized state.} Table \texttt{files} keeps each file's number of search appearances, index and width of its most recent search, position in that search, and best position encountered. Each incoming result updates only its files. Table \texttt{reads} records the number of confirmed opens and the maximum start index among them. Taking the maximum preserves the intended recency when an older request completes after a later one. Both tables start empty per session. Their number of rows grows with distinct file identifiers in the two streams.
+
+\textit{Why the state suffices.} Consider scanning searches backwards, keeping the first occurrence of each file and preserving the order within each search. File $f$ first appears in this scan at its most recent search $s_f$, in position $p_f$. Hence sorting by $(-s_f,p_f)$ yields exactly the same order. An analogous ordering by decreasing maximum confirmed start gives the recency rank among opened files. The query computes both ranks with SQL window functions and left-joins read information onto the search candidates. At search $s$, the age is $a_f=s-s_f$. The ten features are current membership, $1/(1+a_f)$, $\log(1+a_f)$, log-one-plus search count, inverse last and best positions, inverse last list width, inverse backward-scan rank, log-one-plus confirmed open count and inverse open recency rank (zero for an unopened file). This is sufficient state for these features. Recovering a complete historical list would require additional information.
+
+The score is the dot product of these ten features and fixed weights. Ties use backward-scan order. Training minimizes the average conditional softmax loss over visible targets, with an $\ell_2$ penalty of $0.005\lVert w\rVert^2$. Four Cursor executions of the same 99 tasks across 75 projects supplied 3,855 search boundaries, 2,489 labelled intervals, and 2,086 targets in the pool. Training used those 2,086 choice sets. All target intervals contribute during evaluation, including unreachable files. The state updates incrementally, while obtaining the ranks still requires ordering the current keys.
+
+\section{What the visitor does}
+The browser and a local Python service replay anonymous event streams from two runs each of Cursor and Claude Code. The bundle contains 436 sessions. Of these, 422 have a qualifying search to step through. Selecting a boundary builds its prefix in an in-memory SQLite database. This supports seeking backward without contamination from later events. A separate endpoint returns the outcome on request.
+
+\textit{Find a recovered file.} Choose Cursor run 4, session 013, and move to search 5 of 7 (Fig.~\ref{fig:ui}). Switch from newest searches first to learned history. Select F15 to inspect its ten signed contributions. At event 33 it lies outside the latest search. Its search age lowers the score while its two confirmed opens and its open recency raise it. Click to reveal the observed file. Expanding the SQL shows both window orderings and the feature expression executed for this prefix. The displayed search rank identifies candidates that a backward scan would have returned later.
+
+\textit{Examine a regression.} Change to the other example documented with the artifact \cite{demo}, Cursor run 4, session 015 at search 2, event 37. The current result places F15 third. The learned score gives five other files priority. Revealing the open demonstrates a loss for the learned rule on the same recorded inputs. File identifiers are local to each session. Visitors can also scrub a session from its first search, where repeat evidence is sparse, or select a run of Claude Code to inspect another tool-use pattern. The scores are ranking values. Measuring whether showing a file changes the final patch requires a separate intervention.
+
+\section{Evidence and limits}
+\begin{table}[t]
+\centering
+\caption{Hits among five suggestions on labelled intervals. Each column is a separate execution. The two runs of a given agent repeat tasks. The pool ceiling counts targets previously returned by a search.}
+\label{tab:hits}
+\begin{tabular}{lrrrr}
+\toprule
+&\multicolumn{2}{c}{Cursor}&\multicolumn{2}{c}{Claude Code}\\
+&Run 4&Run 3&Run 4&Run 3\\
+\midrule
+Target intervals&925&842&305&308\\
+Latest search&350&333&160&169\\
+Newest searches first&439&422&174&191\\
+Age-weighted inverse position&457&443&168&188\\
+Fixed history mixture&473&455&177&188\\
+Ten per-file features&494&482&181&194\\
+Plus search-overlap features&494&483&182&194\\
+Pool ceiling&730&677&234&244\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textit{Which history helps?} Held-out repositories and tasks were checked against the training roster. The public evaluation trajectories had been examined in earlier studies in this project. Cursor runs 3 and 4 each cover 108 tasks across 64 repositories. Table~\ref{tab:hits} lists event counts. For inference we first average within each session with at least one target and draw 10,000 paired bootstrap resamples of whole repositories. On Cursor run 4, learned history attained 54.36\% session-weighted Hit@5 and 34.98\% MRR@5. Its Hit@5 improvement over newest searches first was 4.98 percentage points (95\% interval 2.54 to 7.69). It gained 81 event-level hits and lost 26. The comparison with chronology was secondary to the registered test of search-overlap features.
+
+A later protocol selected one challenger from eleven previous rules using only the training panels. The winner was a fixed mixture of current search, earlier search and read histories. Against it the learned model gained 2.56 points in Hit@5 (0.45 to 4.84) and 3.13 points in MRR@5 (1.57 to 4.78) on run 4. On run 3 its Hit@5 gain was 2.59 points ($-0.51$ to 5.93). The second interval includes zero.
+
+\begin{figure}[t]
+\centering
+\input{effect.tex}
+\caption{Learned history minus the fixed history mixture in session-weighted Hit@5 (percentage points). Points are paired mean differences, bars are 95\% intervals from resampling repositories. The fixed mixture was selected using the Cursor training runs.}
+\label{fig:effects}
+\end{figure}
+
+Four additional features measured the Jaccard overlap of past and current searches after removing the candidate file itself, with variants for age and current membership. On Cursor run 4 this extension changed some lists but changed no target's hit status. Both models found the same 494 targets. A subsequent factorial ablation refit the basic, list-position and open-history feature groups on the same training examples. Adding confirmed open count and recency to the model that already knew search positions raised the run-4 total from 483 to 494, by 18 gains and seven losses. The corresponding change in session-weighted Hit@5 was 1.18 points (0.11 to 2.35). The same increment on an additional execution of the training tasks had an interval spanning zero.
+
+\textit{Does the rule transfer?} The frozen Cursor weights were also applied to two Claude Code runs on 110 sessions each. Relative to newest searches first, run 4 gained 2.68 points in Hit@5 (0.41 to 5.19). Run 3 gained 0.22 points ($-1.32$ to 1.67). Against the selected fixed mixture the run-4 difference was 0.89 points ($-1.99$ to 3.91), as shown in Fig.~\ref{fig:effects}. An adaptive mixture also found 177 targets on run 4. The data support a modest improvement over chronology on one execution. These are forecasts of the agent's recorded actions.
+
+\textit{What does materialization cost?} \balance
+On seven Cursor panels, a full-history audit reproduced all ten feature values and candidate order for 161,550 candidate instances across 7,590 searches. It included intervals without any next open, which need a ranking but supply no labelled accuracy outcome.
+
+A separate serialization experiment compared complete, independent snapshots sufficient to resume ranking. On Cursor run 4, 1,373 snapshots used 189,367 bytes for the compressed event journal and 223,020 for the best tested state formats. The paired session-weighted increase was 20.77 bytes per snapshot (18.04 to 23.75). On that host decoding a state and producing its top five from already resident bytes saved 1.71 microseconds per snapshot (0.98 to 2.43). This test measures standalone encodings and cold reconstruction in process. The journal can encode repeated occurrences as short dictionary references. A materialized file record also needs position, list width, appearance count and recency. A smaller number of records can therefore require more bytes. Measuring SQLite file size, disk reads and live agent latency requires different instrumentation.
+
+\section*{Acknowledgments}
+OpenAI Codex drafted the abstract and Sections I--IV, implemented the exhibit and experimental analyses, checked the reported values, and prepared the interface figure and statistical plot. Human author names, affiliations and submission approval are pending.
+
+\begin{thebibliography}{5}
+\bibitem{task} M. Kersten and G. C. Murphy, \emph{Using task context to improve programmer productivity}, Proc. ACM SIGSOFT FSE, 2006, pp. 1--11. \href{https://doi.org/10.1145/1181775.1181777}{DOI}.
+\bibitem{ivm} Y. Ahmad, O. Kennedy, C. Koch, and M. Nikolic, \emph{DBToaster: higher-order delta processing for dynamic, frequently fresh views}, Proc. VLDB Endow., vol. 5, no. 10, pp. 968--979, 2012. \href{https://doi.org/10.14778/2336664.2336670}{DOI}.
+\bibitem{traces} I. Badertdinov and A. Golubev, \emph{Interpreting coding agents through their behavioral trajectories}, arXiv:2611.17440, 2026. \href{https://arxiv.org/abs/2611.17440}{Manuscript}. \href{https://huggingface.co/datasets/nebius/SWE-rebench-leaderboard-trajectories}{Trajectory archive}.
+\bibitem{brainbox} Bhavesh B, \emph{BrainBox: Local Behavioral Memory for Coding Agents}, Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.23250505}{Version 0.2}. \href{https://github.com/thebasedcapital/brainbox/blob/2585acb73ad2140dc4f57e5a726b45675f508015/paper/evidence.json}{Evaluation protocol}.
+\bibitem{demo} \emph{Agent Memory Replay.} \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/6ed63598/experiments/graph_memory_round87/demo}{Executable exhibit}. \href{https://github.com/daviondk/graph-memory-for-coding-agents/blob/6ed63598/experiments/graph_memory_round87/video/agent-memory-replay.mp4}{Walkthrough video}. \href{https://github.com/daviondk/graph-memory-for-coding-agents/tree/research/graph-memory-round20/experiments/graph_memory_round87}{Source data, model and evaluation}.
+\end{thebibliography}
+\end{document}
