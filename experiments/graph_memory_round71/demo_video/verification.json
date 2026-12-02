@@ -1,0 +1,283 @@
+{
+  "file_sha256": "2f2bda441a048b3fe15e15fbdcc43369a5245a6f5d388cd1ccc85c75c89ae5f3",
+  "captions_sha256": "61a89b7c93ab031c02502aa84ed372580e3c3be4db665e670ec916e75203eb02",
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 816,
+        "pix_fmt": "yuv420p",
+        "nb_frames": "1048"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "22050",
+        "channels": 1,
+        "nb_frames": "904"
+      }
+    ],
+    "format": {
+      "duration": "41.920000",
+      "size": "879291"
+    }
+  },
+  "decoded_full_file": true,
+  "verified_scenes": [
+    {
+      "id": "best",
+      "rgb_mean_absolute_error": 1.418,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3199.6
+    },
+    {
+      "id": "independent",
+      "rgb_mean_absolute_error": 1.38,
+      "decoded_to_speech_pcm_correlation": 0.99985,
+      "decoded_audio_rms_s16": 3171.7
+    },
+    {
+      "id": "grouped",
+      "rgb_mean_absolute_error": 1.392,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 3159.8
+    },
+    {
+      "id": "excluded",
+      "rgb_mean_absolute_error": 1.327,
+      "decoded_to_speech_pcm_correlation": 0.99998,
+      "decoded_audio_rms_s16": 2715.2
+    }
+  ],
+  "ui": {
+    "best": {
+      "before": {
+        "case": "0",
+        "file": "4",
+        "current": "Top 3: F2, F4, F9. F4 ranks 2.",
+        "validity": "This selection is legal under both policies.",
+        "labels": [
+          "Possible in top 3",
+          "Guaranteed in top 3"
+        ],
+        "scope": [
+          "Rank when present: 1–8. Always present. 4 legal replays.",
+          "Rank when present: 1–2. Always present. 2 legal replays."
+        ],
+        "pins": [
+          "Require group 2"
+        ],
+        "retained": [
+          " E95",
+          " E98",
+          " E104"
+        ],
+        "grouped": true
+      },
+      "after": {
+        "case": "0",
+        "file": "4",
+        "current": "Top 3: F4, F15, F16. F4 ranks 1.",
+        "validity": "This selection is legal under both policies.",
+        "labels": [
+          "Possible in top 3",
+          "Guaranteed in top 3"
+        ],
+        "scope": [
+          "Rank when present: 1–8. Always present. 4 legal replays.",
+          "Rank when present: 1–2. Always present. 2 legal replays."
+        ],
+        "pins": [
+          "Require group 2"
+        ],
+        "retained": [
+          " E104"
+        ],
+        "grouped": true
+      }
+    },
+    "independent": {
+      "before": {
+        "case": "0",
+        "file": "4",
+        "current": "Top 3: F4, F15, F16. F4 ranks 1.",
+        "validity": "This selection is legal under both policies.",
+        "labels": [
+          "Possible in top 3",
+          "Guaranteed in top 3"
+        ],
+        "scope": [
+          "Rank when present: 1–8. Always present. 4 legal replays.",
+          "Rank when present: 1–2. Always present. 2 legal replays."
+        ],
+        "pins": [
+          "Require group 2"
+        ],
+        "retained": [
+          " E104"
+        ],
+        "grouped": true
+      },
+      "after": {
+        "case": "0",
+        "file": "4",
+        "current": "Top 3: F9, F10, F11. F4 ranks 8.",
+        "validity": "This selection splits a group. It is legal only under independent withdrawals.",
+        "labels": [
+          "Possible in top 3",
+          "Guaranteed in top 3"
+        ],
+        "scope": [
+          "Rank when present: 1–8. Always present. 4 legal replays.",
+          "Rank when present: 1–2. Always present. 2 legal replays."
+        ],
+        "pins": [
+          "Require group 2"
+        ],
+        "retained": [
+          " E98",
+          " E104"
+        ],
+        "grouped": false
+      }
+    },
+    "grouped": {
+      "before": {
+        "case": "0",
+        "file": "4",
+        "current": "Top 3: F9, F10, F11. F4 ranks 8.",
+        "validity": "This selection splits a group. It is legal only under independent withdrawals.",
+        "labels": [
+          "Possible in top 3",
+          "Guaranteed in top 3"
+        ],
+        "scope": [
+          "Rank when present: 1–8. Always present. 4 legal replays.",
+          "Rank when present: 1–2. Always present. 2 legal replays."
+        ],
+        "pins": [
+          "Require group 2"
+        ],
+        "retained": [
+          " E98",
+          " E104"
+        ],
+        "grouped": false
+      },
+      "after": {
+        "case": "0",
+        "file": "4",
+        "current": "Top 3: F2, F4, F9. F4 ranks 2.",
+        "validity": "This selection is legal under both policies.",
+        "labels": [
+          "Possible in top 3",
+          "Guaranteed in top 3"
+        ],
+        "scope": [
+          "Rank when present: 1–8. Always present. 4 legal replays.",
+          "Rank when present: 1–2. Always present. 2 legal replays."
+        ],
+        "pins": [
+          "Require group 2"
+        ],
+        "retained": [
+          " E95",
+          " E98",
+          " E104"
+        ],
+        "grouped": true
+      }
+    },
+    "excluded": {
+      "before": {
+        "case": "1",
+        "file": "2",
+        "current": "Top 3: F10, F1, F2. F2 ranks 3.",
+        "validity": "This selection splits a group. It is legal only under independent withdrawals.",
+        "labels": [
+          "Possible in top 3",
+          "Unreachable in top 3"
+        ],
+        "scope": [
+          "Rank when present: 3–4. Absence possible. 4 legal replays.",
+          "Rank when present: 4–4. Absence possible. 2 legal replays."
+        ],
+        "pins": [
+          "Require group 2"
+        ],
+        "retained": [
+          " E60",
+          " E70"
+        ],
+        "grouped": false
+      },
+      "after": {
+        "case": "1",
+        "file": "2",
+        "current": "Top 3: F10, F9, F1. F2 ranks 4.",
+        "validity": "This selection is legal under both policies.",
+        "labels": [
+          "Possible in top 3",
+          "Unreachable in top 3"
+        ],
+        "scope": [
+          "Rank when present: 3–4. Absence possible. 4 legal replays.",
+          "Rank when present: 4–4. Absence possible. 2 legal replays."
+        ],
+        "pins": [
+          "Require group 2"
+        ],
+        "retained": [
+          " E60",
+          " E65",
+          " E70"
+        ],
+        "grouped": true
+      }
+    }
+  },
+  "voice": "Microsoft Zira Desktop",
+  "timeline": [
+    {
+      "id": "best",
+      "chapter": "Pinned evidence in a recorded search history",
+      "text": "Searches ninety-five and ninety-eight form one optional group. Keep only the pinned search, one hundred four. File four ranks first.",
+      "start_frame": 0,
+      "frames": 266,
+      "steady_frames": 230,
+      "render_sha256": "fd825c73bc4d9db126ea43928790f276273d13c86957aeab2ae601e8eaafdfe9"
+    },
+    {
+      "id": "independent",
+      "chapter": "Independent withdrawals let F4 fall to eighth",
+      "text": "Allow each search to change separately. The worst replay keeps ninety-eight and the pin, drops ninety-five, and sends file four to eighth.",
+      "start_frame": 266,
+      "frames": 259,
+      "steady_frames": 223,
+      "render_sha256": "5fa681bf17de63be48140ad1002d231e488ca3ca556d2c6172c68d10559bc5f6"
+    },
+    {
+      "id": "grouped",
+      "chapter": "A joint withdrawal changes the worst attainable rank",
+      "text": "Replay the grouped worst case. Both optional searches return together. File four now ranks second and is guaranteed to stay in the top three.",
+      "start_frame": 525,
+      "frames": 265,
+      "steady_frames": 229,
+      "render_sha256": "71df3981db0b5a7a3108bbdbcccee0b8af5f0d1ebdab5ea7ce490bcca9c41fca"
+    },
+    {
+      "id": "excluded",
+      "chapter": "The same constraint can exclude a file",
+      "text": "In a second history, file two reaches third only by splitting a group. Keep that group together. Its best possible rank is fourth.",
+      "start_frame": 790,
+      "frames": 258,
+      "steady_frames": 186,
+      "render_sha256": "3ceb75364a31d26b85e1672a8e41a14df2f061479c06e89a7a815f86e8a597eb"
+    }
+  ],
+  "html_sha256": "519b775d2feb1d134568ad8168aa6915531454763c57b7d0493f60e914832083"
+}
