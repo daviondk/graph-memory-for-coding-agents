@@ -1,0 +1,572 @@
+{
+  "Spring2": {
+    "active": 96,
+    "answers": 2549,
+    "budgets": {
+      "128": {
+        "contrasts": {
+          "HybridLRU/pushdown/HybridLRU/global": {
+            "ci95": [
+              -0.7207796359284455,
+              0.0
+            ],
+            "losses": 0,
+            "mean": -0.26277281746031744,
+            "ties": 94,
+            "wins": 2
+          },
+          "HybridLRU/pushdown/InternPool/pushdown": {
+            "ci95": [
+              -0.5799817074669653,
+              -0.04491269884790949
+            ],
+            "losses": 0,
+            "mean": -0.2776293440355941,
+            "ties": 91,
+            "wins": 5
+          },
+          "HybridLRU/pushdown/PlusBoth/pushdown": {
+            "ci95": [
+              -15.414553948162082,
+              -3.838107265914761
+            ],
+            "losses": 0,
+            "mean": -8.934033701088977,
+            "ties": 79,
+            "wins": 17
+          },
+          "InternPool/pushdown/InternPool/global": {
+            "ci95": [
+              -3.163508126180154,
+              -0.2888349780701762
+            ],
+            "losses": 0,
+            "mean": -1.5690667839105341,
+            "ties": 90,
+            "wins": 6
+          },
+          "PlusBoth/pushdown/PlusBoth/global": {
+            "ci95": [
+              -16.552897692583663,
+              -4.254210225163854
+            ],
+            "losses": 0,
+            "mean": -9.669225419212518,
+            "ties": 79,
+            "wins": 17
+          }
+        },
+        "totals": {
+          "HybridLRU": {
+            "global": {
+              "blob": 646,
+              "duplicates": 9,
+              "extra_request": 0,
+              "mode_0": 4,
+              "request": 40,
+              "response": 818,
+              "rows": 13,
+              "sql": 4,
+              "wire": 858
+            },
+            "pushdown": {
+              "blob": 326,
+              "duplicates": 0,
+              "extra_request": 3,
+              "mode_0": 1,
+              "mode_1": 3,
+              "request": 43,
+              "response": 390,
+              "rows": 4,
+              "sql": 4,
+              "wire": 433
+            }
+          },
+          "InternPool": {
+            "global": {
+              "blob": 2113,
+              "duplicates": 43,
+              "extra_request": 0,
+              "mode_0": 34,
+              "request": 340,
+              "response": 2789,
+              "rows": 45,
+              "sql": 34,
+              "wire": 3129
+            },
+            "pushdown": {
+              "blob": 221,
+              "duplicates": 0,
+              "extra_request": 29,
+              "mode_0": 13,
+              "mode_1": 10,
+              "mode_2": 8,
+              "mode_3": 3,
+              "request": 369,
+              "response": 381,
+              "rows": 2,
+              "sql": 34,
+              "wire": 750
+            }
+          },
+          "PlusBoth": {
+            "global": {
+              "blob": 27202,
+              "duplicates": 576,
+              "extra_request": 0,
+              "mode_0": 118,
+              "request": 1180,
+              "response": 36446,
+              "rows": 731,
+              "sql": 118,
+              "wire": 37626
+            },
+            "pushdown": {
+              "blob": 11014,
+              "duplicates": 0,
+              "extra_request": 122,
+              "mode_0": 9,
+              "mode_1": 88,
+              "mode_2": 5,
+              "mode_3": 16,
+              "request": 1302,
+              "response": 13346,
+              "rows": 155,
+              "sql": 118,
+              "wire": 14648
+            }
+          }
+        }
+      },
+      "32": {
+        "contrasts": {
+          "HybridLRU/pushdown/HybridLRU/global": {
+            "ci95": [
+              -9.288926402041776,
+              -4.689956189059324
+            ],
+            "losses": 0,
+            "mean": -6.896712297282062,
+            "ties": 58,
+            "wins": 38
+          },
+          "HybridLRU/pushdown/InternPool/pushdown": {
+            "ci95": [
+              6.476423611678967,
+              18.23675995710557
+            ],
+            "losses": 32,
+            "mean": 12.010892255199641,
+            "ties": 43,
+            "wins": 21
+          },
+          "HybridLRU/pushdown/PlusBoth/pushdown": {
+            "ci95": [
+              -11.544138670448389,
+              -2.832525823480436
+            ],
+            "losses": 14,
+            "mean": -6.946507138348608,
+            "ties": 53,
+            "wins": 29
+          },
+          "InternPool/pushdown/InternPool/global": {
+            "ci95": [
+              -35.428646137070956,
+              -18.413517127969246
+            ],
+            "losses": 0,
+            "mean": -26.031168789197583,
+            "ties": 47,
+            "wins": 49
+          },
+          "PlusBoth/pushdown/PlusBoth/global": {
+            "ci95": [
+              -24.796240546550642,
+              -12.271514237010885
+            ],
+            "losses": 0,
+            "mean": -18.29579720222993,
+            "ties": 47,
+            "wins": 49
+          }
+        },
+        "totals": {
+          "HybridLRU": {
+            "global": {
+              "blob": 44913,
+              "duplicates": 474,
+              "extra_request": 0,
+              "mode_0": 311,
+              "request": 3110,
+              "response": 57965,
+              "rows": 984,
+              "sql": 311,
+              "wire": 61075
+            },
+            "pushdown": {
+              "blob": 38113,
+              "duplicates": 0,
+              "extra_request": 221,
+              "mode_0": 129,
+              "mode_1": 103,
+              "mode_2": 27,
+              "mode_3": 50,
+              "mode_4": 2,
+              "request": 3331,
+              "response": 45477,
+              "rows": 510,
+              "sql": 311,
+              "wire": 48808
+            }
+          },
+          "InternPool": {
+            "global": {
+              "blob": 50618,
+              "duplicates": 1096,
+              "extra_request": 0,
+              "mode_0": 561,
+              "request": 5610,
+              "response": 69302,
+              "rows": 1370,
+              "sql": 561,
+              "wire": 74912
+            },
+            "pushdown": {
+              "blob": 14971,
+              "duplicates": 0,
+              "extra_request": 361,
+              "mode_0": 222,
+              "mode_1": 150,
+              "mode_2": 93,
+              "mode_3": 95,
+              "mode_4": 1,
+              "request": 5971,
+              "response": 20503,
+              "rows": 274,
+              "sql": 561,
+              "wire": 26474
+            }
+          },
+          "PlusBoth": {
+            "global": {
+              "blob": 67928,
+              "duplicates": 1231,
+              "extra_request": 0,
+              "mode_0": 456,
+              "request": 4560,
+              "response": 92324,
+              "rows": 1881,
+              "sql": 456,
+              "wire": 96884
+            },
+            "pushdown": {
+              "blob": 48390,
+              "duplicates": 0,
+              "extra_request": 385,
+              "mode_0": 127,
+              "mode_1": 236,
+              "mode_2": 24,
+              "mode_3": 67,
+              "mode_4": 2,
+              "request": 4945,
+              "response": 58014,
+              "rows": 650,
+              "sql": 456,
+              "wire": 62959
+            }
+          }
+        }
+      }
+    },
+    "projects": 72,
+    "reads": 1112,
+    "sessions": 99
+  },
+  "Spring3": {
+    "active": 98,
+    "answers": 2315,
+    "budgets": {
+      "128": {
+        "contrasts": {
+          "HybridLRU/pushdown/HybridLRU/global": {
+            "ci95": [
+              -3.02830762987013,
+              -0.015731292517006803
+            ],
+            "losses": 0,
+            "mean": -1.1402757531584062,
+            "ties": 93,
+            "wins": 5
+          },
+          "HybridLRU/pushdown/InternPool/pushdown": {
+            "ci95": [
+              -0.6792827282198879,
+              2.423224289739776
+            ],
+            "losses": 2,
+            "mean": 0.4457189992927428,
+            "ties": 91,
+            "wins": 5
+          },
+          "HybridLRU/pushdown/PlusBoth/pushdown": {
+            "ci95": [
+              -11.66560283281721,
+              -2.118735477252652
+            ],
+            "losses": 0,
+            "mean": -6.236168187370643,
+            "ties": 81,
+            "wins": 17
+          },
+          "InternPool/pushdown/InternPool/global": {
+            "ci95": [
+              -14.590525420487163,
+              -1.4139142499104904
+            ],
+            "losses": 0,
+            "mean": -7.159269842886597,
+            "ties": 92,
+            "wins": 6
+          },
+          "PlusBoth/pushdown/PlusBoth/global": {
+            "ci95": [
+              -11.215656058766283,
+              -2.7039477759665242
+            ],
+            "losses": 0,
+            "mean": -6.44126057021856,
+            "ties": 80,
+            "wins": 18
+          }
+        },
+        "totals": {
+          "HybridLRU": {
+            "global": {
+              "blob": 2044,
+              "duplicates": 23,
+              "extra_request": 0,
+              "mode_0": 12,
+              "request": 120,
+              "response": 2572,
+              "rows": 40,
+              "sql": 12,
+              "wire": 2692
+            },
+            "pushdown": {
+              "blob": 1189,
+              "duplicates": 0,
+              "extra_request": 13,
+              "mode_0": 1,
+              "mode_1": 8,
+              "mode_3": 3,
+              "request": 133,
+              "response": 1441,
+              "rows": 17,
+              "sql": 12,
+              "wire": 1574
+            }
+          },
+          "InternPool": {
+            "global": {
+              "blob": 10374,
+              "duplicates": 273,
+              "extra_request": 0,
+              "mode_0": 89,
+              "request": 890,
+              "response": 14126,
+              "rows": 283,
+              "sql": 89,
+              "wire": 15016
+            },
+            "pushdown": {
+              "blob": 334,
+              "duplicates": 0,
+              "extra_request": 74,
+              "mode_0": 15,
+              "mode_1": 55,
+              "mode_2": 6,
+              "mode_3": 13,
+              "request": 964,
+              "response": 810,
+              "rows": 10,
+              "sql": 89,
+              "wire": 1774
+            }
+          },
+          "PlusBoth": {
+            "global": {
+              "blob": 13025,
+              "duplicates": 136,
+              "extra_request": 0,
+              "mode_0": 68,
+              "request": 680,
+              "response": 16021,
+              "rows": 227,
+              "sql": 68,
+              "wire": 16701
+            },
+            "pushdown": {
+              "blob": 6895,
+              "duplicates": 0,
+              "extra_request": 57,
+              "mode_0": 13,
+              "mode_1": 42,
+              "mode_2": 5,
+              "mode_3": 8,
+              "request": 737,
+              "response": 8259,
+              "rows": 91,
+              "sql": 68,
+              "wire": 8996
+            }
+          }
+        }
+      },
+      "32": {
+        "contrasts": {
+          "HybridLRU/pushdown/HybridLRU/global": {
+            "ci95": [
+              -12.424841394934413,
+              -4.821998606192457
+            ],
+            "losses": 0,
+            "mean": -8.223285434749634,
+            "ties": 55,
+            "wins": 43
+          },
+          "HybridLRU/pushdown/InternPool/pushdown": {
+            "ci95": [
+              5.920781936083099,
+              20.330018191388188
+            ],
+            "losses": 34,
+            "mean": 12.491329357070732,
+            "ties": 46,
+            "wins": 18
+          },
+          "HybridLRU/pushdown/PlusBoth/pushdown": {
+            "ci95": [
+              -11.142516711324173,
+              -3.2502007889101434
+            ],
+            "losses": 14,
+            "mean": -7.092076385792406,
+            "ties": 53,
+            "wins": 31
+          },
+          "InternPool/pushdown/InternPool/global": {
+            "ci95": [
+              -42.128365788513605,
+              -19.640206920448215
+            ],
+            "losses": 0,
+            "mean": -29.567295666011002,
+            "ties": 44,
+            "wins": 54
+          },
+          "PlusBoth/pushdown/PlusBoth/global": {
+            "ci95": [
+              -24.864241083090004,
+              -12.4418677322234
+            ],
+            "losses": 0,
+            "mean": -18.52838127123112,
+            "ties": 43,
+            "wins": 55
+          }
+        },
+        "totals": {
+          "HybridLRU": {
+            "global": {
+              "blob": 43056,
+              "duplicates": 447,
+              "extra_request": 0,
+              "mode_0": 309,
+              "request": 3090,
+              "response": 55344,
+              "rows": 921,
+              "sql": 309,
+              "wire": 58434
+            },
+            "pushdown": {
+              "blob": 35933,
+              "duplicates": 0,
+              "extra_request": 186,
+              "mode_0": 127,
+              "mode_1": 94,
+              "mode_2": 43,
+              "mode_3": 42,
+              "mode_4": 3,
+              "request": 3276,
+              "response": 42857,
+              "rows": 474,
+              "sql": 309,
+              "wire": 46133
+            }
+          },
+          "InternPool": {
+            "global": {
+              "blob": 48868,
+              "duplicates": 968,
+              "extra_request": 0,
+              "mode_0": 574,
+              "request": 5740,
+              "response": 65756,
+              "rows": 1216,
+              "sql": 574,
+              "wire": 71496
+            },
+            "pushdown": {
+              "blob": 14126,
+              "duplicates": 0,
+              "extra_request": 371,
+              "mode_0": 209,
+              "mode_1": 160,
+              "mode_2": 98,
+              "mode_3": 106,
+              "mode_4": 1,
+              "request": 6111,
+              "response": 19398,
+              "rows": 248,
+              "sql": 574,
+              "wire": 25509
+            }
+          },
+          "PlusBoth": {
+            "global": {
+              "blob": 61128,
+              "duplicates": 967,
+              "extra_request": 0,
+              "mode_0": 438,
+              "request": 4380,
+              "response": 81612,
+              "rows": 1561,
+              "sql": 438,
+              "wire": 85992
+            },
+            "pushdown": {
+              "blob": 44365,
+              "duplicates": 0,
+              "extra_request": 316,
+              "mode_0": 131,
+              "mode_1": 204,
+              "mode_2": 38,
+              "mode_3": 64,
+              "mode_4": 1,
+              "request": 4696,
+              "response": 53245,
+              "rows": 594,
+              "sql": 438,
+              "wire": 57941
+            }
+          }
+        }
+      }
+    },
+    "projects": 74,
+    "reads": 1108,
+    "sessions": 99
+  },
+  "exhaustive_cases": 5334
+}
