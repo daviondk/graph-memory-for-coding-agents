@@ -40,7 +40,8 @@ def load_page(source, block, live, caps, sizes):
     assert len(blob) == sizes[block]
     decoded = decode_page(blob)
     assert all(bucket(p) == block for p in decoded)
-    assert max(key[0] for key in decoded.values()) == caps.pop(block)
+    expected_cap = caps.pop(block)
+    assert max(key[0] for key in decoded.values()) == expected_cap
     for path, (value, timestamp) in decoded.items():
         current, previous = live.get(path, (0, (-1, 0)))
         live[path] = current + value, max(previous, timestamp)

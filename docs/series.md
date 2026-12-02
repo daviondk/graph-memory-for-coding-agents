@@ -2,7 +2,9 @@
 
 [Краткий отчёт, 4 страницы](report.pdf). Ниже каждому этапу соответствует подробный первичный документ и каталог с кодом и данными. Номера серий — идентификаторы сохранённых комплектов. Часть наборов использовалась повторно для разработки и последующих сравнений.
 
-[Текущая серия R80](../experiments/graph_memory_round80/REPORT_RU.md) исследует минимальную цену потери первого места, проверяет связь с последующим чтением и сравнивает способы передачи истории на VibeMemBench и опубликованных ответах Codex. [Краткий отчёт](progress-report-r80.md) · [Рукопись](../experiments/graph_memory_round80/paper/paper.pdf) · [SQLite-демо](../experiments/graph_memory_round80/exhibit/README.md) · [Видео](../experiments/graph_memory_round80/video/walkthrough.mp4).
+[Текущая серия R81](../experiments/graph_memory_round81/REPORT_RU.md) сравнивает цену гарантий состава и порядка, чтение памяти после новых поисков и перенос между задачами по графу файлов. [Краткий отчёт](progress-report-r81.md) · [Рукопись](../experiments/graph_memory_round81/paper/paper.pdf) · [Экспонат](../experiments/graph_memory_round81/exhibit/README.md) · [Видео](../experiments/graph_memory_round81/video/walkthrough.mp4).
+
+[Серия R80](../experiments/graph_memory_round80/REPORT_RU.md) исследует минимальную цену потери первого места, проверяет связь с последующим чтением и сравнивает способы передачи истории на VibeMemBench и опубликованных ответах Codex. [Краткий отчёт](progress-report-r80.md) · [Рукопись](../experiments/graph_memory_round80/paper/paper.pdf) · [SQLite-демо](../experiments/graph_memory_round80/exhibit/README.md) · [Видео](../experiments/graph_memory_round80/video/walkthrough.mp4).
 
 [Серия R79](../experiments/graph_memory_round79/REPORT_RU.md) проверяет выбор алгоритма точного объяснения ранга, запись событий при ограниченной памяти, перенос истории на полные ответы Codex и стоимость чтения нескольких попыток. [Краткий отчёт](progress-report-r79.md) · [Рукопись](../experiments/graph_memory_round79/paper/paper.pdf) · [SQLite-демо](../experiments/graph_memory_round79/exhibit/README.md) · [Видео](../experiments/graph_memory_round79/video/walkthrough.mp4).
 

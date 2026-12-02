@@ -64,6 +64,13 @@ def check(case):
 
 
 def fixtures():
+    for fixed, groups in ((1,[0]), (1,[1]), (1,[4]), (0,[1])):
+        try:
+            compile_cover([(1,[2])], fixed, groups)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Invalid group mask was accepted")
     random = Random(811026)
     for _ in range(160):
         n = random.randint(1, 8)

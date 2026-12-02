@@ -4,6 +4,14 @@ from math import lcm
 
 
 def file_values(events, fixed, groups):
+    all_events = (1 << len(events)) - 1
+    seen = 0
+    for event_mask in (fixed, *groups):
+        if event_mask <= 0 or event_mask & ~all_events or event_mask & seen:
+            raise ValueError("Fixed and optional groups must be nonempty disjoint subsets of the events.")
+        seen |= event_mask
+    if seen != all_events:
+        raise ValueError("Every event must belong to a group.")
     owner = {}
     for g, event_mask in enumerate([fixed, *groups], -1):
         for i in range(len(events)):

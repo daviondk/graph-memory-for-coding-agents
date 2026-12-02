@@ -2,6 +2,8 @@
 
 Four-page English working manuscript for the ICDE 2027 Demonstrations track. The exhibit computes which search groups must be retained for every compatible history to preserve the same leader, the same three files, or their exact order. The paper includes a diagram computed from SQLite and an English browser capture of a real counterexample. [Manuscript PDF](paper.pdf) · [LaTeX source](paper.tex) · [Interactive exhibit at the cited revision](https://github.com/daviondk/graph-memory-for-coding-agents/tree/dd0c1994bfc51d0fee62d9fefb52ac1a2719870f/experiments/graph_memory_round81/exhibit)
 
+[Watch the English demonstration, 35 seconds](../video/walkthrough.mp4). Both examples in the video are actual browser interactions with the SQLite archive.
+
 ## Try the two examples
 
 From this directory, run `python -B ../exhibit/serve.py --port 8781` and open the [English exhibit](http://127.0.0.1:8781/?lang=en).
