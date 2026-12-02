@@ -2,6 +2,10 @@
 
 Исследование того, какие наблюдения из работы с кодом стоит сохранять, как обновлять их после правок и когда показывать агенту.
 
+**Что происходит с памятью, если отозвать целую ветвь поисков** · [Рукопись ICDE, 4 страницы](experiments/graph_memory_round71/manuscript/paper.pdf) · [Интерактивная демонстрация](experiments/graph_memory_round71/demo/grouped-replay.html) · [Видео, 42 секунды](experiments/graph_memory_round71/demo_video/walkthrough.mp4) · [Краткий отчёт](docs/progress-report-r71.md) · [Полный отчёт и данные](experiments/graph_memory_round71/REPORT_RU.md).
+
+На двух прогонах Claude Code по одной коллекции задач совместный отзыв изменил возможные или гарантированные попадания файлов в top-3 в 70/435 и 69/451 окон. В реальном примере файл мог занимать ровно первое, второе или восьмое место. Для двух видов запроса доказаны разные границы сложности. [Внешние проверки](experiments/graph_memory_round71/groups_external/REPORT_RU.md) · [Достижимые ранги](experiments/graph_memory_round71/rank_support/REPORT_RU.md) · [Выбор источника памяти на фактических чтениях](experiments/graph_memory_round71/adapt/REPORT_RU.md).
+
 **Какие файлы гарантированно останутся в графовой памяти при отзыве поисков** · [Рукопись ICDE, 4 страницы](experiments/graph_memory_round70/manuscript/paper.pdf) · [Интерактивная демонстрация](experiments/graph_memory_round70/demo/pinned-reachability.html) · [Видео, 46 секунд](experiments/graph_memory_round70/demo_video/walkthrough.mp4) · [Краткий отчёт](docs/progress-report-r70.md) · [Методы и эксперименты](experiments/graph_memory_round70/REPORT_RU.md).
 
 На 283 окнах из SWEContextBench Lite 457 пар «окно, файл» оставались в top-3 при любом допустимом отзыве. На одном из эпизодов файл при закреплённых поисках занимает от третьего до восьмого места. Для отдельной политики прогноза следующего чтения хватило четырёх адресов для точной top-3. [Границы рангов](experiments/graph_memory_round70/necessary/REPORT_RU.md) · [Проверка новизны](experiments/graph_memory_round70/related/REPORT_RU.md) · [Ограниченная память](experiments/graph_memory_round70/focus/REPORT_RU.md).
