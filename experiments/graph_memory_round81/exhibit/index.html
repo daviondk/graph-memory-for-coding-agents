@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-ru="Какие источники гарантируют тот же ответ? · Графовая память">Which sources guarantee the same answer? · Graph memory</title>
+<link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div class="wrap"><b data-ru="Графовая память">Graph memory</b><span>R81 <a id="language" lang="ru" href="?lang=ru">Русский</a></span></div></header>
+<main class="wrap"><section class="intro">
+<h1 data-ru="Какие источники гарантируют тот же ответ?">Which sources guarantee the same answer?</h1>
+<p data-ru="Защитите группы поисковых выдач, затем проверьте, может ли выбор остальных групп изменить результат.">Protect groups of search results, then test whether keeping or dropping the remaining groups can change the answer.</p>
+<nav aria-label="Archived examples" data-ru-aria="Архивные примеры"><button id="leader-scene" data-ru="Лидер при неполной истории">A leader can change midway</button><button id="list-scene" data-ru="Те же три файла в другом порядке">Same three files, different order</button></nav>
+</section>
+<section class="settings"><label><span data-ru="Что требуется сохранить">Result to preserve</span><select id="mode">
+<option value="leader" data-ru="Исходный лидер">Original leader</option><option value="set" data-ru="Состав первых трёх файлов">Top-three membership</option><option value="ordered" data-ru="Исходный порядок первой тройки">Exact top-three order</option></select></label>
+<label><span data-ru="Что минимизировать">Cost to minimize</span><select id="price"><option value="mentions" data-ru="Защищённые упоминания файлов">Protected file mentions</option><option value="groups" data-ru="Защищённые группы">Protected groups</option></select></label>
+<p id="archive"></p></section>
+<p id="error" role="alert" hidden></p>
+<section class="cards" aria-live="polite">
+<article id="verdict-card"><span class="over" data-ru="Текущая защита">Current protection</span><h2 id="verdict"></h2><p id="explain"></p><button id="worst" class="dark" data-ru="Открыть контрпример">Show counterexample</button></article>
+<article class="minimum"><span class="over" data-ru="Минимальная достаточная защита">Minimum sufficient protection</span><h2 id="optimum"></h2><p id="compare"></p><button id="apply" data-ru="Защитить минимум">Protect minimum</button></article></section>
+<div class="columns"><section class="panel"><div class="heading"><h2 data-ru="Источники и голоса">Sources and votes</h2><span id="world-mask"></span></div>
+<p class="hint" data-ru="Толщина линии показывает вклад в счёт. Пунктиром показаны исключённые группы.">Line width shows the vote contribution. Dashed lines belong to groups left out of this world.</p>
+<svg id="graph" role="img" aria-label="Source groups and their contributions to the selected files" data-ru-aria="Группы источников и их вклады в голоса выбранных файлов"></svg>
+<table><thead><tr><th data-ru="Источник">Source</th><th data-ru="Цена¹">Cost¹</th><th data-ru="Защитить">Protect</th><th data-ru="Оставить">Keep in world</th></tr></thead><tbody id="sources"></tbody></table>
+<p class="hint"><span data-ru="¹ Число упоминаний всех файлов. Защищённые группы всегда остаются.">¹ Counts all file mentions. Protected groups always stay.</span> <span id="budget"></span></p></section>
+<section class="panel"><div class="heading"><h2 data-ru="Порядок файлов">File ranking</h2><span id="world-outcome"></span></div>
+<p id="ranking-info" class="hint"></p><table><thead><tr><th data-ru="Место">Rank</th><th data-ru="Все источники">All sources</th><th data-ru="Выбранное состояние">Selected world</th></tr></thead><tbody id="ranking"></tbody></table>
+<div class="world-head"><h3 data-ru="Допустимые состояния">Allowed worlds</h3><span data-ru="Маска → результат">Mask → result</span></div>
+<div id="worlds"></div><p id="tie-info" class="hint"></p>
+</section></div>
+<details class="panel"><summary data-ru="Как SQLite проверяет гарантию">How SQLite verifies the guarantee</summary><p data-ru="Каждое упоминание добавляет обратную ширину исходной выдачи. При равном счёте выигрывает более позднее появление, а внутри выдачи — более ранняя позиция. SQL сравнивает ответ каждого допустимого состояния с ответом на полной истории. Гарантия требует совпадения во всех допустимых состояниях.">Each mention contributes the reciprocal of its search result width. Ties favor a later appearance, then an earlier position in that result. SQLite compares the answer in each allowed world with the full-history answer. A guarantee requires a match in every allowed world.</p><p id="raw-files"></p></details>
+<footer><span data-ru="Графовая память · R81">Graph memory · R81</span><a id="raw" href="/api/query" data-ru="Посмотреть ответ JSON">Inspect JSON response</a></footer>
+</main></body></html>
