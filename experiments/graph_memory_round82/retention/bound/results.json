@@ -1,0 +1,95 @@
+{
+  "exhaustive_skew": {
+    "minimum_fallback": [
+      56,
+      24,
+      8,
+      0
+    ],
+    "partitions": 4140,
+    "weighted_queries": 56
+  },
+  "exhaustive_uniform": {
+    "minimum_fallback": [
+      24,
+      16,
+      8,
+      0
+    ],
+    "partitions": 4140,
+    "weighted_queries": 24
+  },
+  "ranked_queries": {
+    "1": 2,
+    "2": 8,
+    "3": 24,
+    "4": 64,
+    "5": 160,
+    "6": 384,
+    "7": 896,
+    "8": 2048
+  },
+  "sqlite": {
+    "dimensions": 8,
+    "queries_per_budget": 2048,
+    "results": [
+      {
+        "bits": 0,
+        "probes": 2048,
+        "weighted_probes": 9216
+      },
+      {
+        "bits": 1,
+        "probes": 1792,
+        "weighted_probes": 7168
+      },
+      {
+        "bits": 2,
+        "probes": 1536,
+        "weighted_probes": 5376
+      },
+      {
+        "bits": 3,
+        "probes": 1280,
+        "weighted_probes": 3840
+      },
+      {
+        "bits": 4,
+        "probes": 1024,
+        "weighted_probes": 2560
+      },
+      {
+        "bits": 5,
+        "probes": 768,
+        "weighted_probes": 1536
+      },
+      {
+        "bits": 6,
+        "probes": 512,
+        "weighted_probes": 768
+      },
+      {
+        "bits": 7,
+        "probes": 256,
+        "weighted_probes": 256
+      },
+      {
+        "bits": 8,
+        "probes": 0,
+        "weighted_probes": 0
+      }
+    ],
+    "total_sql_reads": 9216,
+    "weighted_queries_per_budget": 9216,
+    "weights": [
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  }
+}
